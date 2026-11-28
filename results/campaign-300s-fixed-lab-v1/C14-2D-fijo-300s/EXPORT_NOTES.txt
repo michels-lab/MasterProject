@@ -1,0 +1,5 @@
+Se conservan los segmentos originales y recuperados.
+Las series pueden contener tiempos solapados.
+Para su analisis deben recortarse en cada reinicio.
+Los campos volumetricos permanecen localmente.
+Los archivos divididos se concatenan en orden numerico.

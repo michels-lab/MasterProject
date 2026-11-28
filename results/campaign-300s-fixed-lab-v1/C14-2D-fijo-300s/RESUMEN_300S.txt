@@ -1,0 +1,22 @@
+CASO COMPLETADO
+Modelo: C14-2D-fijo-300s
+Tiempo fisico final: 300 s
+Paso fijo: 0.001 s
+MPI: 8
+Equipo: DESKTOP-I00527M
+Recuperaciones y tiempos por segmento:
+
+segment_001
+real 580.37
+user 19.38
+sys 59.76
+
+segment_002
+real 695.260058
+restart 245
+exit_code 0
+
+Tiempo de pared acumulado registrado: 1275.630058 s
+Incluye intentos interrumpidos y posibles pasos repetidos.
+No equivale al tiempo de una corrida continua.
+Fin: 2026-11-28T16:32:16.693934
