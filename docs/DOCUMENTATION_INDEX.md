@@ -1,3 +1,5 @@
+> **30-11-2026 — [Primer avance de tesis (corte documental de 300 s)](tesis/primer_avance_20261130/README.md).** Transcripción de 22 páginas y datos tabulados; figuras, ecuaciones embebidas y DOCX original pendientes de recuperación. No sustituye los manifiestos de 200 s ni acredita nueva validación.
+
 > **27-11-2026 — [Auditoría incremental por archivo](review/README.md).** Estado vigente: 6/8 publicadas; los cortes anteriores se preservan como historia.
 
 ## Auditoría histórica exhaustiva de procedencia (27-11)
