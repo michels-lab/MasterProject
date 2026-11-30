@@ -5,7 +5,7 @@ No file is auto-deleted or declared unused.
 
 ## Coverage
 
-Tracked: 42958; classified: 42953; readable documents: 261; above read cap: 1; findings: 8.
+Tracked: 42960; classified: 42955; readable documents: 262; above read cap: 1; findings: 10.
 
 ## File roles
 
@@ -14,10 +14,10 @@ Tracked: 42958; classified: 42953; readable documents: 261; above read cap: 1; f
 | agent | 9 |
 | analysis_tool | 1 |
 | bitacora | 5 |
-| config | 33 |
+| config | 34 |
 | data | 43 |
 | document | 220 |
-| index | 37 |
+| index | 38 |
 | license | 1 |
 | simulation_case_file | 141 |
 | simulation_input | 2683 |
@@ -39,6 +39,8 @@ Tracked: 42958; classified: 42953; readable documents: 261; above read cap: 1; f
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 2 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 4ba2487eb4452006)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 2 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID b760ba0fc4d084e9)
 - **REVIEW / UNKNOWN_PURPOSE** docs/review/FILE_REVIEW_LEDGER.jsonl: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 70bd3363abfdf819)
 
 Complete path → purpose/role/certainty list lives in FILE_GOVERNANCE.json. SUMMARY.json has counts only for master polling.
