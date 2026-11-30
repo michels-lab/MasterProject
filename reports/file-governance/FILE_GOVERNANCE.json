@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42952,
-  "classified_files_total": 42947,
-  "docs_content_inspected": 258,
+  "tracked_files_total": 42953,
+  "classified_files_total": 42948,
+  "docs_content_inspected": 259,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -12,7 +12,7 @@
     "bitacora": 5,
     "config": 33,
     "data": 43,
-    "document": 217,
+    "document": 218,
     "index": 37,
     "license": 1,
     "simulation_case_file": 141,
@@ -31,8 +31,8 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 10,
-  "inventory_fingerprint": "5b6e9daa22ccbf2f95951cd4087380d8d31413fe870bfcad5cddce542dc0db52",
-  "evidence_fingerprint": "6b5a2a066d2b521e66d1a4dec130cca8b06dbc0fac140565bdcd9b0eda6ba596",
+  "inventory_fingerprint": "f894e69856f95350b7e7e414b267dd438776a01b44816fdfe26c0ff39a44af6d",
+  "evidence_fingerprint": "e5519637e12e4a9d0ede4e2a493c143223c5cf056ef02e49f752d62eaba8547a",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -298,7 +298,7 @@
       "role": "workflow",
       "purpose": "GitHub Actions automation",
       "certainty": "rule",
-      "blob": "370ed361b1c73e309431d75278732fef2c4e7c25"
+      "blob": "44d5503ac8c87c39eae7b26edcab0822fa55db69"
     },
     {
       "path": ".github/workflows/uy-temporal-analysis.yml",
@@ -865,7 +865,7 @@
       "role": "source",
       "purpose": "code/test implementation",
       "certainty": "rule",
-      "blob": "909919c7793086f4a4141437e12c9b5d5527f36a"
+      "blob": "725514f1d773a79d1d01686e9fb31491df5fc273"
     },
     {
       "path": "analysis_tools/audit_recovered_200s_log.py",
@@ -1019,14 +1019,14 @@
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "87e95031f21bed8e24980a68ed767d7a1feb3d28"
+      "blob": "634e058796ac91c9e2b205bcf0cdcf263f8e76ff"
     },
     {
       "path": "analysis_tools/test_audit_recovered_200s_log.py",
       "role": "test",
       "purpose": "code/test implementation",
       "certainty": "rule",
-      "blob": "1a65e25ad2f07d155ed484b13110589325d34799"
+      "blob": "2c6cb17de3145bd272f43a2efaf33ee6963ea16c"
     },
     {
       "path": "analysis_tools/test_check_run_registry_3d.py",
@@ -27955,7 +27955,7 @@
       "role": "source",
       "purpose": "code/test implementation",
       "certainty": "rule",
-      "blob": "9fa25aaed303fb358c00087c5e9e8e08bf2dbf1c"
+      "blob": "32cc3476d041b8a2982ff0a192deb52c710f5f53"
     },
     {
       "path": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_visualization_and_solidification.py",
@@ -299716,7 +299716,7 @@
       "role": "unknown",
       "purpose": "function unknown: owner classification required",
       "certainty": "unknown",
-      "blob": "013c12c1b1987528a26f923fc35c6ac395fac3c0"
+      "blob": "6e9d660fac0a7a4bba07a0b79636ecc789c84c19"
     },
     {
       "path": "docs/review/GENERAL_REGISTRY_AUDIT_20261127_ES.md",
@@ -299787,6 +299787,13 @@
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
       "blob": "ae694986d4f4d69080aa1f6f3282861bf1b6b1ef"
+    },
+    {
+      "path": "docs/review/UVA_NATIVE_LOG_TIMELINE_20261127_ES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "9205d95c3d49d9863089988391828cc2f901472b"
     },
     {
       "path": "docs/review/UVA_RECOVERY_CATALOG_20261127_ES.md",
@@ -300729,20 +300736,20 @@
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "63b7acfda3b799b3",
+      "id": "829c944ffac1be91",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "5 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, analysis_tools/audit_recovered_200s_log.py, tools/check_lab_manifest_consistency.py, tools/recover_published_200s.py, tools/test_recover_published_200s.py",
+      "observation": "9 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .github/workflows/uva-diagnostic-integrity.yml, analysis_tools/audit_pushed_results.py, analysis_tools/audit_recovered_200s_log.py, analysis_tools/test_audit_recovered_200s_log.py, cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_foamlens_sweeps.py",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "129de1a3fc5d5ea5",
+      "id": "8d758d584d4eceba",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "5 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, analysis_tools/audit_recovered_200s_log.py, tools/check_lab_manifest_consistency.py, tools/recover_published_200s.py, tools/test_recover_published_200s.py",
+      "observation": "9 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .github/workflows/uva-diagnostic-integrity.yml, analysis_tools/audit_pushed_results.py, analysis_tools/audit_recovered_200s_log.py, analysis_tools/test_audit_recovered_200s_log.py, cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_foamlens_sweeps.py",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
