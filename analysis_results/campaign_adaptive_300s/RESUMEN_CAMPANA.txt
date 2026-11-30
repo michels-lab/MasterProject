@@ -1,0 +1,18 @@
+C14-2D-200s: COMPLETADO
+Pasos adicionales: 5000
+Tiempo computacional adicional:
+real 174.01
+user 1337.54
+sys 32.66
+Origen: /home/michel/OpenFOAM/CAMPAIGN_200S_ADAPTIVE_MPI_01/r8-200s-Co025-dt0p025-lafue34t/C14-2D-200s
+Resultado: /home/michel/OpenFOAM/CAMPAIGN_ADAPTIVE_EXTENSION_300S_20261127_200619/C14-2D-adaptativo-300s
+
+C14-3DB-200s: COMPLETADO
+Pasos adicionales: 5000
+Tiempo computacional adicional:
+real 1955.49
+user 15433.71
+sys 224.27
+Origen: /home/michel/OpenFOAM/CAMPAIGN_200S_ADAPTIVE_MPI_01/r8-200s-Co025-dt0p025-roqdu7ly/C14-3DB-200s
+Resultado: /home/michel/OpenFOAM/CAMPAIGN_ADAPTIVE_EXTENSION_300S_20261127_200619/C14-3DB-adaptativo-300s
+
