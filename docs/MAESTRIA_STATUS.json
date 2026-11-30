@@ -290,6 +290,15 @@
       "ci_verified": false,
       "actual_import_verified": false,
       "scientific_gates_changed": false
+    },
+    "last_compact_200s_content": {
+      "date": "2026-11-30",
+      "report": "docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md",
+      "ledger_commit": "98c207d00ad95dba6ff946936a11922521aa76a1",
+      "synthetic_regressions_added": 5,
+      "ci_verified": false,
+      "historical_reaudit": false,
+      "scientific_gates_changed": false
     }
   },
   "native_mesh_check_observed_20261127": {
