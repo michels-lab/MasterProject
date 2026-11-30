@@ -1,3 +1,5 @@
+> **30-11-2026 — Uva + Granada:** auditoría estructural compacta 200 s: contenido topFlow, cabeceras volumétricas, cadencia/ancho de reducciones; cinco regresiones añadidas, CI pendiente. Sin CFD ni cambios de hitos. [Informe](../review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).
+
 > **30-11-2026 — Uva + Granada:** integridad de exportación FoamLens de barridos C14 A (inventario, cobertura por familia, cabeceras, rutas y SHA); ocho regresiones escritas; CI e importación real pendientes. Sin cambio de hitos. [Informe](../review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md).
 
 > **27-11-2026 — Uva + Granada diagnósticos C14 históricos:** reforzada procedencia de blobs de perfiles 2D/A/B y cobertura temporal/aislamiento de masa y energía B; siete regresiones nuevas, CI pendiente. No CFD nuevo ni cambio de hitos. [Informe](../review/UVA_C14_DIAGNOSTIC_INTEGRITY_20261127_ES.md).
