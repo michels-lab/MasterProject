@@ -1,3 +1,5 @@
+> **30-11-2026 — Uva + Granada:** auditoría estructural de campaña compacta 200 s reforzada, sin reejecutar CFD. [Informe](docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).
+
 > **30-11-2026 — Uva + Granada:** reforzada integridad de exportación FoamLens C14 A; ocho regresiones nuevas, importación efectiva pendiente. [Informe](docs/review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md).
 
 > **27-11-2026 — Uva + Granada:** protección de diagnósticos archivados C14 de masa, energía y perfiles 2D/A/B; siete regresiones nuevas, sin cierre físico. [Informe](docs/review/UVA_C14_DIAGNOSTIC_INTEGRITY_20261127_ES.md).
