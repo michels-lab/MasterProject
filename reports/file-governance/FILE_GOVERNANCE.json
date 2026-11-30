@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42956,
-  "classified_files_total": 42951,
-  "docs_content_inspected": 260,
+  "tracked_files_total": 42957,
+  "classified_files_total": 42952,
+  "docs_content_inspected": 261,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -12,7 +12,7 @@
     "bitacora": 5,
     "config": 33,
     "data": 43,
-    "document": 219,
+    "document": 220,
     "index": 37,
     "license": 1,
     "simulation_case_file": 141,
@@ -27,12 +27,11 @@
   },
   "finding_counts": {
     "BROKEN_RELATIVE_LINK": 7,
-    "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 1
   },
-  "finding_total": 10,
-  "inventory_fingerprint": "e3956c406e5a3a3dc22218592f393fee988857853dc8327055a33a0db7f4e7a2",
-  "evidence_fingerprint": "392b52e1d2e6bfa2572418e31486748329cb52a8190b1edfe7c57bf637afb13f",
+  "finding_total": 8,
+  "inventory_fingerprint": "2a3556bc6811e5a4341e1cdc7a8428442bfa89d7c0b46bd4ca0c2aca3b5ca0e6",
+  "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -466,21 +465,21 @@
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "4f2aa1afd8661f79fc8ad256d754781dc74fbea7"
+      "blob": "811a8084b6f3c0a22457a6e85e208669c1d7bd00"
     },
     {
       "path": "PROJECT_AUDIT_LOG_ES.md",
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "585fa2572316fb5881a3460647b08f1ce0cd34a3"
+      "blob": "caa77ca86148b2e64f5880d51e2a6d31789601d9"
     },
     {
       "path": "README.md",
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "af591a8ab50ebb0bb843a4f4ad4fee29a4cde1ce"
+      "blob": "484e10b22a27450d6434b54a724efab1202042eb"
     },
     {
       "path": "RUN_CASE_REGISTRY.csv",
@@ -299219,7 +299218,7 @@
       "role": "config",
       "purpose": "machine-readable configuration",
       "certainty": "rule",
-      "blob": "a6901027bcf20732e63a2f948232e1f2fa89073e"
+      "blob": "a84fe1447dc4783a765c262beb107b98db40f58b"
     },
     {
       "path": "docs/MASTERPROJECT_IDENTITY_ES.md",
@@ -299632,7 +299631,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "8d3ddeae9237059986f056483f2e516e8dfb65a2"
+      "blob": "dabb3ddd8d32e507b05779b7fb936b56cb445806"
     },
     {
       "path": "docs/granada/OPENFOAM_HUB_READ_ACCESS_20261021.md",
@@ -299730,7 +299729,7 @@
       "role": "unknown",
       "purpose": "function unknown: owner classification required",
       "certainty": "unknown",
-      "blob": "d9aa7f5e994d2cb036cf808209fae742ba7c321e"
+      "blob": "8428615d93946120d6fc64d55e29aadb4a0d8fd3"
     },
     {
       "path": "docs/review/GENERAL_REGISTRY_AUDIT_20261127_ES.md",
@@ -299773,6 +299772,13 @@
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
       "blob": "d715a2e205860018befc183738ec3f9eb495c311"
+    },
+    {
+      "path": "docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "41f0ba6474e6ee07ccd369b7726018db911e3018"
     },
     {
       "path": "docs/review/UVA_COMPACT_INTEGRITY_20261127_ES.md",
@@ -300486,7 +300492,7 @@
       "role": "source",
       "purpose": "code/test implementation",
       "certainty": "rule",
-      "blob": "3512c28771390d1e9a9db1f9f96e4c60b3bf2f18"
+      "blob": "709312ca2eae5cded24651f50063cbeeaee1b8ae"
     },
     {
       "path": "tools/file_governance_audit_proof.py",
@@ -300626,7 +300632,7 @@
       "role": "test",
       "purpose": "code/test implementation",
       "certainty": "rule",
-      "blob": "6c796b4e36935e1bfc4a7154e2520cc77aff8484"
+      "blob": "e955766203fbbf8e2e264c8240389ccfd6ac184b"
     },
     {
       "path": "tools/test_energy2_case_provenance.py",
@@ -300754,24 +300760,6 @@
       "path": "docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md",
       "observation": "Missing: outside-repo",
       "recommendation": "Fix link or restore target",
-      "state": "REVIEW_REQUIRED"
-    },
-    {
-      "id": "806fab75ef239671",
-      "code": "POTENTIAL_UNLOGGED_CHANGES",
-      "severity": "review",
-      "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "1 implementation/config paths changed since this log's last commit; examples: tools/compact_campaign_200s.py",
-      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
-      "state": "REVIEW_REQUIRED"
-    },
-    {
-      "id": "39b185b4a90710e2",
-      "code": "POTENTIAL_UNLOGGED_CHANGES",
-      "severity": "review",
-      "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "1 implementation/config paths changed since this log's last commit; examples: tools/compact_campaign_200s.py",
-      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
