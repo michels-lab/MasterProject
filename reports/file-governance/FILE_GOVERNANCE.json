@@ -27,11 +27,12 @@
   },
   "finding_counts": {
     "BROKEN_RELATIVE_LINK": 7,
+    "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 1
   },
-  "finding_total": 8,
-  "inventory_fingerprint": "6788daeea16fb2242cea90588bf0f29a52b9ba70cc4e48234402069cacd0c2f1",
-  "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
+  "finding_total": 10,
+  "inventory_fingerprint": "e3956c406e5a3a3dc22218592f393fee988857853dc8327055a33a0db7f4e7a2",
+  "evidence_fingerprint": "392b52e1d2e6bfa2572418e31486748329cb52a8190b1edfe7c57bf637afb13f",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -300485,7 +300486,7 @@
       "role": "source",
       "purpose": "code/test implementation",
       "certainty": "rule",
-      "blob": "c4cc354bdc147e85883dddfff5b996295c812965"
+      "blob": "3512c28771390d1e9a9db1f9f96e4c60b3bf2f18"
     },
     {
       "path": "tools/file_governance_audit_proof.py",
@@ -300753,6 +300754,24 @@
       "path": "docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md",
       "observation": "Missing: outside-repo",
       "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "806fab75ef239671",
+      "code": "POTENTIAL_UNLOGGED_CHANGES",
+      "severity": "review",
+      "path": "PROJECT_AUDIT_LOG_EN.md",
+      "observation": "1 implementation/config paths changed since this log's last commit; examples: tools/compact_campaign_200s.py",
+      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "39b185b4a90710e2",
+      "code": "POTENTIAL_UNLOGGED_CHANGES",
+      "severity": "review",
+      "path": "PROJECT_AUDIT_LOG_ES.md",
+      "observation": "1 implementation/config paths changed since this log's last commit; examples: tools/compact_campaign_200s.py",
+      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
