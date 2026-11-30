@@ -358,10 +358,9 @@ def audit(case,r):
                 try:
                     volume_header(checked(case,Path(str(t))/region/f),f);n+=1
                 except (ValueError,OSError) as exc:
-                    if n==0 or not any(e.startswith("volume header "+region+"/"+f+":") for e in errors):
-                        # Keep one representative failure per field.
-                        if not any(e.startswith("volume header "+region+"/"+f+":") for e in errors):
-                            errors.append("volume header "+region+"/"+f+": "+str(exc))
+                    # Keep one representative failure per field.
+                    if not any(e.startswith("volume header "+region+"/"+f+":") for e in errors):
+                        errors.append("volume header "+region+"/"+f+": "+str(exc))
             results["volume/"+region+"/"+f]=n
             if n!=len(VOLUME_TIMES):errors.append("volume coverage "+region+"/"+f)
     top_count=0;reference=None
