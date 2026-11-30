@@ -1,3 +1,5 @@
+> **30-11-2026 — [Primer avance de tesis: registro documental](docs/tesis/primer_avance_20261130/README.md).** Cuatro configuraciones reportadas de 300 s; transcripción de 22 páginas y datos estructurados. Sin nueva ejecución CFD ni cambio de hitos científicos. DOCX y figuras originales pendientes de recuperación.
+
 > **30-11-2026 — Uva + Granada:** auditoría estructural de campaña compacta 200 s reforzada, sin reejecutar CFD. [Informe](docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).
 
 > **30-11-2026 — Uva + Granada:** reforzada integridad de exportación FoamLens C14 A; ocho regresiones nuevas, importación efectiva pendiente. [Informe](docs/review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md).
