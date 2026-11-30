@@ -1,3 +1,5 @@
+> **30-11-2026 — Uva + Granada:** contenido topFlow, encabezados de volumen y ancho de reducciones compactas 200 s; cinco regresiones, CI pendiente. Sin validación física nueva. [Informe](docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).
+
 > **30-11-2026 — Uva + Granada FoamLens:** validación de inventario, cobertura temporal por familia y aislamiento; ocho regresiones escritas, CI pendiente. No CFD ni exportación real. [Informe](docs/review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md).
 
 > **27-11-2026 — Uva + Granada C14:** comprobación de blobs fijados, cobertura temporal y rutas de salida de diagnósticos; siete regresiones nuevas, CI pendiente; sin CFD ni cambios de hitos. [Informe](docs/review/UVA_C14_DIAGNOSTIC_INTEGRITY_20261127_ES.md).
