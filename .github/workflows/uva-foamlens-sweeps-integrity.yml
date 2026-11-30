@@ -1,0 +1,22 @@
+name: Uva FoamLens sweep export integrity
+on:
+  push:
+    paths:
+      - 'cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_foamlens_sweeps.py'
+      - 'cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/test_uva_foamlens_sweeps_integrity.py'
+      - '.github/workflows/uva-foamlens-sweeps-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/
+      - name: Synthetic export integrity checks
+        working-directory: cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/
+        run: |
+          python3 -B -m unittest -v test_uva_foamlens_sweeps_integrity
