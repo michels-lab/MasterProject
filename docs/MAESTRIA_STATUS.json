@@ -281,6 +281,15 @@
       "synthetic_regressions_added": 7,
       "ci_verified": false,
       "scientific_gates_changed": false
+    },
+    "last_foamlens_sweeps_integrity": {
+      "date": "2026-11-30",
+      "report": "docs/review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md",
+      "ledger_commit": "4fd637da87b96a5d44e2dc8678b9bfae3d9a8c41",
+      "synthetic_regressions_added": 8,
+      "ci_verified": false,
+      "actual_import_verified": false,
+      "scientific_gates_changed": false
     }
   },
   "native_mesh_check_observed_20261127": {
