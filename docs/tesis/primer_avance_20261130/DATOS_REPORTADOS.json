@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "document": {
+    "name": "Primer Avance de Tesis - Michel Duarte.docx",
+    "version": 1,
+    "pages": 22,
+    "cutoff": "2026-11-30",
+    "scope": "Cifras reportadas en documento, no verificación independiente de CFD",
+    "source_text": "TRANSCRIPCION_DOCUMENTO_ES.txt",
+    "source_binary_archived": false,
+    "figures_archived": false,
+    "source_title": "Efecto del contenido de azufre y del carbono equivalente sobre la temperatura de solidificación de la austenita proeutéctica en hierros grises con manganeso controlado"
+  },
+  "experimental_design": {
+    "CE": [
+      3.9,
+      4.2
+    ],
+    "S_wt_percent": [
+      0.05,
+      0.13
+    ],
+    "Mn": "controlado, valor no especificado",
+    "replicates_per_condition": 2,
+    "total_casts_planned": 8,
+    "experimental_validation": false,
+    "compositions_in_current_cfd": false,
+    "methods": [
+      "Newton",
+      "Fourier",
+      "MO",
+      "MEB-EDS",
+      "MET en muestras seleccionadas"
+    ],
+    "thermophysical_source_planned": "JMatPro"
+  },
+  "properties": {
+    "metal": {
+      "rho_kg_m3": 6820,
+      "cp_J_kg_K": 827,
+      "mu_Pa_s": 0.0055,
+      "Pr": 0.14,
+      "k_W_m_K": 32.49
+    },
+    "mold": {
+      "rho_kg_m3": 1500,
+      "cv_J_kg_K": 700,
+      "k_W_m_K": 2
+    },
+    "constant_in_reported_runs": true
+  },
+  "phase": {
+    "field": "phaseChangeSource:alpha1",
+    "L_J_kg": 228600,
+    "Cu_kg_m3_s": 100000,
+    "q": 0.001,
+    "rho_ref_kg_m3": 6820,
+    "beta_K_inverse": 0.000113,
+    "TS_K": 1423,
+    "TL_K": 1473,
+    "alpha_e": 0.8,
+    "omega": 0.1,
+    "prescribed": true,
+    "TAS_measured": false
+  },
+  "initial_conditions": {
+    "T_metal_K": 1500,
+    "T_mold_K": 300,
+    "U_m_s": [
+      0,
+      0,
+      0
+    ],
+    "p_Pa": 100000,
+    "p_rgh_Pa": 100000,
+    "fl": 1,
+    "g_m_s2": [
+      0,
+      -9.81,
+      0
+    ]
+  },
+  "boundaries": {
+    "ambient_K": 300,
+    "hc_W_m2_K": 10,
+    "emissivity_metal": 0.3,
+    "emissivity_mold": 0.5,
+    "stefan_boltzmann_W_m2_K4": 5.670374419e-8,
+    "metalTop_U": "slip",
+    "metalTop_p_rgh": "fixedFluxPressure",
+    "interface_U": "noSlip",
+    "interface_p_rgh": "fixedFluxPressure",
+    "interface_T": "coupledTemperature",
+    "equivalent_layer_m": 0.0002,
+    "equivalent_k_W_m_K": 0.1,
+    "Ri_m2_K_W": 0.002,
+    "conductance_W_m2_K": 500,
+    "pRefValue_Pa": 100000,
+    "transverse_2D": "empty",
+    "metal_volume_fixed": true,
+    "dynamic_gap": false
+  },
+  "geometry": {
+    "twoD": {
+      "metal_cells": 6400,
+      "mold_cells": 5480,
+      "total_cells": 11880,
+      "volume_cm3": 16,
+      "contact_area_cm2": 12,
+      "contact_area_per_volume_m_inverse": 75,
+      "probe_xyz_mm": [
+        20,
+        20,
+        5
+      ],
+      "section_mm": [
+        40,
+        40
+      ],
+      "extrusion_mm": 10,
+      "wall_mm": 7,
+      "base_mm": 15,
+      "blocks": 6
+    },
+    "threeD": {
+      "mesh": "B",
+      "metal_cells": 92200,
+      "mold_cells": 178588,
+      "total_cells": 270788,
+      "volume_cm3": 47.98,
+      "contact_area_cm2": 63.49,
+      "contact_area_per_volume_m_inverse": 132.34,
+      "probe_xyz_mm": [
+        25.9,
+        -20,
+        25.9
+      ],
+      "pipeline": [
+        "SolidWorks STEP",
+        "Gmsh OpenCASCADE",
+        "HEX8",
+        "MSH2",
+        "gmshToFoam",
+        "splitMeshRegions"
+      ]
+    },
+    "probe_height_from_base_mm": 20,
+    "area_per_volume_increase_percent": 76.5,
+    "geometrically_equivalent": false,
+    "mesh_independence": false
+  },
+  "numerics": {
+    "version": "OpenFOAM Foundation 14",
+    "runner": "foamMultiRun",
+    "modules": [
+      "fluid",
+      "solid"
+    ],
+    "scheme": "Euler",
+    "discretization": "finite volumes",
+    "flow": "laminar",
+    "coupling": "PIMPLE",
+    "twoD_outer_correctors": 3,
+    "twoD_pressure_inner_correctors": 2,
+    "configured_tolerances": {
+      "p_rgh": 1e-7,
+      "U": 1e-8,
+      "h": 1e-9,
+      "e": 0.000001
+    },
+    "fixed_dt_s": 0.001,
+    "adaptive_initial_dt_s": 0.001,
+    "adaptive_max_dt_s": 0.025,
+    "adaptive_maxCo": 0.25,
+    "MPI_processes": 8,
+    "end_time_s": 300,
+    "common_records": 3001,
+    "common_interval_s": 0.1,
+    "Co_max_scope": "max spatial sampled at common instants, not every step"
+  },
+  "run_results": {
+    "2D_fijo": {
+      "steps": 300000,
+      "Co_max_sampled": 0.06505,
+      "solver_wall_s": 36758.19,
+      "first_volume_mean_fl_zero_s": 275,
+      "first_central_fl_zero_s": 272.8,
+      "T_central_300s_K": 1363.6,
+      "solid_volume_300s_percent": 100,
+      "U_central_max_mm_s": 10.41,
+      "U_central_300s_mm_s": 0.000377,
+      "heat_out_kJ": 38.275,
+      "sensible_loss_kJ": 13.364,
+      "latent_heat_kJ": 24.945,
+      "inventory_difference_percent": 0.091,
+      "heat_out_kJ_kg": 350.76,
+      "power_out_300s_W": 86.28
+    },
+    "2D_adaptativo": {
+      "steps": 16029,
+      "Co_max_sampled": 0.252175,
+      "solver_wall_s": 667.4,
+      "first_volume_mean_fl_zero_s": 275.8,
+      "first_central_fl_zero_s": 274.8,
+      "T_central_300s_K": 1363.54,
+      "solid_volume_300s_percent": 100,
+      "U_central_max_mm_s": 10.23,
+      "U_central_300s_mm_s": 0.000377,
+      "heat_out_kJ": 38.284,
+      "sensible_loss_kJ": 13.37,
+      "latent_heat_kJ": 24.945,
+      "inventory_difference_percent": 0.081,
+      "heat_out_kJ_kg": 350.84,
+      "power_out_300s_W": 86.26
+    },
+    "3D_fijo": {
+      "steps": 300000,
+      "Co_max_sampled": 0.267054,
+      "solver_wall_s": 86917.18,
+      "first_volume_mean_fl_zero_s": 129.4,
+      "first_central_fl_zero_s": 114.5,
+      "T_central_300s_K": 1108.64,
+      "solid_volume_300s_percent": 100,
+      "U_central_max_mm_s": 23.07,
+      "U_central_300s_mm_s": 0.001786,
+      "heat_out_kJ": 183.246,
+      "sensible_loss_kJ": 108.626,
+      "latent_heat_kJ": 74.796,
+      "inventory_difference_percent": 0.096,
+      "heat_out_kJ_kg": 560.06,
+      "power_out_300s_W": 294.07
+    },
+    "3D_adaptativo": {
+      "steps": 20013,
+      "Co_max_sampled": 0.2501,
+      "solver_wall_s": 9653.78,
+      "first_volume_mean_fl_zero_s": 130,
+      "first_central_fl_zero_s": 116.9,
+      "T_central_300s_K": 1108.71,
+      "solid_volume_300s_percent": 100,
+      "U_central_max_mm_s": 23.05,
+      "U_central_300s_mm_s": 0.001795,
+      "heat_out_kJ": 183.242,
+      "sensible_loss_kJ": 108.605,
+      "latent_heat_kJ": 74.796,
+      "inventory_difference_percent": 0.087,
+      "heat_out_kJ_kg": 560.04,
+      "power_out_300s_W": 294.09
+    }
+  },
+  "temporal_comparison": {
+    "twoD": {
+      "steps_reduction_percent": 94.66,
+      "observed_speedup": 55.08,
+      "T_RMSE_K": 0.755,
+      "T_abs_max_diff_K": 4.1,
+      "fl_central_abs_max_diff": 0.271191,
+      "fl_volume_abs_max_diff": 0.00333,
+      "T_final_abs_diff_K": 0.06
+    },
+    "threeD": {
+      "steps_reduction_percent": 93.33,
+      "observed_speedup": 9,
+      "T_RMSE_K": 0.634,
+      "T_abs_max_diff_K": 4.48,
+      "fl_central_abs_max_diff": 0.337844,
+      "fl_volume_abs_max_diff": 0.005453,
+      "T_final_abs_diff_K": 0.07
+    },
+    "controlled_benchmark": false,
+    "temporal_independence": false
+  },
+  "relaxation_10s": {
+    "omega": [
+      0.1,
+      0.25
+    ],
+    "T_central_K": [
+      1464.19,
+      1464.22
+    ],
+    "fl_central": [
+      0.964815,
+      0.964914
+    ],
+    "Co_max_sampled": [
+      0.0650864,
+      0.0651054
+    ],
+    "T_abs_max_diff_K": 0.05,
+    "T_RMSE_K": 0.0201
+  },
+  "postprocessing": {
+    "main_profiles_2D": 4,
+    "main_profiles_3D": 17,
+    "horizontal_heights_mm": [
+      10,
+      20,
+      30
+    ],
+    "additional_horizontal_angles_deg": [
+      45,
+      90,
+      135
+    ],
+    "additional_3D_horizontal": 9,
+    "additional_3D_vertical": 4,
+    "vertical_offset_mm": 10,
+    "additional_top_line_height_mm": 39.75,
+    "points_configured": 80,
+    "axial_horizontal_3D_retained_points": [
+      68,
+      72
+    ],
+    "spatial_analysis_complete": false
+  },
+  "checks": {
+    "top_2D_10s": {
+      "faces": 80,
+      "absolute_mass_flux_sum_kg_s": 0,
+      "record_interval_scope_s": [
+        0.1,
+        10
+      ],
+      "normal_velocity_zero_times_s": [
+        0.1,
+        5,
+        10
+      ],
+      "solver_continuity_accumulated": 4.44e-13
+    },
+    "interface_3D_10s": {
+      "states": 101,
+      "matched_faces": 12636,
+      "P_metal_W": 1581.565,
+      "P_mold_W": -1581.538,
+      "integrated_difference_W": 0.0263,
+      "sum_absolute_face_differences_W": 1.87,
+      "postprocess_harmonic_copy": true,
+      "new_CFD": false
+    },
+    "energy": {
+      "metal_mass_2D_kg_approx": 0.10912,
+      "metal_mass_3D_kg_approx": 0.32719,
+      "relative_difference_all_below_percent": 0.1,
+      "global_discrete_closure": false
+    }
+  },
+  "figures": [
+    {
+      "n": 1,
+      "topic": "QuickCup"
+    },
+    {
+      "n": 2,
+      "topic": "malla conforme 3D"
+    },
+    {
+      "n": 3,
+      "topic": "temperatura central",
+      "interval_s": 5
+    },
+    {
+      "n": 4,
+      "topic": "fracción sólida volumétrica",
+      "interval_s": 5
+    },
+    {
+      "n": 5,
+      "topic": "fracción líquida central",
+      "interval_s": 5,
+      "zoom_interval_s": 0.5
+    },
+    {
+      "n": 6,
+      "topic": "fracción líquida central 3D",
+      "range_s": [
+        100,
+        125
+      ],
+      "samples_per_curve": 51,
+      "interval_s": 0.5
+    },
+    {
+      "n": 7,
+      "topic": "cronograma",
+      "period": [
+        "2026-08",
+        "2027-08"
+      ]
+    }
+  ],
+  "limitations": [
+    "No se concluye efecto metalúrgico de S/CE sobre TAS",
+    "Sin validación experimental",
+    "Sin independencia espacial o temporal",
+    "Sin cierre energético discreto global",
+    "Sin trazabilidad independiente de las corridas 300 s a manifiestos",
+    "DOCX, gráficos, fórmulas embebidas y cronograma detallado pendientes de recuperación"
+  ],
+  "native_CFD_modified": false
+}
