@@ -77,4 +77,51 @@ class TestCompact(unittest.TestCase):
     def test_nonfinite_time_rejected(self):
         with self.assertRaises(ValueError):c.numeric_time(Path("nan"))
         with self.assertRaises(ValueError):c.numeric_time(Path("inf"))
+    def test_topflow_valid_and_order_independent(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"top.xy"
+            header="# "+" ".join(c.TOPFLOW_COLUMNS)+"\n"
+            a="0 1 2 0 0 0 0\n";b="1 1 2 0 0 0 0\n"
+            p.write_text(header+a+b)
+            first=c.topflow_snapshot(p)
+            p.write_text(header+b+a)
+            self.assertEqual(first,c.topflow_snapshot(p))
+            self.assertEqual(len(first),2)
+
+    def test_topflow_invalid(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"top.xy"
+            header="# "+" ".join(c.TOPFLOW_COLUMNS)+"\n"
+            row="0 1 2 0 0 0 0\n"
+            for value in (header,header+row+row,header+"0 1 2 0 0 0\n",
+                          header+"0 1 2 0 nan 0 0\n","# wrong\n"+row):
+                p.write_text(value)
+                with self.assertRaises(ValueError):c.topflow_snapshot(p)
+
+    def test_volume_header_contract(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"T"
+            good='FoamFile { format ascii; class volScalarField; object T; }\ndimensions [0 0 0 1 0 0 0];\ninternalField uniform 1500;\n'
+            p.write_text(good)
+            self.assertTrue(c.volume_header(p,"T"))
+            for value in ("",good.replace("object T","object U"),
+                          good.replace("ascii","binary"),good.replace("volScalarField","volVectorField"),
+                          good.replace("internalField","missing")):
+                p.write_text(value)
+                with self.assertRaises(ValueError):c.volume_header(p,"T")
+
+    def test_volume_header_vector(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"U"
+            p.write_text('FoamFile { format ascii; class volVectorField; object U; }\ndimensions [0 1 -1 0 0 0 0];\ninternalField uniform (0 0 0);\n')
+            self.assertTrue(c.volume_header(p,"U"))
+
+    def test_reduction_width(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"r.dat"
+            p.write_text("0 1\n0.1 2\n")
+            self.assertEqual(c.cadence(p,[0,.1],2),2)
+            p.write_text("0 1\n0.1 2 3\n")
+            with self.assertRaises(ValueError):c.cadence(p,[0,.1],2)
+
 if __name__=="__main__":unittest.main()
