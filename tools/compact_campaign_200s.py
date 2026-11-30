@@ -272,6 +272,42 @@ def xy(p,columns,canonical=None):
             try:os.link(tmp,canonical)
             finally:tmp.unlink(missing_ok=True)
     return len(data)
+TOPFLOW_COLUMNS=("face_x","face_y","face_z","U_x","U_y","U_z","phi")
+VECTOR_FIELDS={"U","gradT","gradRho","vorticity","phaseChangeBuoyancyAcceleration"}
+
+def topflow_snapshot(path):
+    with path.open() as f:
+        header=f.readline().strip()
+    need(header.startswith("#") and tuple(header[1:].split())==TOPFLOW_COLUMNS,
+         "invalid topFlow header "+str(path))
+    coords=set()
+    for v in rows(path):
+        need(len(v)==len(TOPFLOW_COLUMNS),"invalid topFlow row width "+str(path))
+        xyz=tuple(v[:3])
+        need(xyz not in coords,"duplicate topFlow face coordinate "+str(path))
+        coords.add(xyz)
+    need(coords,"empty topFlow "+str(path))
+    return frozenset(coords)
+
+def volume_header(path,field):
+    # Bounded read: verify native ASCII header, not the entire volume array.
+    # This is a structural gate, not a full field or mesh-value validation.
+    need(path.is_file() and not path.is_symlink(),"missing native volume "+str(path))
+    with path.open("rb") as f:
+        prefix=f.read(65536).decode("ascii",errors="replace")
+    prefix=re.sub(r"/\*.*?\*/|//[^\n]*","",prefix,flags=re.S)
+    m=re.search(r"\bFoamFile\s*\{([^{}]*)\}",prefix)
+    need(m is not None,"missing FoamFile header "+str(path))
+    header=m[1]
+    expected="volVectorField" if field in VECTOR_FIELDS else "volScalarField"
+    for key,value in (("format","ascii"),("class",expected),("object",field)):
+        need(re.search(r"\b"+key+r"\s+\"?"+re.escape(value)+r"\"?\s*;",header),
+             "invalid volume "+key+" "+str(path))
+    need(re.search(r"\bdimensions\s*\[[^\]]+\]\s*;",prefix) and
+         re.search(r"\binternalField\s+(?:uniform|nonuniform)\b",prefix),
+         "missing volume dimensions/internalField declaration "+str(path))
+    return True
+
 def profile_groups(report):
     g={"horizontalProfiles":["line_y10mm","line_y20mm","line_y30mm"],"verticalProfiles":["line_x20mm"]}
     if report["sampling"]["additional_3D_profiles"]:g["additional3DProfiles"]=list(report["sampling"]["additional_3D_profiles"])
@@ -288,19 +324,19 @@ def early_gate(case,r):
     for g,ls in profile_groups(r).items():
         for name in ls:xy(pp/g/"0.1"/(name+".xy"),CANON)
     xy(pp/"nearTopInternalLine/0.1/line_y39p75mm.xy",NEAR)
-    need((pp/"topFlow/0.1/patch(metalTop).xy").is_file(),"0.1s topFlow missing")
-    for region in ("metal","mold"):need((case/"1"/region/"T").is_file(),"1s volume missing "+region)
+    topflow_snapshot(checked(case,"postProcessing/metal/topFlow/0.1/patch(metalTop).xy"))
+    for region in ("metal","mold"):volume_header(checked(case,"1/"+region+"/T"),"T")
     need(not noninteger_volumes(case),"unexpected noninteger volume writes")
 def audit(case,r):
     pp=case/"postProcessing/metal";results={};errors=[]
     def guard(k,fn):
         try:results[k]=fn()
         except (ValueError,OSError,IndexError) as e:errors.append(k+": "+str(e))
-    for f in PROBES:guard("probe/"+f,lambda f=f:cadence(pp/"temperatureProbe/0"/f,PROBE_TIMES,4 if f=="U" else 2))
+    for f in PROBES:guard("probe/"+f,lambda f=f:cadence(checked(case,(pp/"temperatureProbe/0"/f).relative_to(case)),PROBE_TIMES,4 if f=="U" else 2))
     for key in REDUCTIONS:
         def table(key=key):
-            p=list((pp/key/"0").glob("*.dat"));need(len(p)==1,"missing/ambiguous table")
-            return cadence(p[0],TABLE_TIMES)
+            p=list(checked(case,(pp/key/"0").relative_to(case)).glob("*.dat"));need(len(p)==1,"missing/ambiguous table")
+            return cadence(checked(case,p[0].relative_to(case)),TABLE_TIMES,2)
         guard("reduction/"+key,table)
     for g,ls in {**profile_groups(r),"nearTopInternalLine":["line_y39p75mm"]}.items():
         for name in ls:
@@ -317,14 +353,35 @@ def audit(case,r):
         for f in fields:
             # t0 is audited too; report any actual missing derived field
             # rather than declaring complete based on later times.
-            n=sum((case/str(t)/region/f).is_file() for t in VOLUME_TIMES)
+            n=0
+            for t in VOLUME_TIMES:
+                try:
+                    volume_header(checked(case,Path(str(t))/region/f),f);n+=1
+                except (ValueError,OSError) as exc:
+                    if n==0 or not any(e.startswith("volume header "+region+"/"+f+":") for e in errors):
+                        # Keep one representative failure per field.
+                        if not any(e.startswith("volume header "+region+"/"+f+":") for e in errors):
+                            errors.append("volume header "+region+"/"+f+": "+str(exc))
             results["volume/"+region+"/"+f]=n
             if n!=len(VOLUME_TIMES):errors.append("volume coverage "+region+"/"+f)
-    results["topFlow_positive_times"]=sum((pp/"topFlow"/format(t,"g")/"patch(metalTop).xy").is_file() for t in TABLE_TIMES[1:])
-    if results["topFlow_positive_times"]!=2000:errors.append("topFlow coverage")
+    top_count=0;reference=None
+    for t in TABLE_TIMES[1:]:
+        try:
+            coords=topflow_snapshot(checked(case,Path("postProcessing/metal/topFlow")/format(t,"g")/"patch(metalTop).xy"))
+            if reference is None:reference=coords
+            need(coords==reference,"topFlow face coordinates changed")
+            top_count+=1
+        except (ValueError,OSError) as exc:
+            if not any(e.startswith("topFlow content:") for e in errors):
+                errors.append("topFlow content: "+str(t)+": "+str(exc))
+    results["topFlow_positive_times"]=top_count
+    results["topFlow_reference_face_coordinates"]=len(reference) if reference is not None else None
+    if top_count!=len(TABLE_TIMES)-1:errors.append("topFlow coverage")
     unexpected=noninteger_volumes(case)
     if unexpected:errors.append("unexpected noninteger volume writes")
     return {"coverage":results,"errors":errors,"unexpected_volume_times":unexpected,
+            "volume_check_scope":"ASCII header/class/object/dimensions/internalField declaration only; not full field values",
+            "topFlow_check_scope":"finite 7-column rows and stable unique face coordinates; not mesh face identity or physical flux closure",
             "native_runtime_coverage_complete":not errors}
 def execute(name):
     need(name in RUN_CASES,"case not authorized for current campaign")
