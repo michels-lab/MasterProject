@@ -518,5 +518,22 @@
     "adaptive_production_resolved": false,
     "original_campaign_modified": false,
     "next_decision": "Retain original failures as evidence. No unilateral A-only numerical settings changes. A new uniform adaptive sensitivity pilot for all four cases requires investigator approval; candidate common cap 0.005 s, not established stable."
+  },
+  "thesis_first_progress_document_20261130": {
+    "date": "2026-11-30",
+    "path": "docs/tesis/primer_avance_20261130/README.md",
+    "source": "Primer Avance de Tesis - Michel Duarte.docx",
+    "source_version": 1,
+    "pages_extracted": 22,
+    "reported_end_time_s": 300,
+    "reported_configurations": 4,
+    "scope": "historical document registration only, not independent CFD verification",
+    "text_archived": true,
+    "structured_data_archived": true,
+    "original_docx_archived": false,
+    "original_figures_archived": false,
+    "embedded_equations_fully_archived": false,
+    "native_CFD_modified": false,
+    "scientific_milestones_changed": false
   }
 }
