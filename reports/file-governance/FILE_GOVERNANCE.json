@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42953,
-  "classified_files_total": 42948,
-  "docs_content_inspected": 259,
+  "tracked_files_total": 42956,
+  "classified_files_total": 42951,
+  "docs_content_inspected": 260,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -12,7 +12,7 @@
     "bitacora": 5,
     "config": 33,
     "data": 43,
-    "document": 218,
+    "document": 219,
     "index": 37,
     "license": 1,
     "simulation_case_file": 141,
@@ -20,19 +20,18 @@
     "simulation_log": 3264,
     "simulation_output": 36203,
     "source": 182,
-    "test": 86,
+    "test": 87,
     "unknown": 1,
     "web_ui": 1,
-    "workflow": 40
+    "workflow": 41
   },
   "finding_counts": {
     "BROKEN_RELATIVE_LINK": 7,
-    "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 1
   },
-  "finding_total": 10,
-  "inventory_fingerprint": "f894e69856f95350b7e7e414b267dd438776a01b44816fdfe26c0ff39a44af6d",
-  "evidence_fingerprint": "e5519637e12e4a9d0ede4e2a493c143223c5cf056ef02e49f752d62eaba8547a",
+  "finding_total": 8,
+  "inventory_fingerprint": "6788daeea16fb2242cea90588bf0f29a52b9ba70cc4e48234402069cacd0c2f1",
+  "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -301,6 +300,13 @@
       "blob": "44d5503ac8c87c39eae7b26edcab0822fa55db69"
     },
     {
+      "path": ".github/workflows/uva-foamlens-sweeps-integrity.yml",
+      "role": "workflow",
+      "purpose": "GitHub Actions automation",
+      "certainty": "rule",
+      "blob": "0dab1cdbce0b206b6f61787e0ebd781b7fb7e146"
+    },
+    {
       "path": ".github/workflows/uy-temporal-analysis.yml",
       "role": "workflow",
       "purpose": "GitHub Actions automation",
@@ -459,21 +465,21 @@
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "0a32db94f36e281ef00298aee2a7ebda01b7f317"
+      "blob": "4f2aa1afd8661f79fc8ad256d754781dc74fbea7"
     },
     {
       "path": "PROJECT_AUDIT_LOG_ES.md",
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "49e637d99d62da498856cbd96aac9407efbb081d"
+      "blob": "585fa2572316fb5881a3460647b08f1ce0cd34a3"
     },
     {
       "path": "README.md",
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "52f8730e39dcbd09ddac993d9ecbd0d6c3453b69"
+      "blob": "af591a8ab50ebb0bb843a4f4ad4fee29a4cde1ce"
     },
     {
       "path": "RUN_CASE_REGISTRY.csv",
@@ -28040,6 +28046,13 @@
       "purpose": "code/test implementation",
       "certainty": "rule",
       "blob": "c9334ed35ff76ea3f8310d2ae1bb41eddd36462a"
+    },
+    {
+      "path": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/test_uva_foamlens_sweeps_integrity.py",
+      "role": "test",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "730ebfb0d976481601ccd6455ba0ef61c1b5a1a2"
     },
     {
       "path": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_c14_3d_native_energy_closure.py",
@@ -299205,7 +299218,7 @@
       "role": "config",
       "purpose": "machine-readable configuration",
       "certainty": "rule",
-      "blob": "d3969696a8decc24937cca8f37f7c3e297028c54"
+      "blob": "a6901027bcf20732e63a2f948232e1f2fa89073e"
     },
     {
       "path": "docs/MASTERPROJECT_IDENTITY_ES.md",
@@ -299618,7 +299631,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "48e5edaa027a9e7050262ec062453bd641ee8a15"
+      "blob": "8d3ddeae9237059986f056483f2e516e8dfb65a2"
     },
     {
       "path": "docs/granada/OPENFOAM_HUB_READ_ACCESS_20261021.md",
@@ -299716,7 +299729,7 @@
       "role": "unknown",
       "purpose": "function unknown: owner classification required",
       "certainty": "unknown",
-      "blob": "6e9d660fac0a7a4bba07a0b79636ecc789c84c19"
+      "blob": "d9aa7f5e994d2cb036cf808209fae742ba7c321e"
     },
     {
       "path": "docs/review/GENERAL_REGISTRY_AUDIT_20261127_ES.md",
@@ -299766,6 +299779,13 @@
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
       "blob": "05e77b3d11fb2ded083ac75909af3244a872d2f5"
+    },
+    {
+      "path": "docs/review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "5f1b7d584cb7337d99f6106cd1ce456be7d0dddf"
     },
     {
       "path": "docs/review/UVA_LAB_FIXED_INTEGRITY_20261127_ES.md",
@@ -300733,24 +300753,6 @@
       "path": "docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md",
       "observation": "Missing: outside-repo",
       "recommendation": "Fix link or restore target",
-      "state": "REVIEW_REQUIRED"
-    },
-    {
-      "id": "829c944ffac1be91",
-      "code": "POTENTIAL_UNLOGGED_CHANGES",
-      "severity": "review",
-      "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "9 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .github/workflows/uva-diagnostic-integrity.yml, analysis_tools/audit_pushed_results.py, analysis_tools/audit_recovered_200s_log.py, analysis_tools/test_audit_recovered_200s_log.py, cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_foamlens_sweeps.py",
-      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
-      "state": "REVIEW_REQUIRED"
-    },
-    {
-      "id": "8d758d584d4eceba",
-      "code": "POTENTIAL_UNLOGGED_CHANGES",
-      "severity": "review",
-      "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "9 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .github/workflows/uva-diagnostic-integrity.yml, analysis_tools/audit_pushed_results.py, analysis_tools/audit_recovered_200s_log.py, analysis_tools/test_audit_recovered_200s_log.py, cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_foamlens_sweeps.py",
-      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
