@@ -1,3 +1,5 @@
+> **2026-11-30 — Uva + Granada:** compact 200 s structural audit now checks topFlow content, volume headers and reduction widths; five new regressions, CI pending. No CFD or new physical validation. [Report](docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).
+
 > **2026-11-30 — Uva + Granada FoamLens:** sweep inventory, per-family time coverage and path integrity; eight synthetic regressions added, CI and actual import pending. No CFD or real export. [Report](docs/review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md).
 
 > **2026-11-27 — Uva + Granada C14:** pinned blob verification, saved-time coverage and output isolation for diagnostics; seven new synthetic regressions, CI pending; no CFD or milestone changes. [Report](docs/review/UVA_C14_DIAGNOSTIC_INTEGRITY_20261127_ES.md).
