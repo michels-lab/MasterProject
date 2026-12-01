@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42961,
-  "classified_files_total": 42956,
-  "docs_content_inspected": 263,
+  "tracked_files_total": 42962,
+  "classified_files_total": 42957,
+  "docs_content_inspected": 264,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -13,7 +13,7 @@
     "config": 34,
     "data": 43,
     "document": 220,
-    "index": 38,
+    "index": 39,
     "license": 1,
     "simulation_case_file": 141,
     "simulation_input": 2683,
@@ -32,7 +32,7 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 10,
-  "inventory_fingerprint": "fae232ee906038dde8846977b6297b36fad115c5a3467c823e661af70c1801e7",
+  "inventory_fingerprint": "c9565359b43e22d0dc2ad5a5030e667c73eaa65128def3601ccd1dbce06cc65b",
   "evidence_fingerprint": "751675ac8bc9bc8f9e4305351bef12d7fa494424c2dd895fdd7a2e518b971da4",
   "files": [
     {
@@ -300460,6 +300460,13 @@
       "purpose": "navigation/onboarding",
       "certainty": "rule",
       "blob": "52328cede082575fb3f44273fefc6c112a35648c"
+    },
+    {
+      "path": "postprimeravance/README.md",
+      "role": "index",
+      "purpose": "navigation/onboarding",
+      "certainty": "rule",
+      "blob": "ba8428260426c8693088caad413148cdf3d78e55"
     },
     {
       "path": "reports/case-a-t0/CI_GRANADA_20261120.json",
