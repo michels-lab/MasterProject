@@ -72,6 +72,13 @@
 - C24: referencia bibliográfica verificada: Geuzaine, C., & Remacle, J.-F. (2009). Gmsh: A 3-D finite element mesh generator with built-in pre- and post-processing facilities. *International Journal for Numerical Methods in Engineering, 79*(11), 1309–1331. https://doi.org/10.1002/nme.2579. La versión de ejecución permanece pendiente (C13).
 - C25: no afirmar independencia de malla ni cambiar geometría, recuentos o resultados; se elimina solamente la nomenclatura A/B del manuscrito.
 
+### Versión efectiva de Gmsh (ampliación C13 y C24, 30-11-2026)
+
+- Se revisaron los scripts `cases_3d/C3D_05_step_gmsh_conformal/Allmesh` y `scripts/build_step_mesh.py`, así como las bitácoras del 18–19 de noviembre sobre la malla aceptada de 270 788 HEX8. El pipeline usa los bindings Python de Gmsh instalados en Ubuntu WSL, OpenCASCADE, Delaunay 3D y subdivisión a hexaedros. El ejecutor comprueba `import gmsh` pero no registra la versión del módulo; MSH 2.2 es el formato de archivo, no la versión de Gmsh.
+- La búsqueda en conversaciones anteriores recuperó la instrucción de instalación mediante apt, pero no una salida que confirme la versión efectivamente instalada. No se debe inferir la versión del paquete a partir de Ubuntu ni de la versión actual publicada.
+- Recuperar el registro histórico local de instalación de `python3-gmsh` / `gmsh` y consultar `python3 -c 'import gmsh; print(gmsh.__version__)'` con el mismo intérprete que usa Allmesh, junto con `dpkg-query -W python3-gmsh gmsh`. Si se actualizó después del 19-11-2026, priorizar el historial de dpkg y los logs originales. No repetir mallado ni CFD.
+- Estado: versión exacta POR VERIFICAR. La cita bibliográfica Geuzaine y Remacle (2009) queda registrada independientemente de la versión del ejecutable.
+
 ## Control de entrega de la futura versión Word
 
 - [ ] Confirmar datos y fuentes de C08, C11 y C13; decidir C20.
@@ -86,3 +93,5 @@
 - 30-11-2026: apertura del registro con C01–C20. No se modificó el Word ni se ejecutó CFD. Próxima acción: incorporar las siguientes observaciones a esta bitácora antes de la edición integrada.
 
 - 30-11-2026: se añadieron C21–C25, se contrastó el agrupamiento de fronteras con el script C14 3DB y se verificó la referencia de Gmsh. Se mantiene etapa editorial 1/3. Word y resultados CFD intactos.
+
+- 30-11-2026: ampliación C13/C24; se revisó el pipeline Gmsh y su procedencia sin encontrar versión efectiva archivada. Pendiente comprobación local de historial de paquetes. No se modificaron simulaciones ni Word.
