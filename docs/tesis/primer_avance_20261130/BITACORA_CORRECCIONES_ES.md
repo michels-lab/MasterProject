@@ -7,8 +7,8 @@
 ## Estado y reglas de continuidad
 
 - Etapa editorial 1/3: captura y contraste de observaciones; etapa 2: edición integrada de una copia Word; etapa 3: control visual, referencias cruzadas y aprobación.
-- Corte vigente: 27 observaciones registradas; 0/27 aplicadas al Word y 0/27 verificadas en una versión revisada. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
-- IDs permanentes C01–C27; agregar C28 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
+- Corte vigente: 33 observaciones registradas; 0/33 aplicadas al Word y 0/33 verificadas en una versión revisada. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
+- IDs permanentes C01–C33; agregar C34 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
 - Preservar el original, ecuaciones matemáticas, datos, citas, figuras y formato institucional salvo modificación explícitamente acordada. No ejecutar CFD ni alterar casos o resultados para resolver observaciones editoriales.
 - Prioridad de evidencia: caso original del director, propuesta de agosto 2026 y bibliografía ya usada, configuración efectiva del caso reportado, código fuente de OpenFOAM; bibliografía externa adicional si hace falta. Diferenciar evidencia comprobada de propuesta. No inventar versiones, datos de JMatPro o mediciones.
 
@@ -46,6 +46,13 @@
 | C26 | 2.6 Configuración numérica | Eliminar «Si el flujo es másico, se convierte mediante ρ» del párrafo de Courant; presentar la ecuación de Co local antes de mostrarla, conservar fórmula y unidades de flujo volumétrico. Introducir Tabla 6 antes de mostrarla, indicando 3001 registros por configuración cada 0.1 s; distinguir máximo muestreado del máximo de todos los pasos. Mantener parámetros fijo/adaptativo, duración y MPI. Numeración provisional hasta C20. | REGISTRADA |
 
 | C27 | 2.7.1 Curvas de enfriamiento | Introducir antes de Figura 3 la explicación física preliminar de las diferencias 2D/3D: el mayor cociente área de contacto metal–molde/volumen metálico en 3D favorece, en parte, la extracción térmica por unidad de volumen. Remitir al análisis cuantitativo posterior sin duplicarlo ni atribuir toda la diferencia a dimensionalidad. Conservar 3001 instantes comunes cada 0.1 s y rango 0–300 s. | REGISTRADA |
+
+| C28 | 2.7.1 Factor de aceleración | Escribir S = t_fijo/t_adaptativo con «fijo» y «adaptativo» en subíndice real de Word; revisar subíndices y exponentes en toda la notación matemática. No confundir S de aceleración con contenido de azufre. | REGISTRADA |
+| C29 | Tabla 8 (tiempos de ejecución) | Presentar tiempos acumulados de pared en segundos enteros: 2D fijo 36 758, adaptativo 667; 3D fijo 86 917, adaptativo 9 654. Mantener S=55.08 y 9.00 con dos decimales como propuesta editorial; calcular S con datos originales sin redondear. Conservar advertencia de equipos y escritura distintos; no benchmark controlado. | REGISTRADA |
+| C30 | 2.7.2 Sensibilidad temporal | Reemplazar «La similitud térmica final no demuestra independencia temporal» por explicación explícita: temperaturas centrales finales similares no implican trayectorias de solidificación equivalentes; hay discrepancias transitorias de fracción líquida local, y falta evaluar distintos tamaños de paso temporal. No afirmar convergencia temporal demostrada. | REGISTRADA |
+| C31 | Figuras 4–6, ejes, pies, tablas y discusión | Figura 4: denominar «Porcentaje volumétrico global de sólido (%)», 0–100; promedio ponderado por volumen de celda, multiplicado por 100. Figuras 5–6: «Fracción líquida local en el centro (–)», 0–1. Distinguir global/local en texto y usar «cuatro casos» en vez de «cuatro modelos» cuando sean combinaciones geometría/esquema temporal. Actualizar imágenes originales y pies, sin cambiar datos, colores o escalas. | REGISTRADA |
+| C32 | 2.7.3 Velocidades | Usar notación científica para velocidades centrales residuales a 300 s: 2D fijo/adaptativo 3.77×10⁻⁴ mm/s; 3D fijo 1.786×10⁻³ y adaptativo 1.795×10⁻³ mm/s. Indicar que son pequeñas respecto a máximos centrales y no estrictamente nulas por resistencia finita de Darcy. Revisar magnitudes muy pequeñas en el documento. | REGISTRADA |
+| C33 | Perfiles espaciales | Eliminar «Barridos espaciales.» como frase/título ambiguo y «Su análisis espacial detallado continúa». Explicar propósito, posiciones, orientaciones, muestreo y análisis pendiente de gradientes, velocidades y solidificación; distinguir configuración de perfiles de análisis efectivamente realizado. | REGISTRADA |
 
 ## Evidencia y pendientes específicos
 
@@ -89,6 +96,18 @@ Redacción propuesta: «Se compararon las cuatro configuraciones en 3001 instant
 
 Evidencia del [registro documental](README.md): 2D, V=16.00 cm³, A=12.00 cm², A/V=75.00 m⁻¹; 3D, V=47.98 cm³, A=63.49 cm², A/V=132.34 m⁻¹. Incremento de A/V ~76.5 %. La comparación posterior de calor saliente por masa (~350.8 frente a ~560.1 kJ/kg) apoya la discusión, sin aislar causalmente los efectos geométricos, convectivos o de la posición de las sondas. No repetir todo ese análisis en la introducción ni afirmar equivalencia de las geometrías. Numeración de figura provisional.
 
+### Resultados y discusión (C28–C33; ampliación C12)
+
+- Fuente: [transcripción histórica](TRANSCRIPCION_DOCUMENTO_ES.txt) y [registro de datos](README.md), cotejados con las observaciones del director. No son resultados nuevos.
+- C28: (S=t_{fijo}/t_{adaptativo}), con etiquetas descriptivas en subíndice; tiempo de pared acumulado del solver, no tiempo físico ni preparación/posproceso.
+- C29: preservar originales 36758.19, 667.40, 86917.18 y 9653.78 s; los enteros son únicamente formato de tabla. Se propone conservar decimales en S.
+- C30: diferencias centrales finales de temperatura 0.06 K (2D) y 0.07 K (3D), diferencias locales máximas de fracción líquida 0.271 y 0.338. Redacción: «Aunque las temperaturas centrales obtenidas a los 300 s son similares para ambos esquemas temporales, durante la solidificación se presentan diferencias en la evolución de la fracción líquida local. Por lo tanto, se requiere evaluar diferentes tamaños de paso temporal para determinar la sensibilidad de los resultados a la discretización temporal».
+- C31: porcentaje volumétrico global de sólido = 100 × suma(f_s,i × V_i) / suma(V_i); no es porcentaje en la sonda. Las gráficas locales de fase permanecen adimensionales. Revisar también la diferencia máxima de fracción volumétrica cuando se expresa como porcentaje (puntos porcentuales, no porcentaje relativo).
+- Ampliación C12, 01-12-2026: distribuir el párrafo que actualmente aparece después de Figuras 4 y 5 para presentar individualmente Figuras 4, 5 y 6 ANTES de mostrarlas. Conservar discusión del plateau local próximo a 0.8 (eutéctico idealizado), transición central 3D anterior a 2D y discrepancias temporales; ubicar Figura 6 junto a discusión de fase, antes del apartado de velocidad si el flujo del documento lo permite. Referenciar todas las tablas, figuras y ecuaciones antes de mostrarlas; actualizar identificadores con numeración final.
+- C32: valores locales, no máximos globales; mantener unidades mm/s y precisión original. También pueden expresarse como 0.377, 1.786 y 1.795 µm/s si se decide usar otra unidad de forma homogénea.
+- C33, redacción propuesta: «Para estudiar la distribución espacial de temperatura, velocidad y fracción líquida en el metal, se definieron perfiles horizontales a 10, 20 y 30 mm desde la base, así como un perfil vertical central. En los casos tridimensionales se incorporaron nueve perfiles horizontales adicionales con orientaciones de 45°, 90° y 135°, además de cuatro perfiles verticales desplazados 10 mm respecto al centro. En ambos dominios se incluyó un perfil próximo a la superficie superior, a 39.75 mm de la base. Se configuraron 80 puntos de muestreo por línea; en los perfiles horizontales axiales tridimensionales, entre 68 y 72 puntos se localizaron dentro del dominio metálico. Estos perfiles permitirán evaluar los gradientes térmicos, la distribución de velocidades y la evolución espacial de la solidificación. La comparación sistemática de dichas magnitudes se realizará en la siguiente etapa de la investigación».
+- Numeración de figuras y tabla provisional hasta C20. Para cambiar los ejes de las figuras 4–6 recuperar las series reales y regenerar únicamente la presentación; no digitalizar aproximadamente las curvas ni inventar datos.
+
 ## Control de entrega de la futura versión Word
 
 - [ ] Confirmar datos y fuentes de C08, C11 y C13; decidir C20.
@@ -109,3 +128,5 @@ Evidencia del [registro documental](README.md): 2D, V=16.00 cm³, A=12.00 cm², 
 - 01-12-2026: incorporada C26 por observación de eliminación en la ecuación de Courant; se mantiene la evidencia del cálculo en los registros técnicos, sin cambiar fórmula, datos ni simulaciones. Etapa editorial 1/3; Word intacto. La versión de Gmsh continúa pendiente porque la distribución Ubuntu no es accesible actualmente.
 
 - 01-12-2026: incorporada C27 para anticipar la explicación física de las diferencias térmicas 2D/3D mediante A/V. Datos contrastados con el registro documental; etapa editorial 1/3. Word y simulaciones intactos.
+
+- 01-12-2026: siete observaciones procesadas, seis IDs nuevos C28–C33 y ampliación de C12. Se conservan datos originales, se precisan unidades y alcance global/local y se planifica reordenamiento de figuras. Etapa editorial 1/3, Word intacto.
