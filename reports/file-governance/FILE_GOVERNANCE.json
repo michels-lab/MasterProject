@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42962,
-  "classified_files_total": 42957,
-  "docs_content_inspected": 264,
+  "tracked_files_total": 42964,
+  "classified_files_total": 42959,
+  "docs_content_inspected": 265,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -13,13 +13,13 @@
     "config": 34,
     "data": 43,
     "document": 220,
-    "index": 39,
+    "index": 40,
     "license": 1,
     "simulation_case_file": 141,
     "simulation_input": 2683,
     "simulation_log": 3264,
     "simulation_output": 36203,
-    "source": 182,
+    "source": 183,
     "test": 87,
     "text_metadata": 1,
     "unknown": 1,
@@ -32,8 +32,8 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 10,
-  "inventory_fingerprint": "c9565359b43e22d0dc2ad5a5030e667c73eaa65128def3601ccd1dbce06cc65b",
-  "evidence_fingerprint": "751675ac8bc9bc8f9e4305351bef12d7fa494424c2dd895fdd7a2e518b971da4",
+  "inventory_fingerprint": "a489e769b89376d8c1bbcfa97d3642e6a8f0e4f36f476b79400ec72513ffcacc",
+  "evidence_fingerprint": "124f92f767dd6d9c72a3dfc5d1985ee77b553ed2ecfc82123c69fbcd2d1ca18d",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -300469,6 +300469,20 @@
       "blob": "ba8428260426c8693088caad413148cdf3d78e55"
     },
     {
+      "path": "postprimeravance/historico/README.md",
+      "role": "index",
+      "purpose": "navigation/onboarding",
+      "certainty": "rule",
+      "blob": "8b996e8d01ae77ef7ce8cf098d5328b4a3c8bd4c"
+    },
+    {
+      "path": "postprimeravance/setup-worktrees.sh",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "68ce88ed69dadc1e3f83fefe3afca45059743bee"
+    },
+    {
       "path": "reports/case-a-t0/CI_GRANADA_20261120.json",
       "role": "config",
       "purpose": "machine-readable configuration",
@@ -300800,20 +300814,20 @@
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "4ba2487eb4452006",
+      "id": "00125a938d59566a",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "2 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json",
+      "observation": "3 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json, postprimeravance/setup-worktrees.sh",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "b760ba0fc4d084e9",
+      "id": "a0f274be010f794a",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "2 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json",
+      "observation": "3 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json, postprimeravance/setup-worktrees.sh",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
