@@ -13,3 +13,7 @@ Cada rama tiene un worktree local independiente. Los resultados y ramas anterior
 
 ## Instalación local
 Desde WSL, en el clon MasterProject, ejecutar el script de esta carpeta. No mueve ni elimina worktrees previos. Usar la misma estructura en cada computadora.
+
+## Inventario y ejecución local (sin mover datos)
+
+Desde el clon principal, ejecutar `bash postprimeravance/setup-worktrees.sh`. El instalador revisa los cuatro destinos antes de crearlos, conserva worktrees existentes y muestra divergencia respecto de origin; no actualiza automáticamente ramas locales. Luego ejecutar `python3 postprimeravance/inventario-local.py --root "$(dirname "$PWD")/postprimeravance"` desde el clon principal. El JSON es un inventario preliminar de carpetas inmediatas y worktrees registrados; no certifica tamaños, hashes, procesos activos ni dependencias. Guardarlo localmente, no publicar rutas privadas. Pruebas Git desechables aprobadas; ejecución real en los equipos pendiente. No usar el inventario para borrar o mover automáticamente.
