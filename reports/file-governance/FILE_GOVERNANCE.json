@@ -32,7 +32,7 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 10,
-  "inventory_fingerprint": "67a5963e7009021d22852732d72f8e9b04fb8c30cadc3c2d5800a6d143f4f1f2",
+  "inventory_fingerprint": "b0a3dbcf3d7b4cdea27f9c36c9ed4c22921031ef4593e3581d9e9294244ea749",
   "evidence_fingerprint": "751675ac8bc9bc8f9e4305351bef12d7fa494424c2dd895fdd7a2e518b971da4",
   "files": [
     {
@@ -299843,7 +299843,7 @@
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "ec216bb15aa9e497777dc5d49eac9f5caa91c764"
+      "blob": "a0e87e820544187d33df452451bcdca532b38e6d"
     },
     {
       "path": "docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json",
