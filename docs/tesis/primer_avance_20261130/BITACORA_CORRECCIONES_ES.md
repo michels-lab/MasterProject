@@ -207,3 +207,5 @@ Nueva copia entregada: `Primer_avance_tesis_revision_Etapa2_actualizado.docx`, S
 - 01-12-2026: se entregó la copia Word de etapa 2 y se actualizó el estado de las 44 correcciones. Cuatro requieren completar evidencia; ninguna se presenta como validación científica concluida.
 
 - 01-12-2026: confirmación del investigador sobre Mn no definido y cálculos preliminares JMatPro no incorporados al CFD; copia actualizada de etapa 2, 42/44 correcciones aplicadas editorialmente y dos pendientes parciales (C13, C34).
+
+- 01-12-2026: ampliación C13. El investigador recuerda haber usado las versiones más recientes de SolidWorks y Gmsh. SolidWorks 2026 consta en la cabecera STEP original. La versión estable oficial de Gmsh al 19-11-2026 era 4.15.2 (24-03-2026; https://www.gmsh.info/); sin embargo, Ubuntu 26.04 distribuye python3-gmsh 4.14.0 (https://packages.ubuntu.com/resolute/python3-gmsh). La instrucción histórica de instalación por APT no acredita la versión ejecutada. Por tanto, ambas son candidatas y no se afirma ninguna como versión efectiva sin log del módulo o confirmación específica. C13 permanece POR VERIFICAR; no se modifica el Word ni el conteo 42/44.
