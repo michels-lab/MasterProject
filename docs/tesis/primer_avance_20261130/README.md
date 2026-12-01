@@ -2,6 +2,8 @@
 
 **Registro documental de corte: 30-11-2026.** No sustituye al Word original ni al estado científico vivo del repositorio.
 
+> **Revisión editorial en curso (30-11-2026):** consultar la [bitácora de correcciones](BITACORA_CORRECCIONES_ES.md) antes de modificar el manuscrito. Corte inicial C01–C20; el Word permanece intacto. Este registro histórico conserva los datos originales.
+
 ## Fuente y alcance
 
 - Fuente: `Primer Avance de Tesis - Michel Duarte.docx`, versión 1, 22 páginas, portada fechada noviembre de 2026.
