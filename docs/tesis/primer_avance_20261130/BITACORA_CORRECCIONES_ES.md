@@ -7,8 +7,8 @@
 ## Estado y reglas de continuidad
 
 - Etapa editorial 1/3: captura y contraste de observaciones; etapa 2: edición integrada de una copia Word; etapa 3: control visual, referencias cruzadas y aprobación.
-- Corte vigente: 43 observaciones registradas; 0/43 aplicadas al Word y 0/43 verificadas en una versión revisada. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
-- IDs permanentes C01–C43; agregar C44 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
+- Corte vigente: 44 observaciones registradas; 0/44 aplicadas al Word y 0/44 verificadas en una versión revisada. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
+- IDs permanentes C01–C44; agregar C45 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
 - Preservar el original, ecuaciones matemáticas, datos, citas, figuras y formato institucional salvo modificación explícitamente acordada. No ejecutar CFD ni alterar casos o resultados para resolver observaciones editoriales.
 - Prioridad de evidencia: caso original del director, propuesta de agosto 2026 y bibliografía ya usada, configuración efectiva del caso reportado, código fuente de OpenFOAM; bibliografía externa adicional si hace falta. Diferenciar evidencia comprobada de propuesta. No inventar versiones, datos de JMatPro o mediciones.
 
@@ -67,6 +67,8 @@
 | C41 | Capítulo 3, conclusiones y prospectiva | Sustituir la enumeración ambigua de diagnósticos por explicación de objetivos físicos (flotabilidad, resistencia al flujo en zona pastosa, circulación y solidificación) y distinguir el número de Courant como indicador numérico. No presentar análisis espacial pendiente como concluido; conservar trazabilidad de campos en documentación técnica. Amplía C35. | REGISTRADA |
 | C42 | Capítulo 3 y discusión 2D/3D | Explicitar que las limitaciones de la representación bidimensional no se reducen a las posiciones de las sondas: restringe fenómenos de transporte fuera del plano, circulación tridimensional y evolución espacial de temperaturas y solidificación. Integrar esta limitación con diferencias geométricas y A/V de C27; no atribuir toda diferencia a una sola causa ni presentar 3D como validado experimentalmente. | REGISTRADA |
 | C43 | Capítulo 3, prospectiva | Precisar tareas pendientes: sensibilidad a relajación de fase, discretización espacial y temporal, número de Courant de todos los pasos y análisis de perfiles; ocho fundiciones previstas, análisis de curvas por los métodos de Newton y de Fourier, caracterización microestructural y evaluación del efecto S/CE en temperatura de inicio de solidificación de austenita proeutéctica. No inventar calendario u orden obligatorio entre tareas. | REGISTRADA |
+
+| C44 | Capítulo 4, índice y Figura 7 | Sustituir «Evolución temporal del proyecto» por «Estado de avance y calendarización» (propuesta editorial que recoge la observación del director). Presentar cronograma de agosto 2026 a agosto 2027, explicar colores, corregir pie de Figura 7 y eliminar referencia a Tabla 12 ausente (C12). Verificar estado real de actividades, especialmente JMatPro/Mn (C11), sin inventar avances ni fechas. Actualizar índice y numeración final. | REGISTRADA |
 
 ## Evidencia y pendientes específicos
 
@@ -146,6 +148,12 @@ Evidencia del [registro documental](README.md): 2D, V=16.00 cm³, A=12.00 cm², 
 - C43: conservar los resultados del cribado de relajación 0.10 frente a 0.25 durante 10 s, sin extrapolar conclusiones a 300 s. Redacción propuesta: «En la siguiente etapa de la investigación se completará el análisis de sensibilidad a la discretización espacial y temporal, así como el estudio de la distribución de temperatura, velocidad y fracción líquida en distintas posiciones del dominio metálico. Se realizarán las ocho fundiciones previstas en el diseño experimental. Las curvas de enfriamiento experimentales se analizarán mediante los métodos de Newton y de Fourier y se complementarán con la caracterización microestructural de las muestras, con el propósito de evaluar la influencia del azufre y del carbono equivalente sobre la temperatura de inicio de solidificación de la austenita proeutéctica». Incorporar explícitamente comprobación del Courant de todos los pasos y sensibilidad del cambio de fase. La secuencia cronológica exacta no está confirmada; no imponer que las fundiciones deban esperar a terminar todo el análisis numérico.
 - Aplicar C03, C07, C18, C30, C33, C35 y C40 en todo el capítulo. Mantener terminología «interfase» y las cifras originales.
 
+### Estado de avance y calendarización (C44, 01-12-2026)
+
+- Título propuesto: «4. ESTADO DE AVANCE Y CALENDARIZACIÓN».
+- Texto: «En la Figura 7 se presenta la calendarización de las actividades establecidas en la propuesta de tesis para el periodo comprendido entre agosto de 2026 y agosto de 2027. Las actividades completadas se identifican en verde, mientras que las pendientes o programadas se muestran en naranja claro».
+- Pie propuesto: «Figura 7. Calendarización y estado de avance de las actividades de investigación de agosto de 2026 a agosto de 2027». Eliminar referencia a Tabla 12; numeración provisional hasta C20. Mantener el cronograma original salvo ajustes de estado respaldados por evidencia; revisar C11 antes de afirmar que los cálculos termodinámicos están completos. No se ha editado ni verificado visualmente el gráfico completo.
+
 ## Control de entrega de la futura versión Word
 
 - [ ] Confirmar datos y fuentes de C08, C11 y C13; decidir C20.
@@ -177,3 +185,5 @@ Evidencia del [registro documental](README.md): 2D, V=16.00 cm³, A=12.00 cm², 
 - 01-12-2026: C40, criterio terminológico obligatorio «interfase» en lugar de «interfaz»; armonizadas las propuestas previas de la bitácora. Word intacto, etapa editorial 1/3.
 
 - 01-12-2026: incorporadas C41–C43, con limitaciones fenomenológicas 2D, claridad de diagnósticos y prospectiva específica. Se amplían criterios previos sin duplicar IDs. Etapa editorial 1/3, Word y simulaciones intactos.
+
+- 01-12-2026: incorporada C44, cambio de título del capítulo 4 y aclaración del cronograma, con revisión de estados pendiente. Etapa editorial 1/3; Word intacto.
