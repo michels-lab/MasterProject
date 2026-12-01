@@ -1,0 +1,72 @@
+# Bitácora de correcciones — primer avance de tesis
+
+**Apertura:** 30-11-2026, hora local de México.  
+**Base:** versión final entregada por el investigador, 22 páginas, `Primer Avance de Tesis - Michel Duarte.docx`; [registro del corte](README.md).  
+**Alcance:** revisión editorial y científico-documental a partir de las observaciones del director de tesis comunicadas por el investigador. No es una transcripción de conversaciones privadas ni una nueva validación CFD. El Word original permanece intacto.
+
+## Estado y reglas de continuidad
+
+- Etapa editorial 1/3: captura y contraste de observaciones; etapa 2: edición integrada de una copia Word; etapa 3: control visual, referencias cruzadas y aprobación.
+- Corte inicial: 20 observaciones registradas; 0/20 aplicadas al Word y 0/20 verificadas en una versión revisada. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
+- IDs permanentes C01–C20; agregar C21 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
+- Preservar el original, ecuaciones matemáticas, datos, citas, figuras y formato institucional salvo modificación explícitamente acordada. No ejecutar CFD ni alterar casos o resultados para resolver observaciones editoriales.
+- Prioridad de evidencia: caso original del director, propuesta de agosto 2026 y bibliografía ya usada, configuración efectiva del caso reportado, código fuente de OpenFOAM; bibliografía externa adicional si hace falta. Diferenciar evidencia comprobada de propuesta. No inventar versiones, datos de JMatPro o mediciones.
+
+## Registro acumulado
+
+| ID | Sección / alcance | Corrección acordada o propuesta | Estado |
+|---|---|---|---|
+| C01 | Preliminares / índice | Portada sin número visible; índice i, resumen ii; reiniciar arábiga en Introducción 1 mediante salto de sección. Actualizar índice tras paginar. | REGISTRADA |
+| C02 | Resumen, resultados, tablas, conclusiones | Cambiar «inventario energético» por «balance energético» o «balance energético aproximado», conservando la distinción frente a cierre discreto del sistema metal–molde. No alterar valores ni ecuaciones; revisar símbolos de energía almacenada/liberada y nomenclatura. | REGISTRADA |
+| C03 | Todo el documento | Escribir «método de Newton» y «método de Fourier» (o análisis térmico mediante las aproximaciones de Newton y Fourier); no tratarlos como autores de las afirmaciones. | REGISTRADA |
+| C04 | Todas las ecuaciones | Identificador a la derecha dentro de paréntesis con prefijo «Ec.» (p. ej. (Ec. 1)); también en referencias del texto, con nombre físico cuando proceda. Renumerar y verificar concordancia tras agregar TAS–CE y decidir numeración por capítulo. | REGISTRADA |
+| C05 | 2.3.3 | Explicar malla fija: discretización espacial y nodos no cambian por solidificación; la interfaz se representa por la evolución local de fracción líquida. No confundir con paso temporal fijo. Nombre informático del campo en implementación si resulta pertinente. | REGISTRADA |
+| C06 | Introducción | Usar «En este trabajo, se mantendrá constante el contenido de manganeso (Mn)». No declarar valor definido sin evidencia (C11). | REGISTRADA |
+| C07 | Introducción, resumen, objetivo y menciones pertinentes | Precisar «temperatura de inicio de solidificación de la austenita proeutéctica» (T_AS). Conservar título oficial hasta aprobación expresa para cambiarlo. | REGISTRADA |
+| C08 | Introducción | Incorporar una relación empírica TAS–CE con referencia, unidades, límites y distinción CE químico / CE_AT. Usar fuentes de la propuesta, no atribuir una correlación al caso CFD original. | POR VERIFICAR |
+| C09 | Introducción, ley de Fourier | Eliminar explicación simplificada del signo negativo; conservar ecuación y definición de variables. | REGISTRADA |
+| C10 | Introducción | Sustituir «antecedente térmico» por identificación concreta del trabajo de Estrada Guzman (2022); explicar ampliación al incluir cantidad de movimiento y cambio de fase sin afirmaciones de validación. | REGISTRADA |
+| C11 | 2.1, 2.2, cronograma | Verificar si se hicieron cálculos JMatPro y valor objetivo de Mn. Si no hay evidencia, redactar como actividad prevista: se determinará considerando interacción Mn–S y estabilidad de sulfuros; se mantendrá constante en las cuatro condiciones. Revisar afirmaciones de propiedades obtenidas y estado del cronograma. | POR VERIFICAR |
+| C12 | Todas las tablas, figuras y ecuaciones | Introducir y mencionar cada elemento en texto antes de mostrarlo. Figura 1: geometría basada en copa QuickCup mostrada en la figura. Referenciar Tabla 4. Corregir referencia huérfana a Tabla 12 en pie de Figura 7 (no aparece en versión final). | REGISTRADA |
+| C13 | Software | Identificar versión y desarrollador de cada software; JMatPro requiere versión, base de datos y módulo utilizados. OpenFOAM Foundation 14 confirmado para simulaciones; caso del director v13. Verificar SolidWorks, Gmsh, OpenCASCADE cuando corresponda y ParaView/FoamLens solo si se mencionan o utilizaron. No inventar versiones ni incluir herramientas no usadas. Referencias APA 7 pertinentes. | POR VERIFICAR |
+| C14 | 2.3 | Omitir atribución informal al director en inicio de ecuaciones gobernantes, describir CHT metal/molde, foamMultiRun, módulos fluid/solid y volúmenes finitos. No atribuirse autoría del modelo original. Si se conserva atribución, comunicación personal/interna según criterio institucional (APA 7 normalmente solo en texto para comunicaciones no recuperables). | REGISTRADA |
+| C15 | Todas las ecuaciones | Introducir físicamente cada ecuación antes de mostrarla, luego definir símbolos y unidades; iniciar continuidad explicando conservación de masa. Evitar elementos huérfanos. | REGISTRADA |
+| C16 | 2.3.1 | «La flotabilidad y la resistencia de la zona pastosa integran el término fuente S_U». Eliminar «la velocidad resultante transporta energía». | REGISTRADA |
+| C17 | 2.3.2 | Introducir ecuación de conservación de energía/transporte de entalpía en metal y ecuación de conducción transitoria del molde estacionario. Eliminar «El flujo de (4) transporta energía por advección; la conducción responde a grad T». Conservar expresiones y variables salvo revisión técnica explícita. | REGISTRADA |
+| C18 | 2.3.3 | Usar «flotabilidad», formulación de tipo Boussinesq como término fuente de momento (no ecuación de estado Boussinesq); distinguir C14-3DB geométrico de familia física B14. Precisar temperatura de equilibrio en función de fracción líquida. Verificar signo del término fuente y referencia térmica contra código nativo antes de fijar expresión final. | REGISTRADA |
+| C19 | 2.4.2–2.4.3 | Eliminar encabezado 2.4.3, integrar contenido en 2.4.2 «Selección y adaptación de las condiciones de frontera»; introducir Tabla 4 en texto antes de mostrarla; conservar información técnica. | REGISTRADA |
+| C20 | Numeración global | Director recomienda numeración por capítulo para tesis final. Propuesta de aplicarla desde avance: Ec. 1.1, Ec. 2.1, Tabla 2.1, Figura 2.1, Figura 4.1; secuencias independientes y todas las referencias cruzadas actualizadas. Distinguir recomendación futura de requisito del avance. | PROPUESTA |
+
+## Evidencia y pendientes específicos
+
+### TAS–CE (C08)
+
+- Propuesta de tesis de agosto 2026: CE = C + (Si + P)/3, atribuida a Domeij et al. (2025); antecedentes citan Stefanescu (2015) y del Campo-Castro et al. (2025) sobre TAS y composición. No se archivó aquí el binario de la propuesta.
+- [Caso original CHT, fvModels](../../../doctor_original/cht/constant/metal/fvModels) y [bcFourier, fvModels](../../../doctor_original/bcFourier/constant/fvModels) prescriben Tsol=1423 K, Tliq=1473 K, L=228600 J/kg, alpha1e=0.8; no contienen una correlación TAS–CE en esos archivos.
+- Correlación candidata identificada durante la revisión de referencias: CE_AT = 14.45 − 0.0089 T_AS, con T_AS en °C, despejable como (14.45 − CE_AT)/0.0089. Existe discrepancia de signo en el artículo de del Campo-Castro según la revisión previa; antes de incorporar, verificar texto original, fuente técnica primaria, signo, unidades, referencia APA exacta y aplicabilidad. No sustituir CE químico 3.9/4.2 directamente ni presentar los umbrales CFD como mediciones TAS. Mantener C08 abierta hasta resolverlo.
+
+### JMatPro y Mn (C11, C13)
+
+- [Trazabilidad JMatPro](../../../JMATPRO_OPENFOAM_TRACEABILITY_ES.md) y [carpeta termodinámica](../../../thermodynamics/jmatpro/) documentan plantillas y requisitos, no exportaciones originales verificadas por composición en el corte consultado. No consta aquí valor definitivo de Mn, versión ni base de datos. Solicitar confirmación o evidencia del investigador si los archivos no están en Git.
+- Revisar metadatos STEP, logs de mallado y registros de instalación para SolidWorks, Gmsh y demás programas; no deducir la versión usada de la última versión disponible.
+
+### Flotabilidad (C18)
+
+- [C14 castIron](../../../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/metal/materials/castIron): rhoConst, rho=6820 kg/m³.
+- [C14 fvModels](../../../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/metal/fvModels): beta=1.13e-4 K^-1, rhoRef=6820, solidificationMeltingSource.
+- [B14 castIron](../../../cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/constant/metal/materials/castIron): icoTabulated, densidad dependiente de temperatura; [B14 fvModels](../../../cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/constant/metal/fvModels): beta=0 para la fuente de fase.
+- [Preparación de campaña](../../../tools/prepare_campaign_200s.py) transfiere ambos archivos físicos a 3DB; [preparación del caso geométrico B](../../../cases_3d/C3D_05_step_gmsh_conformal/c14_physics/stage_c14_3d_case_b.py) conserva contrato C14. Esta evidencia respalda la distinción de formulaciones; no se inspeccionaron directamente los archivos comprimidos de cada ejecución de 300 s.
+- Contrastar la expresión exacta y convención de signos con [fuente OpenFOAM 14](https://cpp.openfoam.org/v14/solidificationMelting_8C_source.html), sin confundir fuerza física con signo algebraico de ensamblado de la matriz.
+
+## Control de entrega de la futura versión Word
+
+- [ ] Confirmar datos y fuentes de C08, C11 y C13; decidir C20.
+- [ ] Aplicar las correcciones en una copia, sin modificar el original.
+- [ ] Revisar coincidencia de cada identificador de ecuación, tabla y figura con sus referencias e introducción previa; ninguna huérfana.
+- [ ] Comprobar paginación romana/arábiga e índice, continuidad de secciones, fórmulas, tablas, figuras y referencias APA 7; evitar autorreferencia innecesaria.
+- [ ] Renderizar y revisar visualmente todas las páginas, comparar resultados numéricos y registrar excepciones.
+- [ ] Registrar versión final y fecha de aprobación; actualizar estados de cada ID con evidencia.
+
+## Historial
+
+- 30-11-2026: apertura del registro con C01–C20. No se modificó el Word ni se ejecutó CFD. Próxima acción: incorporar las siguientes observaciones a esta bitácora antes de la edición integrada.
