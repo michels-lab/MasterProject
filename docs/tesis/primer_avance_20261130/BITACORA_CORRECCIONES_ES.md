@@ -7,8 +7,8 @@
 ## Estado y reglas de continuidad
 
 - Etapa editorial 1/3: captura y contraste de observaciones; etapa 2: edición integrada de una copia Word; etapa 3: control visual, referencias cruzadas y aprobación.
-- Corte inicial: 20 observaciones registradas; 0/20 aplicadas al Word y 0/20 verificadas en una versión revisada. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
-- IDs permanentes C01–C20; agregar C21 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
+- Corte vigente: 25 observaciones registradas; 0/25 aplicadas al Word y 0/25 verificadas en una versión revisada. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
+- IDs permanentes C01–C25; agregar C26 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
 - Preservar el original, ecuaciones matemáticas, datos, citas, figuras y formato institucional salvo modificación explícitamente acordada. No ejecutar CFD ni alterar casos o resultados para resolver observaciones editoriales.
 - Prioridad de evidencia: caso original del director, propuesta de agosto 2026 y bibliografía ya usada, configuración efectiva del caso reportado, código fuente de OpenFOAM; bibliografía externa adicional si hace falta. Diferenciar evidencia comprobada de propuesta. No inventar versiones, datos de JMatPro o mediciones.
 
@@ -37,6 +37,12 @@
 | C19 | 2.4.2–2.4.3 | Eliminar encabezado 2.4.3, integrar contenido en 2.4.2 «Selección y adaptación de las condiciones de frontera»; introducir Tabla 4 en texto antes de mostrarla; conservar información técnica. | REGISTRADA |
 | C20 | Numeración global | Director recomienda numeración por capítulo para tesis final. Propuesta de aplicarla desde avance: Ec. 1.1, Ec. 2.1, Tabla 2.1, Figura 2.1, Figura 4.1; secuencias independientes y todas las referencias cruzadas actualizadas. Distinguir recomendación futura de requisito del avance. | PROPUESTA |
 
+| C21 | 2.4.2 (antes 2.4.3) | Eliminar la frase de verificación de flujo normal nulo en 80 caras a 10 s en condiciones de frontera. Conservar el resultado y su alcance en 2.7.4; explicar volumen fijo mediante geometría fija y fronteras impermeables. | REGISTRADA |
+| C22 | 2.4.2 y 2.6 | Aclarar que el 3D conserva coeficientes convectivos, emisividades y resistencia de contacto del 2D; agrupar superficies exteriores térmicamente equivalentes. Separar el detalle de referencia de presión para MPI: trasladar a configuración numérica solo si aporta información relevante y está verificado para las ejecuciones finales. | REGISTRADA |
+| C23 | 2.5 | Sustituir «Se utilizaron seis bloques de blockMesh» por «Se utilizó la utilidad blockMesh de OpenFOAM para generar la malla del dominio bidimensional». | REGISTRADA |
+| C24 | 2.5 y referencias | Citar Gmsh (Geuzaine & Remacle, 2009), explicar uso de OpenCASCADE para compartir interfaz conforme; comprobar versión efectiva según C13. Añadir referencia APA 7 verificada. | REGISTRADA |
+| C25 | 2.5 y resto del manuscrito | Suprimir identificadores internos malla A/B no presentados; referirse a malla tridimensional conforme de 270 788 celdas hexaédricas utilizada para comparar paso fijo/adaptativo. Mantener nombres y trazabilidad en Git, no renombrar casos. Referenciar figura de malla y tabla geométrica antes de mostrarlas (C12). | REGISTRADA |
+
 ## Evidencia y pendientes específicos
 
 ### TAS–CE (C08)
@@ -58,6 +64,14 @@
 - [Preparación de campaña](../../../tools/prepare_campaign_200s.py) transfiere ambos archivos físicos a 3DB; [preparación del caso geométrico B](../../../cases_3d/C3D_05_step_gmsh_conformal/c14_physics/stage_c14_3d_case_b.py) conserva contrato C14. Esta evidencia respalda la distinción de formulaciones; no se inspeccionaron directamente los archivos comprimidos de cada ejecución de 300 s.
 - Contrastar la expresión exacta y convención de signos con [fuente OpenFOAM 14](https://cpp.openfoam.org/v14/solidificationMelting_8C_source.html), sin confundir fuerza física con signo algebraico de ensamblado de la matriz.
 
+### Condiciones de frontera y mallado (C21–C25)
+
+- [Preparación del caso geométrico B](../../../cases_3d/C3D_05_step_gmsh_conformal/c14_physics/stage_c14_3d_case_b.py): el registro de adaptaciones indica que cinco parches exteriores con condiciones térmicas equivalentes se agrupan en moldOuterUnclassified, y que la referencia de presión del 2D se adapta a pRefCell 0 en la región metálica 3D. No confundir condiciones de frontera con el datum de presión.
+- [fvSolution C14 original](../../../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/metal/fvSolution): pRefPoint (0.02 0.04 0.005) y pRefValue 1e5. La posición efectiva en la campaña paralela de 300 s no se comprobó aquí; no afirmar una coordenada ni ajuste específico sin evidencia. Puede omitirse del manuscrito si no es relevante.
+- C21: el resultado de flujo de las 80 caras no debe perderse del registro de verificación de 10 s; eliminar solo la repetición en condiciones de frontera.
+- C24: referencia bibliográfica verificada: Geuzaine, C., & Remacle, J.-F. (2009). Gmsh: A 3-D finite element mesh generator with built-in pre- and post-processing facilities. *International Journal for Numerical Methods in Engineering, 79*(11), 1309–1331. https://doi.org/10.1002/nme.2579. La versión de ejecución permanece pendiente (C13).
+- C25: no afirmar independencia de malla ni cambiar geometría, recuentos o resultados; se elimina solamente la nomenclatura A/B del manuscrito.
+
 ## Control de entrega de la futura versión Word
 
 - [ ] Confirmar datos y fuentes de C08, C11 y C13; decidir C20.
@@ -70,3 +84,5 @@
 ## Historial
 
 - 30-11-2026: apertura del registro con C01–C20. No se modificó el Word ni se ejecutó CFD. Próxima acción: incorporar las siguientes observaciones a esta bitácora antes de la edición integrada.
+
+- 30-11-2026: se añadieron C21–C25, se contrastó el agrupamiento de fronteras con el script C14 3DB y se verificó la referencia de Gmsh. Se mantiene etapa editorial 1/3. Word y resultados CFD intactos.
