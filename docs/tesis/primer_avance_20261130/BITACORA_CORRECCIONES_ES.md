@@ -7,7 +7,7 @@
 ## Estado y reglas de continuidad
 
 - Etapa editorial 2/3: edición integrada de una copia Word entregada el 01-12-2026; etapa 3: revisión final, comprobación de pendientes y aprobación del investigador/director.
-- Corte vigente: 44 observaciones registradas y abordadas; 40/44 aplicadas editorialmente, 4/44 aplicadas parcialmente con evidencia pendiente (C11, C13, C34, C44). No se ha cerrado la verificación científica ni la aprobación final. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
+- Corte vigente: 44 observaciones registradas y abordadas; 42/44 aplicadas editorialmente, 2/44 aplicadas parcialmente con evidencia pendiente (C13, C34). No se ha cerrado la verificación científica ni la aprobación final. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
 - IDs permanentes C01–C44; agregar C45 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
 - Preservar el original, ecuaciones matemáticas, datos, citas, figuras y formato institucional salvo modificación explícitamente acordada. No ejecutar CFD ni alterar casos o resultados para resolver observaciones editoriales.
 - Prioridad de evidencia: caso original del director, propuesta de agosto 2026 y bibliografía ya usada, configuración efectiva del caso reportado, código fuente de OpenFOAM; bibliografía externa adicional si hace falta. Diferenciar evidencia comprobada de propuesta. No inventar versiones, datos de JMatPro o mediciones.
@@ -26,7 +26,7 @@
 | C08 | Introducción | Incorporar una relación empírica TAS–CE con referencia, unidades, límites y distinción CE químico / CE_AT. Usar fuentes de la propuesta, no atribuir una correlación al caso CFD original. | APLICADA |
 | C09 | Introducción, ley de Fourier | Eliminar explicación simplificada del signo negativo; conservar ecuación y definición de variables. | APLICADA |
 | C10 | Introducción | Sustituir «antecedente térmico» por identificación concreta del trabajo de Estrada Guzman (2022); explicar ampliación al incluir cantidad de movimiento y cambio de fase sin afirmaciones de validación. | APLICADA |
-| C11 | 2.1, 2.2, cronograma | Verificar si se hicieron cálculos JMatPro y valor objetivo de Mn. Si no hay evidencia, redactar como actividad prevista: se determinará considerando interacción Mn–S y estabilidad de sulfuros; se mantendrá constante en las cuatro condiciones. Revisar afirmaciones de propiedades obtenidas y estado del cronograma. | POR VERIFICAR |
+| C11 | 2.1, 2.2, cronograma | Verificar si se hicieron cálculos JMatPro y valor objetivo de Mn. Si no hay evidencia, redactar como actividad prevista: se determinará considerando interacción Mn–S y estabilidad de sulfuros; se mantendrá constante en las cuatro condiciones. Revisar afirmaciones de propiedades obtenidas y estado del cronograma. | APLICADA |
 | C12 | Todas las tablas, figuras y ecuaciones | Introducir y mencionar cada elemento en texto antes de mostrarlo. Figura 1: geometría basada en copa QuickCup mostrada en la figura. Referenciar Tabla 4. Corregir referencia huérfana a Tabla 12 en pie de Figura 7 (no aparece en versión final). | APLICADA |
 | C13 | Software | Identificar versión y desarrollador de cada software; JMatPro requiere versión, base de datos y módulo utilizados. OpenFOAM Foundation 14 confirmado para simulaciones; caso del director v13. Verificar SolidWorks, Gmsh, OpenCASCADE cuando corresponda y ParaView/FoamLens solo si se mencionan o utilizaron. No inventar versiones ni incluir herramientas no usadas. Referencias APA 7 pertinentes. | POR VERIFICAR |
 | C14 | 2.3 | Omitir atribución informal al director en inicio de ecuaciones gobernantes, describir CHT metal/molde, foamMultiRun, módulos fluid/solid y volúmenes finitos. No atribuirse autoría del modelo original. Si se conserva atribución, comunicación personal/interna según criterio institucional (APA 7 normalmente solo en texto para comunicaciones no recuperables). | APLICADA |
@@ -68,7 +68,7 @@
 | C42 | Capítulo 3 y discusión 2D/3D | Explicitar que las limitaciones de la representación bidimensional no se reducen a las posiciones de las sondas: restringe fenómenos de transporte fuera del plano, circulación tridimensional y evolución espacial de temperaturas y solidificación. Integrar esta limitación con diferencias geométricas y A/V de C27; no atribuir toda diferencia a una sola causa ni presentar 3D como validado experimentalmente. | APLICADA |
 | C43 | Capítulo 3, prospectiva | Precisar tareas pendientes: sensibilidad a relajación de fase, discretización espacial y temporal, número de Courant de todos los pasos y análisis de perfiles; ocho fundiciones previstas, análisis de curvas por los métodos de Newton y de Fourier, caracterización microestructural y evaluación del efecto S/CE en temperatura de inicio de solidificación de austenita proeutéctica. No inventar calendario u orden obligatorio entre tareas. | APLICADA |
 
-| C44 | Capítulo 4, índice y Figura 7 | Sustituir «Evolución temporal del proyecto» por «Estado de avance y calendarización» (propuesta editorial que recoge la observación del director). Presentar cronograma de agosto 2026 a agosto 2027, explicar colores, corregir pie de Figura 7 y eliminar referencia a Tabla 12 ausente (C12). Verificar estado real de actividades, especialmente JMatPro/Mn (C11), sin inventar avances ni fechas. Actualizar índice y numeración final. | POR VERIFICAR |
+| C44 | Capítulo 4, índice y Figura 7 | Sustituir «Evolución temporal del proyecto» por «Estado de avance y calendarización» (propuesta editorial que recoge la observación del director). Presentar cronograma de agosto 2026 a agosto 2027, explicar colores, corregir pie de Figura 7 y eliminar referencia a Tabla 12 ausente (C12). Verificar estado real de actividades, especialmente JMatPro/Mn (C11), sin inventar avances ni fechas. Actualizar índice y numeración final. | APLICADA |
 
 ## Evidencia y pendientes específicos
 
@@ -174,6 +174,12 @@ Evidencia del [registro documental](README.md): 2D, V=16.00 cm³, A=12.00 cm², 
 - C34: definición física y etiquetas de Tabla 2.11 corregidas; queda por cotejar la columna exacta y signos de las integraciones originales de 300 s. No se recalcularon datos ni se certifica conservación discreta.
 - Revisión visual preliminar de las 21 páginas renderizadas y comprobación de numeración/índice. Etapa 3: confirmación de pendientes, revisión final por el investigador, normalización de los símbolos restantes cuando corresponda y aprobación del director. Sin nuevas corridas ni cambios al Word original, mallas o CFD.
 
+## Aclaración del investigador — 01-12-2026 (C11, C44, C13)
+
+El investigador confirma que ya se trabajó en simulaciones termodinámicas de JMatPro, pero se requieren simulaciones adicionales. El contenido definitivo de Mn aún no está definido y los resultados de JMatPro no fueron utilizados en las simulaciones OpenFOAM del primer avance. Las propiedades constantes de referencia de la Tabla 2.2 permanecen intactas. Se corrigen las secciones 2.1, 2.2 y el texto del cronograma para distinguir trabajo preliminar en desarrollo de actividades concluidas. Las barras naranjas de las dos actividades termodinámicas se conservan como no concluidas, sin modificar sus fechas. C11 y C44 se consideran atendidas editorialmente con la confirmación del investigador, no validadas mediante exportaciones originales. C13 (versión y base de datos) y C34 (columnas y signos del balance) siguen pendientes.
+
+Nueva copia entregada: `Primer_avance_tesis_revision_Etapa2_actualizado.docx`, SHA-256 `a2c62495a1866021248a7c802ed7fd5cbc9a468f94e7538393e38bb3febdebe1`. Render de 21 páginas: páginas físicas 5, 6 y 20 modificadas y revisadas; las 18 restantes son idénticas píxel a píxel al render anterior. No se modificaron los datos, ecuaciones, figuras, numeración ni archivos CFD. El binario no se publica en este commit.
+
 ## Historial
 
 - 30-11-2026: apertura del registro con C01–C20. No se modificó el Word ni se ejecutó CFD. Próxima acción: incorporar las siguientes observaciones a esta bitácora antes de la edición integrada.
@@ -199,3 +205,5 @@ Evidencia del [registro documental](README.md): 2D, V=16.00 cm³, A=12.00 cm², 
 - 01-12-2026: incorporada C44, cambio de título del capítulo 4 y aclaración del cronograma, con revisión de estados pendiente. Etapa editorial 1/3; Word intacto.
 
 - 01-12-2026: se entregó la copia Word de etapa 2 y se actualizó el estado de las 44 correcciones. Cuatro requieren completar evidencia; ninguna se presenta como validación científica concluida.
+
+- 01-12-2026: confirmación del investigador sobre Mn no definido y cálculos preliminares JMatPro no incorporados al CFD; copia actualizada de etapa 2, 42/44 correcciones aplicadas editorialmente y dos pendientes parciales (C13, C34).
