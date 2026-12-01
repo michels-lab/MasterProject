@@ -7,8 +7,8 @@
 ## Estado y reglas de continuidad
 
 - Etapa editorial 1/3: captura y contraste de observaciones; etapa 2: edición integrada de una copia Word; etapa 3: control visual, referencias cruzadas y aprobación.
-- Corte vigente: 25 observaciones registradas; 0/25 aplicadas al Word y 0/25 verificadas en una versión revisada. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
-- IDs permanentes C01–C25; agregar C26 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
+- Corte vigente: 26 observaciones registradas; 0/26 aplicadas al Word y 0/26 verificadas en una versión revisada. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
+- IDs permanentes C01–C26; agregar C27 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
 - Preservar el original, ecuaciones matemáticas, datos, citas, figuras y formato institucional salvo modificación explícitamente acordada. No ejecutar CFD ni alterar casos o resultados para resolver observaciones editoriales.
 - Prioridad de evidencia: caso original del director, propuesta de agosto 2026 y bibliografía ya usada, configuración efectiva del caso reportado, código fuente de OpenFOAM; bibliografía externa adicional si hace falta. Diferenciar evidencia comprobada de propuesta. No inventar versiones, datos de JMatPro o mediciones.
 
@@ -42,6 +42,8 @@
 | C23 | 2.5 | Sustituir «Se utilizaron seis bloques de blockMesh» por «Se utilizó la utilidad blockMesh de OpenFOAM para generar la malla del dominio bidimensional». | REGISTRADA |
 | C24 | 2.5 y referencias | Citar Gmsh (Geuzaine & Remacle, 2009), explicar uso de OpenCASCADE para compartir interfaz conforme; comprobar versión efectiva según C13. Añadir referencia APA 7 verificada. | REGISTRADA |
 | C25 | 2.5 y resto del manuscrito | Suprimir identificadores internos malla A/B no presentados; referirse a malla tridimensional conforme de 270 788 celdas hexaédricas utilizada para comparar paso fijo/adaptativo. Mantener nombres y trazabilidad en Git, no renombrar casos. Referenciar figura de malla y tabla geométrica antes de mostrarlas (C12). | REGISTRADA |
+
+| C26 | 2.6 Configuración numérica | Eliminar «Si el flujo es másico, se convierte mediante ρ» del párrafo de Courant; presentar la ecuación de Co local antes de mostrarla, conservar fórmula y unidades de flujo volumétrico. Introducir Tabla 6 antes de mostrarla, indicando 3001 registros por configuración cada 0.1 s; distinguir máximo muestreado del máximo de todos los pasos. Mantener parámetros fijo/adaptativo, duración y MPI. Numeración provisional hasta C20. | REGISTRADA |
 
 ## Evidencia y pendientes específicos
 
@@ -95,3 +97,5 @@
 - 30-11-2026: se añadieron C21–C25, se contrastó el agrupamiento de fronteras con el script C14 3DB y se verificó la referencia de Gmsh. Se mantiene etapa editorial 1/3. Word y resultados CFD intactos.
 
 - 30-11-2026: ampliación C13/C24; se revisó el pipeline Gmsh y su procedencia sin encontrar versión efectiva archivada. Pendiente comprobación local de historial de paquetes. No se modificaron simulaciones ni Word.
+
+- 01-12-2026: incorporada C26 por observación de eliminación en la ecuación de Courant; se mantiene la evidencia del cálculo en los registros técnicos, sin cambiar fórmula, datos ni simulaciones. Etapa editorial 1/3; Word intacto. La versión de Gmsh continúa pendiente porque la distribución Ubuntu no es accesible actualmente.
