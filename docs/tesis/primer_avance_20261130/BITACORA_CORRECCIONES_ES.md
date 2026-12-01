@@ -7,8 +7,8 @@
 ## Estado y reglas de continuidad
 
 - Etapa editorial 1/3: captura y contraste de observaciones; etapa 2: edición integrada de una copia Word; etapa 3: control visual, referencias cruzadas y aprobación.
-- Corte vigente: 26 observaciones registradas; 0/26 aplicadas al Word y 0/26 verificadas en una versión revisada. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
-- IDs permanentes C01–C26; agregar C27 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
+- Corte vigente: 27 observaciones registradas; 0/27 aplicadas al Word y 0/27 verificadas en una versión revisada. El total crecerá conforme lleguen observaciones. No equivale a progreso científico de la tesis.
+- IDs permanentes C01–C27; agregar C28 en adelante, sin duplicar. Si se amplía una observación previa, conservar su ID y añadir la precisión con fecha. Leer esta bitácora antes de continuar en otro chat. Estados: REGISTRADA, POR VERIFICAR, PROPUESTA, APLICADA, VERIFICADA. No marcar aplicada sin editar el Word ni verificada sin comprobar el resultado.
 - Preservar el original, ecuaciones matemáticas, datos, citas, figuras y formato institucional salvo modificación explícitamente acordada. No ejecutar CFD ni alterar casos o resultados para resolver observaciones editoriales.
 - Prioridad de evidencia: caso original del director, propuesta de agosto 2026 y bibliografía ya usada, configuración efectiva del caso reportado, código fuente de OpenFOAM; bibliografía externa adicional si hace falta. Diferenciar evidencia comprobada de propuesta. No inventar versiones, datos de JMatPro o mediciones.
 
@@ -44,6 +44,8 @@
 | C25 | 2.5 y resto del manuscrito | Suprimir identificadores internos malla A/B no presentados; referirse a malla tridimensional conforme de 270 788 celdas hexaédricas utilizada para comparar paso fijo/adaptativo. Mantener nombres y trazabilidad en Git, no renombrar casos. Referenciar figura de malla y tabla geométrica antes de mostrarlas (C12). | REGISTRADA |
 
 | C26 | 2.6 Configuración numérica | Eliminar «Si el flujo es másico, se convierte mediante ρ» del párrafo de Courant; presentar la ecuación de Co local antes de mostrarla, conservar fórmula y unidades de flujo volumétrico. Introducir Tabla 6 antes de mostrarla, indicando 3001 registros por configuración cada 0.1 s; distinguir máximo muestreado del máximo de todos los pasos. Mantener parámetros fijo/adaptativo, duración y MPI. Numeración provisional hasta C20. | REGISTRADA |
+
+| C27 | 2.7.1 Curvas de enfriamiento | Introducir antes de Figura 3 la explicación física preliminar de las diferencias 2D/3D: el mayor cociente área de contacto metal–molde/volumen metálico en 3D favorece, en parte, la extracción térmica por unidad de volumen. Remitir al análisis cuantitativo posterior sin duplicarlo ni atribuir toda la diferencia a dimensionalidad. Conservar 3001 instantes comunes cada 0.1 s y rango 0–300 s. | REGISTRADA |
 
 ## Evidencia y pendientes específicos
 
@@ -81,6 +83,12 @@
 - Recuperar el registro histórico local de instalación de `python3-gmsh` / `gmsh` y consultar `python3 -c 'import gmsh; print(gmsh.__version__)'` con el mismo intérprete que usa Allmesh, junto con `dpkg-query -W python3-gmsh gmsh`. Si se actualizó después del 19-11-2026, priorizar el historial de dpkg y los logs originales. No repetir mallado ni CFD.
 - Estado: versión exacta POR VERIFICAR. La cita bibliográfica Geuzaine y Remacle (2009) queda registrada independientemente de la versión del ejecutable.
 
+### Introducción a curvas de enfriamiento (C27)
+
+Redacción propuesta: «Se compararon las cuatro configuraciones en 3001 instantes comunes, a intervalos de 0.1 s, desde el estado inicial hasta los 300 s de tiempo físico. En la Figura 3 se presentan las curvas de enfriamiento correspondientes a la posición central de los dominios metálicos. Se observa un enfriamiento más rápido en el modelo tridimensional, comportamiento que puede atribuirse, en parte, a su mayor relación entre el área de contacto metal–molde y el volumen metálico. Esta diferencia geométrica favorece la extracción de calor por unidad de volumen. Su influencia sobre la evolución térmica y la solidificación se analiza con mayor detalle en las secciones posteriores.»
+
+Evidencia del [registro documental](README.md): 2D, V=16.00 cm³, A=12.00 cm², A/V=75.00 m⁻¹; 3D, V=47.98 cm³, A=63.49 cm², A/V=132.34 m⁻¹. Incremento de A/V ~76.5 %. La comparación posterior de calor saliente por masa (~350.8 frente a ~560.1 kJ/kg) apoya la discusión, sin aislar causalmente los efectos geométricos, convectivos o de la posición de las sondas. No repetir todo ese análisis en la introducción ni afirmar equivalencia de las geometrías. Numeración de figura provisional.
+
 ## Control de entrega de la futura versión Word
 
 - [ ] Confirmar datos y fuentes de C08, C11 y C13; decidir C20.
@@ -99,3 +107,5 @@
 - 30-11-2026: ampliación C13/C24; se revisó el pipeline Gmsh y su procedencia sin encontrar versión efectiva archivada. Pendiente comprobación local de historial de paquetes. No se modificaron simulaciones ni Word.
 
 - 01-12-2026: incorporada C26 por observación de eliminación en la ecuación de Courant; se mantiene la evidencia del cálculo en los registros técnicos, sin cambiar fórmula, datos ni simulaciones. Etapa editorial 1/3; Word intacto. La versión de Gmsh continúa pendiente porque la distribución Ubuntu no es accesible actualmente.
+
+- 01-12-2026: incorporada C27 para anticipar la explicación física de las diferencias térmicas 2D/3D mediante A/V. Datos contrastados con el registro documental; etapa editorial 1/3. Word y simulaciones intactos.
