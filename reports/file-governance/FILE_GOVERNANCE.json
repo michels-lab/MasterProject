@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42965,
-  "classified_files_total": 42960,
+  "tracked_files_total": 42966,
+  "classified_files_total": 42961,
   "docs_content_inspected": 265,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
@@ -19,7 +19,7 @@
     "simulation_input": 2683,
     "simulation_log": 3264,
     "simulation_output": 36203,
-    "source": 184,
+    "source": 185,
     "test": 87,
     "text_metadata": 1,
     "unknown": 1,
@@ -32,8 +32,8 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 10,
-  "inventory_fingerprint": "a6277927a4dc34f99c5546fec6e047897ea7978b1406921f97395072c6a193a7",
-  "evidence_fingerprint": "aa88444a0cd11ab354169a82519a7b68606c82a9a825eb9b368603966a0a3b2e",
+  "inventory_fingerprint": "ca46952b69b9f832f08086a063d2e86897c5bb575655920e60971437ad9bf492",
+  "evidence_fingerprint": "3e5e60d934784a1f5d4dcb25e9cfc07dc363f8479234cea2db1b4e62455989f9",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -460,7 +460,7 @@
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "427a558322e49de173f3aa5a4ed901a8d4056de3"
+      "blob": "2bdf1b0641909a35bf8b9bfbb42c698fa5d0bced"
     },
     {
       "path": "PROJECT_AUDIT_LOG_EN.md",
@@ -300466,7 +300466,7 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "ba8428260426c8693088caad413148cdf3d78e55"
+      "blob": "9728aa5fc02a011a1e3d554e90efc4a352c0a900"
     },
     {
       "path": "postprimeravance/historico/README.md",
@@ -300483,11 +300483,18 @@
       "blob": "12af9cb43b9a1e6a2bc3f73cd2ca1b357ab954ec"
     },
     {
+      "path": "postprimeravance/inventario-local.py",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "739859541877b4fb2f4de426b50efe22048d469f"
+    },
+    {
       "path": "postprimeravance/setup-worktrees.sh",
       "role": "source",
       "purpose": "code/test implementation",
       "certainty": "rule",
-      "blob": "32edcd52193cb7b82e646f5a6ee6ddece3085b2f"
+      "blob": "8b2410ba83383a38ef620a09d18e17197322bfe0"
     },
     {
       "path": "reports/case-a-t0/CI_GRANADA_20261120.json",
@@ -300821,20 +300828,20 @@
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "da77d97820ce99ef",
+      "id": "bee139db0ac152ff",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "4 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json, postprimeravance/historico/inventario_local.py, postprimeravance/setup-worktrees.sh",
+      "observation": "5 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json, postprimeravance/historico/inventario_local.py, postprimeravance/inventario-local.py, postprimeravance/setup-worktrees.sh",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "8653b328907d1f8a",
+      "id": "32b1825ebb837d1c",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "4 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json, postprimeravance/historico/inventario_local.py, postprimeravance/setup-worktrees.sh",
+      "observation": "5 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json, postprimeravance/historico/inventario_local.py, postprimeravance/inventario-local.py, postprimeravance/setup-worktrees.sh",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
