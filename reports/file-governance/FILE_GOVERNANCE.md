@@ -5,7 +5,7 @@ No file is auto-deleted or declared unused.
 
 ## Coverage
 
-Tracked: 42966; classified: 42961; readable documents: 265; above read cap: 1; findings: 10.
+Tracked: 42966; classified: 42961; readable documents: 265; above read cap: 1; findings: 8.
 
 ## File roles
 
@@ -39,8 +39,6 @@ Tracked: 42966; classified: 42961; readable documents: 265; above read cap: 1; f
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
-- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 5 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json, postprimeravance/historico/inventario_local.py, postprimeravance/inventario-local.py, postprimeravance/setup-worktrees.sh. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID bee139db0ac152ff)
-- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 5 implementation/config paths changed since this log's last commit; examples: docs/MAESTRIA_STATUS.json, docs/tesis/primer_avance_20261130/DATOS_REPORTADOS.json, postprimeravance/historico/inventario_local.py, postprimeravance/inventario-local.py, postprimeravance/setup-worktrees.sh. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 32b1825ebb837d1c)
 - **REVIEW / UNKNOWN_PURPOSE** docs/review/FILE_REVIEW_LEDGER.jsonl: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 70bd3363abfdf819)
 
 Complete path → purpose/role/certainty list lives in FILE_GOVERNANCE.json. SUMMARY.json has counts only for master polling.
