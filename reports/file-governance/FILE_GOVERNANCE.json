@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42977,
-  "classified_files_total": 42972,
+  "tracked_files_total": 42978,
+  "classified_files_total": 42973,
   "docs_content_inspected": 274,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
@@ -19,7 +19,7 @@
     "simulation_input": 2683,
     "simulation_log": 3264,
     "simulation_output": 36203,
-    "source": 186,
+    "source": 187,
     "test": 87,
     "text_metadata": 1,
     "unknown": 1,
@@ -32,8 +32,8 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 10,
-  "inventory_fingerprint": "65e41919971726f2172d276be87a252a8657073da9f05ac63d05e730a81972db",
-  "evidence_fingerprint": "f2c8e1d2acaca5145a5f18186e0f71cfe9dce3b8fc5ae108bb38a8f44e3ecc97",
+  "inventory_fingerprint": "f2d9cc0ca244dc132942d531bdb38bce806dd516c6d0adedfe076a90b71b9c19",
+  "evidence_fingerprint": "8807a27a47efa753c37f183e2a379a0b74a5df14d356caa468bec2fb027e30a7",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -460,21 +460,21 @@
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "fb64c5e95a87397b1a9a46062ce3cc4ef16fea2a"
+      "blob": "a5bb2f9227ac1d79026a8a9d73f1b2e16c8f7b4a"
     },
     {
       "path": "PROJECT_AUDIT_LOG_EN.md",
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "980a86c23fbd49dba4105b1dd494ab08d77db60c"
+      "blob": "b93947fd3a13cebbd450ccaf03a729f6194d14cc"
     },
     {
       "path": "PROJECT_AUDIT_LOG_ES.md",
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "1c79c5202d56a2377de1850a5a91e98bd9a7a456"
+      "blob": "c2d811f26886c37c9b3d5b10f8f88a73a35c4306"
     },
     {
       "path": "README.md",
@@ -300536,7 +300536,14 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "9728aa5fc02a011a1e3d554e90efc4a352c0a900"
+      "blob": "51cb8815d8fe37547aba7a00bd0ca31ff5606c47"
+    },
+    {
+      "path": "postprimeravance/auditar-enlaces-lab.py",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "0e4e97a686e77848cd69a687e26edc5ecb28f3df"
     },
     {
       "path": "postprimeravance/historico/README.md",
@@ -300905,20 +300912,20 @@
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "ae6bfaceead0960c",
+      "id": "eaf09ba96763f2ba",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "1 implementation/config paths changed since this log's last commit; examples: postprimeravance/organizar-lab.py",
+      "observation": "1 implementation/config paths changed since this log's last commit; examples: postprimeravance/auditar-enlaces-lab.py",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "22a29e3935f3af8c",
+      "id": "3c8d453415dc5cb4",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "1 implementation/config paths changed since this log's last commit; examples: postprimeravance/organizar-lab.py",
+      "observation": "1 implementation/config paths changed since this log's last commit; examples: postprimeravance/auditar-enlaces-lab.py",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
