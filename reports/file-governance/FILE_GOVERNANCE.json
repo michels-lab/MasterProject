@@ -28,12 +28,11 @@
   },
   "finding_counts": {
     "BROKEN_RELATIVE_LINK": 7,
-    "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 1
   },
-  "finding_total": 10,
-  "inventory_fingerprint": "df8aad2ef9b42f8c9ab8126946105bed8c4ab8a950a1df40720fbc687bb94434",
-  "evidence_fingerprint": "9fa237a97cb28a07433689380e86a874fa6add87f4436790131e24544012f1b6",
+  "finding_total": 8,
+  "inventory_fingerprint": "3c549c9cb96dcd09140d5f52a362469f70d0a9cbc21bee159d615ceb44e1f35f",
+  "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -460,21 +459,21 @@
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "67af3efee10c0f703eb675e6caabd0cf87f8f2aa"
+      "blob": "0524721792cb51a6e397e96a7416f202915e05e5"
     },
     {
       "path": "PROJECT_AUDIT_LOG_EN.md",
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "f2c0de109d2cbfe28d9865fd37ae7bd42c174dbc"
+      "blob": "b59fe0022e0222de00a460d89933f6bf8fa1db0a"
     },
     {
       "path": "PROJECT_AUDIT_LOG_ES.md",
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "3172b27d9f0e0d6ba7f683e1dd5de8230c88a891"
+      "blob": "df8a525a1b19ad3ceb98d220cae2de80057bd380"
     },
     {
       "path": "README.md",
@@ -300895,24 +300894,6 @@
       "path": "docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md",
       "observation": "Missing: outside-repo",
       "recommendation": "Fix link or restore target",
-      "state": "REVIEW_REQUIRED"
-    },
-    {
-      "id": "1a762bc2d800c554",
-      "code": "POTENTIAL_UNLOGGED_CHANGES",
-      "severity": "review",
-      "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "1 implementation/config paths changed since this log's last commit; examples: docs/chatgpt-sources/v2.0/manifest.json",
-      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
-      "state": "REVIEW_REQUIRED"
-    },
-    {
-      "id": "5fb66c27bff60dff",
-      "code": "POTENTIAL_UNLOGGED_CHANGES",
-      "severity": "review",
-      "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "1 implementation/config paths changed since this log's last commit; examples: docs/chatgpt-sources/v2.0/manifest.json",
-      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {

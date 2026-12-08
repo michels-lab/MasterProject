@@ -3367,3 +3367,10 @@ Automatic evidence deltas, pending human triage. No deletion authority.
 
 - All tracked 42976; findings 10; inventory df8aad2ef9b4; evidence 9fa237a97cb2. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
 - Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-08 23:25 UTC
+
+- All tracked 42976; findings 8; inventory 3c549c9cb96d; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 1a762bc2d800c554).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 5fb66c27bff60dff).

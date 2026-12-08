@@ -28,12 +28,11 @@
   },
   "finding_counts": {
     "BROKEN_RELATIVE_LINK": 7,
-    "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 1
   },
-  "finding_total": 10,
-  "inventory_fingerprint": "df8aad2ef9b42f8c9ab8126946105bed8c4ab8a950a1df40720fbc687bb94434",
-  "evidence_fingerprint": "9fa237a97cb28a07433689380e86a874fa6add87f4436790131e24544012f1b6",
+  "finding_total": 8,
+  "inventory_fingerprint": "3c549c9cb96dcd09140d5f52a362469f70d0a9cbc21bee159d615ceb44e1f35f",
+  "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
   "untracked_audited": false,
   "ignored_audited": false,
   "binary_contents_audited": false,
