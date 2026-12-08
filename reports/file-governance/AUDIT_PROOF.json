@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "repository": "michels-lab/MasterProject",
-  "audited_head_sha": "4b575e312810250c842ffe07536ccf9dd52abd98",
-  "inventory_fingerprint": "78175d8493125d195e4e281f7c55d2d74f767fce357b4b2ccdff8d4e16944e27",
+  "audited_head_sha": "630a720621165a06bf16c5f23e92385129378c15",
+  "inventory_fingerprint": "df8aad2ef9b42f8c9ab8126946105bed8c4ab8a950a1df40720fbc687bb94434",
   "scan_stage": "FILE_STEWARD_SCAN_COMPLETED",
   "evidence_state": "ACTIONS_CLAIM_PENDING_EXTERNAL_VERIFICATION",
-  "recorded_at_utc": "2026-12-08T23:01:59.696251+00:00",
-  "workflow_run_id": 48182264061,
+  "recorded_at_utc": "2026-12-08T23:21:51.275259+00:00",
+  "workflow_run_id": 48185629780,
   "workflow_run_attempt": 1
 }

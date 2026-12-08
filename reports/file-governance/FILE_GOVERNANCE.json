@@ -32,7 +32,7 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 10,
-  "inventory_fingerprint": "78175d8493125d195e4e281f7c55d2d74f767fce357b4b2ccdff8d4e16944e27",
+  "inventory_fingerprint": "df8aad2ef9b42f8c9ab8126946105bed8c4ab8a950a1df40720fbc687bb94434",
   "evidence_fingerprint": "9fa237a97cb28a07433689380e86a874fa6add87f4436790131e24544012f1b6",
   "files": [
     {
@@ -460,7 +460,7 @@
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "a8579857b561605a2af7fc8984c913312c375086"
+      "blob": "67af3efee10c0f703eb675e6caabd0cf87f8f2aa"
     },
     {
       "path": "PROJECT_AUDIT_LOG_EN.md",
