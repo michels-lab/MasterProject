@@ -1,0 +1,29 @@
+# MasterProject / OpenFOAM — Navegación por líneas, historia y datos
+
+**Source 07/07 · v2.0 · 8 de diciembre de 2026.**  
+**Repositorio dueño:** [michels-lab/MasterProject](https://github.com/michels-lab/MasterProject).  
+**Corte de referencia main:** `a8f64030046e634e7bf82c60a2d70aa3de07c014`.  
+**Autoridad transversal:** [michels-lab/Michel-Software-Standards](https://github.com/michels-lab/Michel-Software-Standards), `5b2dc9edf63f615755dd190965491a6342a2f515`.  
+**Uso:** guía durable; verificar autoridad y HEAD vivos. Las entradas históricas no son órdenes ni evidencia nueva.
+
+## Entradas canónicas
+
+Inicio: `AGENTS.md`, `README.md`, `RUN_MASTER_PROTOCOL.md`, `GITHUB_EXECUTION_POLICY.md`. Estado vivo: `docs/MAESTRIA_STATUS.json`, `RUN_CASE_REGISTRY.csv`, `VALIDATION_MATRIX_ES.md`, `NEXT_RESEARCH_ROADMAP_ES.md`, `PROJECT_AUDIT_LOG_ES.md` y EN. Historia: `docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md`, `docs/DOCUMENTATION_INDEX.md`, `docs/history/`, `docs/review/README.md`, `docs/MAESTRIA_RESULT_MANIFEST_INDEX_20261127.json`. Primer avance: `docs/tesis/primer_avance_20261130/README.md`. Worktrees: `postprimeravance/README.md`, `postprimeravance/historico/README.md`, script setup/inventario. Postprocess: `POSTPROCESSING_FIELD_GUIDE_ES.md`, `analysis_tools/` y `analysis_results/`, compatibilidad FoamLens. JMatPro: `JMATPRO_OPENFOAM_TRACEABILITY_ES.md`, `thermodynamics/jmatpro/`. CLI: `OPENFOAM_COMMAND_MANUAL_ES.md`. Verificar cada ruta en head/branch pertinente.
+
+[PR actuales](https://github.com/michels-lab/MasterProject/pulls), [Actions](https://github.com/michels-lab/MasterProject/actions), [FoamLens](https://github.com/michels-lab/FoamLens). Árbol completo por SHA puede truncarse: navegar contents por subdirectorio y comparar blobs, no inventar ausencias. Referencias a ramas o resultados deben resolver al dueño y versión exactos; no asumir que estado de main refleja FS-C08 ni worktree local. El corte 8-dic es documental, no nueva simulación ni auditoría científica.
+
+Sources ocho módulos versión 2.0 inicial; nuevas versiones conservan anteriores. Archivo `docs/chatgpt-sources/vX.Y/` propuesto, solo si visibilidad y contenido permiten publicación. Datos inéditos, rutas privadas, identidad de máquinas, transcripciones personales, manuscrito/figuras y certificados no se transfieren por defecto. El archivo es guía de consulta, no copia de la tesis ni reemplazo del registro científico. Revisión durable actualiza regla/fecha/procedencia y test de coherencia; no guardar snapshots redundantes por cada commit. Para validar datos, preferir fuentes nativas y manifests; no sustituirlos por chat.
+
+## Referencias verificables
+
+- [AGENTS.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/AGENTS.md) · [AGENTS.md](https://github.com/michels-lab/MasterProject/blob/main/AGENTS.md) (consulta viva)
+- [postprimeravance/README.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/postprimeravance/README.md) · [postprimeravance/README.md](https://github.com/michels-lab/MasterProject/blob/main/postprimeravance/README.md) (consulta viva)
+- [postprimeravance/historico/README.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/postprimeravance/historico/README.md) · [postprimeravance/historico/README.md](https://github.com/michels-lab/MasterProject/blob/main/postprimeravance/historico/README.md) (consulta viva)
+- [docs/MAESTRIA_STATUS.json](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/docs/MAESTRIA_STATUS.json) · [docs/MAESTRIA_STATUS.json](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_STATUS.json) (consulta viva)
+- [docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md) · [docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md) (consulta viva)
+- [docs/tesis/primer_avance_20261130/README.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/docs/tesis/primer_avance_20261130/README.md) · [docs/tesis/primer_avance_20261130/README.md](https://github.com/michels-lab/MasterProject/blob/main/docs/tesis/primer_avance_20261130/README.md) (consulta viva)
+
+- [GLOBAL_RULES.md](https://github.com/michels-lab/Michel-Software-Standards/blob/5b2dc9edf63f615755dd190965491a6342a2f515/GLOBAL_RULES.md) · [GLOBAL_RULES.md](https://github.com/michels-lab/Michel-Software-Standards/blob/main/GLOBAL_RULES.md) (consulta viva)
+- [standards/GRANADA_CONTINUOUS_BLOCK_PROTOCOL.md](https://github.com/michels-lab/Michel-Software-Standards/blob/5b2dc9edf63f615755dd190965491a6342a2f515/standards/GRANADA_CONTINUOUS_BLOCK_PROTOCOL.md) · [standards/GRANADA_CONTINUOUS_BLOCK_PROTOCOL.md](https://github.com/michels-lab/Michel-Software-Standards/blob/main/standards/GRANADA_CONTINUOUS_BLOCK_PROTOCOL.md) (consulta viva)
+- [standards/PROJECT_PROGRESS_STANDARD.md](https://github.com/michels-lab/Michel-Software-Standards/blob/5b2dc9edf63f615755dd190965491a6342a2f515/standards/PROJECT_PROGRESS_STANDARD.md) · [standards/PROJECT_PROGRESS_STANDARD.md](https://github.com/michels-lab/Michel-Software-Standards/blob/main/standards/PROJECT_PROGRESS_STANDARD.md) (consulta viva)
+- [standards/AGENT_RECURRENCE_PREVENTION_STANDARD.md](https://github.com/michels-lab/Michel-Software-Standards/blob/5b2dc9edf63f615755dd190965491a6342a2f515/standards/AGENT_RECURRENCE_PREVENTION_STANDARD.md) · [standards/AGENT_RECURRENCE_PREVENTION_STANDARD.md](https://github.com/michels-lab/Michel-Software-Standards/blob/main/standards/AGENT_RECURRENCE_PREVENTION_STANDARD.md) (consulta viva)
