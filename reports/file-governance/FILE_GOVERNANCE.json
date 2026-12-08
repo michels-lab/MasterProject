@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42966,
-  "classified_files_total": 42961,
-  "docs_content_inspected": 265,
+  "tracked_files_total": 42976,
+  "classified_files_total": 42971,
+  "docs_content_inspected": 274,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
     "agent": 9,
     "analysis_tool": 1,
     "bitacora": 6,
-    "config": 34,
+    "config": 35,
     "data": 43,
-    "document": 220,
-    "index": 40,
+    "document": 228,
+    "index": 41,
     "license": 1,
     "simulation_case_file": 141,
     "simulation_input": 2683,
@@ -28,11 +28,12 @@
   },
   "finding_counts": {
     "BROKEN_RELATIVE_LINK": 7,
+    "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 1
   },
-  "finding_total": 8,
-  "inventory_fingerprint": "b5d972a28e7267ca8c2b92b03e2edb225a043589990d6806f24ea2f652f549f0",
-  "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
+  "finding_total": 10,
+  "inventory_fingerprint": "78175d8493125d195e4e281f7c55d2d74f767fce357b4b2ccdff8d4e16944e27",
+  "evidence_fingerprint": "9fa237a97cb28a07433689380e86a874fa6add87f4436790131e24544012f1b6",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -299285,6 +299286,76 @@
       "blob": "feb1f3f65f295d51aa3b7f4c58a92e9ca7ac4c9b"
     },
     {
+      "path": "docs/chatgpt-sources/README.md",
+      "role": "index",
+      "purpose": "navigation/onboarding",
+      "certainty": "rule",
+      "blob": "145fcdf3118ab19e1a219613e54dde506f0315ae"
+    },
+    {
+      "path": "docs/chatgpt-sources/v2.0/00_MASTER_CONTEXT.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "2516c2581e332e6bd662fd7e7d23aaa264e90723"
+    },
+    {
+      "path": "docs/chatgpt-sources/v2.0/01_ARCHITECTURE.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "8bedcd924c8d52c266d2188988d84e97dc196839"
+    },
+    {
+      "path": "docs/chatgpt-sources/v2.0/02_OWNER_REQUIREMENTS.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "d9515811e35b356c3fefc9a9c2bf547955281ebe"
+    },
+    {
+      "path": "docs/chatgpt-sources/v2.0/03_GRANADA_PROTOCOL.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "0c9e58b4c8c5800658c0e8d71348ac0cbec38dfe"
+    },
+    {
+      "path": "docs/chatgpt-sources/v2.0/04_AGENT_COORDINATION.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "f20976e62679e103e1889de967afc333eaab3f3b"
+    },
+    {
+      "path": "docs/chatgpt-sources/v2.0/05_QA_AND_RELEASES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "2f7df9dba990608c8cf5217fb44d9ab41ea79083"
+    },
+    {
+      "path": "docs/chatgpt-sources/v2.0/06_HISTORICAL_LESSONS.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "6939bd30440664886af05c7e541cf7428dfe5cae"
+    },
+    {
+      "path": "docs/chatgpt-sources/v2.0/07_GITHUB_NAVIGATION.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "c762f44d03adcc3813f81f643daf681ca79afe3c"
+    },
+    {
+      "path": "docs/chatgpt-sources/v2.0/manifest.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "24dfedaf6e89ab8454bc6614f00be8f05a11744b"
+    },
+    {
       "path": "docs/granada/B11_C11_ENERGY2_DOCUMENTATION_AUDIT_20261021.md",
       "role": "document",
       "purpose": "manual/decision/report/historical note",
@@ -300824,6 +300895,24 @@
       "path": "docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md",
       "observation": "Missing: outside-repo",
       "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "1a762bc2d800c554",
+      "code": "POTENTIAL_UNLOGGED_CHANGES",
+      "severity": "review",
+      "path": "PROJECT_AUDIT_LOG_EN.md",
+      "observation": "1 implementation/config paths changed since this log's last commit; examples: docs/chatgpt-sources/v2.0/manifest.json",
+      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "5fb66c27bff60dff",
+      "code": "POTENTIAL_UNLOGGED_CHANGES",
+      "severity": "review",
+      "path": "PROJECT_AUDIT_LOG_ES.md",
+      "observation": "1 implementation/config paths changed since this log's last commit; examples: docs/chatgpt-sources/v2.0/manifest.json",
+      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
