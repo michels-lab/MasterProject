@@ -26,9 +26,13 @@ def git(repo, *args):
 def inside(p, root):
     return p == root or root in p.parents
 
-def check_tree(src, registered):
+def check_tree(src, registered, links=None):
+    # links=None preserves the original no-symlink policy.
+    # Otherwise record the original text and identity of each allowed target.
     if any(inside(p, src) for p in registered):
         return 'registered worktree'
+    if os.path.ismount(src):
+        return 'source is a mount point'
     dev = src.stat().st_dev
     def error(exc):
         raise exc
@@ -38,7 +42,22 @@ def check_tree(src, registered):
             if name == '.git':
                 return 'nested Git metadata'
             if p.is_symlink():
-                return 'contains symbolic link: ' + str(p.relative_to(src))
+                rel = p.relative_to(src)
+                if links is None:
+                    return 'contains symbolic link: ' + str(rel)
+                raw = os.readlink(p)
+                target = Path(raw)
+                lexical = Path(os.path.normpath(str(target if target.is_absolute() else p.parent / target)))
+                resolved = p.resolve(strict=True)
+                # Only the two audited classes; do not rewrite any link.
+                if target.is_absolute():
+                    if inside(lexical, src) or inside(resolved, src):
+                        return 'absolute internal link: ' + str(rel)
+                elif not (inside(lexical, src) and inside(resolved, src)):
+                    return 'relative external link: ' + str(rel)
+                st = p.stat()
+                links[rel] = (raw, st.st_dev, st.st_ino)
+                continue
             if p.stat().st_dev != dev or (p.is_dir() and os.path.ismount(p)):
                 return 'nested mount/device'
     return None
@@ -61,22 +80,48 @@ def process_paths(src):
                 continue
     return None
 
-def relocate(src, dest):
+def verify_links(root, links):
+    for rel, expected in links.items():
+        p = root / rel
+        if not p.is_symlink():
+            raise RuntimeError('link missing after relocation: ' + str(p))
+        st = p.stat()
+        if (os.readlink(p), st.st_dev, st.st_ino) != expected:
+            raise RuntimeError('link identity changed: ' + str(p))
+
+def relocate(src, dest, links=None):
     if dest.exists() or dest.is_symlink():
         raise FileExistsError(dest)
     if src.stat().st_dev != dest.parent.stat().st_dev:
         raise RuntimeError('cross-device relocation refused')
     src.rename(dest)
+    alias_created = False
     try:
         src.symlink_to(dest, target_is_directory=True)
+        alias_created = True
+        if links is not None:
+            after = {}
+            reason = check_tree(dest, [], after)
+            if reason or after != links:
+                raise RuntimeError('post-move link manifest mismatch: ' + str(reason))
+            verify_links(src, links)
     except BaseException:
-        if not src.exists() and not src.is_symlink():
+        try:
+            if alias_created:
+                if not src.is_symlink() or os.readlink(src) != str(dest):
+                    raise RuntimeError('unexpected change to compatibility link')
+                src.unlink()
+            if src.exists() or src.is_symlink():
+                raise RuntimeError('original path occupied during rollback')
             dest.rename(src)
+        except BaseException as rollback_error:
+            raise SystemExit('STOP: rollback failed; preserve both paths: ' + str(rollback_error)) from rollback_error
         raise
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apply', action='store_true', help='perform moves; default is plan')
+    parser.add_argument('--verified-links', action='store_true', help='allow audited relative-internal and absolute-external links with post-move identity verification and rollback')
     args = parser.parse_args()
     if socket.gethostname() != 'DESKTOP-I00527M' or Path.home().name != 'michel_duarte':
         raise SystemExit('Wrong lab host/user')
@@ -123,18 +168,19 @@ def main():
                 if dest.exists() or dest.is_symlink():
                     emit(src,dest,'protected','destination occupied'); continue
                 try:
-                    reason = check_tree(src, registered)
+                    links = {} if args.verified_links else None
+                    reason = check_tree(src, registered, links)
                     if reason:
                         emit(src,dest,'protected',reason); continue
                     pid = process_paths(src)
                     if pid:
                         emit(src,dest,'protected','accessible process PID '+pid); continue
                     if not args.apply:
-                        emit(src,dest,'planned'); continue
+                        emit(src,dest,'planned', 'links='+str(len(links)) if links is not None else ''); continue
                     parent.mkdir(exist_ok=True)
                     emit(src,dest,'moving')
-                    relocate(src,dest)
-                    emit(src,dest,'archived','old path preserved as symlink')
+                    relocate(src,dest,links)
+                    emit(src,dest,'archived','old path preserved as symlink' + ('; verified links='+str(len(links)) if links is not None else ''))
                 except (OSError, RuntimeError) as exc:
                     emit(src,dest,'protected',str(exc))
         for name in PROTECTED:
