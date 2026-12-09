@@ -184,6 +184,35 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
     scalar lastDeltaT=GREAT;
     bool converged=false;
 
+    // A cell needs liquid donor energy only if the actual signed FV
+    // metal flux leaves that cell. A pure-gas non-donor must never
+    // demand a fictitious iron property table at ambient temperature.
+    const surfaceScalarField& liquidMassPhi=phaseMass_->liquidMassFlux();
+    boolList liquidDonor(mesh.nCells(),false);
+    const auto& own=mesh.owner();
+    const auto& nei=mesh.neighbour();
+    forAll(nei,facei)
+    {
+        const scalar q=liquidMassPhi[facei];
+        if (!std::isfinite(q))
+            FatalErrorInFunction << "FS-C08 nonfinite liquid energy mass flux face="
+                << facei << exit(FatalError);
+        if (q>0) liquidDonor[own[facei]]=true;
+        else if (q<0) liquidDonor[nei[facei]]=true;
+    }
+    forAll(liquidMassPhi.boundaryField(),patchi)
+    {
+        const auto& flux=liquidMassPhi.boundaryField()[patchi];
+        const auto& cells=mesh.boundary()[patchi].faceCells();
+        forAll(flux,facei)
+        {
+            if (!std::isfinite(flux[facei]))
+                FatalErrorInFunction << "FS-C08 nonfinite liquid energy boundary flux"
+                    << " patch=" << patchi << " face=" << facei << exit(FatalError);
+            if (flux[facei]>0) liquidDonor[cells[facei]]=true;
+        }
+    }
+
     for (label corrector=0;corrector<maxEnergyCorrectors;++corrector)
     {
         mixture_.correctThermo();
@@ -226,8 +255,10 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
             // a cell with no old metal uses its current mixture T
             // if the pressure flux establishes a through-flow.
             const scalar oldMetal= mL.oldTime()[i]+mS.oldTime()[i];
-            ul[i]=phaseMass_->liquidInternalEnergy
-                (!currentLiquid && oldMetal>0 ? T.oldTime()[i] : temp[i]);
+            ul[i]=liquidDonor[i]
+                ? phaseMass_->liquidInternalEnergy
+                  (!currentLiquid && oldMetal>0 ? T.oldTime()[i] : temp[i])
+                : ul_i;
 
             // CURRENT exact internal-energy inventory at Tguess.
             e[i]=ml[i]*ul_i+ms[i]*us_i+mg[i]*ug[i];
@@ -245,35 +276,36 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
         CVvol.correctBoundaryConditions();
         uLiquid.correctBoundaryConditions();
 
-        // Liquid enthalpy at a real metal inflow must be determined by
-        // the boundary temperature. Zero-gradient interior values are
-        // NOT silently substituted for prescribed inlet temperatures.
-        forAll(uLiquid.boundaryField(),patchi)
-        {
-            const auto& flux=alphaRhoPhi1.boundaryField()[patchi];
-            const auto& boundaryT=T.boundaryField()[patchi];
-            auto& boundaryU=uLiquid.boundaryFieldRef()[patchi];
-            forAll(flux,facei)
-            {
-                if (mag(flux[facei])>SMALL)
-                    boundaryU[facei]=
-                        phaseMass_->liquidInternalEnergy
-                        (
-                            boundaryT[facei]
-                        );
-            }
-        }
-
-        // Donor-consistent signed mass-energy flux: do not average a
-        // hot liquid donor with a cold gas receiver or an inert energy
-        // reference at the interface. Same flux to owner/neighbour => exact
-        // cancellation of internal advective energy at global level.
-        const surfaceScalarField liquidEnergyFlux
+        // Donor-consistent signed internal-energy flux. The exact same
+        // liquidMassPhi used by continuity selects the upwind energy.
+        surfaceScalarField liquidEnergyFlux
         (
             "fsC08LiquidEnergyFlux",
-            phaseMass_->liquidMassFlux()
-                *upwind<scalar>(mesh,phaseMass_->liquidMassFlux()).interpolate(uLiquid)
+            liquidMassPhi*upwind<scalar>(mesh,liquidMassPhi).interpolate(uLiquid)
         );
+        // Explicit boundary donors: inflow uses prescribed boundary T,
+        // outflow uses interior donor energy (old/current mode above).
+        // No SMALL cutoff: even trace metal transport carries its energy.
+        forAll(liquidMassPhi.boundaryField(),patchi)
+        {
+            const auto& flux=liquidMassPhi.boundaryField()[patchi];
+            const auto& cells=mesh.boundary()[patchi].faceCells();
+            const auto& boundaryT=T.boundaryField()[patchi];
+            auto& energy=liquidEnergyFlux.boundaryFieldRef()[patchi];
+            forAll(flux,facei)
+            {
+                const scalar q=flux[facei];
+                if (q<0)
+                    energy[facei]=q*phaseMass_->liquidInternalEnergy(boundaryT[facei]);
+                else if (q>0)
+                    energy[facei]=q*ul[cells[facei]];
+                else
+                    energy[facei]=scalar(0);
+                if (!std::isfinite(energy[facei]))
+                    FatalErrorInFunction << "FS-C08 nonfinite liquid boundary energy flux"
+                        << " patch=" << patchi << " face=" << facei << exit(FatalError);
+            }
+        }
         surfaceScalarField gasEnergyFlux
         (
             "fsC08GasEnergyFlux",
@@ -305,6 +337,8 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
         // Retain exactly the FV face energy flux used by TEqn.
         // Pressure may change phi later; recomputation at postSolve
         // would NOT reproduce the equation that was actually solved.
+        phaseLiquidEnergyPhi_=liquidEnergyFlux;
+        phaseGasEnergyPhi_=gasEnergyFlux;
         phaseEnergyPhi_=internalEnergyFlux;
 
         // Native thermal transport still uses a ONE-PHASE metal k(T).

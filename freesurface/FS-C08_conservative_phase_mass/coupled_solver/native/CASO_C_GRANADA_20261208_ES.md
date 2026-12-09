@@ -12,3 +12,9 @@ Lote 12, dt fijo 1/0.5/0.25/0.125 us, Umax 75.278332/65.608821/36.642851/12.8225
 
 ## Reentrada científica
 Recuperar logs existentes y comparar tiempos comunes 1,2,3,4,5 us; FORCE_SPLIT, FRESH_MOMENTUM_DEFECT, MASS_BUDGET, extremos e inventarios. No inferir causalidad del momento congelado sin esos datos. La instrumentación nueva solo se observará en una ejecución aislada del candidato previa compilación y autorización del entorno. Cierre CHT requiere energía del molde y flujos interfaciales de ambas regiones, trabajo y cinética coherentes. Calibración CE/S/JMatPro pendiente. Rama histórica y PR #79 conservados. Estado: candidato C++ sin build nativo nuevo.
+
+## Segundo paquete: flujo advectivo de energía con donante FV real
+- El predictor llamaba u_l(T) incondicionalmente en cada celda, incluso gas sin flujo metálico. Ahora solo se exige temperatura de donante líquido si el flujo de masa líquido firmado sale de esa celda; la energía del inventario metálico real permanece evaluada sin umbral. Si existe transferencia desde una celda sin metal previo, sigue exigiéndose T actual válida.
+- En frontera se usa exactamente el flujo de continuidad: q<0 toma T de entrada; q>0 toma energía del donante interior con el modo temporal seleccionado; q=0 no consulta propiedades. Se elimina SMALL como filtro de transferencia energética. Se conserva el sentido de flujo y no se inventan temperaturas o propiedades.
+- Se cachean por separado los flujos advectivos de líquido/gas del operador FV, y postSolve usa dichos flujos en vez de reconstruirlos con T de frontera posterior. No se modifica el término de trabajo mecánico ni se duplica calor latente.
+- Estas son modificaciones de transporte energético nativo; no equivalen a cierre global CHT o independencia temporal. Compilación Foundation14 y comparación con el baseline de 5 us pendientes. No se autorizó ampliar horizonte.

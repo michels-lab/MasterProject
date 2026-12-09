@@ -32,5 +32,19 @@ class NativeAcceptanceContract(unittest.TestCase):
         self.assertIn('{"gasDominated","interface","metalDominated"}', s)
         self.assertIn("maxCell=", s)
 
+    def test_energy_uses_actual_signed_liquid_donor(self):
+        s = self.source("fsC08ThermophysicalPredictor.C")
+        self.assertIn("boolList liquidDonor(mesh.nCells(),false)", s)
+        self.assertIn("ul[i]=liquidDonor[i]", s)
+        self.assertIn("if (q<0)", s)
+        self.assertIn("energy[facei]=q*phaseMass_->liquidInternalEnergy(boundaryT[facei])", s)
+        self.assertIn("energy[facei]=q*ul[cells[facei]]", s)
+        self.assertNotIn("if (mag(flux[facei])>SMALL)", s)
+        self.assertIn("phaseLiquidEnergyPhi_=liquidEnergyFlux", s)
+        self.assertIn("phaseGasEnergyPhi_=gasEnergyFlux", s)
+        post = self.source("fsC08ConservativeVoF.C")
+        self.assertIn("liquidBoundary=phaseLiquidEnergyPhi_.boundaryField()", post)
+        self.assertIn("gasBoundary=phaseGasEnergyPhi_.boundaryField()", post)
+
 if __name__ == "__main__":
     unittest.main()

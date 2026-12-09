@@ -64,6 +64,24 @@ solvers::fsC08ConservativeVoF::fsC08ConservativeVoF(fvMesh& mesh)
         ),
         mesh,dimensionedScalar(dimPower,0)
     ),
+    phaseLiquidEnergyPhi_
+    (
+        IOobject
+        (
+            "liquidEnergyFlux.fsC08",mesh.time().name(),mesh,
+            IOobject::NO_READ,IOobject::NO_WRITE
+        ),
+        mesh,dimensionedScalar(dimPower,0)
+    ),
+    phaseGasEnergyPhi_
+    (
+        IOobject
+        (
+            "gasEnergyFlux.fsC08",mesh.time().name(),mesh,
+            IOobject::NO_READ,IOobject::NO_WRITE
+        ),
+        mesh,dimensionedScalar(dimPower,0)
+    ),
     phaseHeatPhi_
     (
         IOobject
@@ -487,32 +505,16 @@ void solvers::fsC08ConservativeVoF::postSolve()
     // work must also enter with correct signs.
     scalar liquidEnergyOut_W=0;
     scalar gasEnergyOut_W=0;
-    const auto& liquidBoundary=
-        phaseMass_->liquidMassFlux().boundaryField();
-    const auto& gasBoundary=alphaRhoPhi2.boundaryField();
-    const auto& temperatureBoundary=mixture_.T().boundaryField();
-    const auto& gasEnergyBoundary=
-        mixture_.thermo2().he().boundaryField();
+    // Use the cached signed energy face fluxes from the final thermal
+    // equation/audit, not a new boundary-temperature reconstruction.
+    const auto& liquidBoundary=phaseLiquidEnergyPhi_.boundaryField();
+    const auto& gasBoundary=phaseGasEnergyPhi_.boundaryField();
     forAll(liquidBoundary,patchi)
-    {
         forAll(liquidBoundary[patchi],facei)
         {
-            const scalar fL=liquidBoundary[patchi][facei];
-            if (mag(fL)>SMALL)
-            {
-                // Check real boundary phase temperature against sourced
-                // material curves; no imaginary inlet energy at air T.
-                liquidEnergyOut_W+=fL*
-                    phaseMass_->liquidInternalEnergy
-                    (
-                        temperatureBoundary[patchi][facei]
-                    );
-            }
-            gasEnergyOut_W+=
-                gasBoundary[patchi][facei]
-               *gasEnergyBoundary[patchi][facei];
+            liquidEnergyOut_W+=liquidBoundary[patchi][facei];
+            gasEnergyOut_W+=gasBoundary[patchi][facei];
         }
-    }
     reduce(liquidEnergyOut_W,sumOp<scalar>());
     reduce(gasEnergyOut_W,sumOp<scalar>());
 

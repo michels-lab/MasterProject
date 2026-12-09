@@ -33,6 +33,9 @@ class fsC08ConservativeVoF : public compressibleVoF
     // Signed per-face thermal/internal energy flux [W] used in the
     // ACTUAL energy solve (not reconstructed from post-pressure phi).
     surfaceScalarField phaseEnergyPhi_;
+    // Split components of exactly the assembled advective energy flux.
+    surfaceScalarField phaseLiquidEnergyPhi_;
+    surfaceScalarField phaseGasEnergyPhi_;
 
     // Signed outward conductive heat flux [W] at native fluid FV faces.
     // At fluid-mold wall: positive value = heat leaving fluid to mold.

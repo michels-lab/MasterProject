@@ -2152,13 +2152,16 @@
     "native_changes": [
       "reject unbudgeted volumetric gas sources",
       "reject nonfinite coupled residuals",
-      "report phase-support mixture velocity"
+      "report phase-support mixture velocity",
+      "actual signed liquid donor support and boundary energy flux without SMALL cutoff",
+      "cache separately assembled liquid and gas energy fluxes"
     ],
     "native_build_verified": false,
     "physical_shrinkage_validated": false,
     "global_cht_validated": false,
     "previous_batch_unchanged": true,
     "log": "freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/CASO_C_GRANADA_20261208_ES.md",
-    "next": "inspect existing native logs; compile isolated candidate"
+    "next": "inspect existing native logs; compile isolated candidate",
+    "previous_source_candidate": "a8039b0d4b2ca1619ded83350ec17662c9a9b98b"
   }
 }
