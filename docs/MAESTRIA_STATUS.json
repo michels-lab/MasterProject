@@ -637,7 +637,9 @@
     "progress_after": 29,
     "milestones_completed": 2,
     "milestones_total": 7,
-    "master_sync": "PENDING_READBACK",
-    "next": "Recover the 200 s native archived profiles and mold storage/flux data without rerunning CFD; verify JMatPro/QuickCup authentic inputs and numerical independence. Additional historical 13 line families not analyzed by timeline."
+    "master_sync": "VERIFIED_READBACK",
+    "next": "Recover the 200 s native archived profiles and mold storage/flux data without rerunning CFD; verify JMatPro/QuickCup authentic inputs and numerical independence. Additional historical 13 line families not analyzed by timeline.",
+    "master_commit": "93da4ac907ef59c383fc10438ebbc7e2403688f5",
+    "scientific_receipt_sha": "45a15f5f5c2a835e5a42e880dd8aa777cc9a34eb"
   }
 }
