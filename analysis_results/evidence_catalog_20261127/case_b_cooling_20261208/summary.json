@@ -6,26 +6,29 @@
       "T": "75557f41cba695bb103f985f5c2e2be3db9ad735",
       "local": "82cfc15056dfc06fdeb0055d3ad2fde9335cfcda",
       "mean": "12aae6f8754fe537bb8c7e6f234132cb3e92e785",
-      "latent": "cb0b779f79591ece021e10dd92b13579586112e3"
+      "latent": "cb0b779f79591ece021e10dd92b13579586112e3",
+      "U": "053101bb7422bb0a7844a6b6ef4eb0826d00b3bb"
     },
     "cap": {
       "commit": "e763cdd5debb16177071be4016b66049266bdc79",
       "T": "6a38e3b9d6799ce660cfb299e257758d41f675ad",
       "local": "221ed3a0909045a8707e99ca8c9648cbba910130",
       "mean": "07a9fe0bae1cea15a9533781aa3721a0d8b5160b",
-      "latent": "07c77a8be13f317d7cee495ec17aa26bc3a3aba3"
+      "latent": "07c77a8be13f317d7cee495ec17aa26bc3a3aba3",
+      "U": "705421d601a88827bd06f4d10e98d9fbc9ae2ddf"
     },
     "uncap": {
       "commit": "d416a79f30ca3fa66db00bfc215af59e4855e2f8",
       "T": "cbb757ad96239919de47d259dc827bc3d7fcbb2e",
       "local": "0bf4e56c48a5a3ffbd782a318c16ee25f249cb32",
       "mean": "82af3555d05e03e71b267a1d9c5d2e5931ee9bda",
-      "latent": "c61625ba779de2b58440b6a37b7d6b7c3b676313"
+      "latent": "c61625ba779de2b58440b6a37b7d6b7c3b676313",
+      "U": "1ee329e6b04ede0b4a285056987069e264319303"
     }
   },
   "methods": "centered secant and second difference; unweighted local quadratic least squares on uniform grid, no endpoint extrapolation",
-  "series_count": 12,
-  "rows_count": 24012,
+  "series_count": 15,
+  "rows_count": 30015,
   "modes": {
     "fixed": {
       "samples": 2001,
@@ -43,49 +46,72 @@
         "T_K": 1472.97,
         "alpha_probe": 0.999891,
         "alpha_volume": 0.9766958,
-        "latent_metal_W": 674.4036
+        "latent_metal_W": 674.4036,
+        "speed_probe_m_s": 0.022501654710808894
+      },
+      "first_volume_alpha_below_one": {
+        "time_s": 0.3,
+        "T_K": 1499.98,
+        "alpha_probe": 1,
+        "alpha_volume": 0.9999995,
+        "latent_metal_W": 2.516689,
+        "speed_probe_m_s": 0.0005089279331780187
+      },
+      "first_positive_latent_metal": {
+        "time_s": 0.3,
+        "T_K": 1499.98,
+        "alpha_probe": 1,
+        "alpha_volume": 0.9999995,
+        "latent_metal_W": 2.516689,
+        "speed_probe_m_s": 0.0005089279331780187
       },
       "first_T_below_prescribed_1473K": {
         "time_s": 3.6,
         "T_K": 1472.97,
         "alpha_probe": 0.999891,
         "alpha_volume": 0.9766958,
-        "latent_metal_W": 674.4036
+        "latent_metal_W": 674.4036,
+        "speed_probe_m_s": 0.022501654710808894
       },
       "first_T_below_prescribed_1423K": {
         "time_s": 107.8,
         "T_K": 1422.99,
         "alpha_probe": 0.79829,
         "alpha_volume": 0.04531794,
-        "latent_metal_W": 273.6201
+        "latent_metal_W": 273.6201,
+        "speed_probe_m_s": 0.000021203786919531616
       },
       "first_local_zero": {
         "time_s": 114.5,
         "T_K": 1419.36,
         "alpha_probe": 0,
         "alpha_volume": 0.02352213,
-        "latent_metal_W": 213.6185
+        "latent_metal_W": 213.6185,
+        "speed_probe_m_s": 0.000002958768149666006
       },
       "sustained_local_zero": {
         "time_s": 114.5,
         "T_K": 1419.36,
         "alpha_probe": 0,
         "alpha_volume": 0.02352213,
-        "latent_metal_W": 213.6185
+        "latent_metal_W": 213.6185,
+        "speed_probe_m_s": 0.000002958768149666006
       },
       "first_mean_zero": {
         "time_s": 129.4,
         "T_K": 1370.55,
         "alpha_probe": 0,
         "alpha_volume": 0,
-        "latent_metal_W": 0
+        "latent_metal_W": 0,
+        "speed_probe_m_s": 0.0000012682215230301212
       },
       "peak_latent_metal": {
         "time_s": 7,
         "T_K": 1470.84,
         "alpha_probe": 0.991399,
         "alpha_volume": 0.9345813,
-        "latent_metal_W": 1085.812
+        "latent_metal_W": 1085.812,
+        "speed_probe_m_s": 0.004150082564036648
       },
       "windows": [
         {
@@ -101,6 +127,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863333,
             "latent_metal_W": 645.013,
+            "speed_probe_m_s": 0.020268331503283044,
             "value": -33.65000000000009
           },
           "early_relaxation_max_dTdt": {
@@ -109,6 +136,7 @@
             "alpha_probe": 0.995247,
             "alpha_volume": 0.9585072,
             "latent_metal_W": 971.599,
+            "speed_probe_m_s": 0.007848308980950036,
             "value": -0.3999999999996362
           },
           "late_min_dTdt": {
@@ -117,6 +145,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.02352213,
             "latent_metal_W": 213.6185,
+            "speed_probe_m_s": 0.000002958768149666006,
             "value": -13.349999999999227
           },
           "early_max_d2Tdt2": {
@@ -125,6 +154,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9837355,
             "latent_metal_W": 650.0554,
+            "speed_probe_m_s": 0.022374762732180604,
             "value": 55.99999999999453
           },
           "late_min_d2Tdt2": {
@@ -133,6 +163,7 @@
             "alpha_probe": 0.0284795,
             "alpha_volume": 0.02380814,
             "latent_metal_W": 215.1191,
+            "speed_probe_m_s": 0.000003273035313312858,
             "value": -218.9999999999827
           }
         },
@@ -149,6 +180,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9854696,
             "latent_metal_W": 646.8498,
+            "speed_probe_m_s": 0.021241721985843433,
             "value": -23.550000000000182
           },
           "early_relaxation_max_dTdt": {
@@ -157,6 +189,7 @@
             "alpha_probe": 0.995413,
             "alpha_volume": 0.9597885,
             "latent_metal_W": 945.0697,
+            "speed_probe_m_s": 0.008312282586916544,
             "value": -0.4399999999998272
           },
           "late_min_dTdt": {
@@ -165,6 +198,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.02240596,
             "latent_metal_W": 208.1342,
+            "speed_probe_m_s": 0.0000031826836758473186,
             "value": -5.209999999999809
           },
           "early_max_d2Tdt2": {
@@ -173,6 +207,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9828658,
             "latent_metal_W": 651.1964,
+            "speed_probe_m_s": 0.022627290742203012,
             "value": 42.280000000000655
           },
           "late_min_d2Tdt2": {
@@ -181,6 +216,7 @@
             "alpha_probe": 0.0284795,
             "alpha_volume": 0.02380814,
             "latent_metal_W": 215.1191,
+            "speed_probe_m_s": 0.000003273035313312858,
             "value": -13.759999999999309
           }
         },
@@ -197,6 +233,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9846035,
             "latent_metal_W": 648.5767,
+            "speed_probe_m_s": 0.02193511319959347,
             "value": -13.489999999999895
           },
           "early_relaxation_max_dTdt": {
@@ -205,6 +242,7 @@
             "alpha_probe": 0.995081,
             "alpha_volume": 0.9571946,
             "latent_metal_W": 991.7391,
+            "speed_probe_m_s": 0.007431558293642054,
             "value": -0.49500000000000455
           },
           "late_min_dTdt": {
@@ -213,6 +251,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.02104415,
             "latent_metal_W": 200.8068,
+            "speed_probe_m_s": 0.000003899562457285817,
             "value": -4.014999999999986
           },
           "early_max_d2Tdt2": {
@@ -221,6 +260,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9811205,
             "latent_metal_W": 654.2264,
+            "speed_probe_m_s": 0.022890000551688695,
             "value": 21.690000000000282
           },
           "late_min_d2Tdt2": {
@@ -229,6 +269,7 @@
             "alpha_probe": 0.0284795,
             "alpha_volume": 0.02380814,
             "latent_metal_W": 215.1191,
+            "speed_probe_m_s": 0.000003273035313312858,
             "value": -4.589999999999691
           }
         },
@@ -245,6 +286,7 @@
             "alpha_probe": 0.998074,
             "alpha_volume": 0.9720207,
             "latent_metal_W": 730.2526,
+            "speed_probe_m_s": 0.017887143479714727,
             "value": -5.759999999999991
           },
           "early_relaxation_max_dTdt": {
@@ -253,6 +295,7 @@
             "alpha_probe": 0.99399,
             "alpha_volume": 0.9489309,
             "latent_metal_W": 1054.068,
+            "speed_probe_m_s": 0.00564890444827278,
             "value": -0.7259999999999763
           },
           "late_min_dTdt": {
@@ -261,6 +304,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.00002823968,
             "latent_metal_W": 11.55917,
+            "speed_probe_m_s": 0.0000013785639291851488,
             "value": -3.77800000000002
           },
           "early_max_d2Tdt2": {
@@ -269,6 +313,7 @@
             "alpha_probe": 0.99771,
             "alpha_volume": 0.9710342,
             "latent_metal_W": 745.8473,
+            "speed_probe_m_s": 0.0167145690170912,
             "value": 4.175999999999949
           },
           "late_min_d2Tdt2": {
@@ -277,6 +322,7 @@
             "alpha_probe": 0.0284795,
             "alpha_volume": 0.02380814,
             "latent_metal_W": 215.1191,
+            "speed_probe_m_s": 0.000003273035313312858,
             "value": -1.355199999999968
           }
         },
@@ -293,6 +339,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863333,
             "latent_metal_W": 645.013,
+            "speed_probe_m_s": 0.020268331503283044,
             "value": -33.650000000000084
           },
           "early_relaxation_max_dTdt": {
@@ -301,6 +348,7 @@
             "alpha_probe": 0.995247,
             "alpha_volume": 0.9585072,
             "latent_metal_W": 971.599,
+            "speed_probe_m_s": 0.007848308980950036,
             "value": -0.39999999999963615
           },
           "late_min_dTdt": {
@@ -309,6 +357,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.02352213,
             "latent_metal_W": 213.6185,
+            "speed_probe_m_s": 0.000002958768149666006,
             "value": -13.349999999999227
           },
           "early_max_d2Tdt2": {
@@ -317,6 +366,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9837355,
             "latent_metal_W": 650.0554,
+            "speed_probe_m_s": 0.022374762732180604,
             "value": 55.999999999994614
           },
           "late_min_d2Tdt2": {
@@ -325,6 +375,7 @@
             "alpha_probe": 0.0284795,
             "alpha_volume": 0.02380814,
             "latent_metal_W": 215.1191,
+            "speed_probe_m_s": 0.000003273035313312858,
             "value": -218.99999999998295
           }
         },
@@ -341,6 +392,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863333,
             "latent_metal_W": 645.013,
+            "speed_probe_m_s": 0.020268331503283044,
             "value": -26.103636363636475
           },
           "early_relaxation_max_dTdt": {
@@ -349,6 +401,7 @@
             "alpha_probe": 0.995247,
             "alpha_volume": 0.9585072,
             "latent_metal_W": 971.599,
+            "speed_probe_m_s": 0.007848308980950036,
             "value": -0.4300000000000016
           },
           "late_min_dTdt": {
@@ -357,6 +410,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.02323892,
             "latent_metal_W": 210.1774,
+            "speed_probe_m_s": 0.000002989961798181542,
             "value": -5.271818181818286
           },
           "early_max_d2Tdt2": {
@@ -365,6 +419,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9828658,
             "latent_metal_W": 651.1964,
+            "speed_probe_m_s": 0.022627290742203012,
             "value": 42.34498834498911
           },
           "late_min_d2Tdt2": {
@@ -373,6 +428,7 @@
             "alpha_probe": 0.168977,
             "alpha_volume": 0.02466843,
             "latent_metal_W": 216.3988,
+            "speed_probe_m_s": 0.000012719935996902656,
             "value": -12.165501165502231
           }
         },
@@ -389,6 +445,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863333,
             "latent_metal_W": 645.013,
+            "speed_probe_m_s": 0.020268331503283044,
             "value": -17.433116883116913
           },
           "early_relaxation_max_dTdt": {
@@ -397,6 +454,7 @@
             "alpha_probe": 0.995081,
             "alpha_volume": 0.9571946,
             "latent_metal_W": 991.7391,
+            "speed_probe_m_s": 0.007431558293642054,
             "value": -0.46883116883117654
           },
           "late_min_dTdt": {
@@ -405,6 +463,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.02240596,
             "latent_metal_W": 208.1342,
+            "speed_probe_m_s": 0.0000031826836758473186,
             "value": -4.163506493506511
           },
           "early_max_d2Tdt2": {
@@ -413,6 +472,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9811205,
             "latent_metal_W": 654.2264,
+            "speed_probe_m_s": 0.022890000551688695,
             "value": 22.981425896757784
           },
           "late_min_d2Tdt2": {
@@ -421,6 +481,7 @@
             "alpha_probe": 0.247374,
             "alpha_volume": 0.02524222,
             "latent_metal_W": 215.4017,
+            "speed_probe_m_s": 0.000018542587886673207,
             "value": -4.509138458795358
           }
         },
@@ -437,6 +498,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9854696,
             "latent_metal_W": 646.8498,
+            "speed_probe_m_s": 0.021241721985843433,
             "value": -7.9916199095022655
           },
           "early_relaxation_max_dTdt": {
@@ -445,6 +507,7 @@
             "alpha_probe": 0.994381,
             "alpha_volume": 0.951733,
             "latent_metal_W": 1040.818,
+            "speed_probe_m_s": 0.0061315635309669,
             "value": -0.6503710407239869
           },
           "late_min_dTdt": {
@@ -453,6 +516,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0,
             "latent_metal_W": 0,
+            "speed_probe_m_s": 0.0000012462033587890223,
             "value": -3.845837104072394
           },
           "early_max_d2Tdt2": {
@@ -461,6 +525,7 @@
             "alpha_probe": 0.998463,
             "alpha_volume": 0.9729879,
             "latent_metal_W": 716.6263,
+            "speed_probe_m_s": 0.019040852867202144,
             "value": 5.406551590157107
           },
           "late_min_d2Tdt2": {
@@ -469,6 +534,7 @@
             "alpha_probe": 0.348294,
             "alpha_volume": 0.02610733,
             "latent_metal_W": 216.7511,
+            "speed_probe_m_s": 0.000019801208723454965,
             "value": -1.2807677497704506
           }
         }
@@ -493,49 +559,72 @@
         "T_K": 1472.97,
         "alpha_probe": 0.999892,
         "alpha_volume": 0.9767004,
-        "latent_metal_W": 674.4698
+        "latent_metal_W": 674.4698,
+        "speed_probe_m_s": 0.0225046836785305
+      },
+      "first_volume_alpha_below_one": {
+        "time_s": 0.3,
+        "T_K": 1499.98,
+        "alpha_probe": 1,
+        "alpha_volume": 0.9999999,
+        "latent_metal_W": 0.7938757,
+        "speed_probe_m_s": 0.00048083592917781226
+      },
+      "first_positive_latent_metal": {
+        "time_s": 0.3,
+        "T_K": 1499.98,
+        "alpha_probe": 1,
+        "alpha_volume": 0.9999999,
+        "latent_metal_W": 0.7938757,
+        "speed_probe_m_s": 0.00048083592917781226
       },
       "first_T_below_prescribed_1473K": {
         "time_s": 3.6,
         "T_K": 1472.97,
         "alpha_probe": 0.999892,
         "alpha_volume": 0.9767004,
-        "latent_metal_W": 674.4698
+        "latent_metal_W": 674.4698,
+        "speed_probe_m_s": 0.0225046836785305
       },
       "first_T_below_prescribed_1423K": {
         "time_s": 81,
         "T_K": 1422.99,
         "alpha_probe": 0.799716,
         "alpha_volume": 0.1841351,
-        "latent_metal_W": 474.1947
+        "latent_metal_W": 474.1947,
+        "speed_probe_m_s": 0.00014385644404808954
       },
       "first_local_zero": {
         "time_s": 116.9,
         "T_K": 1411.61,
         "alpha_probe": 0,
         "alpha_volume": 0.01778107,
-        "latent_metal_W": 187.2645
+        "latent_metal_W": 187.2645,
+        "speed_probe_m_s": 0.0000034830942853296407
       },
       "sustained_local_zero": {
         "time_s": 116.9,
         "T_K": 1411.61,
         "alpha_probe": 0,
         "alpha_volume": 0.01778107,
-        "latent_metal_W": 187.2645
+        "latent_metal_W": 187.2645,
+        "speed_probe_m_s": 0.0000034830942853296407
       },
       "first_mean_zero": {
         "time_s": 130,
         "T_K": 1368.49,
         "alpha_probe": 0,
         "alpha_volume": 0,
-        "latent_metal_W": 0
+        "latent_metal_W": 0,
+        "speed_probe_m_s": 0.0000011901011498830004
       },
       "peak_latent_metal": {
         "time_s": 7.1,
         "T_K": 1470.72,
         "alpha_probe": 0.990997,
         "alpha_volume": 0.9334297,
-        "latent_metal_W": 1080.061
+        "latent_metal_W": 1080.061,
+        "speed_probe_m_s": 0.0041345754942026395
       },
       "windows": [
         {
@@ -551,6 +640,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863392,
             "latent_metal_W": 645.44,
+            "speed_probe_m_s": 0.020249729966094563,
             "value": -33.600000000000136
           },
           "early_relaxation_max_dTdt": {
@@ -559,6 +649,7 @@
             "alpha_probe": 0.994886,
             "alpha_volume": 0.9559644,
             "latent_metal_W": 1005.988,
+            "speed_probe_m_s": 0.00708111547385975,
             "value": -0.3999999999996362
           },
           "late_min_dTdt": {
@@ -567,6 +658,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.01778107,
             "latent_metal_W": 187.2645,
+            "speed_probe_m_s": 0.0000034830942853296407,
             "value": -8.2000000000005
           },
           "early_max_d2Tdt2": {
@@ -575,6 +667,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9837391,
             "latent_metal_W": 650.3213,
+            "speed_probe_m_s": 0.022361550662690573,
             "value": 55.99999999999453
           },
           "late_min_d2Tdt2": {
@@ -583,6 +676,7 @@
             "alpha_probe": 0.00651983,
             "alpha_volume": 0.01803164,
             "latent_metal_W": 187.27,
+            "speed_probe_m_s": 0.0000034754783540508496,
             "value": -93.00000000000635
           }
         },
@@ -599,6 +693,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9854744,
             "latent_metal_W": 647.3057,
+            "speed_probe_m_s": 0.021224320446064177,
             "value": -23.550000000000182
           },
           "early_relaxation_max_dTdt": {
@@ -607,6 +702,7 @@
             "alpha_probe": 0.995055,
             "alpha_volume": 0.9572917,
             "latent_metal_W": 987.8104,
+            "speed_probe_m_s": 0.007454955875102482,
             "value": -0.44000000000005457
           },
           "late_min_dTdt": {
@@ -615,6 +711,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.01679467,
             "latent_metal_W": 184.0807,
+            "speed_probe_m_s": 0.000003838611766443827,
             "value": -4.009999999999991
           },
           "early_max_d2Tdt2": {
@@ -623,6 +720,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9828689,
             "latent_metal_W": 651.5454,
+            "speed_probe_m_s": 0.022614673622593714,
             "value": 42.280000000000655
           },
           "late_min_d2Tdt2": {
@@ -631,6 +729,7 @@
             "alpha_probe": 0.00651983,
             "alpha_volume": 0.01803164,
             "latent_metal_W": 187.27,
+            "speed_probe_m_s": 0.0000034754783540508496,
             "value": -6.239999999999782
           }
         },
@@ -647,6 +746,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9846079,
             "latent_metal_W": 648.9696,
+            "speed_probe_m_s": 0.021920007114725366,
             "value": -13.489999999999895
           },
           "early_relaxation_max_dTdt": {
@@ -655,6 +755,7 @@
             "alpha_probe": 0.994886,
             "alpha_volume": 0.9559644,
             "latent_metal_W": 1005.988,
+            "speed_probe_m_s": 0.00708111547385975,
             "value": -0.5049999999999955
           },
           "late_min_dTdt": {
@@ -663,6 +764,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0,
             "latent_metal_W": 0,
+            "speed_probe_m_s": 0.0000011901011498830004,
             "value": -3.840000000000032
           },
           "early_max_d2Tdt2": {
@@ -671,6 +773,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9811228,
             "latent_metal_W": 654.5316,
+            "speed_probe_m_s": 0.02287587237092815,
             "value": 21.690000000000282
           },
           "late_min_d2Tdt2": {
@@ -679,6 +782,7 @@
             "alpha_probe": 0.110173,
             "alpha_volume": 0.01956481,
             "latent_metal_W": 194.6078,
+            "speed_probe_m_s": 0.0000066069704627029325,
             "value": -2.2499999999997726
           }
         },
@@ -695,6 +799,7 @@
             "alpha_probe": 0.997703,
             "alpha_volume": 0.9710503,
             "latent_metal_W": 745.2023,
+            "speed_probe_m_s": 0.016735720252081324,
             "value": -5.765999999999986
           },
           "early_relaxation_max_dTdt": {
@@ -703,6 +808,7 @@
             "alpha_probe": 0.994155,
             "alpha_volume": 0.9505015,
             "latent_metal_W": 1043.593,
+            "speed_probe_m_s": 0.005915507017948951,
             "value": -0.7420000000000073
           },
           "late_min_dTdt": {
@@ -711,6 +817,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.00004335281,
             "latent_metal_W": 10.61683,
+            "speed_probe_m_s": 0.0000013235319326821282,
             "value": -3.7059999999999946
           },
           "early_max_d2Tdt2": {
@@ -719,6 +826,7 @@
             "alpha_probe": 0.997703,
             "alpha_volume": 0.9710503,
             "latent_metal_W": 745.2023,
+            "speed_probe_m_s": 0.016735720252081324,
             "value": 4.174399999999951
           },
           "late_min_d2Tdt2": {
@@ -727,6 +835,7 @@
             "alpha_probe": 0.141251,
             "alpha_volume": 0.02008334,
             "latent_metal_W": 194.9895,
+            "speed_probe_m_s": 0.000008580149011561512,
             "value": -0.739200000000019
           }
         },
@@ -743,6 +852,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863392,
             "latent_metal_W": 645.44,
+            "speed_probe_m_s": 0.020249729966094563,
             "value": -33.600000000000136
           },
           "early_relaxation_max_dTdt": {
@@ -751,6 +861,7 @@
             "alpha_probe": 0.994886,
             "alpha_volume": 0.9559644,
             "latent_metal_W": 1005.988,
+            "speed_probe_m_s": 0.00708111547385975,
             "value": -0.39999999999963615
           },
           "late_min_dTdt": {
@@ -759,6 +870,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.01778107,
             "latent_metal_W": 187.2645,
+            "speed_probe_m_s": 0.0000034830942853296407,
             "value": -8.2000000000005
           },
           "early_max_d2Tdt2": {
@@ -767,6 +879,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9837391,
             "latent_metal_W": 650.3213,
+            "speed_probe_m_s": 0.022361550662690573,
             "value": 55.999999999994614
           },
           "late_min_d2Tdt2": {
@@ -775,6 +888,7 @@
             "alpha_probe": 0.00651983,
             "alpha_volume": 0.01803164,
             "latent_metal_W": 187.27,
+            "speed_probe_m_s": 0.0000034754783540508496,
             "value": -93.00000000000647
           }
         },
@@ -791,6 +905,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863392,
             "latent_metal_W": 645.44,
+            "speed_probe_m_s": 0.020249729966094563,
             "value": -26.090000000000124
           },
           "early_relaxation_max_dTdt": {
@@ -799,6 +914,7 @@
             "alpha_probe": 0.995055,
             "alpha_volume": 0.9572917,
             "latent_metal_W": 987.8104,
+            "speed_probe_m_s": 0.007454955875102482,
             "value": -0.440909090909186
           },
           "late_min_dTdt": {
@@ -807,6 +923,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.01778107,
             "latent_metal_W": 187.2645,
+            "speed_probe_m_s": 0.0000034830942853296407,
             "value": -4.3000000000001615
           },
           "early_max_d2Tdt2": {
@@ -815,6 +932,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9828689,
             "latent_metal_W": 651.5454,
+            "speed_probe_m_s": 0.022614673622593714,
             "value": 42.32167832167907
           },
           "late_min_d2Tdt2": {
@@ -823,6 +941,7 @@
             "alpha_probe": 0.0427298,
             "alpha_volume": 0.01853543,
             "latent_metal_W": 191.6563,
+            "speed_probe_m_s": 0.0000037330597546147043,
             "value": -5.752913752914187
           }
         },
@@ -839,6 +958,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863392,
             "latent_metal_W": 645.44,
+            "speed_probe_m_s": 0.020249729966094563,
             "value": -17.429090909090938
           },
           "early_relaxation_max_dTdt": {
@@ -847,6 +967,7 @@
             "alpha_probe": 0.995055,
             "alpha_volume": 0.9572917,
             "latent_metal_W": 987.8104,
+            "speed_probe_m_s": 0.007454955875102482,
             "value": -0.4814285714286001
           },
           "late_min_dTdt": {
@@ -855,6 +976,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0,
             "latent_metal_W": 0,
+            "speed_probe_m_s": 0.0000011901011498830004,
             "value": -3.845064935064972
           },
           "early_max_d2Tdt2": {
@@ -863,6 +985,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9811228,
             "latent_metal_W": 654.5316,
+            "speed_probe_m_s": 0.02287587237092815,
             "value": 22.972599482897046
           },
           "late_min_d2Tdt2": {
@@ -871,6 +994,7 @@
             "alpha_probe": 0.0939354,
             "alpha_volume": 0.01930508,
             "latent_metal_W": 193.6573,
+            "speed_probe_m_s": 0.000005622847197552588,
             "value": -2.639335492882568
           }
         },
@@ -887,6 +1011,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9854744,
             "latent_metal_W": 647.3057,
+            "speed_probe_m_s": 0.021224320446064177,
             "value": -7.992606334841628
           },
           "early_relaxation_max_dTdt": {
@@ -895,6 +1020,7 @@
             "alpha_probe": 0.994348,
             "alpha_volume": 0.9518838,
             "latent_metal_W": 1037.679,
+            "speed_probe_m_s": 0.006164424422713323,
             "value": -0.6640271493212696
           },
           "late_min_dTdt": {
@@ -903,6 +1029,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.000008062522,
             "latent_metal_W": 5.231496,
+            "speed_probe_m_s": 0.0000012502364535443886,
             "value": -3.7512126696832615
           },
           "early_max_d2Tdt2": {
@@ -911,6 +1038,7 @@
             "alpha_probe": 0.99846,
             "alpha_volume": 0.9729982,
             "latent_metal_W": 716.3378,
+            "speed_probe_m_s": 0.019059840522342282,
             "value": 5.401917283604296
           },
           "late_min_d2Tdt2": {
@@ -919,6 +1047,7 @@
             "alpha_probe": 0.170875,
             "alpha_volume": 0.02061012,
             "latent_metal_W": 198.3727,
+            "speed_probe_m_s": 0.000009982106662358403,
             "value": -0.7624868234666953
           }
         }
@@ -943,49 +1072,72 @@
         "T_K": 1472.97,
         "alpha_probe": 0.999893,
         "alpha_volume": 0.9767002,
-        "latent_metal_W": 674.4555
+        "latent_metal_W": 674.4555,
+        "speed_probe_m_s": 0.022506180731944457
+      },
+      "first_volume_alpha_below_one": {
+        "time_s": 0.3,
+        "T_K": 1499.98,
+        "alpha_probe": 1,
+        "alpha_volume": 0.9999999,
+        "latent_metal_W": 0.3215086,
+        "speed_probe_m_s": 0.0004789730825345929
+      },
+      "first_positive_latent_metal": {
+        "time_s": 0.3,
+        "T_K": 1499.98,
+        "alpha_probe": 1,
+        "alpha_volume": 0.9999999,
+        "latent_metal_W": 0.3215086,
+        "speed_probe_m_s": 0.0004789730825345929
       },
       "first_T_below_prescribed_1473K": {
         "time_s": 3.6,
         "T_K": 1472.97,
         "alpha_probe": 0.999893,
         "alpha_volume": 0.9767002,
-        "latent_metal_W": 674.4555
+        "latent_metal_W": 674.4555,
+        "speed_probe_m_s": 0.022506180731944457
       },
       "first_T_below_prescribed_1423K": {
         "time_s": 81,
         "T_K": 1422.99,
         "alpha_probe": 0.799716,
         "alpha_volume": 0.184135,
-        "latent_metal_W": 474.1961
+        "latent_metal_W": 474.1961,
+        "speed_probe_m_s": 0.00014385644413056342
       },
       "first_local_zero": {
         "time_s": 116.9,
         "T_K": 1411.61,
         "alpha_probe": 0,
         "alpha_volume": 0.01778105,
-        "latent_metal_W": 187.2646
+        "latent_metal_W": 187.2646,
+        "speed_probe_m_s": 0.0000034830690259668986
       },
       "sustained_local_zero": {
         "time_s": 116.9,
         "T_K": 1411.61,
         "alpha_probe": 0,
         "alpha_volume": 0.01778105,
-        "latent_metal_W": 187.2646
+        "latent_metal_W": 187.2646,
+        "speed_probe_m_s": 0.0000034830690259668986
       },
       "first_mean_zero": {
         "time_s": 130,
         "T_K": 1368.49,
         "alpha_probe": 0,
         "alpha_volume": 0,
-        "latent_metal_W": 0
+        "latent_metal_W": 0,
+        "speed_probe_m_s": 0.0000011901011483270193
       },
       "peak_latent_metal": {
         "time_s": 7.1,
         "T_K": 1470.72,
         "alpha_probe": 0.990999,
         "alpha_volume": 0.9334298,
-        "latent_metal_W": 1080.064
+        "latent_metal_W": 1080.064,
+        "speed_probe_m_s": 0.004134951539340697
       },
       "windows": [
         {
@@ -1001,6 +1153,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863391,
             "latent_metal_W": 645.4681,
+            "speed_probe_m_s": 0.020248528607806786,
             "value": -33.600000000000136
           },
           "early_relaxation_max_dTdt": {
@@ -1009,6 +1162,7 @@
             "alpha_probe": 0.995225,
             "alpha_volume": 0.9585946,
             "latent_metal_W": 967.2265,
+            "speed_probe_m_s": 0.007870465536296821,
             "value": -0.3999999999996362
           },
           "late_min_dTdt": {
@@ -1017,6 +1171,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.01778105,
             "latent_metal_W": 187.2646,
+            "speed_probe_m_s": 0.0000034830690259668986,
             "value": -8.2000000000005
           },
           "early_max_d2Tdt2": {
@@ -1025,6 +1180,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9837389,
             "latent_metal_W": 650.3342,
+            "speed_probe_m_s": 0.022362150640608005,
             "value": 55.99999999999453
           },
           "late_min_d2Tdt2": {
@@ -1033,6 +1189,7 @@
             "alpha_probe": 0.00653956,
             "alpha_volume": 0.01803161,
             "latent_metal_W": 187.2685,
+            "speed_probe_m_s": 0.0000034755196245777413,
             "value": -93.00000000000635
           }
         },
@@ -1049,6 +1206,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9854743,
             "latent_metal_W": 647.334,
+            "speed_probe_m_s": 0.021223720326458712,
             "value": -23.539999999999964
           },
           "early_relaxation_max_dTdt": {
@@ -1057,6 +1215,7 @@
             "alpha_probe": 0.995225,
             "alpha_volume": 0.9585946,
             "latent_metal_W": 967.2265,
+            "speed_probe_m_s": 0.007870465536296821,
             "value": -0.44000000000005457
           },
           "late_min_dTdt": {
@@ -1065,6 +1224,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.01679465,
             "latent_metal_W": 184.0818,
+            "speed_probe_m_s": 0.000003838529056203952,
             "value": -4.009999999999991
           },
           "early_max_d2Tdt2": {
@@ -1073,6 +1233,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9828687,
             "latent_metal_W": 651.5648,
+            "speed_probe_m_s": 0.022615773440132665,
             "value": 42.32000000000062
           },
           "late_min_d2Tdt2": {
@@ -1081,6 +1242,7 @@
             "alpha_probe": 0.00653956,
             "alpha_volume": 0.01803161,
             "latent_metal_W": 187.2685,
+            "speed_probe_m_s": 0.0000034755196245777413,
             "value": -6.239999999999782
           }
         },
@@ -1097,6 +1259,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9846078,
             "latent_metal_W": 648.9798,
+            "speed_probe_m_s": 0.021920007269069296,
             "value": -13.489999999999895
           },
           "early_relaxation_max_dTdt": {
@@ -1105,6 +1268,7 @@
             "alpha_probe": 0.994887,
             "alpha_volume": 0.9559646,
             "latent_metal_W": 1005.999,
+            "speed_probe_m_s": 0.00708138512515207,
             "value": -0.5049999999999955
           },
           "late_min_dTdt": {
@@ -1113,6 +1277,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0,
             "latent_metal_W": 0,
+            "speed_probe_m_s": 0.0000011901011483270193,
             "value": -3.840000000000032
           },
           "early_max_d2Tdt2": {
@@ -1121,6 +1286,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9811226,
             "latent_metal_W": 654.5476,
+            "speed_probe_m_s": 0.022877371837175708,
             "value": 21.669999999999845
           },
           "late_min_d2Tdt2": {
@@ -1129,6 +1295,7 @@
             "alpha_probe": 0.110191,
             "alpha_volume": 0.01956478,
             "latent_metal_W": 194.606,
+            "speed_probe_m_s": 0.0000066081041850143374,
             "value": -2.2499999999997726
           }
         },
@@ -1145,6 +1312,7 @@
             "alpha_probe": 0.997705,
             "alpha_volume": 0.9710503,
             "latent_metal_W": 745.1645,
+            "speed_probe_m_s": 0.016737118245930178,
             "value": -5.765999999999986
           },
           "early_relaxation_max_dTdt": {
@@ -1153,6 +1321,7 @@
             "alpha_probe": 0.994157,
             "alpha_volume": 0.9505017,
             "latent_metal_W": 1043.596,
+            "speed_probe_m_s": 0.005915706553247761,
             "value": -0.7420000000000073
           },
           "late_min_dTdt": {
@@ -1161,6 +1330,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.0000433511,
             "latent_metal_W": 10.61693,
+            "speed_probe_m_s": 0.0000013235319326821282,
             "value": -3.7059999999999946
           },
           "early_max_d2Tdt2": {
@@ -1169,6 +1339,7 @@
             "alpha_probe": 0.997705,
             "alpha_volume": 0.9710503,
             "latent_metal_W": 745.1645,
+            "speed_probe_m_s": 0.016737118245930178,
             "value": 4.174399999999951
           },
           "late_min_d2Tdt2": {
@@ -1177,6 +1348,7 @@
             "alpha_probe": 0.141268,
             "alpha_volume": 0.02008331,
             "latent_metal_W": 194.9888,
+            "speed_probe_m_s": 0.00000858111855612076,
             "value": -0.739200000000019
           }
         },
@@ -1193,6 +1365,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863391,
             "latent_metal_W": 645.4681,
+            "speed_probe_m_s": 0.020248528607806786,
             "value": -33.600000000000136
           },
           "early_relaxation_max_dTdt": {
@@ -1201,6 +1374,7 @@
             "alpha_probe": 0.995225,
             "alpha_volume": 0.9585946,
             "latent_metal_W": 967.2265,
+            "speed_probe_m_s": 0.007870465536296821,
             "value": -0.39999999999963615
           },
           "late_min_dTdt": {
@@ -1209,6 +1383,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.01778105,
             "latent_metal_W": 187.2646,
+            "speed_probe_m_s": 0.0000034830690259668986,
             "value": -8.2000000000005
           },
           "early_max_d2Tdt2": {
@@ -1217,6 +1392,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9837389,
             "latent_metal_W": 650.3342,
+            "speed_probe_m_s": 0.022362150640608005,
             "value": 55.999999999994614
           },
           "late_min_d2Tdt2": {
@@ -1225,6 +1401,7 @@
             "alpha_probe": 0.00653956,
             "alpha_volume": 0.01803161,
             "latent_metal_W": 187.2685,
+            "speed_probe_m_s": 0.0000034755196245777413,
             "value": -93.00000000000647
           }
         },
@@ -1241,6 +1418,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863391,
             "latent_metal_W": 645.4681,
+            "speed_probe_m_s": 0.020248528607806786,
             "value": -26.092727272727394
           },
           "early_relaxation_max_dTdt": {
@@ -1249,6 +1427,7 @@
             "alpha_probe": 0.995225,
             "alpha_volume": 0.9585946,
             "latent_metal_W": 967.2265,
+            "speed_probe_m_s": 0.007870465536296821,
             "value": -0.43636363636371495
           },
           "late_min_dTdt": {
@@ -1257,6 +1436,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.01778105,
             "latent_metal_W": 187.2646,
+            "speed_probe_m_s": 0.0000034830690259668986,
             "value": -4.302727272727431
           },
           "early_max_d2Tdt2": {
@@ -1265,6 +1445,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9828687,
             "latent_metal_W": 651.5648,
+            "speed_probe_m_s": 0.022615773440132665,
             "value": 42.35198135198176
           },
           "late_min_d2Tdt2": {
@@ -1273,6 +1454,7 @@
             "alpha_probe": 0.0427487,
             "alpha_volume": 0.01853541,
             "latent_metal_W": 191.6529,
+            "speed_probe_m_s": 0.0000037333897769276653,
             "value": -5.776223776224186
           }
         },
@@ -1289,6 +1471,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9863391,
             "latent_metal_W": 645.4681,
+            "speed_probe_m_s": 0.020248528607806786,
             "value": -17.427792207792223
           },
           "early_relaxation_max_dTdt": {
@@ -1297,6 +1480,7 @@
             "alpha_probe": 0.995057,
             "alpha_volume": 0.9572919,
             "latent_metal_W": 987.8256,
+            "speed_probe_m_s": 0.007455252332902556,
             "value": -0.48090909090912
           },
           "late_min_dTdt": {
@@ -1305,6 +1489,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0,
             "latent_metal_W": 0,
+            "speed_probe_m_s": 0.0000011901011483270193,
             "value": -3.845064935064972
           },
           "early_max_d2Tdt2": {
@@ -1313,6 +1498,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9811226,
             "latent_metal_W": 654.5476,
+            "speed_probe_m_s": 0.022877371837175708,
             "value": 22.97010312342123
           },
           "late_min_d2Tdt2": {
@@ -1321,6 +1507,7 @@
             "alpha_probe": 0.0939531,
             "alpha_volume": 0.01930505,
             "latent_metal_W": 193.6545,
+            "speed_probe_m_s": 0.000005623872241554302,
             "value": -2.641802133793142
           }
         },
@@ -1337,6 +1524,7 @@
             "alpha_probe": 1,
             "alpha_volume": 0.9854743,
             "latent_metal_W": 647.334,
+            "speed_probe_m_s": 0.021223720326458712,
             "value": -7.992570135746604
           },
           "early_relaxation_max_dTdt": {
@@ -1345,6 +1533,7 @@
             "alpha_probe": 0.99435,
             "alpha_volume": 0.9518839,
             "latent_metal_W": 1037.681,
+            "speed_probe_m_s": 0.006164639440106664,
             "value": -0.6639638009049801
           },
           "late_min_dTdt": {
@@ -1353,6 +1542,7 @@
             "alpha_probe": 0,
             "alpha_volume": 0.000008061737,
             "latent_metal_W": 5.231555,
+            "speed_probe_m_s": 0.0000012502364522993082,
             "value": -3.7512126696832615
           },
           "early_max_d2Tdt2": {
@@ -1361,6 +1551,7 @@
             "alpha_probe": 0.998462,
             "alpha_volume": 0.9729981,
             "latent_metal_W": 716.3073,
+            "speed_probe_m_s": 0.019061437882730674,
             "value": 5.401846892603189
           },
           "late_min_d2Tdt2": {
@@ -1369,6 +1560,7 @@
             "alpha_probe": 0.170891,
             "alpha_volume": 0.02061009,
             "latent_metal_W": 198.3728,
+            "speed_probe_m_s": 0.00000998270012594288,
             "value": -0.762495535224257
           }
         }
