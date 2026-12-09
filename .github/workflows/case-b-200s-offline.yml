@@ -34,6 +34,8 @@ jobs:
         run: |
           node --check case_b_200s_preview.mjs
           node --check case_b_200s_extrema.mjs
+          node --check case_b_200s_cooling.mjs
           node case_b_200s_preview.mjs --self-test
           node case_b_200s_extrema.mjs --self-test
+          node case_b_200s_cooling.mjs --self-test
           python -m unittest -v test_case_b_200s_preview test_case_b_native_receipt
