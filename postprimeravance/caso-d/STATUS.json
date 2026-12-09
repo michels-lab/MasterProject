@@ -3,10 +3,10 @@
   "case": "D",
   "branch": "postprimeravance/caso-d-recalentamiento",
   "scope": "proposed technical gates for physical recalescence only; not thesis or physical validation",
-  "stage": "D0 kernel; F14 candidate",
-  "completed": 1,
+  "stage": "D0 native build verified; D0/D1 native causal gates pending",
+  "completed": 2,
   "total": 8,
-  "percent": 12.5,
+  "percent": 25,
   "baseline_owner_accepted": false,
   "model_owner_accepted": false,
   "solver_run": false,
@@ -21,12 +21,12 @@
     [
       "D2",
       "native Foundation 14 library",
-      "source_candidate"
+      "D0_F14_native_library_verified_at_1eee751_D1_candidate_pending"
     ],
     [
       "D3",
       "one-cell causal energy and restart",
-      "native_smoke_source_prepared"
+      "D0_failed_reference_then_roundoff_fix_pending; D1_candidate"
     ],
     [
       "D4",
@@ -64,5 +64,20 @@
     "run": 48196106321,
     "job": 147936198010,
     "result": "success"
-  }
+  },
+  "D0_native_failure": {
+    "run": 48196454702,
+    "job": 147937425508,
+    "time_s": 35.1,
+    "native_T_K": 1386.72889978,
+    "reference_T_K": 1386.3503285689296,
+    "threshold_guard_K": 1e-8,
+    "root_cause": "hypothesis; exact rerun pending"
+  },
+  "population_candidate": {
+    "local_cpp": "pass",
+    "native": "pending",
+    "model": "two phase radial moments and cumulative nucleation; synthetic only"
+  },
+  "note": "D0 library verified on prior SHA; changes in kernel and D1 require exact new CI. Technical route 2/8 for achieved historical gates, not validation or thesis."
 }

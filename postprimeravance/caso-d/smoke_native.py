@@ -98,7 +98,7 @@ def reference(kinetic):
         if kinetic:
             for j,(teq,nuc,k,n,L,cap) in enumerate(PHASES):
                 dT=teq-T
-                if dT>0 and (f[j]>0 or dT>=nuc):
+                if dT>0 and (f[j]>0 or dT+1e-8>=nuc):
                     df=(cap-f[j])*(-math.expm1(-k*dT**n*DT))
                     f[j]=min(cap,f[j]+df)
                     heat+=L*df
@@ -163,11 +163,14 @@ def compare(rows, expected, kinetic):
     if sorted(rows)!=sorted(expected):
         raise AssertionError("Native output clock differs from reference")
     rows=dict(sorted(rows.items()))
+    max_delta=0.; max_residual=0.
     for i,(T,g,e) in rows.items():
         ref=expected[i]
+        max_delta=max(max_delta,abs(T-ref[0]))
         if abs(T-ref[0])>.35 or abs(g-ref[1])>.002 or abs(e-ref[2])>.002:
             raise AssertionError(f"Reference mismatch {i}: {T,g,e} vs {ref}")
         residual=CP*(T-1510)+LOSS*i*DT-200000*g-220000*e
+        max_residual=max(max_residual,abs(residual))
         if abs(residual)>2:
             raise AssertionError(f"Energy closure {i}: {residual} J/kg")
     result=rises(rows)
@@ -175,7 +178,7 @@ def compare(rows, expected, kinetic):
         raise AssertionError(f"No positive native thermal events {result}")
     if not kinetic and any(x>1e-6 for x in result):
         raise AssertionError(f"Cooling-only control has thermal rise {result}")
-    print("native rises K:",result,flush=True)
+    print("native rises K:",result,"max dT vs reference K:",max_delta,"max energy residual J/kg:",max_residual,flush=True)
 
 def main():
     expected=reference(True); off=reference(False)

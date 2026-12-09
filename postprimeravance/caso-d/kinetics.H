@@ -29,7 +29,9 @@ inline double advancePhase(const Phase& p, double cap, double f, double T, doubl
     const double dT = p.equilibriumK-T;
     // Phenomenological site activation: once transformed material exists, growth
     // continues below equilibrium, including during recalescence. No remelting.
-    if (dT <= 0 || (f == 0 && dT < p.nucleationUndercoolingK) || f == cap || dt == 0) return f;
+    // Resolve only roundoff at the activation threshold; never use a thermal-fit tolerance.
+    constexpr double activationRoundoffK = 1e-8;
+    if (dT <= 0 || (f == 0 && dT + activationRoundoffK < p.nucleationUndercoolingK) || f == cap || dt == 0) return f;
     const double rate = p.k*std::pow(dT,p.exponent);
     if (!finite(rate) || !finite(rate*dt)) throw std::invalid_argument("nonfinite kinetic rate");
     const double df = (cap-f)*(-std::expm1(-rate*dt));

@@ -1,3 +1,4 @@
 caseDRecalescence.C
+caseDPopulationRecalescence.C
 
 LIB = $(FOAM_USER_LIBBIN)/libcaseDRecalescence

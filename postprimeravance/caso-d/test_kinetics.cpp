@@ -27,6 +27,8 @@ Result run(double dt, bool latent) {
 int main(){
     auto a=advance(p,{0,0},1501,.1); assert(a.releasedJkg==0);
     a=advance(p,{0,0},1490,.1); assert(a.releasedJkg==0);
+    assert(advance(p,{0,0},1488+1e-9,.1).releasedJkg>0);
+    assert(advance(p,{0,0},1488+1e-6,.1).releasedJkg==0);
     a=advance(p,{0,0},1487,.1); assert(a.state.gamma>0 && a.state.eutectic==0 && a.releasedJkg>0);
     auto b=advance(p,a.state,1495,.1); assert(b.state.gamma>a.state.gamma);
     b=advance(p,b.state,1501,.1); assert(b.releasedJkg==0);

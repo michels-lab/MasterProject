@@ -20,6 +20,9 @@ jobs:
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic test_kinetics.cpp -o /tmp/test_case_d
           /tmp/test_case_d
           python3 smoke_native.py --reference-only
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic test_population.cpp -o /tmp/test_case_d_population
+          /tmp/test_case_d_population
+          python3 smoke_population_native.py --reference-only
   foundation14-build:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -28,7 +31,8 @@ jobs:
       - uses: gerlero/setup-openfoam@v1
         with:
           openfoam-version: 14
-      - name: Native library build, synthetic one-cell causal/restart smoke
+      - name: Native library build and linkage
+        id: build
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -43,5 +47,10 @@ jobs:
           sha256sum "$FOAM_USER_LIBBIN/libcaseDRecalescence.so"
           ldd "$FOAM_USER_LIBBIN/libcaseDRecalescence.so" | tee "$BUILD/link.log"
           if grep -q 'not found' "$BUILD/link.log"; then exit 1; fi
-          export LD_LIBRARY_PATH="$FOAM_USER_LIBBIN:${LD_LIBRARY_PATH:-}"
-          python3 postprimeravance/caso-d/smoke_native.py
+          echo "LD_LIBRARY_PATH=$FOAM_USER_LIBBIN:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+      - name: D0 native one-cell causal/restart and negative gates
+        if: always() && steps.build.outcome == 'success'
+        run: python3 postprimeravance/caso-d/smoke_native.py
+      - name: D1 native population moments and restart
+        if: always() && steps.build.outcome == 'success'
+        run: python3 postprimeravance/caso-d/smoke_population_native.py
