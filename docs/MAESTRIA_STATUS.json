@@ -552,6 +552,16 @@
     "cli_wsl_verified": false,
     "ci_verified": false,
     "physical_validation": false,
-    "master_sync": "MASTER_SYNC_BLOCKED_UNREGISTERED_SCIENTIFIC_PROJECT"
+    "master_sync": "MASTER_SYNC_BLOCKED_UNREGISTERED_SCIENTIFIC_PROJECT",
+    "real_adaptive_core_executed": true,
+    "cli_synthetic_integration_passed": 8,
+    "source_blob_tested": "7aef6a391ba78c827ed929c434c5a6180de5d20d",
+    "test_blob_executed": "9d4845cbb087790934dca992d68a8f596290d8c7",
+    "result_json_modes": [
+      "fixed",
+      "cap",
+      "uncap"
+    ],
+    "master_observed_sha": "583e5c9a71902de2a4b57a708b2918369a0d8929"
   }
 }

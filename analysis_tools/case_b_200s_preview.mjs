@@ -1,6 +1,6 @@
 // Case B, 200 s archived preview audit; Node standard library only.
 import {readFileSync,writeFileSync,realpathSync} from 'node:fs';
-import {resolve,dirname,relative,isAbsolute} from 'node:path';
+import {resolve,dirname,relative,isAbsolute,basename,sep} from 'node:path';
 import {createHash} from 'node:crypto';
 const paths={
   "T": "temperatureProbe/0/T",
@@ -90,8 +90,8 @@ const args=process.argv.slice(2);
 if(args.length===1&&args[0]==='--self-test'){console.log('PASS '+selfTest()+' checks');}
 else {
  if(args.length!==3||!Object.hasOwn(pins,args[0]))throw Error('usage: node case_b_200s_preview.mjs fixed|cap|uncap analysis_preview NEW.json');
- const [mode,input,output]=args,root=realpathSync(input),dest=resolve(realpathSync(dirname(output)),output.split(/[\\/]/).at(-1));
- const inside=(parent,child)=>{const r=relative(parent,child);return r===''||(!r.startsWith('..'+(process.platform==='win32'?'\\':'/'))&&r!=='..'&&!isAbsolute(r));};
+ const [mode,input,output]=args,root=realpathSync(input),dest=resolve(realpathSync(dirname(output)),basename(output));
+ const inside=(parent,child)=>{const r=relative(parent,child);return r===''||(!r.startsWith('..'+sep)&&r!=='..'&&!isAbsolute(r));};
  if(inside(root,dest))throw Error('output cannot be within input preview');
  const s={};for(const [k,p] of Object.entries(paths)){const f=realpathSync(resolve(root,'postProcessing/metal',p));if(!inside(root,f))throw Error('input escapes preview');const raw=readFileSync(f);const sha=createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');if(sha!==pins[mode][k])throw Error('Git blob mismatch '+k);s[k]=parse(k,raw.toString('utf8'));}
  writeFileSync(dest,JSON.stringify({mode,source:pins[mode],...analyze(s)},null,2)+'\n',{flag:'wx'});
