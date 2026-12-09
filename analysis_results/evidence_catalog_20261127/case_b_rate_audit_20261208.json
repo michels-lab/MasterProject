@@ -1,0 +1,990 @@
+{
+  "scope": "Archived 200 s reductions vs reconstructed probe and volume-fraction derivatives. No new CFD; quadrature not discrete solver closure; no phase-specific assignment.",
+  "baseline": {
+    "rho_kg_m3": 6820,
+    "Cp_J_kg_K": 827,
+    "L_J_kg": 228600,
+    "volume_m3": 0.0000479754,
+    "source_commit": "1da96eb8cfc3c9fd1ceb5078afb7a716f6f0a9c4",
+    "source_blobs": {
+      "researchDiagnostics": "1a8d321b90961ebcdb5182abe1e0a3f5f3b0ea70",
+      "castIron": "135d272b849f329bfd8a1208d4a0b5987d6e59e8",
+      "fvModels": "67903ac9804f63e9c40d734d9038f628c6076a95"
+    },
+    "source_report_sha256": {
+      "researchDiagnostics": "58cf0db3e07fce65ba7b2cb797ef9cb62949dc233a716ad63d64af491a6d1ff3",
+      "castIron": "e8afabda3f03b9f7b8b2d906179b008b4ef722c1ba8be23323d98de31126ac93",
+      "fvModels": "a4747af8974998e3fe69e3931b80f6d82f92d3ee4d19f471d5179936fa8e6525"
+    },
+    "note": "constant reference from C14 source; report SHA declarations; source-byte comparison performed in CI if available; volume rounded in output"
+  },
+  "pins": {
+    "fixed": {
+      "commit": "6b012725c860c16cbe3a72cfe7c4a57a6824685c",
+      "H": "3e6cfc40619aacfa3c6ab4478a7fade879d35bfc",
+      "solid": "2f0fa9924c075608d10a404d3a84f8057c8d84cf",
+      "cooling": "1b513eb42ff9488895fed2e2931f8c3da1cb49ca",
+      "csv": "318000b3935714248815199cd59c83ca482f0b1c"
+    },
+    "cap": {
+      "commit": "e763cdd5debb16177071be4016b66049266bdc79",
+      "cooling": "f5791d1c9197e485be7574cd9fcb08b8200958b7",
+      "H": "14f61c7f588a6bed33b5e9c8c2109cfe280837b3",
+      "solid": "69e41fd53048b56ba1fc6d21dcda9d47b501f281",
+      "csv": "5358700a7ee5451c2eb1b8e7245921a133f660ba"
+    },
+    "uncap": {
+      "commit": "d416a79f30ca3fa66db00bfc215af59e4855e2f8",
+      "cooling": "6da885a89ced857caf36f88a5ac3f16d7304fd6d",
+      "solid": "490b69444fad530a02f38128f0813d63f64b582b",
+      "H": "259c643c106304b72042a58a29835e9fc6359d68",
+      "csv": "3072409af0005b71130942981faf76ef072664fe"
+    }
+  },
+  "csv_source_commit": "1da96eb8cfc3c9fd1ceb5078afb7a716f6f0a9c4",
+  "series_count": 9,
+  "rate_rows": 18009,
+  "joined_csv_rows": 6003,
+  "modes": {
+    "fixed": {
+      "reference_heat_capacity_J_K": 270.587972556,
+      "reference_latent_inventory_J": 74796.14332080001,
+      "peak_mean_cooling_K_s": {
+        "time_s": 0.1,
+        "value": 12.44617
+      },
+      "peak_mean_solidification_s_inv": {
+        "time_s": 7,
+        "value": 0.01451696
+      },
+      "latent_identity_max_abs_W": 0.0009280629953991593,
+      "latent_identity_rmse_W": 0.00013366544459044973,
+      "negative_mean_cooling_samples": 0,
+      "negative_mean_solidification_samples": 0,
+      "point_vs_volume_cooling_rmse_K_s": 1.5579257036212781,
+      "centered_mean_alpha_rate_vs_native_sample_rmse_s_inv": 0.000026387287809581923,
+      "windows": [
+        {
+          "lo_s": 0,
+          "hi_s": 1,
+          "integrated_rate": 0.0019584439010000006,
+          "observed_alpha_drop": 0.0019573000000000507,
+          "rate_integral_minus_alpha_drop": 0.0000011439009999498866,
+          "integrated_cooling_K": 10.045838700000001,
+          "sensible_derived_drop_K": 10.699662563164482,
+          "cooling_minus_sensible_drop_K": -0.6538238631644813,
+          "latent_integral_J": 146.48406190000003,
+          "latent_reference_from_alpha_J": 146.39849132180564,
+          "latent_integral_minus_reference_J": 0.08557057819439251
+        },
+        {
+          "lo_s": 1,
+          "hi_s": 10,
+          "integrated_rate": 0.10632909895,
+          "observed_alpha_drop": 0.1063405999999999,
+          "rate_integral_minus_alpha_drop": -0.000011501049999890212,
+          "integrated_cooling_K": 39.46196570000001,
+          "sensible_derived_drop_K": 39.45592961560941,
+          "cooling_minus_sensible_drop_K": 0.006036084390593999,
+          "latent_integral_J": 7953.00713,
+          "latent_reference_from_alpha_J": 7953.866758419857,
+          "latent_integral_minus_reference_J": -0.8596284198574722
+        },
+        {
+          "lo_s": 10,
+          "hi_s": 40,
+          "integrated_rate": 0.3732615405000001,
+          "observed_alpha_drop": 0.3732356,
+          "rate_integral_minus_alpha_drop": 0.000025940500000098954,
+          "integrated_cooling_K": 31.345472380000004,
+          "sensible_derived_drop_K": 31.350986963193115,
+          "cooling_minus_sensible_drop_K": -0.005514583193111378,
+          "latent_integral_J": 27918.52568499998,
+          "latent_reference_from_alpha_J": 27916.583430024784,
+          "latent_integral_minus_reference_J": 1.9422549751943734
+        },
+        {
+          "lo_s": 40,
+          "hi_s": 80,
+          "integrated_rate": 0.32966758215000014,
+          "observed_alpha_drop": 0.32966400000000007,
+          "rate_integral_minus_alpha_drop": 0.0000035821500000698947,
+          "integrated_cooling_K": 20.338858445000003,
+          "sensible_derived_drop_K": 20.33941105368595,
+          "cooling_minus_sensible_drop_K": -0.0005526086859468649,
+          "latent_integral_J": 24657.865675000005,
+          "latent_reference_from_alpha_J": 24657.59579170822,
+          "latent_integral_minus_reference_J": 0.26988329178493586
+        },
+        {
+          "lo_s": 80,
+          "hi_s": 120,
+          "integrated_rate": 0.1785484473000002,
+          "observed_alpha_drop": 0.17847628000000001,
+          "rate_integral_minus_alpha_drop": 0.00007216730000017546,
+          "integrated_cooling_K": 39.730713855000005,
+          "sensible_derived_drop_K": 39.75047337986898,
+          "cooling_minus_sensible_drop_K": -0.0197595248689737,
+          "latent_integral_J": 13354.736205000012,
+          "latent_reference_from_alpha_J": 13349.337418243233,
+          "latent_integral_minus_reference_J": 5.398786756779373
+        },
+        {
+          "lo_s": 120,
+          "hi_s": 160,
+          "integrated_rate": 0.010324555730000004,
+          "observed_alpha_drop": 0.01032622,
+          "rate_integral_minus_alpha_drop": -0.0000016642699999964983,
+          "integrated_cooling_K": 71.81480844999997,
+          "sensible_derived_drop_K": 71.81435233962009,
+          "cooling_minus_sensible_drop_K": 0.00045611037988635417,
+          "latent_integral_J": 772.2370086999999,
+          "latent_reference_from_alpha_J": 772.3614310821115,
+          "latent_integral_minus_reference_J": -0.12442238211156109
+        },
+        {
+          "lo_s": 160,
+          "hi_s": 200,
+          "integrated_rate": 0,
+          "observed_alpha_drop": 0,
+          "rate_integral_minus_alpha_drop": 0,
+          "integrated_cooling_K": 62.6869731,
+          "sensible_derived_drop_K": 62.68682173776048,
+          "cooling_minus_sensible_drop_K": 0.00015136223952083583,
+          "latent_integral_J": 0,
+          "latent_reference_from_alpha_J": 0,
+          "latent_integral_minus_reference_J": 0
+        },
+        {
+          "lo_s": 0,
+          "hi_s": 200,
+          "integrated_rate": 1.0000896685310012,
+          "observed_alpha_drop": 1,
+          "rate_integral_minus_alpha_drop": 0.00008966853100123018,
+          "integrated_cooling_K": 275.4246306299996,
+          "sensible_derived_drop_K": 276.0976376529025,
+          "cooling_minus_sensible_drop_K": -0.6730070229028797,
+          "latent_integral_J": 74802.85576559999,
+          "latent_reference_from_alpha_J": 74796.14332080001,
+          "latent_integral_minus_reference_J": 6.712444799981313
+        }
+      ],
+      "stations": [
+        {
+          "time_s": 0.1,
+          "probe_T_K": 1499.98,
+          "mean_cooling_K_s": 12.44617,
+          "probe_centered_cooling_K_s": null,
+          "alpha_volume": 1,
+          "mean_solidification_s_inv": 0,
+          "centered_alpha_rate_s_inv": null,
+          "latent_W": 0,
+          "sensible_derived_mean_temperature_drop_K": 1.2805447216553185
+        },
+        {
+          "time_s": 0.3,
+          "probe_T_K": 1499.98,
+          "mean_cooling_K_s": 11.5964,
+          "probe_centered_cooling_K_s": null,
+          "alpha_volume": 0.9999995,
+          "mean_solidification_s_inv": 0.00003364731,
+          "centered_alpha_rate_s_inv": null,
+          "latent_W": 2.516689,
+          "sensible_derived_mean_temperature_drop_K": 3.6768079179650974
+        },
+        {
+          "time_s": 1,
+          "probe_T_K": 1499.98,
+          "mean_cooling_K_s": 8.607828,
+          "probe_centered_cooling_K_s": 0.012727272727,
+          "alpha_volume": 0.9980427,
+          "mean_solidification_s_inv": 0.005763775,
+          "centered_alpha_rate_s_inv": 0.0053881363636,
+          "latent_W": 431.1082,
+          "sensible_derived_mean_temperature_drop_K": 10.699662563164482
+        },
+        {
+          "time_s": 2.5,
+          "probe_T_K": 1487.64,
+          "mean_cooling_K_s": 6.428875,
+          "probe_centered_cooling_K_s": 26.103636364,
+          "alpha_volume": 0.9863333,
+          "mean_solidification_s_inv": 0.008623612,
+          "centered_alpha_rate_s_inv": 0.0086074,
+          "latent_W": 645.013,
+          "sensible_derived_mean_temperature_drop_K": 21.594086185004794
+        },
+        {
+          "time_s": 3.6,
+          "probe_T_K": 1472.97,
+          "mean_cooling_K_s": 5.711148,
+          "probe_centered_cooling_K_s": 1.5081818182,
+          "alpha_volume": 0.9766958,
+          "mean_solidification_s_inv": 0.009016555,
+          "centered_alpha_rate_s_inv": 0.0090762636364,
+          "latent_W": 674.4036,
+          "sensible_derived_mean_temperature_drop_K": 28.272505713153052
+        },
+        {
+          "time_s": 5,
+          "probe_T_K": 1471.93,
+          "mean_cooling_K_s": 4.27243,
+          "probe_centered_cooling_K_s": 0.45909090909,
+          "alpha_volume": 0.962254,
+          "mean_solidification_s_inv": 0.0120306,
+          "centered_alpha_rate_s_inv": 0.012068463636,
+          "latent_W": 899.8429,
+          "sensible_derived_mean_temperature_drop_K": 35.32344734214623
+        },
+        {
+          "time_s": 7,
+          "probe_T_K": 1470.84,
+          "mean_cooling_K_s": 2.951252,
+          "probe_centered_cooling_K_s": 0.79363636364,
+          "alpha_volume": 0.9345813,
+          "mean_solidification_s_inv": 0.01451696,
+          "centered_alpha_rate_s_inv": 0.014472518182,
+          "latent_W": 1085.812,
+          "sensible_derived_mean_temperature_drop_K": 42.19995401915653
+        },
+        {
+          "time_s": 7.1,
+          "probe_T_K": 1470.76,
+          "mean_cooling_K_s": 2.931237,
+          "probe_centered_cooling_K_s": 0.82090909091,
+          "alpha_volume": 0.9331313,
+          "mean_solidification_s_inv": 0.01449249,
+          "centered_alpha_rate_s_inv": 0.014474390909,
+          "latent_W": 1083.983,
+          "sensible_derived_mean_temperature_drop_K": 42.49412821783996
+        },
+        {
+          "time_s": 10,
+          "probe_T_K": 1467.76,
+          "mean_cooling_K_s": 2.353864,
+          "probe_centered_cooling_K_s": 1.1081818182,
+          "alpha_volume": 0.8917021,
+          "mean_solidification_s_inv": 0.01419406,
+          "centered_alpha_rate_s_inv": 0.014192918182,
+          "latent_W": 1061.661,
+          "sensible_derived_mean_temperature_drop_K": 50.155592178773894
+        },
+        {
+          "time_s": 40,
+          "probe_T_K": 1433.05,
+          "mean_cooling_K_s": 0.5148426,
+          "probe_centered_cooling_K_s": 0.71272727273,
+          "alpha_volume": 0.5184665,
+          "mean_solidification_s_inv": 0.01030513,
+          "centered_alpha_rate_s_inv": 0.010314227273,
+          "latent_W": 770.7843,
+          "sensible_derived_mean_temperature_drop_K": 81.50657914196701
+        },
+        {
+          "time_s": 80,
+          "probe_T_K": 1423.12,
+          "mean_cooling_K_s": 0.6403785,
+          "probe_centered_cooling_K_s": 0.018181818182,
+          "alpha_volume": 0.1888025,
+          "mean_solidification_s_inv": 0.006445741,
+          "centered_alpha_rate_s_inv": 0.0064363090909,
+          "latent_W": 482.1166,
+          "sensible_derived_mean_temperature_drop_K": 101.84599019565296
+        },
+        {
+          "time_s": 100,
+          "probe_T_K": 1423,
+          "mean_cooling_K_s": 0.943533,
+          "probe_centered_cooling_K_s": 0,
+          "alpha_volume": 0.07772663,
+          "mean_solidification_s_inv": 0.004627348,
+          "centered_alpha_rate_s_inv": 0.0046065181818,
+          "latent_W": 346.1078,
+          "sensible_derived_mean_temperature_drop_K": 117.49007060326961
+        },
+        {
+          "time_s": 110,
+          "probe_T_K": 1422.97,
+          "mean_cooling_K_s": 1.175539,
+          "probe_centered_cooling_K_s": 0.018181818182,
+          "alpha_volume": 0.03752083,
+          "mean_solidification_s_inv": 0.003477691,
+          "centered_alpha_rate_s_inv": 0.0034333827273,
+          "latent_W": 260.1179,
+          "sensible_derived_mean_temperature_drop_K": 128.17088532204596
+        },
+        {
+          "time_s": 114.5,
+          "probe_T_K": 1419.36,
+          "mean_cooling_K_s": 1.309157,
+          "probe_centered_cooling_K_s": 5.1772727273,
+          "alpha_volume": 0.02352213,
+          "mean_solidification_s_inv": 0.002856009,
+          "centered_alpha_rate_s_inv": 0.00282759,
+          "latent_W": 213.6185,
+          "sensible_derived_mean_temperature_drop_K": 133.83115168766577
+        },
+        {
+          "time_s": 116.9,
+          "probe_T_K": 1411.91,
+          "mean_cooling_K_s": 1.406609,
+          "probe_centered_cooling_K_s": 3.4954545455,
+          "alpha_volume": 0.01719351,
+          "mean_solidification_s_inv": 0.002429273,
+          "centered_alpha_rate_s_inv": 0.0024225054545,
+          "latent_W": 181.7002,
+          "sensible_derived_mean_temperature_drop_K": 137.09404616024733
+        },
+        {
+          "time_s": 130,
+          "probe_T_K": 1368.15,
+          "mean_cooling_K_s": 1.960907,
+          "probe_centered_cooling_K_s": 4.0590909091,
+          "alpha_volume": 0,
+          "mean_solidification_s_inv": 0,
+          "centered_alpha_rate_s_inv": 0,
+          "latent_W": 0,
+          "sensible_derived_mean_temperature_drop_K": 158.81008898540978
+        },
+        {
+          "time_s": 200,
+          "probe_T_K": 1237.46,
+          "mean_cooling_K_s": 1.455496,
+          "probe_centered_cooling_K_s": null,
+          "alpha_volume": 0,
+          "mean_solidification_s_inv": 0,
+          "centered_alpha_rate_s_inv": null,
+          "latent_W": 0,
+          "sensible_derived_mean_temperature_drop_K": 276.0976376529025
+        }
+      ]
+    },
+    "cap": {
+      "reference_heat_capacity_J_K": 270.587972556,
+      "reference_latent_inventory_J": 74796.14332080001,
+      "peak_mean_cooling_K_s": {
+        "time_s": 0.1,
+        "value": 12.45412
+      },
+      "peak_mean_solidification_s_inv": {
+        "time_s": 7.1,
+        "value": 0.01444006
+      },
+      "latent_identity_max_abs_W": 0.0007999843294328457,
+      "latent_identity_rmse_W": 0.00012396735482952956,
+      "negative_mean_cooling_samples": 0,
+      "negative_mean_solidification_samples": 0,
+      "point_vs_volume_cooling_rmse_K_s": 1.526555891313643,
+      "centered_mean_alpha_rate_vs_native_sample_rmse_s_inv": 0.00005133324128936145,
+      "windows": [
+        {
+          "lo_s": 0,
+          "hi_s": 1,
+          "integrated_rate": 0.0019232052560000002,
+          "observed_alpha_drop": 0.0019147999999999943,
+          "rate_integral_minus_alpha_drop": 0.000008405256000005874,
+          "integrated_cooling_K": 10.06090895,
+          "sensible_derived_drop_K": 10.707423440265337,
+          "cooling_minus_sensible_drop_K": -0.6465144902653375,
+          "latent_integral_J": 143.84835557,
+          "latent_reference_from_alpha_J": 143.21965523066743,
+          "latent_integral_minus_reference_J": 0.6287003393325676
+        },
+        {
+          "lo_s": 1,
+          "hi_s": 10,
+          "integrated_rate": 0.10584182895,
+          "observed_alpha_drop": 0.10541610000000001,
+          "rate_integral_minus_alpha_drop": 0.0004257289499999817,
+          "integrated_cooling_K": 39.589870999999995,
+          "sensible_derived_drop_K": 39.70279942053477,
+          "cooling_minus_sensible_drop_K": -0.11292842053477159,
+          "latent_integral_J": 7916.560959999999,
+          "latent_reference_from_alpha_J": 7884.717723919787,
+          "latent_integral_minus_reference_J": 31.843236080211682
+        },
+        {
+          "lo_s": 10,
+          "hi_s": 40,
+          "integrated_rate": 0.37008858149999985,
+          "observed_alpha_drop": 0.36949980000000004,
+          "rate_integral_minus_alpha_drop": 0.000588781499999802,
+          "integrated_cooling_K": 32.03955920000001,
+          "sensible_derived_drop_K": 32.17585732935014,
+          "cooling_minus_sensible_drop_K": -0.13629812935013064,
+          "latent_integral_J": 27681.201140000005,
+          "latent_reference_from_alpha_J": 27637.159997806943,
+          "latent_integral_minus_reference_J": 44.041142193062115
+        },
+        {
+          "lo_s": 40,
+          "hi_s": 80,
+          "integrated_rate": 0.33264717504999997,
+          "observed_alpha_drop": 0.3326028,
+          "rate_integral_minus_alpha_drop": 0.000044375049999989535,
+          "integrated_cooling_K": 19.551180294999998,
+          "sensible_derived_drop_K": 19.55408420418614,
+          "cooling_minus_sensible_drop_K": -0.0029039091861413624,
+          "latent_integral_J": 24880.72773499998,
+          "latent_reference_from_alpha_J": 24877.406697699378,
+          "latent_integral_minus_reference_J": 3.3210373006004374
+        },
+        {
+          "lo_s": 80,
+          "hi_s": 120,
+          "integrated_rate": 0.1798025712000001,
+          "observed_alpha_drop": 0.17975,
+          "rate_integral_minus_alpha_drop": 0.00005257120000010107,
+          "integrated_cooling_K": 39.432645895000036,
+          "sensible_derived_drop_K": 39.44336438601732,
+          "cooling_minus_sensible_drop_K": -0.01071849101728617,
+          "latent_integral_J": 13448.539785000008,
+          "latent_reference_from_alpha_J": 13444.606761913801,
+          "latent_integral_minus_reference_J": 3.9330230862069584
+        },
+        {
+          "lo_s": 120,
+          "hi_s": 160,
+          "integrated_rate": 0.010836387332,
+          "observed_alpha_drop": 0.0108165,
+          "rate_integral_minus_alpha_drop": 0.00001988733200000009,
+          "integrated_cooling_K": 71.71480340000005,
+          "sensible_derived_drop_K": 71.7167870274939,
+          "cooling_minus_sensible_drop_K": -0.0019836274938427323,
+          "latent_integral_J": 810.5199936,
+          "latent_reference_from_alpha_J": 809.0324842294333,
+          "latent_integral_minus_reference_J": 1.4875093705667268
+        },
+        {
+          "lo_s": 160,
+          "hi_s": 200,
+          "integrated_rate": 0,
+          "observed_alpha_drop": 0,
+          "rate_integral_minus_alpha_drop": 0,
+          "integrated_cooling_K": 62.709349999999986,
+          "sensible_derived_drop_K": 62.7071478444534,
+          "cooling_minus_sensible_drop_K": 0.0022021555465840947,
+          "latent_integral_J": 0,
+          "latent_reference_from_alpha_J": 0,
+          "latent_integral_minus_reference_J": 0
+        },
+        {
+          "lo_s": 0,
+          "hi_s": 200,
+          "integrated_rate": 1.0011397492879988,
+          "observed_alpha_drop": 1,
+          "rate_integral_minus_alpha_drop": 0.0011397492879987592,
+          "integrated_cooling_K": 275.09831874000025,
+          "sensible_derived_drop_K": 276.007463652301,
+          "cooling_minus_sensible_drop_K": -0.9091449123007465,
+          "latent_integral_J": 74881.39796917017,
+          "latent_reference_from_alpha_J": 74796.14332080001,
+          "latent_integral_minus_reference_J": 85.25464837015898
+        }
+      ],
+      "stations": [
+        {
+          "time_s": 0.1,
+          "probe_T_K": 1499.98,
+          "mean_cooling_K_s": 12.45412,
+          "probe_centered_cooling_K_s": null,
+          "alpha_volume": 1,
+          "mean_solidification_s_inv": 0,
+          "centered_alpha_rate_s_inv": null,
+          "latent_W": 0,
+          "sensible_derived_mean_temperature_drop_K": 1.2790664593502912
+        },
+        {
+          "time_s": 0.3,
+          "probe_T_K": 1499.98,
+          "mean_cooling_K_s": 11.61187,
+          "probe_centered_cooling_K_s": null,
+          "alpha_volume": 0.9999999,
+          "mean_solidification_s_inv": 0.00001061386,
+          "centered_alpha_rate_s_inv": null,
+          "latent_W": 0.7938757,
+          "sensible_derived_mean_temperature_drop_K": 3.67274269662638
+        },
+        {
+          "time_s": 1,
+          "probe_T_K": 1499.98,
+          "mean_cooling_K_s": 8.609729,
+          "probe_centered_cooling_K_s": 0.012727272727,
+          "alpha_volume": 0.9980852,
+          "mean_solidification_s_inv": 0.005764955,
+          "centered_alpha_rate_s_inv": 0.0054075818182,
+          "latent_W": 431.1964,
+          "sensible_derived_mean_temperature_drop_K": 10.707423440265337
+        },
+        {
+          "time_s": 2.5,
+          "probe_T_K": 1487.67,
+          "mean_cooling_K_s": 6.427964,
+          "probe_centered_cooling_K_s": 26.09,
+          "alpha_volume": 0.9863392,
+          "mean_solidification_s_inv": 0.008629321,
+          "centered_alpha_rate_s_inv": 0.0086194909091,
+          "latent_W": 645.44,
+          "sensible_derived_mean_temperature_drop_K": 21.593347053852497
+        },
+        {
+          "time_s": 3.6,
+          "probe_T_K": 1472.97,
+          "mean_cooling_K_s": 5.711269,
+          "probe_centered_cooling_K_s": 1.5081818182,
+          "alpha_volume": 0.9767004,
+          "mean_solidification_s_inv": 0.00901744,
+          "centered_alpha_rate_s_inv": 0.0090660272727,
+          "latent_W": 674.4698,
+          "sensible_derived_mean_temperature_drop_K": 28.271766582000538
+        },
+        {
+          "time_s": 5,
+          "probe_T_K": 1471.93,
+          "mean_cooling_K_s": 4.281451,
+          "probe_centered_cooling_K_s": 0.47090909091,
+          "alpha_volume": 0.9623114,
+          "mean_solidification_s_inv": 0.01199746,
+          "centered_alpha_rate_s_inv": 0.011986354545,
+          "latent_W": 897.3638,
+          "sensible_derived_mean_temperature_drop_K": 35.33749083404335
+        },
+        {
+          "time_s": 7,
+          "probe_T_K": 1470.8,
+          "mean_cooling_K_s": 2.972697,
+          "probe_centered_cooling_K_s": 0.81545454545,
+          "alpha_volume": 0.9348736,
+          "mean_solidification_s_inv": 0.01443407,
+          "centered_alpha_rate_s_inv": 0.014384336364,
+          "latent_W": 1079.613,
+          "sensible_derived_mean_temperature_drop_K": 42.276823659013424
+        },
+        {
+          "time_s": 7.1,
+          "probe_T_K": 1470.72,
+          "mean_cooling_K_s": 2.944276,
+          "probe_centered_cooling_K_s": 0.84,
+          "alpha_volume": 0.9334297,
+          "mean_solidification_s_inv": 0.01444006,
+          "centered_alpha_rate_s_inv": 0.014379827273,
+          "latent_W": 1080.061,
+          "sensible_derived_mean_temperature_drop_K": 42.57247612000167
+        },
+        {
+          "time_s": 10,
+          "probe_T_K": 1467.59,
+          "mean_cooling_K_s": 2.416209,
+          "probe_centered_cooling_K_s": 1.1918181818,
+          "alpha_volume": 0.8926691,
+          "mean_solidification_s_inv": 0.01395048,
+          "centered_alpha_rate_s_inv": 0.013783854545,
+          "latent_W": 1043.442,
+          "sensible_derived_mean_temperature_drop_K": 50.410222860800104
+        },
+        {
+          "time_s": 40,
+          "probe_T_K": 1431.91,
+          "mean_cooling_K_s": 0.4839218,
+          "probe_centered_cooling_K_s": 0.73090909091,
+          "alpha_volume": 0.5231693,
+          "mean_solidification_s_inv": 0.01041555,
+          "centered_alpha_rate_s_inv": 0.010397954545,
+          "latent_W": 779.0432,
+          "sensible_derived_mean_temperature_drop_K": 82.58608019015024
+        },
+        {
+          "time_s": 80,
+          "probe_T_K": 1423,
+          "mean_cooling_K_s": 0.6272577,
+          "probe_centered_cooling_K_s": 0,
+          "alpha_volume": 0.1905665,
+          "mean_solidification_s_inv": 0.006497579,
+          "centered_alpha_rate_s_inv": 0.0064903545455,
+          "latent_W": 485.9939,
+          "sensible_derived_mean_temperature_drop_K": 102.14016439433638
+        },
+        {
+          "time_s": 100,
+          "probe_T_K": 1422.78,
+          "mean_cooling_K_s": 0.9445984,
+          "probe_centered_cooling_K_s": 0.05,
+          "alpha_volume": 0.07882264,
+          "mean_solidification_s_inv": 0.004627944,
+          "centered_alpha_rate_s_inv": 0.0046332872727,
+          "latent_W": 346.1524,
+          "sensible_derived_mean_temperature_drop_K": 117.62311421071433
+        },
+        {
+          "time_s": 110,
+          "probe_T_K": 1421.01,
+          "mean_cooling_K_s": 1.176786,
+          "probe_centered_cooling_K_s": 0.55,
+          "alpha_volume": 0.03831365,
+          "mean_solidification_s_inv": 0.003477245,
+          "centered_alpha_rate_s_inv": 0.0034608836364,
+          "latent_W": 260.0845,
+          "sensible_derived_mean_temperature_drop_K": 128.23149407654864
+        },
+        {
+          "time_s": 114.5,
+          "probe_T_K": 1417.06,
+          "mean_cooling_K_s": 1.317635,
+          "probe_centered_cooling_K_s": 1.3909090909,
+          "alpha_volume": 0.02417134,
+          "mean_solidification_s_inv": 0.00282944,
+          "centered_alpha_rate_s_inv": 0.0028256645455,
+          "latent_W": 211.6312,
+          "sensible_derived_mean_temperature_drop_K": 133.85665171242607
+        },
+        {
+          "time_s": 116.9,
+          "probe_T_K": 1411.61,
+          "mean_cooling_K_s": 1.387147,
+          "probe_centered_cooling_K_s": 4.3,
+          "alpha_volume": 0.01778107,
+          "mean_solidification_s_inv": 0.002503665,
+          "centered_alpha_rate_s_inv": 0.0024961663636,
+          "latent_W": 187.2645,
+          "sensible_derived_mean_temperature_drop_K": 137.10513312753437
+        },
+        {
+          "time_s": 130,
+          "probe_T_K": 1368.49,
+          "mean_cooling_K_s": 1.961984,
+          "probe_centered_cooling_K_s": 3.85,
+          "alpha_volume": 0,
+          "mean_solidification_s_inv": 0,
+          "centered_alpha_rate_s_inv": 0.0000222546651,
+          "latent_W": 0,
+          "sensible_derived_mean_temperature_drop_K": 158.67150189432152
+        },
+        {
+          "time_s": 200,
+          "probe_T_K": 1237.55,
+          "mean_cooling_K_s": 1.455886,
+          "probe_centered_cooling_K_s": null,
+          "alpha_volume": 0,
+          "mean_solidification_s_inv": 0,
+          "centered_alpha_rate_s_inv": null,
+          "latent_W": 0,
+          "sensible_derived_mean_temperature_drop_K": 276.007463652301
+        }
+      ]
+    },
+    "uncap": {
+      "reference_heat_capacity_J_K": 270.587972556,
+      "reference_latent_inventory_J": 74796.14332080001,
+      "peak_mean_cooling_K_s": {
+        "time_s": 0.1,
+        "value": 12.45482
+      },
+      "peak_mean_solidification_s_inv": {
+        "time_s": 7.1,
+        "value": 0.0144401
+      },
+      "latent_identity_max_abs_W": 0.0008409684844536969,
+      "latent_identity_rmse_W": 0.0001263389841508216,
+      "negative_mean_cooling_samples": 0,
+      "negative_mean_solidification_samples": 0,
+      "point_vs_volume_cooling_rmse_K_s": 1.5263224768375565,
+      "centered_mean_alpha_rate_vs_native_sample_rmse_s_inv": 0.000051325786350663066,
+      "windows": [
+        {
+          "lo_s": 0,
+          "hi_s": 1,
+          "integrated_rate": 0.0019538580265,
+          "observed_alpha_drop": 0.0019145000000000412,
+          "rate_integral_minus_alpha_drop": 0.000039358026499958666,
+          "integrated_cooling_K": 10.052988100000002,
+          "sensible_derived_drop_K": 10.707423440265337,
+          "cooling_minus_sensible_drop_K": -0.6544353402653353,
+          "latent_integral_J": 146.14106086,
+          "latent_reference_from_alpha_J": 143.1972163876747,
+          "latent_integral_minus_reference_J": 2.94384447232531
+        },
+        {
+          "lo_s": 1,
+          "hi_s": 10,
+          "integrated_rate": 0.10585619710000001,
+          "observed_alpha_drop": 0.10541629999999991,
+          "rate_integral_minus_alpha_drop": 0.00043989710000010007,
+          "integrated_cooling_K": 39.58608769999999,
+          "sensible_derived_drop_K": 39.70279942053477,
+          "cooling_minus_sensible_drop_K": -0.11671172053477363,
+          "latent_integral_J": 7917.635544999999,
+          "latent_reference_from_alpha_J": 7884.732683148443,
+          "latent_integral_minus_reference_J": 32.902861851555826
+        },
+        {
+          "lo_s": 10,
+          "hi_s": 40,
+          "integrated_rate": 0.3700885949999997,
+          "observed_alpha_drop": 0.36949980000000004,
+          "rate_integral_minus_alpha_drop": 0.0005887949999996422,
+          "integrated_cooling_K": 32.0395784,
+          "sensible_derived_drop_K": 32.17585732935014,
+          "cooling_minus_sensible_drop_K": -0.13627892935013364,
+          "latent_integral_J": 27681.201709999994,
+          "latent_reference_from_alpha_J": 27637.159997806943,
+          "latent_integral_minus_reference_J": 44.04171219305135
+        },
+        {
+          "lo_s": 40,
+          "hi_s": 80,
+          "integrated_rate": 0.3326474018999999,
+          "observed_alpha_drop": 0.33260290000000003,
+          "rate_integral_minus_alpha_drop": 0.00004450189999988252,
+          "integrated_cooling_K": 19.551130439999994,
+          "sensible_derived_drop_K": 19.55408420418614,
+          "cooling_minus_sensible_drop_K": -0.0029537641861452357,
+          "latent_integral_J": 24880.744685000012,
+          "latent_reference_from_alpha_J": 24877.414177313716,
+          "latent_integral_minus_reference_J": 3.330507686296187
+        },
+        {
+          "lo_s": 80,
+          "hi_s": 120,
+          "integrated_rate": 0.17980262619999993,
+          "observed_alpha_drop": 0.17975002,
+          "rate_integral_minus_alpha_drop": 0.000052606199999916115,
+          "integrated_cooling_K": 39.432634190000044,
+          "sensible_derived_drop_K": 39.44336438601732,
+          "cooling_minus_sensible_drop_K": -0.010730196017277649,
+          "latent_integral_J": 13448.543994999998,
+          "latent_reference_from_alpha_J": 13444.60825783667,
+          "latent_integral_minus_reference_J": 3.9357371633286675
+        },
+        {
+          "lo_s": 120,
+          "hi_s": 160,
+          "integrated_rate": 0.0108363938,
+          "observed_alpha_drop": 0.01081648,
+          "rate_integral_minus_alpha_drop": 0.000019913800000000148,
+          "integrated_cooling_K": 71.71480265000004,
+          "sensible_derived_drop_K": 71.7167870274939,
+          "cooling_minus_sensible_drop_K": -0.0019843774938550496,
+          "latent_integral_J": 810.5205279000002,
+          "latent_reference_from_alpha_J": 809.0309883065669,
+          "latent_integral_minus_reference_J": 1.4895395934332782
+        },
+        {
+          "lo_s": 160,
+          "hi_s": 200,
+          "integrated_rate": 0,
+          "observed_alpha_drop": 0,
+          "rate_integral_minus_alpha_drop": 0,
+          "integrated_cooling_K": 62.709350599999986,
+          "sensible_derived_drop_K": 62.7071478444534,
+          "cooling_minus_sensible_drop_K": 0.002202755546584001,
+          "latent_integral_J": 0,
+          "latent_reference_from_alpha_J": 0,
+          "latent_integral_minus_reference_J": 0
+        },
+        {
+          "lo_s": 0,
+          "hi_s": 200,
+          "integrated_rate": 1.0011850720265012,
+          "observed_alpha_drop": 1,
+          "rate_integral_minus_alpha_drop": 0.0011850720265011994,
+          "integrated_cooling_K": 275.0865720800004,
+          "sensible_derived_drop_K": 276.007463652301,
+          "cooling_minus_sensible_drop_K": -0.9208915723006044,
+          "latent_integral_J": 74884.78752376013,
+          "latent_reference_from_alpha_J": 74796.14332080001,
+          "latent_integral_minus_reference_J": 88.64420296011667
+        }
+      ],
+      "stations": [
+        {
+          "time_s": 0.1,
+          "probe_T_K": 1499.98,
+          "mean_cooling_K_s": 12.45482,
+          "probe_centered_cooling_K_s": null,
+          "alpha_volume": 1,
+          "mean_solidification_s_inv": 0,
+          "centered_alpha_rate_s_inv": null,
+          "latent_W": 0,
+          "sensible_derived_mean_temperature_drop_K": 1.2790664593502912
+        },
+        {
+          "time_s": 0.3,
+          "probe_T_K": 1499.98,
+          "mean_cooling_K_s": 11.61465,
+          "probe_centered_cooling_K_s": null,
+          "alpha_volume": 0.9999999,
+          "mean_solidification_s_inv": 0.000004298465,
+          "centered_alpha_rate_s_inv": null,
+          "latent_W": 0.3215086,
+          "sensible_derived_mean_temperature_drop_K": 3.672003565473866
+        },
+        {
+          "time_s": 1,
+          "probe_T_K": 1499.98,
+          "mean_cooling_K_s": 8.609846,
+          "probe_centered_cooling_K_s": 0.012727272727,
+          "alpha_volume": 0.9980855,
+          "mean_solidification_s_inv": 0.005765082,
+          "centered_alpha_rate_s_inv": 0.0054069636364,
+          "latent_W": 431.2059,
+          "sensible_derived_mean_temperature_drop_K": 10.707423440265337
+        },
+        {
+          "time_s": 2.5,
+          "probe_T_K": 1487.68,
+          "mean_cooling_K_s": 6.42789,
+          "probe_centered_cooling_K_s": 26.092727273,
+          "alpha_volume": 0.9863391,
+          "mean_solidification_s_inv": 0.008629697,
+          "centered_alpha_rate_s_inv": 0.0086197727273,
+          "latent_W": 645.4681,
+          "sensible_derived_mean_temperature_drop_K": 21.592977488276134
+        },
+        {
+          "time_s": 3.6,
+          "probe_T_K": 1472.97,
+          "mean_cooling_K_s": 5.711343,
+          "probe_centered_cooling_K_s": 1.5163636364,
+          "alpha_volume": 0.9767002,
+          "mean_solidification_s_inv": 0.009017249,
+          "centered_alpha_rate_s_inv": 0.0090659181818,
+          "latent_W": 674.4555,
+          "sensible_derived_mean_temperature_drop_K": 28.271766582000538
+        },
+        {
+          "time_s": 5,
+          "probe_T_K": 1471.93,
+          "mean_cooling_K_s": 4.281473,
+          "probe_centered_cooling_K_s": 0.46727272727,
+          "alpha_volume": 0.9623116,
+          "mean_solidification_s_inv": 0.01199743,
+          "centered_alpha_rate_s_inv": 0.011986309091,
+          "latent_W": 897.3612,
+          "sensible_derived_mean_temperature_drop_K": 35.33749083404335
+        },
+        {
+          "time_s": 7,
+          "probe_T_K": 1470.8,
+          "mean_cooling_K_s": 2.972695,
+          "probe_centered_cooling_K_s": 0.81636363636,
+          "alpha_volume": 0.9348737,
+          "mean_solidification_s_inv": 0.0144341,
+          "centered_alpha_rate_s_inv": 0.014384390909,
+          "latent_W": 1079.615,
+          "sensible_derived_mean_temperature_drop_K": 42.27645409343727
+        },
+        {
+          "time_s": 7.1,
+          "probe_T_K": 1470.72,
+          "mean_cooling_K_s": 2.944272,
+          "probe_centered_cooling_K_s": 0.84181818182,
+          "alpha_volume": 0.9334298,
+          "mean_solidification_s_inv": 0.0144401,
+          "centered_alpha_rate_s_inv": 0.0143799,
+          "latent_W": 1080.064,
+          "sensible_derived_mean_temperature_drop_K": 42.57247612000167
+        },
+        {
+          "time_s": 10,
+          "probe_T_K": 1467.59,
+          "mean_cooling_K_s": 2.416156,
+          "probe_centered_cooling_K_s": 1.1918181818,
+          "alpha_volume": 0.8926692,
+          "mean_solidification_s_inv": 0.01395068,
+          "centered_alpha_rate_s_inv": 0.013783854545,
+          "latent_W": 1043.457,
+          "sensible_derived_mean_temperature_drop_K": 50.410222860800104
+        },
+        {
+          "time_s": 40,
+          "probe_T_K": 1431.91,
+          "mean_cooling_K_s": 0.4839254,
+          "probe_centered_cooling_K_s": 0.73090909091,
+          "alpha_volume": 0.5231694,
+          "mean_solidification_s_inv": 0.01041554,
+          "centered_alpha_rate_s_inv": 0.010398009091,
+          "latent_W": 779.0424,
+          "sensible_derived_mean_temperature_drop_K": 82.58608019015024
+        },
+        {
+          "time_s": 80,
+          "probe_T_K": 1423,
+          "mean_cooling_K_s": 0.6272546,
+          "probe_centered_cooling_K_s": 0,
+          "alpha_volume": 0.1905665,
+          "mean_solidification_s_inv": 0.00649759,
+          "centered_alpha_rate_s_inv": 0.0064903454545,
+          "latent_W": 485.9947,
+          "sensible_derived_mean_temperature_drop_K": 102.14016439433638
+        },
+        {
+          "time_s": 100,
+          "probe_T_K": 1422.78,
+          "mean_cooling_K_s": 0.9445909,
+          "probe_centered_cooling_K_s": 0.05,
+          "alpha_volume": 0.07882259,
+          "mean_solidification_s_inv": 0.004627972,
+          "centered_alpha_rate_s_inv": 0.0046332909091,
+          "latent_W": 346.1545,
+          "sensible_derived_mean_temperature_drop_K": 117.62311421071433
+        },
+        {
+          "time_s": 110,
+          "probe_T_K": 1421.01,
+          "mean_cooling_K_s": 1.176772,
+          "probe_centered_cooling_K_s": 0.55181818182,
+          "alpha_volume": 0.03831361,
+          "mean_solidification_s_inv": 0.003477296,
+          "centered_alpha_rate_s_inv": 0.0034608836364,
+          "latent_W": 260.0884,
+          "sensible_derived_mean_temperature_drop_K": 128.23149407654864
+        },
+        {
+          "time_s": 114.5,
+          "probe_T_K": 1417.06,
+          "mean_cooling_K_s": 1.317628,
+          "probe_centered_cooling_K_s": 1.3909090909,
+          "alpha_volume": 0.02417131,
+          "mean_solidification_s_inv": 0.002829463,
+          "centered_alpha_rate_s_inv": 0.0028256645455,
+          "latent_W": 211.633,
+          "sensible_derived_mean_temperature_drop_K": 133.85665171242607
+        },
+        {
+          "time_s": 116.9,
+          "probe_T_K": 1411.61,
+          "mean_cooling_K_s": 1.387146,
+          "probe_centered_cooling_K_s": 4.3027272727,
+          "alpha_volume": 0.01778105,
+          "mean_solidification_s_inv": 0.002503666,
+          "centered_alpha_rate_s_inv": 0.0024961645455,
+          "latent_W": 187.2646,
+          "sensible_derived_mean_temperature_drop_K": 137.10476356195824
+        },
+        {
+          "time_s": 130,
+          "probe_T_K": 1368.49,
+          "mean_cooling_K_s": 1.961984,
+          "probe_centered_cooling_K_s": 3.85,
+          "alpha_volume": 0,
+          "mean_solidification_s_inv": 0,
+          "centered_alpha_rate_s_inv": 0.000022253308855,
+          "latent_W": 0,
+          "sensible_derived_mean_temperature_drop_K": 158.67150189432152
+        },
+        {
+          "time_s": 200,
+          "probe_T_K": 1237.55,
+          "mean_cooling_K_s": 1.455886,
+          "probe_centered_cooling_K_s": null,
+          "alpha_volume": 0,
+          "mean_solidification_s_inv": 0,
+          "centered_alpha_rate_s_inv": null,
+          "latent_W": 0,
+          "sensible_derived_mean_temperature_drop_K": 276.007463652301
+        }
+      ]
+    }
+  },
+  "physical_validation": false
+}
