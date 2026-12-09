@@ -1,0 +1,117 @@
+{
+  "scope": "read-only synthetic FV reference; no new native CFD",
+  "source_blob": "a6e740399e14502b121f00234b3dcc57ab907928",
+  "input_reference_commit": "90c2462fdb8e52a06d42cfc385338829035409f4",
+  "sample_s": 0.1,
+  "coordinates_m": [
+    0.0025,
+    0.0075
+  ],
+  "metrics": "largest contiguous positive rise, no time interpolation, linear between cell centers only",
+  "results": [
+    {
+      "file": "n1_dt0.02_latent0.csv",
+      "sha256": "bd83a42ce89b0dbacda6ea23f8af63bdfe40aa92a89b9f887d370b7b8ba3d7fe",
+      "samples": 1001,
+      "probe_results": [
+        null,
+        null
+      ]
+    },
+    {
+      "file": "n1_dt0.02_latent1.csv",
+      "sha256": "a369fb954d7508ed1293ca16bdb18c8f71f30a2fe9e065ef9efdc0984b76ed3f",
+      "samples": 1001,
+      "probe_results": [
+        null,
+        null
+      ]
+    },
+    {
+      "file": "n2_dt0.02_latent1.csv",
+      "sha256": "27ab7ca267a02f3dc4114bd2901b2d13cc008b392616b81869f8d4bcaac8cd45",
+      "samples": 1001,
+      "probe_results": [
+        {
+          "rise_K": 10.761110148869648,
+          "start_s": 59.8,
+          "end_s": 75.6
+        },
+        {
+          "rise_K": 13.977942824750698,
+          "start_s": 10.4,
+          "end_s": 16.6
+        }
+      ]
+    },
+    {
+      "file": "n4_dt0.01_latent1.csv",
+      "sha256": "f8824e08b677b6323baa7e92ac345a0d386c068da392b24eeac0a0ad6cf9c37b",
+      "samples": 1001,
+      "probe_results": [
+        {
+          "rise_K": 2.538579541965646,
+          "start_s": 16.8,
+          "end_s": 19.5
+        },
+        {
+          "rise_K": 6.417646622704751,
+          "start_s": 2.8,
+          "end_s": 3.4
+        }
+      ]
+    },
+    {
+      "file": "n4_dt0.02_latent0.csv",
+      "sha256": "8f2db186a629529f97e73087194ddfb82024a9534054767a715024c40f05872c",
+      "samples": 1001,
+      "probe_results": [
+        {
+          "rise_K": 0,
+          "start_s": null,
+          "end_s": null
+        },
+        {
+          "rise_K": 0,
+          "start_s": null,
+          "end_s": null
+        }
+      ]
+    },
+    {
+      "file": "n4_dt0.02_latent1.csv",
+      "sha256": "429a4b42a36c5643b81681dcdaaa328adccb87dd3e603a3dce759ef2eaf9f921",
+      "samples": 1001,
+      "probe_results": [
+        {
+          "rise_K": 2.5577423640361303,
+          "start_s": 16.8,
+          "end_s": 19.4
+        },
+        {
+          "rise_K": 6.599779728283011,
+          "start_s": 2.8,
+          "end_s": 3.3
+        }
+      ]
+    },
+    {
+      "file": "n8_dt0.02_latent1.csv",
+      "sha256": "d2dc24cacdb6fdfc07254b0253e2eeabfeb96186d1432bb33856f3800ba41306",
+      "samples": 1001,
+      "probe_results": [
+        {
+          "rise_K": 1.5492256854204243,
+          "start_s": 22.9,
+          "end_s": 24.8
+        },
+        {
+          "rise_K": 12.336941369363558,
+          "start_s": 4.4,
+          "end_s": 5.6
+        }
+      ]
+    }
+  ],
+  "conclusion": "no spatial independence; event identity can change across grids; no attribution to TAS"
+}

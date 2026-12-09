@@ -37,6 +37,7 @@ jobs:
           python3 smoke_cht_native.py --reference-only
           python3 transport_reference.py
           python3 spatial_cht_reference.py --out /tmp/case-d-spatial-reference
+          python3 fixed_probe_audit.py /tmp/case-d-spatial-reference --out /tmp/case-d-fixed-probes.json
           g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic test_fluidTransport.cpp -o /tmp/case-d-fluid-transport
           /tmp/case-d-fluid-transport
           python3 test_fluid_fixture.py
