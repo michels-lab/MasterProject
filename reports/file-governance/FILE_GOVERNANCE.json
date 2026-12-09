@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42980,
-  "classified_files_total": 42975,
-  "docs_content_inspected": 276,
+  "tracked_files_total": 42982,
+  "classified_files_total": 42977,
+  "docs_content_inspected": 277,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
     "agent": 9,
     "analysis_tool": 1,
     "bitacora": 6,
-    "config": 35,
+    "config": 36,
     "data": 43,
-    "document": 230,
+    "document": 231,
     "index": 41,
     "license": 1,
     "simulation_case_file": 141,
@@ -28,11 +28,12 @@
   },
   "finding_counts": {
     "BROKEN_RELATIVE_LINK": 7,
+    "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 1
   },
-  "finding_total": 8,
-  "inventory_fingerprint": "b529488db56edc6d493592748c6230203ea9b02b0ba563ce21f303fccba22de8",
-  "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
+  "finding_total": 10,
+  "inventory_fingerprint": "60c13633d0fd4c13631b41aa85dc07564038b2c7e3dede047530ed8de3a18c83",
+  "evidence_fingerprint": "46b5c76726f6d84e10476ac86228bf5d83b3b1028e4473a21318338aaf8fe952",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -389,7 +390,7 @@
       "role": "agent",
       "purpose": "assistant role/instructions",
       "certainty": "rule",
-      "blob": "42422b5622eeea64d84f3f627d1bdd5b30e21158"
+      "blob": "7fb35bacafb17eb088d5a7fff4c88b354bf43544"
     },
     {
       "path": "CASE_GUIDE_ES.md",
@@ -300538,11 +300539,25 @@
       "blob": "52328cede082575fb3f44273fefc6c112a35648c"
     },
     {
+      "path": "postprimeravance/CASE_NAMING.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "2176c583d1712dcfc3ddc7ba77a80ec9ff5ba0ed"
+    },
+    {
+      "path": "postprimeravance/NOMENCLATURA_CASOS_ES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "9be329acaf7b78890da12283bfb83a7f9a2a62b6"
+    },
+    {
       "path": "postprimeravance/README.md",
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "b86634b07943915307d1ad660fa5a810ebb97588"
+      "blob": "26188caa6d3414417221d6774f640a1bf1113e1d"
     },
     {
       "path": "postprimeravance/REANUDACION_CIENTIFICA_LAB_20261208_ES.md",
@@ -300922,6 +300937,24 @@
       "path": "docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md",
       "observation": "Missing: outside-repo",
       "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "626963c38523182c",
+      "code": "POTENTIAL_UNLOGGED_CHANGES",
+      "severity": "review",
+      "path": "PROJECT_AUDIT_LOG_EN.md",
+      "observation": "1 implementation/config paths changed since this log's last commit; examples: postprimeravance/CASE_NAMING.json",
+      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "2ba4372e52ce8d41",
+      "code": "POTENTIAL_UNLOGGED_CHANGES",
+      "severity": "review",
+      "path": "PROJECT_AUDIT_LOG_ES.md",
+      "observation": "1 implementation/config paths changed since this log's last commit; examples: postprimeravance/CASE_NAMING.json",
+      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {

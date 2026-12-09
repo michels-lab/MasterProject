@@ -5,7 +5,7 @@ No file is auto-deleted or declared unused.
 
 ## Coverage
 
-Tracked: 42980; classified: 42975; readable documents: 276; above read cap: 1; findings: 8.
+Tracked: 42982; classified: 42977; readable documents: 277; above read cap: 1; findings: 10.
 
 ## File roles
 
@@ -14,9 +14,9 @@ Tracked: 42980; classified: 42975; readable documents: 276; above read cap: 1; f
 | agent | 9 |
 | analysis_tool | 1 |
 | bitacora | 6 |
-| config | 35 |
+| config | 36 |
 | data | 43 |
-| document | 230 |
+| document | 231 |
 | index | 41 |
 | license | 1 |
 | simulation_case_file | 141 |
@@ -39,6 +39,8 @@ Tracked: 42980; classified: 42975; readable documents: 276; above read cap: 1; f
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 1 implementation/config paths changed since this log's last commit; examples: postprimeravance/CASE_NAMING.json. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 626963c38523182c)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 1 implementation/config paths changed since this log's last commit; examples: postprimeravance/CASE_NAMING.json. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 2ba4372e52ce8d41)
 - **REVIEW / UNKNOWN_PURPOSE** docs/review/FILE_REVIEW_LEDGER.jsonl: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 70bd3363abfdf819)
 
 Complete path → purpose/role/certainty list lives in FILE_GOVERNANCE.json. SUMMARY.json has counts only for master polling.
