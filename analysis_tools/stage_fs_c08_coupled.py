@@ -228,8 +228,11 @@ def stage(source: Path, material: Path, output: Path,
             and output not in source.parents,"source/output overlap")
     require(output!=ROOT and ROOT not in output.parents,
             "new CFD case must be outside Git checkout")
-    require(output.name.startswith("FS_C08_COUPLED_"),
-            "destination must begin FS_C08_COUPLED_")
+    version_root=(Path.home()/"OpenFOAM/runs-postprimeravance/C/C1/v1-contraccion-conservativa/runs").resolve()
+    versioned=(output.name=="case" and output.parent.name.startswith("run-")
+               and output.parent.parent==version_root)
+    require(output.name.startswith("FS_C08_COUPLED_") or versioned,
+            "destination must be historical FS_C08_COUPLED_* or C1/v1/runs/run-*/case")
     for relative in (
         "0/fluid/alpha.metal", "constant/fluid/polyMesh/points",
         "constant/fluid/fvModels", "system/controlDict",
