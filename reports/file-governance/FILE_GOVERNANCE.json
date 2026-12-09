@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42984,
-  "classified_files_total": 42979,
-  "docs_content_inspected": 279,
+  "tracked_files_total": 42985,
+  "classified_files_total": 42980,
+  "docs_content_inspected": 280,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -12,7 +12,7 @@
     "bitacora": 7,
     "config": 36,
     "data": 43,
-    "document": 232,
+    "document": 233,
     "index": 41,
     "license": 1,
     "simulation_case_file": 141,
@@ -31,7 +31,7 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 8,
-  "inventory_fingerprint": "008b7f4398e613607c721487b0fd89f7c938d59d256db28f34d9f9efcbadd1b9",
+  "inventory_fingerprint": "db5472aa1da27ef4f4d4242c69d3e0e9b320e1c505e3e285be4668c534646d4b",
   "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
   "files": [
     {
@@ -299304,6 +299304,13 @@
       "purpose": "navigation/onboarding",
       "certainty": "rule",
       "blob": "145fcdf3118ab19e1a219613e54dde506f0315ae"
+    },
+    {
+      "path": "docs/chatgpt-sources/REGLA_COMANDOS_UN_SOLO_BLOQUE_ES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "311881aef2954b663184e9ffa57ef09d782a0b91"
     },
     {
       "path": "docs/chatgpt-sources/v2.0/00_MASTER_CONTEXT.md",
