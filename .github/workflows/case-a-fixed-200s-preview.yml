@@ -5,6 +5,8 @@ on:
     paths:
       - 'tools/case_a_fixed_200s_preview.py'
       - 'tools/test_case_a_fixed_200s_preview.py'
+      - 'tools/case_a_fixed_200s_overlap.py'
+      - 'tools/test_case_a_fixed_200s_overlap.py'
       - '.github/workflows/case-a-fixed-200s-preview.yml'
   workflow_dispatch:
 permissions:
@@ -27,8 +29,35 @@ jobs:
             /analysis_preview/**
           sparse-checkout-cone-mode: false
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ecf371fff2f4f50d912483b6191006bc97d42f6d
+          path: pinned-ten
+          sparse-checkout: |
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/C14_A_FAITHFUL_RUNTIME_REPORT.json
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalBoundaryEnergyPower/0/surfaceFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalMoldEnergyPower/0/surfaceFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalTopEnergyPower/0/surfaceFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalSensibleEnthalpy/0/volFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalLatentHeatPower/0/volFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalMeanLiquidFraction/0/volFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalMeanSolidificationRate/0/volFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalMeanCoolingRate/0/volFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalTopPhiSum/0/surfaceFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalMaxCourant/0/volFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalMaxThermalGradient/0/volFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalMaxDensityGradient/0/volFieldValue.dat
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/temperatureProbe/0/T
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/temperatureProbe/0/U
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/temperatureProbe/0/phaseChangeSource:alpha1
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/temperatureProbe/0/rho
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/temperatureProbe/0/p_rgh
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Negative regressions
-        run: python3 -B tools/test_case_a_fixed_200s_preview.py -v
+        run: |
+          python3 -B tools/test_case_a_fixed_200s_preview.py -v
+          python3 -B tools/test_case_a_fixed_200s_overlap.py -v
       - name: Check preview-only checkout and calculate from actual published bytes
         run: |
           test -z "$(find pinned-preview -maxdepth 1 -name 'archive.tar.gz.part*' -print -quit)"
@@ -45,8 +74,25 @@ jobs:
           assert not d["physical_validation"] and not d["discrete_energy_verified"]
           print(json.dumps(d,indent=2))
           PY
+      - name: Compare 17 actual 10s and 200s series at exact common times
+        run: |
+          test "$(git -C pinned-ten rev-parse HEAD)" = ecf371fff2f4f50d912483b6191006bc97d42f6d
+          python3 -B tools/case_a_fixed_200s_overlap.py pinned-ten/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful pinned-preview > CASE_A_FIXED_200S_OVERLAP.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open("CASE_A_FIXED_200S_OVERLAP.json"))
+          assert d["series_count"]==17 and d["common_rows"]==1717
+          assert d["different_rows"]==0
+          assert d["reported_hash_comparison"]["mesh_sha256"]["equal"]==12
+          assert d["reported_hash_comparison"]["input_sha256"]["common"]==32
+          assert d["reported_hash_comparison"]["input_sha256"]["equal"]==27
+          assert not d["physical_validation"] and not d["temporal_independence"]
+          print(json.dumps(d,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: case-a-fixed-200s-preview-analysis
-          path: CASE_A_FIXED_200S_PREVIEW.json
+          path: |
+            CASE_A_FIXED_200S_PREVIEW.json
+            CASE_A_FIXED_200S_OVERLAP.json
           if-no-files-found: error

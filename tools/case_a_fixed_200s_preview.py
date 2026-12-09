@@ -46,7 +46,7 @@ def verified(path, pin):
     need(git_blob(data) == pin, f"source blob mismatch: {path.name}")
     return data
 
-def read_series(data, width, header, probe=False, count=2001):
+def read_series(data, width, header, probe=False, count=2001, step=Decimal('0.1')):
     comments, rows = [], []
     for line in data.decode("utf-8").splitlines():
         line = line.strip()
@@ -57,7 +57,7 @@ def read_series(data, width, header, probe=False, count=2001):
             continue
         tokens = line.replace("(", " ").replace(")", " ").split()
         need(len(tokens)==width, "wrong number of columns")
-        need(Decimal(tokens[0]) == Decimal(len(rows))/10, "missing, repeated or reordered time")
+        need(Decimal(tokens[0]) == Decimal(len(rows))*step, "missing, repeated or reordered time")
         row = tuple(map(float,tokens))
         need(all(math.isfinite(x) for x in row), "nonfinite value")
         if width==6:
