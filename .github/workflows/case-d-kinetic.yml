@@ -35,6 +35,7 @@ jobs:
           PY
           python3 smoke_population_native.py --reference-only
           python3 smoke_cht_native.py --reference-only
+          python3 transport_reference.py
   foundation14-build:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
