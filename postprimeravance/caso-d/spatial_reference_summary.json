@@ -1,0 +1,63 @@
+{
+  "scope": "local synthetic one-dimensional finite-volume reference; not native CFD",
+  "source_blob": "1487d7bdc1577e50c6c14f10b7f9e051681d9e12",
+  "rows": 1001,
+  "metrics": [
+    {
+      "n": 1,
+      "dt": 0.02,
+      "on": true,
+      "local_max_K": 10.99470297207904,
+      "mean_rise_K": 10.99470297207904,
+      "max_energy_residual_J": 3.4788172342814505e-10
+    },
+    {
+      "n": 1,
+      "dt": 0.02,
+      "on": false,
+      "local_max_K": 0,
+      "mean_rise_K": 0,
+      "max_energy_residual_J": 3.710738383233547e-10
+    },
+    {
+      "n": 2,
+      "dt": 0.02,
+      "on": true,
+      "local_max_K": 13.977942824750698,
+      "mean_rise_K": 4.713860634796447,
+      "max_energy_residual_J": 2.710294211283326e-10
+    },
+    {
+      "n": 4,
+      "dt": 0.02,
+      "on": true,
+      "local_max_K": 18.74663248685556,
+      "mean_rise_K": 3.1994565784614224,
+      "max_energy_residual_J": 5.366018740460277e-10
+    },
+    {
+      "n": 4,
+      "dt": 0.01,
+      "on": true,
+      "local_max_K": 18.440432717927706,
+      "mean_rise_K": 3.10201158967584,
+      "max_energy_residual_J": 1.1555130186025053e-9
+    },
+    {
+      "n": 8,
+      "dt": 0.02,
+      "on": true,
+      "local_max_K": 24.560981866095744,
+      "mean_rise_K": 2.1708580322558646,
+      "max_energy_residual_J": 7.41692929295823e-10
+    },
+    {
+      "n": 4,
+      "dt": 0.02,
+      "on": false,
+      "local_max_K": 0,
+      "mean_rise_K": 0,
+      "max_energy_residual_J": 5.097717803437263e-10
+    }
+  ]
+}

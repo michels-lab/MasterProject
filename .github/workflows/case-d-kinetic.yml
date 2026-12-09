@@ -36,6 +36,7 @@ jobs:
           python3 smoke_population_native.py --reference-only
           python3 smoke_cht_native.py --reference-only
           python3 transport_reference.py
+          python3 spatial_cht_reference.py --out /tmp/case-d-spatial-reference
   foundation14-build:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -77,3 +78,6 @@ jobs:
           name: case-d-cht-native-evidence
           path: ${{ runner.temp }}/case-d-cht
           if-no-files-found: warn
+      - name: D4 spatial CHT native 4 plus 4 cells, active and control
+        if: always() && steps.build.outcome == 'success'
+        run: python3 postprimeravance/caso-d/smoke_spatial_native.py
