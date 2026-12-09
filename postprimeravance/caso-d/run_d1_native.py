@@ -30,7 +30,13 @@ def plan(repo,sha,foam_root,run_id):
     naming=json.loads(git(repo,'show',sha+':postprimeravance/CASE_NAMING.json'))['cases']['D']
     if naming['case_id']!='D1' or naming['relative_run_root']!=IDENTITY:raise ValueError('D1 identity changed')
     base=foam_root.resolve()/IDENTITY
-    if base.resolve()!=base or repo.resolve()==base or repo.resolve() in base.parents:raise ValueError('unsafe native output root')
+    # Inspect the actual Git top-level and ALL registered worktrees, not just
+    # the caller's --repo path (which could be a nested directory).
+    top=Path(os.fsdecode(git(repo,'rev-parse','--show-toplevel')).rstrip('\n')).resolve()
+    entries=git(repo,'worktree','list','--porcelain','-z').split(b'\0')
+    worktrees={top}|{Path(os.fsdecode(x[len(b'worktree '):])).resolve() for x in entries if x.startswith(b'worktree ')}
+    if base.resolve()!=base or any(w==base or w in base.parents or base in w.parents for w in worktrees):
+        raise ValueError('unsafe native output root overlaps Git worktree')
     builds=base/'builds'/run_id
     runs=base/'runs'/run_id
     for path in (builds,runs):
@@ -38,6 +44,17 @@ def plan(repo,sha,foam_root,run_id):
             raise ValueError(f'existing or redirected output destination: {path}')
     contents={f:git(repo,'show',sha+':'+SOURCE+'/'+f) for f in FILES}
     return builds,runs,contents
+
+def input_hashes(case,roots):
+    result={}
+    for name in roots:
+        p=case/name
+        if p.is_symlink() or not p.is_dir():raise ValueError('invalid input directory '+name)
+        for f in sorted(p.rglob('*')):
+            if f.is_symlink():raise ValueError('redirected input '+str(f))
+            if f.is_file():result[str(f.relative_to(case))]=sha256(f.read_bytes())
+    if not result:raise ValueError('empty input snapshot')
+    return result
 
 def command(args,cwd,env,log,expect=None):
     with log.open('x') as f:
@@ -87,6 +104,7 @@ def main():
     lib=builds/'lib';lib.mkdir()
     env=dict(os.environ,FOAM_USER_LIBBIN=str(lib),LD_LIBRARY_PATH=str(lib)+':'+os.environ.get('LD_LIBRARY_PATH',''))
     manifest['status']='started';manifest['openfoam_version']='14'
+    manifest['input_snapshots_sha256']={}
     manifest['started_utc']=datetime.now(timezone.utc).isoformat()
     try:
         for name,body in contents.items():
@@ -110,6 +128,7 @@ def main():
                 command(['blockMesh','-case',str(case)],case,env,case/'log.blockMesh')
                 command(['checkMesh','-case',str(case),'-allTopology','-allGeometry'],case,env,case/'log.checkMesh')
                 if 'Mesh OK' not in (case/'log.checkMesh').read_text():raise RuntimeError('mesh gate failed')
+                manifest['input_snapshots_sha256'][mode+'/initial']=input_hashes(case,('0','constant','system'))
                 expect='D5 requires Euler and Gauss upwind' if mode=='bad-scheme' else 'fGamma' if mode=='missing-phase' else None
                 command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun',expect)
                 results[mode]={'expected_rejection':True} if expect else {**audit(case,mode),**audit_flux(case,DT,END,[RHO*.01**3/N]*N)}
@@ -117,8 +136,12 @@ def main():
             # values with uninterrupted output; no destructive restart.
             case=runs/'reaction-restart';prepare(case,'reaction',.1)
             command(['blockMesh','-case',str(case)],case,env,case/'log.blockMesh')
+            command(['checkMesh','-case',str(case),'-allTopology','-allGeometry'],case,env,case/'log.checkMesh')
+            if 'Mesh OK' not in (case/'log.checkMesh').read_text():raise RuntimeError('restart mesh gate failed')
+            manifest['input_snapshots_sha256']['reaction-restart/initial']=input_hashes(case,('0','constant','system'))
             command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun.first')
             (case/'system/controlDict').write_text(control(END,True))
+            manifest['input_snapshots_sha256']['reaction-restart/restart']=input_hashes(case,('0.1','constant','system'))
             command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun.restart')
             from fluid_native_fixture import scalar_values
             ref=runs/'reaction'
@@ -141,9 +164,11 @@ def main():
                     command(['blockMesh','-region',region,'-case',str(case)],case,env,case/('log.blockMesh.'+region))
                     command(['checkMesh','-region',region,'-case',str(case),'-allTopology','-allGeometry'],case,env,case/('log.checkMesh.'+region))
                     if 'Mesh OK' not in (case/('log.checkMesh.'+region)).read_text():raise RuntimeError('CHT mesh gate failed')
+                manifest['input_snapshots_sha256']['fluid-cht-'+mode+'/initial']=input_hashes(case,('0','constant','system'))
                 command(['foamMultiRun','-case',str(case)],case,env,case/'log.foamMultiRun')
                 if mode=='restart':
                     (case/'system/controlDict').write_text(restart_control(mode))
+                    manifest['input_snapshots_sha256']['fluid-cht-'+mode+'/restart']=input_hashes(case,('40','constant','system'))
                     command(['foamMultiRun','-case',str(case)],case,env,case/'log.foamMultiRun.restart')
                 cht_rows[mode],cht_results[mode]=audit_cht(case,mode)
             check_campaign(cht_rows)
