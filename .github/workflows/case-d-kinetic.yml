@@ -19,6 +19,7 @@ jobs:
           cd postprimeravance/caso-d
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic test_kinetics.cpp -o /tmp/test_case_d
           /tmp/test_case_d
+          python3 smoke_native.py --reference-only
   foundation14-build:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -27,7 +28,7 @@ jobs:
       - uses: gerlero/setup-openfoam@v1
         with:
           openfoam-version: 14
-      - name: Native candidate library build and linkage (no solver run)
+      - name: Native library build, synthetic one-cell causal/restart smoke
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -42,3 +43,5 @@ jobs:
           sha256sum "$FOAM_USER_LIBBIN/libcaseDRecalescence.so"
           ldd "$FOAM_USER_LIBBIN/libcaseDRecalescence.so" | tee "$BUILD/link.log"
           if grep -q 'not found' "$BUILD/link.log"; then exit 1; fi
+          export LD_LIBRARY_PATH="$FOAM_USER_LIBBIN:${LD_LIBRARY_PATH:-}"
+          python3 postprimeravance/caso-d/smoke_native.py

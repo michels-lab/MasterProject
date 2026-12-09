@@ -16,3 +16,6 @@ Para cada CE/S y Mn controlado: composición real, liquidus proeutéctico/equili
 - [Carbide to Graphite Transition Control by Thermal Analysis in Grey Cast Irons](https://www.mdpi.com/2075-4701/10/8/993), observables térmicos.
 ## Estado
 Ruta técnica propuesta, no porcentaje de tesis: 1/8 (núcleo sintético verificado); adaptación nativa fuente preparada, build/runtime pendientes. Gates: núcleo; biblioteca F14; una celda/reinicio/balance; CHT sin flujo; formulación de transporte de fase y momento; independencia numérica; parámetros composición trazables; validación QuickCup independiente. La aceptación metodológica del modelo concreto está pendiente. No ejecutar física de producción ni modificar worktree vivo.
+
+## Native synthetic fixture (second checkpoint)
+smoke_native.py creates independent temporary 1-cell solid cases; a negative volumetric heat source represents constant extraction, not imposed recalescence. It compares temperature, phase fractions and energy to an independently expressed Python reference, tests no-latent control, restart continuity and two fatal negative cases (density and missing state). Two outer correctors exercise once-per-step kinetic advancement. Native execution and restart acceptance pending exact-head CI. This is a synthetic solver test, not thesis CFD.

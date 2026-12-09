@@ -26,7 +26,7 @@
     [
       "D3",
       "one-cell causal energy and restart",
-      "pending"
+      "native_smoke_source_prepared"
     ],
     [
       "D4",
@@ -58,5 +58,11 @@
     "postprimeravance/caso-d/synthetic_results.csv",
     "postprimeravance/caso-d/test_kinetics.cpp"
   ],
-  "master_sync": "pending"
+  "master_sync": "pending",
+  "prior_exact_sha": "1eee75118471c7fcc0fdf3ac37730636db9578a1",
+  "prior_kernel_ci": {
+    "run": 48196106321,
+    "job": 147936198010,
+    "result": "success"
+  }
 }
