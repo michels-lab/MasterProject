@@ -589,6 +589,8 @@
     "native_wsl_executed": false,
     "new_cfd": false,
     "physical_validation": false,
-    "master_sync": "PENDING_READBACK"
+    "master_sync": "VERIFIED_READBACK",
+    "master_commit": "f3d1d7a46f2fd25a48b02d87ac9cdb8a6e2c21dc",
+    "scientific_receipt_sha": "4c04552e7c48f963f49d42f253a203dc0ee4a645"
   }
 }

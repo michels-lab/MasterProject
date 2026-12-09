@@ -49,3 +49,7 @@ Se pueden añadir `--cap` y `--uncap` con sus raíces exactas en la misma ejecuc
 - Se necesita ejecutar el recuperador sobre el fijo de laboratorio real y, si existen localmente, sobre adaptativas, obtener inventario de molde y tiempos/logs del primer segundo. Si no existen potencias nativas a cada paso, declarar esa limitación; no recrearlas como medidas ni repetir CFD. Contrastar mapas de gradT/alpha y propiedades auténticas antes de G3–G7. No convertir estas diferencias en recalescencia, TAS experimental o validación de independencia. No nueva CFD ni merge sin autorización/gates.
 
 Estado central: entrada científica `research_case_progress.MasterProject/case-B` existente, actualización pendiente de readback en el Main Repo de esta Granada. No crear porcentaje global de tesis.
+
+## Cierre de gobierno
+
+Main Repo sincronizado en [f3d1d7a](https://github.com/michels-lab/Michel-Software-Standards/commit/f3d1d7a46f2fd25a48b02d87ac9cdb8a6e2c21dc); readback de la entrada Caso B en main confirma source SHA 0af9bdab, recibo 4c04552, CI verificada y 2/7 hitos (29%). No se cambian los estados de otras líneas. Sigue pendiente la recuperación nativa del laboratorio, no trabajo en segundo plano.
