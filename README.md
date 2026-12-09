@@ -1,3 +1,5 @@
+> **08-12-2026 — Requisito permanente de investigación:** análisis de curvas de enfriamiento, primera derivada y segunda derivada cuando sea resoluble, para todos los estudios térmicos y de solidificación. [Protocolo científico obligatorio](docs/COOLING_CURVE_ANALYSIS_PROTOCOL_ES.md). Sin cambio de física ni de hitos.
+
 > **01-12-2026 — PostPrimerAvance:** [cuatro líneas oficiales A/B/C/D](postprimeravance/README.md) · [inventario histórico y limpieza gradual](postprimeravance/historico/README.md). La estructura anterior se conserva como evidencia; no se han movido resultados ni ejecutado CFD.
 
 > **30-11-2026 — [Primer avance de tesis: registro documental](docs/tesis/primer_avance_20261130/README.md).** Cuatro configuraciones reportadas de 300 s; transcripción de 22 páginas y datos estructurados. Sin nueva ejecución CFD ni cambio de hitos científicos. DOCX y figuras originales pendientes de recuperación.
