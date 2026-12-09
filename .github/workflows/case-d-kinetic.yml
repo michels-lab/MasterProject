@@ -39,3 +39,5 @@ jobs:
           python3 spatial_cht_reference.py --out /tmp/case-d-spatial-reference
           g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic test_fluidTransport.cpp -o /tmp/case-d-fluid-transport
           /tmp/case-d-fluid-transport
+          python3 test_fluid_fixture.py
+          python3 -m py_compile run_d1_native.py

@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Run only explicitly requested D1/v1 synthetic verification in researcher WSL.
+No git checkout/pull, no production CFD, no writes to the source tree.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+SOURCE='postprimeravance/caso-d'
+IDENTITY='runs-postprimeravance/D/D1/v1-recalescencia-cinetica'
+FILES=('kinetics.H','populationKinetics.H','fluidTransport.H','caseDRecalescence.C','caseDPopulationRecalescence.C',
+       'caseDFluidRecalescence.C','Make/files','Make/options','smoke_native.py','smoke_population_native.py',
+       'smoke_cht_native.py','smoke_spatial_native.py','spatial_cht_reference.py','transport_reference.py',
+       'fluid_native_fixture.py','run_d1_native.py')
+def sha256(data):return hashlib.sha256(data).hexdigest()
+def git(repo,*args):
+    return subprocess.check_output(['git','-C',str(repo),*args],stderr=subprocess.PIPE)
+def plan(repo,sha,foam_root,run_id):
+    if not re.fullmatch(r'[0-9a-f]{40}',sha):raise ValueError('require exact 40-digit commit SHA')
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,63}',run_id) or run_id in ('.','..'):
+        raise ValueError('invalid unique identifier')
+    if git(repo,'rev-parse',sha+'^{commit}').decode().strip()!=sha:raise ValueError('not an exact commit')
+    naming=json.loads(git(repo,'show',sha+':postprimeravance/CASE_NAMING.json'))['cases']['D']
+    if naming['case_id']!='D1' or naming['relative_run_root']!=IDENTITY:raise ValueError('D1 identity changed')
+    base=foam_root.resolve()/IDENTITY
+    if base.resolve()!=base or repo.resolve()==base or repo.resolve() in base.parents:raise ValueError('unsafe native output root')
+    builds=base/'builds'/run_id
+    runs=base/'runs'/run_id
+    for path in (builds,runs):
+        if path.exists() or path.is_symlink() or path.resolve()!=path:
+            raise ValueError(f'existing or redirected output destination: {path}')
+    contents={f:git(repo,'show',sha+':'+SOURCE+'/'+f) for f in FILES}
+    return builds,runs,contents
+
+def command(args,cwd,env,log,expect=None):
+    with log.open('x') as f:
+        result=subprocess.run(args,cwd=cwd,env=env,stdout=f,stderr=subprocess.STDOUT,timeout=900)
+    s=log.read_text(errors='replace')
+    if expect:
+        if result.returncode==0 or expect.lower() not in s.lower():
+            raise RuntimeError(f'negative gate did not reject expected condition: {log}')
+    elif result.returncode:
+        raise RuntimeError(f'command failed ({result.returncode}): {log}')
+    if not expect and args[0] in ('foamRun','foamMultiRun','blockMesh') and not re.search(r'(?m)^End\s*$',s):
+        raise RuntimeError(f'no clean End marker: {log}')
+    return result.returncode
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--repo',type=Path,required=True);p.add_argument('--sha',required=True)
+    p.add_argument('--openfoam-root',type=Path,required=True);p.add_argument('--id',required=True)
+    p.add_argument('--mode',choices=('plan','build','fluid-smoke','all-synthetic'),default='plan')
+    a=p.parse_args()
+    builds,runs,contents=plan(a.repo,a.sha,a.openfoam_root,a.id)
+    manifest={'case':'D1','version':'v1-recalescencia-cinetica','source_sha':a.sha,'mode':a.mode,
+              'source_sha256':{k:sha256(v) for k,v in contents.items()},
+              'scope':'synthetic verification only; no thesis CFD','status':'plan'}
+    print(json.dumps({**manifest,'builds':str(builds),'runs':str(runs)},indent=2))
+    if a.mode=='plan':return
+    if os.environ.get('WM_PROJECT_VERSION')!='14' or not shutil.which('wmake'):
+        raise RuntimeError('source actual OpenFOAM Foundation 14 before execution')
+    if a.mode!='build' and (not shutil.which('foamRun') or not shutil.which('blockMesh') or not shutil.which('checkMesh')):
+        raise RuntimeError('native executables missing')
+    builds.mkdir(parents=True,exist_ok=False)
+    receipt=builds/'manifest.json'
+    src=builds/'source';src.mkdir()
+    lib=builds/'lib';lib.mkdir()
+    env=dict(os.environ,FOAM_USER_LIBBIN=str(lib),LD_LIBRARY_PATH=str(lib)+':'+os.environ.get('LD_LIBRARY_PATH',''))
+    manifest['status']='started';manifest['openfoam_version']='14'
+    manifest['started_utc']=datetime.now(timezone.utc).isoformat()
+    try:
+        for name,body in contents.items():
+            f=src/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(body)
+        command(['wmake','libso',str(src)],builds,env,builds/'wmake.log')
+        so=lib/'libcaseDRecalescence.so'
+        if not so.is_file():raise RuntimeError('native library missing')
+        manifest['library_sha256']=sha256(so.read_bytes())
+        command(['ldd',str(so)],builds,env,builds/'ldd.log')
+        if 'not found' in (builds/'ldd.log').read_text():raise RuntimeError('unresolved native dependency')
+        manifest['status']='build_pass'
+        if a.mode!='build':
+            runs.mkdir(parents=True,exist_ok=False)
+            sys.path.insert(0,str(src))
+            from fluid_native_fixture import prepare,audit,control,END
+            results={}
+            for mode in ('mix','reaction','bad-scheme','missing-phase'):
+                case=runs/mode;prepare(case,mode)
+                command(['blockMesh','-case',str(case)],case,env,case/'log.blockMesh')
+                command(['checkMesh','-case',str(case),'-allTopology','-allGeometry'],case,env,case/'log.checkMesh')
+                if 'Mesh OK' not in (case/'log.checkMesh').read_text():raise RuntimeError('mesh gate failed')
+                expect='D5 requires Euler and Gauss upwind' if mode=='bad-scheme' else 'fGamma' if mode=='missing-phase' else None
+                command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun',expect)
+                results[mode]={'expected_rejection':True} if expect else audit(case,mode)
+            # Same fixture, split at 0.1 s. Compare all written native T and phase
+            # values with uninterrupted output; no destructive restart.
+            case=runs/'reaction-restart';prepare(case,'reaction',.1)
+            command(['blockMesh','-case',str(case)],case,env,case/'log.blockMesh')
+            command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun.first')
+            (case/'system/controlDict').write_text(control(END,True))
+            command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun.restart')
+            from fluid_native_fixture import scalar_values
+            ref=runs/'reaction'
+            for d in case.iterdir():
+                if not d.is_dir():continue
+                try:t=float(d.name)
+                except ValueError:continue
+                for field in ('T','recalescence:fGamma','recalescence:fEutectic'):
+                    if max(abs(x-y) for x,y in zip(scalar_values(d/field),scalar_values(ref/d.name/field)))>1e-7:
+                        raise RuntimeError('restart differs from uninterrupted reaction')
+            results['reaction-restart']=audit(case,'reaction')
+            manifest['fluid_results']=results
+            if a.mode=='all-synthetic':
+                # Historical synthetic controls preserved; outputs in independent
+                # temporary folders inside the official run root.
+                env['TMPDIR']=str(runs)
+                for f in ('smoke_native.py','smoke_population_native.py','smoke_cht_native.py','smoke_spatial_native.py'):
+                    args=[sys.executable,str(src/f)]
+                    if f=='smoke_cht_native.py':args+=['--evidence',str(runs/'cht-series')]
+                    command(args,runs,env,runs/('log.'+f))
+            manifest['status']='synthetic_native_pass'
+    except BaseException as e:
+        manifest['status']='failed';manifest['failure']=str(e)
+        raise
+    finally:
+        manifest['finished_utc']=datetime.now(timezone.utc).isoformat()
+        receipt.write_text(json.dumps(manifest,indent=2)+'\n')
+if __name__=='__main__':main()
