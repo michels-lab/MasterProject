@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42979,
-  "classified_files_total": 42974,
-  "docs_content_inspected": 275,
+  "tracked_files_total": 42980,
+  "classified_files_total": 42975,
+  "docs_content_inspected": 276,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -12,7 +12,7 @@
     "bitacora": 6,
     "config": 35,
     "data": 43,
-    "document": 229,
+    "document": 230,
     "index": 41,
     "license": 1,
     "simulation_case_file": 141,
@@ -31,7 +31,7 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 8,
-  "inventory_fingerprint": "121a0268adcaccede8e5f26573143155f4807f013b2ed212c85dd3489d618f57",
+  "inventory_fingerprint": "b529488db56edc6d493592748c6230203ea9b02b0ba563ce21f303fccba22de8",
   "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
   "files": [
     {
@@ -389,7 +389,7 @@
       "role": "agent",
       "purpose": "assistant role/instructions",
       "certainty": "rule",
-      "blob": "e5fabe65bc80b8ff8814ca275a9381c44238d185"
+      "blob": "42422b5622eeea64d84f3f627d1bdd5b30e21158"
     },
     {
       "path": "CASE_GUIDE_ES.md",
@@ -480,7 +480,7 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "edfcf60efc9593dd6fc134b49f54bce260eafbea"
+      "blob": "a6fe5b97d1d7428b3b7d8e3e3a9d3d754f93f0ac"
     },
     {
       "path": "RUN_CASE_REGISTRY.csv",
@@ -494,7 +494,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "75f78415cb07ccd6a94b93d19ee6062d2043b3ee"
+      "blob": "93f441ac20d693e8e18088c138800f5d45be7b0e"
     },
     {
       "path": "VALIDATION_MATRIX.md",
@@ -299157,6 +299157,13 @@
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
       "blob": "af71465400e123fda7754fed9c561f4586bcfc19"
+    },
+    {
+      "path": "docs/COOLING_CURVE_ANALYSIS_PROTOCOL_ES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "b6291a83cc865cdcc6468ef0e0d231fe9f4bc2bd"
     },
     {
       "path": "docs/DOCUMENTATION_AUDIT_20261110_ES.md",
