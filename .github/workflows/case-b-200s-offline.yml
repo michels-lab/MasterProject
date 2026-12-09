@@ -1,0 +1,39 @@
+name: Case B archived 200s scientific analysis (no CFD)
+on:
+  push:
+    paths:
+      - 'analysis_tools/case_b_200s_*.mjs'
+      - 'analysis_tools/case_b_native_receipt.py'
+      - 'analysis_tools/test_case_b_*.py'
+      - '.github/workflows/case-b-200s-offline.yml'
+  pull_request:
+    paths:
+      - 'analysis_tools/case_b_200s_*.mjs'
+      - 'analysis_tools/case_b_native_receipt.py'
+      - 'analysis_tools/test_case_b_*.py'
+      - '.github/workflows/case-b-200s-offline.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: analysis_tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and synthetic regression (not solver evidence)
+        working-directory: analysis_tools
+        run: |
+          node --check case_b_200s_preview.mjs
+          node --check case_b_200s_extrema.mjs
+          node case_b_200s_preview.mjs --self-test
+          node case_b_200s_extrema.mjs --self-test
+          python -m unittest -v test_case_b_200s_preview test_case_b_native_receipt
