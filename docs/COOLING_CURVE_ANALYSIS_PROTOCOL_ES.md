@@ -2,6 +2,10 @@
 
 **Decisión del investigador, 08-12-2026.** Alcance: MasterProject, todas las líneas térmicas y de solidificación, simulación y experimento. Es una regla de análisis, no un cambio de física, malla, solver ni un cierre de validación. Aplicar también retrospectivamente cuando existan datos, sin repetir CFD por postproceso.
 
+## Aplicabilidad por línea científica — aclaración del investigador, 08-12-2026
+
+En A y B, analizar solamente los mecanismos efectivamente representados por el modelo. En particular, B1/v1 utiliza entalpía-porosidad C14; sus entregas deben estudiar enfriamiento, derivadas, fase agregada, calor latente, convección y transferencia térmica. La recalescencia cinética corresponde a D1; no constituye gate, defecto ni objetivo de implementación de B1. La medición de TAS requiere un criterio independiente y evidencia experimental. No equiparar el liquidus prescrito con TAS ni un umbral de fracción líquida con un frente completamente sólido. No trasladar física D1 a otras líneas sin decisión expresa del investigador.
+
 ## Evidencia mínima
 
 1. Conservar temperatura cruda T(t), reloj original y unidad (K o °C), región, posición y tipo de observable (termopar/sonda/promedio). Registrar caso, composición medida o nominal, CE, S, Mn, geometría, configuración, SHA y frecuencia efectiva de muestreo. Identificar huecos, duplicados, ruido, resolución, redondeo y cambios de cadencia. No inventar muestras ni alinear por índice cuando los relojes difieran.

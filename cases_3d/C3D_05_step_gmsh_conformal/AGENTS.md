@@ -1,3 +1,7 @@
+## 08-12-2026 — Alcance obligatorio B1/v1: mandato del investigador
+
+Caso B1 Gmsh conformal: análisis de enfriamiento T(t), derivadas, solidificación de entalpía-porosidad C14, fracción de fase agregada, calor latente, convección y transferencia metal-molde. La recalescencia cinética es línea D1 y no es una función, un defecto ni una puerta de aceptación de B1; no introducirla ni realizar campañas para comprobarla en B. La revisión de incrementos T es únicamente diagnóstico de calidad y no una evaluación física D. Cierre de fase por alpha1 agregado no identifica austenita experimental. Mantener código y resultados históricos separados; ver [protocolo térmico vigente](https://github.com/michels-lab/MasterProject/blob/main/docs/COOLING_CURVE_ANALYSIS_PROTOCOL_ES.md). Corrección de alcance tras observación del investigador: el marcador anterior de validación no aplicaba a B1; reemplazado por estado explícito fuera de alcance y regresión.
+
 ## 23-11-2026 — Desarrollo B aislado de A y contracción
 
 Caso B fuente futura: ~/OpenFOAM/C3D05_B_WORKTREE (work/c3d05-b-isolated, sin upstream). No modificar su corrida WSL conservada ~/OpenFOAM/C3D05_T0_C14_SHK_01. Prohibido git pull global en MasterProject durante simulaciones, reiniciar CFD, cambiar diccionarios que esté leyendo un solver, actualizar FS_C02_WORKTREE o usar la física A/FS en B. El protocolo de instalación opt-in está en docs/WSL_CONCURRENT_CASE_WORKTREES_20261123_ES.md. Este trabajo NO cambia etapa B 3/7 ni 2/7=29% técnico.
