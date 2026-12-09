@@ -1,0 +1,55 @@
+{
+  "scope": "historical 10 s C14 B corrected saved-time snapshots; not the 200 s campaign",
+  "source_commit": "8f8135876275434363f8cd37a32f73190417f578",
+  "report_blob": "483ffaa77a24e3fbbda6f6e3b28d564dfed08e0b",
+  "analysis_source_commit": "f1dc680cbc5f0a4e388b7aef3af81525b1654eb1",
+  "files": 404,
+  "sample_rows": 29290,
+  "stations": 290,
+  "threshold_events": 1160,
+  "line_metrics": 1616,
+  "brackets": 741,
+  "threshold_0p9": [
+    {
+      "line": "vertical_center",
+      "first_observed_s": 3.3,
+      "stations_reached": 12
+    },
+    {
+      "line": "horizontal_10",
+      "first_observed_s": 3.9,
+      "stations_reached": 25
+    },
+    {
+      "line": "horizontal_20",
+      "first_observed_s": 5.9,
+      "stations_reached": 12
+    },
+    {
+      "line": "horizontal_30",
+      "first_observed_s": 8.7,
+      "stations_reached": 6
+    }
+  ],
+  "sha256": {
+    "line_metrics.csv": "0f9ecc761123db2b52c516d47f8a72967190ee26ea31565f4598646f064d9bab",
+    "phase_brackets.csv": "23dbbf8139a9ef84d272704876b0276d5ec26d4fcf6012eca840a3b193ed2212",
+    "station_histories.csv": "c3a8b4264e6e136d9c0bebbd293a7ec623608db26f1e42fb620220f571ea1513",
+    "threshold_events.csv": "58b0cc2eb37035d58d82bd9b76f722676123b4a9377beaf1cf786412a9a537c5"
+  },
+  "artifact": {
+    "run_id": 48204255131,
+    "job_id": 147964015740,
+    "id": 16238085026,
+    "name": "b1-historical-spatial-timeline",
+    "size_bytes": 1145472,
+    "digest": "sha256:13064f61d19736bc45b06dc2a34df9087dc5c066a7e8a87b66ebc83225e09c21",
+    "expires_utc": "2027-01-08T01:22:27Z",
+    "url": "https://github.com/michels-lab/MasterProject/actions/runs/48204255131/artifacts/16238085026",
+    "prior_artifact_id": 16237498273
+  },
+  "observed_via": "completed exact-head GitHub Actions job log and artifact API; artifact bytes not independently downloaded",
+  "replicated_previous_run": 48204022093,
+  "physical_validation": false,
+  "new_cfd": false
+}
