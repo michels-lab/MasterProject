@@ -1,3 +1,7 @@
+## 09-12-2026 — Requisito permanente del investigador: un solo bloque de comandos
+
+Cuando se entreguen instrucciones para ejecutar en terminal (PowerShell, Bash/Ubuntu/WSL u otra), agrupar en **un único bloque copiable por intervención** todos los comandos compatibles de la misma fase, terminal y equipo. Identificar claramente la terminal, equipo, permisos y directorio requeridos. Evitar micropruebas separadas, comandos repetidos, prompts y salidas mezclados con comandos. Usar encabezados de diagnóstico dentro del bloque, comprobaciones previas, dependencias ordenadas y parada ante fallos críticos. No mezclar sintaxis de terminales distintas; si una operación requiere otra terminal, confirmación, revisión de resultados o una barrera de seguridad, detenerse en esa frontera y entregar el siguiente bloque solo cuando corresponda. No convertir diagnósticos de solo lectura en reparaciones automáticas ni agrupar acciones destructivas sin autorización. Esta preferencia se aplica a todas las conversaciones de MasterProject y no cambia las reglas científicas ni de seguridad.
+
 ## 08-12-2026 — Nomenclatura obligatoria de casos nuevos A/B/C/D
 
 Toda nueva configuración y versión sigue [el contrato](postprimeravance/NOMENCLATURA_CASOS_ES.md) y [registro](postprimeravance/CASE_NAMING.json). Mantener worktrees, histórico y evidencia sin cambios; no crear nuevas ejecuciones fuera de la raíz de su caso y versión. El nombre no prueba validación ni autoriza CFD.
