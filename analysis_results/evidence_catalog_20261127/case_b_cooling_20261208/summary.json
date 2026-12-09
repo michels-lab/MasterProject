@@ -540,8 +540,8 @@
         }
       ],
       "TAS_experimental_K": null,
-      "physical_recalescence_verified": false,
-      "physical_validation": false
+      "physical_validation": false,
+      "case_d_kinetics": "out_of_scope"
     },
     "cap": {
       "samples": 2001,
@@ -1053,8 +1053,8 @@
         }
       ],
       "TAS_experimental_K": null,
-      "physical_recalescence_verified": false,
-      "physical_validation": false
+      "physical_validation": false,
+      "case_d_kinetics": "out_of_scope"
     },
     "uncap": {
       "samples": 2001,
@@ -1566,8 +1566,8 @@
         }
       ],
       "TAS_experimental_K": null,
-      "physical_recalescence_verified": false,
-      "physical_validation": false
+      "physical_validation": false,
+      "case_d_kinetics": "out_of_scope"
     }
   }
 }
