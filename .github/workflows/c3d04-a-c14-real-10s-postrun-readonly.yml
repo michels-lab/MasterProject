@@ -10,6 +10,8 @@ on:
       - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_3d_results.py"
       - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/summarize_existing_c14_phase_timeline.py"
       - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_phase_timeline.py"
+      - "cases_3d/C3D_04_rounded_multiblock_pilot/scripts/validate_case_a_historical_gate.py"
+      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_case_a_historical_gate.py"
       - ".github/workflows/c3d04-a-c14-real-10s-postrun-readonly.yml"
   pull_request:
     paths:
@@ -20,6 +22,8 @@ on:
       - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_3d_results.py"
       - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/summarize_existing_c14_phase_timeline.py"
       - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_phase_timeline.py"
+      - "cases_3d/C3D_04_rounded_multiblock_pilot/scripts/validate_case_a_historical_gate.py"
+      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_case_a_historical_gate.py"
       - ".github/workflows/c3d04-a-c14-real-10s-postrun-readonly.yml"
 
 permissions:
@@ -27,7 +31,7 @@ permissions:
 
 jobs:
   existing-c14-real-10s-postrun-static:
-    name: Case A original C14 real WSL evidence, 60pct milestones, read-only fields
+    name: Case A original C14 real WSL evidence, milestone continuity, read-only fields
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -52,24 +56,9 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover \
             -s cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests \
             -p test_existing_c14_phase_timeline.py -v
-      - name: Canonical C3D04-A exactly 6/10 stage07 with actual WSL evidence
+      - name: Historical C14 evidence and canonical milestone continuity
         run: |
-          PYTHONDONTWRITEBYTECODE=1 python3 -B \
-            cases_3d/C3D_04_rounded_multiblock_pilot/scripts/report_case_a_progress.py
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          p=Path("docs/C3D04_CASE_A_STATUS.json")
-          d=json.loads(p.read_text())
-          assert d["current_stage"]=="07_THERMAL_T0_EXECUTION"
-          assert d["progress_count_done"]==6 and d["progress_percent"]==60
-          assert d["CFD_run"] is True
-          for key in ("physical_validation","grid_independence",
-                      "numerical_accuracy_validated"):
-              assert d[key] is False,key
-          assert d["milestones"][5]["status"]=="DONE"
-          assert Path(d["milestones"][5]["evidence"]).is_file()
-          assert d["milestones"][6]["status"]=="IN_PROGRESS"
-          assert d["original_C14_full_10s_3D_gate"]["WSL_native_10_second_CFD_executed"] is True
-          print("REAL_WSL_C14_10S_RESEARCH_STAGE_EVIDENCE_CONTRACT_OK")
-          PY
+          PYTHONDONTWRITEBYTECODE=1 python3 -B cases_3d/C3D_04_rounded_multiblock_pilot/scripts/validate_case_a_historical_gate.py
+          PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover \
+            -s cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests \
+            -p test_case_a_historical_gate.py -v
