@@ -535,5 +535,32 @@
     "embedded_equations_fully_archived": false,
     "native_CFD_modified": false,
     "scientific_milestones_changed": false
+  },
+  "cross_case_review_handoff_20261209": {
+    "source": "BITACORA_CLAUDE_ES.md#entrada-001",
+    "report": "docs/granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md",
+    "source_main": "7c6d08962c2c7d7a74fc7906e1d2f00b46a6b97c",
+    "case_C_sha": "e103e878908f00a9c5ccbaac2698c29a22f1f22d",
+    "case_D_sha": "06d487faacbdd02a03f9ffa74a1a8cd23fb8c8ca",
+    "priority_case": "C",
+    "C_priority": [
+      "C-01",
+      "C-07"
+    ],
+    "C_conditional": [
+      "C-02"
+    ],
+    "C_deferred": [
+      "C-03",
+      "C-04",
+      "C-05",
+      "C-06"
+    ],
+    "D_scope": "separate D work; no new model authorization",
+    "A_B_scope": "existing model only; cooling curves and derivatives",
+    "milestones_changed": false,
+    "physical_validation": false,
+    "solver_executed": false,
+    "claude_log_modified": false
   }
 }

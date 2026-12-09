@@ -1,3 +1,5 @@
+> **09-12-2026 — Revisión científica Claude #001:** [handoff intercasos, prioridad C](docs/granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md). C-01/C-07 primero, D independiente, A/B sin cambio de alcance. Sin CFD ni cierre de hitos.
+
 > **08-12-2026 — Requisito permanente de investigación:** análisis de curvas de enfriamiento, primera derivada y segunda derivada cuando sea resoluble, para todos los estudios térmicos y de solidificación. [Protocolo científico obligatorio](docs/COOLING_CURVE_ANALYSIS_PROTOCOL_ES.md). Sin cambio de física ni de hitos.
 
 > **01-12-2026 — PostPrimerAvance:** [cuatro líneas oficiales A/B/C/D](postprimeravance/README.md) · [inventario histórico y limpieza gradual](postprimeravance/historico/README.md). La estructura anterior se conserva como evidencia; no se han movido resultados ni ejecutado CFD.
