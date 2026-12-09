@@ -1,0 +1,16 @@
+# D5 — fixed-density fluid source candidate
+
+## Discrete contract
+Reaction occurs once per time step from old-time temperature and persistent phase state, yielding nonnegative reaction-only heat Q_i [J/kg]. The same frozen reacted old state is transported again for each PIMPLE correction using the current signed internal mass flux. For each transported scalar x (including eight moments and independent gamma/eutectic mass fractions):
+
+(m_i+dt*out_i)x_i^{n+1} - dt sum_j(in_{ji} x_j^{n+1}) = m_i x_i^{reacted}
+
+The graph is closed, mass-balanced cell by cell, fixed volume/rho, CFL <= 0.8. Positive Gauss-Seidel weights, 64 sweeps and a scaled residual check. The sensible-energy equation must use Euler and Gauss upwind with the same rho/phi. Its source is rho*Q_i/dt; subtracting the independently advected latent inventory L*f from sensible energy then cancels the reaction source exactly in the common transport operator (up to solver residual). Thermal diffusion, pressure work and kinetic energy remain native solver terms; the graph's eleventh entry is a diagnostic conserved scalar, not a replacement energy solver. The source does not recalculate phase from mixed moments.
+
+The porosity sink is -rho*Cu*(1-alpha)^2/(alpha^3+epsilon)*U, alpha=1-fGamma-fEutectic (bounded only for drag roundoff); Cu [1/s], epsilon dimensionless. Native fluid owns gravity/pressure; no duplicate buoyancy. This is an effective co-moving suspension closure, not a validated dendritic slip/permeability model; lagged phase for momentum and the PIMPLE flux chronology require native checks. Strong continuity gate may reject intermediate predictor flux: do not loosen it to get green; move the update to a pressure-corrected stage if needed.
+
+## Reproducible local regression
+C++14 (same language generation as F14 wmake): g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic test_fluidTransport.cpp -o /tmp/d5transport && /tmp/d5transport. PASS in Linux container. Graph mixing with heterogeneous masses and reversed flow; eleven extensive inventories, equal-temperature mixing, matched sensible/total energy, repeated PIMPLE input idempotence, 14,000 no-flow steps matching original D1 (max phase difference 1.44328993201e-15), seven invalid inputs rejected, algebraic drag dissipative. New graph counterexample yields 9770.33460478 J/kg false latent if mixed M3 directly reconstructed. This differs from prior 50/50 parcel example. No native fluid solve.
+
+## Native candidate contract
+caseDFluidRecalescence.C is an uncompiled candidate against actual F14 fluid/thermophysicalPredictor, fvmDdt/fvmDiv and fvModel interfaces. Ten MUST_READ/AUTO_WRITE fields named model:gammaM0..3, eutecticM0..3, fGamma, fEutectic; alpha1 and latentRate are derived. Require fixed density, stationary serial closed domain, no coupled mass patches, no dynamic mesh, no second latent source, sensible thermodynamic properties, Euler and Gauss upwind, documented Cu and epsilon. No physical default parameters. Repeat outer corrections from previous-time snapshot, actual rho/phi; do not use until native compile, isolated fluid benchmark, pressure-flux timing, momentum/energy conservation, restart and negative gates pass. A/B/C and existing D0/D1 sources unchanged.

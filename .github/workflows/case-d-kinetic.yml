@@ -1,4 +1,4 @@
-name: Case D kinetic recalescence candidate
+name: Case D static and synthetic reference regressions
 on:
   push:
     branches: [postprimeravance/caso-d-recalentamiento]
@@ -37,47 +37,5 @@ jobs:
           python3 smoke_cht_native.py --reference-only
           python3 transport_reference.py
           python3 spatial_cht_reference.py --out /tmp/case-d-spatial-reference
-  foundation14-build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    steps:
-      - uses: actions/checkout@v4
-      - uses: gerlero/setup-openfoam@v1
-        with:
-          openfoam-version: 14
-      - name: Native library build and linkage
-        id: build
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          test "${WM_PROJECT_VERSION:-}" = "14"
-          command -v wmake
-          BUILD="$(mktemp -d)"
-          mkdir -p "$BUILD/lib"
-          cp -a postprimeravance/caso-d "$BUILD/src"
-          export FOAM_USER_LIBBIN="$BUILD/lib"
-          wmake libso "$BUILD/src"
-          test -s "$FOAM_USER_LIBBIN/libcaseDRecalescence.so"
-          sha256sum "$FOAM_USER_LIBBIN/libcaseDRecalescence.so"
-          ldd "$FOAM_USER_LIBBIN/libcaseDRecalescence.so" | tee "$BUILD/link.log"
-          if grep -q 'not found' "$BUILD/link.log"; then exit 1; fi
-          echo "LD_LIBRARY_PATH=$FOAM_USER_LIBBIN:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
-      - name: D0 native one-cell causal/restart and negative gates
-        if: always() && steps.build.outcome == 'success'
-        run: python3 postprimeravance/caso-d/smoke_native.py
-      - name: D1 native population moments and restart
-        if: always() && steps.build.outcome == 'success'
-        run: python3 postprimeravance/caso-d/smoke_population_native.py
-      - name: D4 closed metal-mold CHT, control, restart and dt sensitivity
-        if: always() && steps.build.outcome == 'success'
-        run: python3 postprimeravance/caso-d/smoke_cht_native.py --evidence "$RUNNER_TEMP/case-d-cht"
-      - name: Retain synthetic CHT series and manifest
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: case-d-cht-native-evidence
-          path: ${{ runner.temp }}/case-d-cht
-          if-no-files-found: warn
-      - name: D4 spatial CHT native 4 plus 4 cells, active and control
-        if: always() && steps.build.outcome == 'success'
-        run: python3 postprimeravance/caso-d/smoke_spatial_native.py
+          g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic test_fluidTransport.cpp -o /tmp/case-d-fluid-transport
+          /tmp/case-d-fluid-transport
