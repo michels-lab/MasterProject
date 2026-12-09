@@ -1,3 +1,7 @@
+## 08-12-2026 — Nomenclatura obligatoria de casos nuevos A/B/C/D
+
+Toda nueva configuración y versión sigue [el contrato](postprimeravance/NOMENCLATURA_CASOS_ES.md) y [registro](postprimeravance/CASE_NAMING.json). Mantener worktrees, histórico y evidencia sin cambios; no crear nuevas ejecuciones fuera de la raíz de su caso y versión. El nombre no prueba validación ni autoriza CFD.
+
 ## 08-12-2026 — Mandato permanente del investigador: curvas de enfriamiento y derivadas
 
 Desde este corte, todo estudio térmico o de solidificación de MasterProject (2D, A/BlockMesh, B/Gmsh, C/contracción y D/recalescencia, cuando corresponda) debe incluir análisis explícito de T(t) y dT/dt; añadir d²T/dt² cuando la resolución y el ruido permitan interpretarla. El requisito aplica a datos simulados y experimentales existentes y futuros, no autoriza CFD nuevo ni modifica modelos aprobados. Si no hay serie térmica apta, documentar el bloqueo, nunca fabricar una curva. Consultar [protocolo científico](docs/COOLING_CURVE_ANALYSIS_PROTOCOL_ES.md) antes de interpretar eventos, comparar variantes o cerrar una entrega térmica. Conservar datos crudos, tiempo nativo, método de derivación y sensibilidad al filtrado; no equiparar automáticamente un pico numérico, liquidus prescrito, TAS experimental, meseta y recalescencia.

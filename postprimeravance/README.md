@@ -25,3 +25,8 @@ Desde el clon principal, ejecutar `bash postprimeravance/setup-worktrees.sh`. El
 ## Cierre de infraestructura y reanudación científica — 08-12-2026
 
 PC laboratorio: 4 worktrees oficiales, 4 duplicados retirados, 19/19 carpetas seleccionadas trasladadas, 518 enlaces verificados durante el traslado. Mantener aliases y exclusiones. Laptop diferida por falta de disco. La modalidad `--verified-links` permite dos clases auditadas de enlaces con comprobación de identidad y rollback; no certifica campos físicos. Continuación independiente y evidencia comparativa en [REANUDACION_CIENTIFICA_LAB_20261208_ES.md](REANUDACION_CIENTIFICA_LAB_20261208_ES.md). No repetir la instalación ni fusionar ramas automáticamente. No se ha realizado CFD nuevo.
+
+
+## Nomenclatura obligatoria desde 08-12-2026
+
+Consultar [A1/B1/C1/D1 y versiones](NOMENCLATURA_CASOS_ES.md) y [registro JSON](CASE_NAMING.json). Aplicar únicamente a casos nuevos; no mover ni renombrar resultados históricos.
