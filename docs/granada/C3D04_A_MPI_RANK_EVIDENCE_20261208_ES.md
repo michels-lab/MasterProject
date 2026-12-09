@@ -18,3 +18,12 @@ Fuente de cálculo: status blob 49da1a6b757caa4880156c6b1ec884b4e982305a. T de s
 
 ## Reparación del CI histórico (sin cambiar los hitos)
 Run 48195016854/job 147932415334: sintaxis y regresiones de análisis real existente PASS, gate de estado FAIL en la aserción obsoleta stage07/6 de 10. El estado autorizado ya se encuentra en stage09/8 de 10 desde 24-11; se mantiene exactamente el JSON científico. El nuevo gate conserva comprobación de la corrida original 10 s, parámetros y controlDict originales, evidencia de cada hito terminado, prefijo ordenado, coherencia del contador/etapa y bloqueo de promociones físicas prematuras. Siete regresiones (incluye 6/10 histórico y 8/10 vigente) pendientes de CI exacta. No se acepta CFD nuevo ni se elimina ninguna condición física.
+
+## Cierre observado
+SHA de fuente 41a01d4317cbf09c79bdd1c9bcea229f8823d27c. Segundo CI (48195318130, job 147933453420) PASS: 10 regresiones MPI + 8 del comparador, ejecución real del comparador sobre el estado versionado y suites previas. Reparación del gate histórico (48195500344, job 147934084363) PASS con 7 regresiones. CI de fidelidad, paridad y estado PASS; ensayo desechable real Foundation14 (48195499988, job 147934081926) PASS, dos pasos C14 en malla 3D sintética, recuperación offline y cellZone negativa/positiva: NO nueva simulación de tesis en V4/T02. Resultados exactos:
+- C3D04 A Original C14 3D Postprocessing Volume Parity: completed/success; https://github.com/michels-lab/MasterProject/actions/runs/48195501610
+- C3D04-A C14 real 10s WSL evidence + read-only postprocessing gates: completed/success; https://github.com/michels-lab/MasterProject/actions/runs/48195500344
+- Case A C3D-04 integrated stage contract (static only): completed/success; https://github.com/michels-lab/MasterProject/actions/runs/48195500117
+- Case A C3D-04 - exact C14 fluid-solid scientific source fidelity (NO CFD): completed/success; https://github.com/michels-lab/MasterProject/actions/runs/48195500037
+- Case A C3D-04 - original C14 fluid + mold + phase-change native F14: completed/success; https://github.com/michels-lab/MasterProject/actions/runs/48195499988
+Sin tocar diccionarios, malla, solver de tesis o resultados nativos; 8/10 hitos (80%) sin cambio. Main Repo sincronizado primer registro 948ad9be9f1c19bf840af6bcc1a0e141eb9f2ece. Reentrada: logs preservados de A (no accesibles aquí) y comparativa offline; no repetir corridas. Este recibo documental no cambia los blobs de código probados.

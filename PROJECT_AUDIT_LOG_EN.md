@@ -1,3 +1,5 @@
+> **2026-12-08 — Case A Granada verification:** exact-source rank parser and recorded comparison (18 targeted tests), historical milestone gate (7 tests), source fidelity, stage and parity, plus disposable native Foundation14 smoke passed. 8/10 operational, no thesis CFD or physical validation. [SHA y evidencia](https://github.com/michels-lab/MasterProject/blob/41a01d4317cbf09c79bdd1c9bcea229f8823d27c/docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md).
+
 > **08-12-2026 — Caso A:** recuperación de regresión MPI e0d1409a y lector offline por rank, SHA y contexto explícito; CI pendiente, sin CFD ni cambio de hitos (8/10, 80% operativo). [Evidencia](https://github.com/michels-lab/MasterProject/blob/postprimeravance/caso-a-blockmesh/docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md).
 
 > **2026-11-30 — Uva + Granada:** compact 200 s structural audit now checks topFlow content, volume headers and reduction widths; five new regressions, CI pending. No CFD or new physical validation. [Report](docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).

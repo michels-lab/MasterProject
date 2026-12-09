@@ -1884,7 +1884,7 @@
     "progress_unchanged": true
   },
   "case_a_rank_diagnostic_20261208": {
-    "scope": "documented observation analysis and rank parser regression, native log pending",
+    "scope": "code and documented observation comparison verified; native log reanalysis pending",
     "prior_regression_sha": "e0d1409aef1e658a3dfa347d53d7cec2ad883dba",
     "report": "docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md",
     "scientific_gates_changed": false,
@@ -1893,6 +1893,55 @@
     "rank_parser_ci_run": 48195016938,
     "rank_parser_ci": "success",
     "observed_comparison_source": "tools/case_a_observed_comparison.py",
-    "observed_comparison_ci": "pending"
+    "observed_comparison_ci": "success",
+    "verification": {
+      "source_sha": "41a01d4317cbf09c79bdd1c9bcea229f8823d27c",
+      "rank_and_comparison_sha": "c97644b98f4d83571f2dc106069f373924922708",
+      "rank_and_comparison_run": 48195318130,
+      "rank_and_comparison_ci": "success",
+      "historical_failure_run": 48195016854,
+      "repair_run": 48195500344,
+      "repair_ci": "success",
+      "source_runs": [
+        {
+          "name": "C3D04 A Original C14 3D Postprocessing Volume Parity",
+          "id": 48195501610,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "C3D04-A C14 real 10s WSL evidence + read-only postprocessing gates",
+          "id": 48195500344,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Case A C3D-04 integrated stage contract (static only)",
+          "id": 48195500117,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Case A C3D-04 - exact C14 fluid-solid scientific source fidelity (NO CFD)",
+          "id": 48195500037,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Case A C3D-04 - original C14 fluid + mold + phase-change native F14",
+          "id": 48195499988,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "synthetic_foundation14_job": 147934081926,
+      "synthetic_foundation14_ci": "success",
+      "new_thesis_cfd": false,
+      "physical_validation": false,
+      "native_failed_log_reanalysis": false,
+      "verified_milestones": 8,
+      "total_milestones": 10,
+      "master_sync_first_commit": "948ad9be9f1c19bf840af6bcc1a0e141eb9f2ece"
+    }
   }
 }

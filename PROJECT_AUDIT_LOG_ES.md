@@ -1,3 +1,5 @@
+> **08-12-2026 — Granada Caso A, cierre verificado:** 18 pruebas de lector/comparación, 7 de gate histórico, fidelidad, etapa, paridad y ensayo nativo sintético Foundation14 PASS. 8/10 operativo sin cambio; no CFD de tesis ni validación física. [SHA y evidencia](https://github.com/michels-lab/MasterProject/blob/41a01d4317cbf09c79bdd1c9bcea229f8823d27c/docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md).
+
 > **08-12-2026 — Caso A:** recuperación de regresión MPI e0d1409a y lector offline por rank, SHA y contexto explícito; CI pendiente, sin CFD ni cambio de hitos (8/10, 80% operativo). [Evidencia](https://github.com/michels-lab/MasterProject/blob/postprimeravance/caso-a-blockmesh/docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md).
 
 > **30-11-2026 — Uva + Granada:** contenido topFlow, encabezados de volumen y ancho de reducciones compactas 200 s; cinco regresiones, CI pendiente. Sin validación física nueva. [Informe](docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).
