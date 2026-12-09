@@ -2195,4 +2195,16 @@
     "batch_summary_joined_ledger": true,
     "native_log_precision": 16
   }
+,
+  "current_case_identity": {
+    "case_id": "C1",
+    "version": "v1",
+    "name": "v1-contraccion-conservativa",
+    "relative_run_root": "runs-postprimeravance/C/C1/v1-contraccion-conservativa",
+    "source_sha": "9d4e8626378fdefaa1b4a0eb71a4dee69d1eeb4d",
+    "legacy_source_directory": "freesurface/FS-C08_conservative_phase_mass",
+    "legacy_native_library": "libfsC08ConservativeVoF.so",
+    "classification": "candidate_pending_native_build",
+    "historical_data_renamed": false
+  }
 }

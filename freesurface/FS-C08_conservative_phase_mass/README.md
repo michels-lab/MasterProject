@@ -1,3 +1,5 @@
+> **Identidad oficial desde el 08-12-2026: C1 / v1-contraccion-conservativa.** Por decisión del investigador, las nuevas compilaciones y ejecuciones de esta versión se organizan bajo `runs-postprimeravance/C/C1/v1-contraccion-conservativa/` (subcarpetas `builds/` y `runs/`, identificadores únicos por intento). Base técnica `9d4e8626378fdefaa1b4a0eb71a4dee69d1eeb4d`. FS-C08 permanece como identificador histórico y namespace/biblioteca del solver, no como nombre de la nueva versión. No renombrar retrospectivamente resultados, rutas fuente ni símbolos C++; no implica validación física ni release. Compilación nativa pendiente.
+
 > **08-12-2026 — Caso C: nuevo presupuesto discreto de volumen, densidades actualizadas tras advección y guardas de presión/momento.** [Registro](coupled_solver/native/CASO_C_GRANADA_VOLUMEN_20261208_ES.md). Sin nueva CFD.
 
 > **08-12-2026 — Caso C, candidato nativo:** integridad de fuentes volumétricas y aceptación numérica, diagnóstico de velocidad por soporte de fase. [Bitácora](coupled_solver/native/CASO_C_GRANADA_20261208_ES.md). Sin CFD ni build nuevo; lote 12 histórico intacto.
