@@ -3,12 +3,16 @@ on:
   push:
     paths:
       - 'analysis_tools/case_b_200s_*.mjs'
+      - 'analysis_tools/case_b_spatial_10s.mjs'
+      - 'analysis_tools/case_b_spatial_timeline.py'
       - 'analysis_tools/case_b_native_receipt.py'
       - 'analysis_tools/test_case_b_*.py'
       - '.github/workflows/case-b-200s-offline.yml'
   pull_request:
     paths:
       - 'analysis_tools/case_b_200s_*.mjs'
+      - 'analysis_tools/case_b_spatial_10s.mjs'
+      - 'analysis_tools/case_b_spatial_timeline.py'
       - 'analysis_tools/case_b_native_receipt.py'
       - 'analysis_tools/test_case_b_*.py'
       - '.github/workflows/case-b-200s-offline.yml'
@@ -26,6 +30,11 @@ jobs:
             analysis_tools
             analysis_results/evidence_catalog_20261127/case_b_cooling_20261208
             analysis_results/evidence_catalog_20261127/case_b_extrema_comparison_20261208.json
+            analysis_results/evidence_catalog_20261127/case_b_rate_audit_20261208.json
+            analysis_results/evidence_catalog_20261127/case_b_spatial_10s_20261208
+            cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics
+            cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/metal/materials/castIron
+            cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/metal/fvModels
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -38,9 +47,14 @@ jobs:
           node --check case_b_200s_preview.mjs
           node --check case_b_200s_extrema.mjs
           node --check case_b_200s_cooling.mjs
+          node --check case_b_200s_rate_audit.mjs
+          node --check case_b_spatial_10s.mjs
           node case_b_200s_preview.mjs --self-test
           node case_b_200s_extrema.mjs --self-test
           node case_b_200s_cooling.mjs --self-test
+          node case_b_200s_rate_audit.mjs --self-test
+          node case_b_spatial_10s.mjs --self-test
+          python case_b_spatial_timeline.py --self-test
           python -m unittest -v test_case_b_200s_preview test_case_b_native_receipt
       - name: Replay exact published preview files (no CFD)
         env:
@@ -53,7 +67,7 @@ jobs:
           for pair in fixed:6b012725c860c16cbe3a72cfe7c4a57a6824685c cap:e763cdd5debb16177071be4016b66049266bdc79 uncap:d416a79f30ca3fa66db00bfc215af59e4855e2f8; do
             mode="${pair%%:*}"
             sha="${pair#*:}"
-            for rel in temperatureProbe/0/T temperatureProbe/0/phaseChangeSource:alpha1 metalMeanLiquidFraction/0/volFieldValue.dat metalLatentHeatPower/0/volFieldValue.dat temperatureProbe/0/U metalMaxCourant/0/volFieldValue.dat metalMaxThermalGradient/0/volFieldValue.dat; do
+            for rel in temperatureProbe/0/T temperatureProbe/0/phaseChangeSource:alpha1 metalMeanLiquidFraction/0/volFieldValue.dat metalLatentHeatPower/0/volFieldValue.dat temperatureProbe/0/U metalMaxCourant/0/volFieldValue.dat metalMaxThermalGradient/0/volFieldValue.dat metalMeanCoolingRate/0/volFieldValue.dat metalMeanSolidificationRate/0/volFieldValue.dat metalSensibleEnthalpy/0/volFieldValue.dat; do
               dest="$work/$mode/postProcessing/metal/$rel"
               mkdir -p "$(dirname "$dest")"
               gh api --method GET "repos/$GITHUB_REPOSITORY/contents/analysis_preview/postProcessing/metal/$rel" -f ref="$sha" -H 'Accept: application/vnd.github.raw+json' > "$dest"
@@ -61,7 +75,15 @@ jobs:
           done
           node analysis_tools/case_b_200s_cooling.mjs "$work/fixed" "$work/cap" "$work/uncap" "$work/out"
           node analysis_tools/case_b_200s_extrema.mjs "$work/fixed" "$work/cap" "$work/uncap" "$work/extrema.json"
-          python - "$work/out" "$work/extrema.json" <<'PY'
+          node analysis_tools/case_b_200s_rate_audit.mjs "$work/fixed" "$work/cap" "$work/uncap" "analysis_results/evidence_catalog_20261127/case_b_cooling_20261208" "$work/rate.json"
+          mkdir "$work/spatial"
+          for rel in postProcessing/metal/C14CanonicalhorizontalProfilesB3D/10/line_y10mm.xy postProcessing/metal/C14CanonicalhorizontalProfilesB3D/10/line_y20mm.xy postProcessing/metal/C14CanonicalhorizontalProfilesB3D/10/line_y30mm.xy postProcessing/metal/C14CanonicalhorizontalProfilesB3D/5/line_y10mm.xy postProcessing/metal/C14CanonicalhorizontalProfilesB3D/5/line_y20mm.xy postProcessing/metal/C14CanonicalhorizontalProfilesB3D/5/line_y30mm.xy postProcessing/metal/C14CanonicalverticalProfilesB3D/0/line_x20mm.xy postProcessing/metal/C14CanonicalverticalProfilesB3D/1/line_x20mm.xy postProcessing/metal/C14CanonicalverticalProfilesB3D/10/line_x20mm.xy postProcessing/metal/C14CanonicalverticalProfilesB3D/2/line_x20mm.xy postProcessing/metal/C14CanonicalverticalProfilesB3D/3/line_x20mm.xy postProcessing/metal/C14CanonicalverticalProfilesB3D/4/line_x20mm.xy postProcessing/metal/C14CanonicalverticalProfilesB3D/5/line_x20mm.xy postProcessing/metal/C14CanonicalverticalProfilesB3D/6/line_x20mm.xy postProcessing/metal/C14CanonicalverticalProfilesB3D/7/line_x20mm.xy postProcessing/metal/C14CanonicalverticalProfilesB3D/8/line_x20mm.xy postProcessing/metal/C14CanonicalverticalProfilesB3D/9/line_x20mm.xy; do
+            dest="$work/spatial/$rel"
+            mkdir -p "$(dirname "$dest")"
+            gh api --method GET "repos/$GITHUB_REPOSITORY/contents/analysis_results/C3D05_B_C14/corrected-20261124-162048/$rel" -f ref="8f8135876275434363f8cd37a32f73190417f578" -H 'Accept: application/vnd.github.raw+json' > "$dest"
+          done
+          node analysis_tools/case_b_spatial_10s.mjs "$work/spatial" "$work/spatial.json"
+          python - "$work/out" "$work/extrema.json" "$work/rate.json" "$work/spatial.json" <<'PY'
           import csv, json, math, pathlib, sys
           from xml.etree import ElementTree
           actual = pathlib.Path(sys.argv[1])
@@ -86,5 +108,40 @@ jobs:
           assert equivalent(json.loads((actual / "summary.json").read_text()), json.loads((ref / "summary.json").read_text()))
           expected_extrema = ref.parent / "case_b_extrema_comparison_20261208.json"
           assert equivalent(json.loads(pathlib.Path(sys.argv[2]).read_text()), json.loads(expected_extrema.read_text()))
-          print("PASS both pinned input CLIs, 6003 synchronized rows and scientific JSON")
+          assert equivalent(json.loads(pathlib.Path(sys.argv[3]).read_text()), json.loads((ref.parent / "case_b_rate_audit_20261208.json").read_text()))
+          assert equivalent(json.loads(pathlib.Path(sys.argv[4]).read_text()), json.loads((ref.parent / "case_b_spatial_10s_20261208/summary.json").read_text()))
+          import hashlib
+          source = pathlib.Path("cases_controlled_buoyancy/C14_topFixedFlux_explicitRef")
+          rates = json.loads(pathlib.Path(sys.argv[3]).read_text())
+          for name, path in {"researchDiagnostics":"system/researchDiagnostics","castIron":"constant/metal/materials/castIron","fvModels":"constant/metal/fvModels"}.items():
+              assert hashlib.sha256((source/path).read_bytes()).hexdigest() == rates["baseline"]["source_report_sha256"][name], name
+          print("PASS four exact pinned CLIs; 6003 synchronized rows, spatial data and source SHA256")
           PY
+
+  historical-spatial-timeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tools-source
+          sparse-checkout: analysis_tools
+      - uses: actions/checkout@v4
+        with:
+          ref: '8f8135876275434363f8cd37a32f73190417f578'
+          path: historical
+          sparse-checkout: |
+            analysis_results/C3D05_B_C14/corrected-20261124-162048/C3D05_B_C14_CORRECTED_SAMPLING_REPORT.json
+            analysis_results/C3D05_B_C14/corrected-20261124-162048/postProcessing/metal/C14CanonicalverticalProfilesB3D
+            analysis_results/C3D05_B_C14/corrected-20261124-162048/postProcessing/metal/C14CanonicalhorizontalProfilesB3D
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read all 101 saved states from four principal profiles
+        run: python tools-source/analysis_tools/case_b_spatial_timeline.py historical "$RUNNER_TEMP/b1-spatial-timeline"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b1-historical-spatial-timeline
+          path: ${{ runner.temp }}/b1-spatial-timeline/
+          if-no-files-found: error
+          retention-days: 30
