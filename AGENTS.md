@@ -1,3 +1,7 @@
+## 08-12-2026 — Identidad obligatoria de casos nuevos
+
+Consultar [nomenclatura oficial](postprimeravance/NOMENCLATURA_CASOS_ES.md) y [registro](postprimeravance/CASE_NAMING.json). Para esta rama: **D1 / v1-recalescencia-cinetica**, raíz local `runs-postprimeravance/D/D1/v1-recalescencia-cinetica/`. No crear nuevas carpetas fuera de ella, ni mover resultados históricos o worktrees. No equivale a nuevo modelo validado. Mantener las fuentes y SHA existentes.
+
 ## 27-11-2026 — Auditoría incremental por archivo y versión
 
 Para mantenimiento integral, consultar primero [registro incremental](docs/review/README.md) y su ledger JSONL. Comparar cada ruta y blob SHA en un commit explícito; no repetir una revisión completa vigente del mismo alcance. Inventario, lectura parcial, comprobación de metadatos y validación científica son niveles distintos. Reabrir si cambia el blob o una dependencia relevante; conservar evidencia histórica y resultados nativos. No marcar archivos pendientes como revisados ni ejecutar CFD para una auditoría documental.
