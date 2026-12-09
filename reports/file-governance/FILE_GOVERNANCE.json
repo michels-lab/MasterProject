@@ -32,7 +32,7 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 10,
-  "inventory_fingerprint": "60c13633d0fd4c13631b41aa85dc07564038b2c7e3dede047530ed8de3a18c83",
+  "inventory_fingerprint": "7cff171e372e5d20c16894f10fb0a5741079b2d50ddc7979144298f4ac7ebe6c",
   "evidence_fingerprint": "46b5c76726f6d84e10476ac86228bf5d83b3b1028e4473a21318338aaf8fe952",
   "files": [
     {
@@ -28425,7 +28425,7 @@
       "role": "agent",
       "purpose": "assistant role/instructions",
       "certainty": "rule",
-      "blob": "db734b34a7d8fda577056bddbd435d17b3dfad1e"
+      "blob": "fe9db7cddc35cb3f978876fd3f98afcaaac54af7"
     },
     {
       "path": "cases_3d/C3D_05_step_gmsh_conformal/Allmesh",
@@ -299164,7 +299164,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "b6291a83cc865cdcc6468ef0e0d231fe9f4bc2bd"
+      "blob": "6ab3104d13afee4618b20a833637d7208467737b"
     },
     {
       "path": "docs/DOCUMENTATION_AUDIT_20261110_ES.md",
