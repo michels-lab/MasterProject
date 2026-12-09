@@ -240,6 +240,9 @@ PhaseMassTransport::PhaseMassTransport
     checkAndUpdateProperties(T,metal);
     initializeIfRequired(metal,T);
     reconstructFractions(T,"initialization");
+    // Preserve the intrinsic densities of the accepted time-zero state.
+    rhoLiquid_.oldTime();
+    rhoSolid_.oldTime();
 
     // On restart, VOF and masses represent the SAME physical inventory.
     // Do not silently rewrite an inconsistent saved VOF or clip mass.
@@ -292,22 +295,20 @@ void PhaseMassTransport::checkAndUpdateProperties
         // The single-T mixture model must have sourced Fe properties
         // covering the temperature of every metal-containing cell.
         // Only pure gas can use an inert reference density.
-        if
-        (
-            a[i]<=0
-         && mLiquid_.primitiveField()[i]+mSolid_.primitiveField()[i]<=0
-        )
-        {
-            rl[i]=rhoLiquidT_->value(Tmin_K_);
-            rs[i]=rhoSolidT_->value(Tmin_K_);
-            continue;
-        }
-        if (!std::isfinite(t[i]) || t[i]<Tmin_K_ || t[i]>Tmax_K_)
+        const scalar ml=mLiquid_[i], ms=mSolid_[i];
+        if (!std::isfinite(a[i]) || !std::isfinite(t[i]) || t[i]<=0
+            || !std::isfinite(ml) || !std::isfinite(ms) || ml<0 || ms<0)
+            FatalErrorInFunction << "FS-C08 invalid phase property state cell="
+                << i << exit(FatalError);
+        const bool empty=a[i]<=0 && ml==0 && ms==0;
+        if (!empty && (t[i]<Tmin_K_ || t[i]>Tmax_K_))
             FatalErrorInFunction << "T out of sourced range at cell " << i
                                  << " T=" << t[i] << exit(FatalError);
-        const scalar scale=bulkModulusPa_>0 ? pressureScale((*pressure_)[i]) : scalar(1);
-        rl[i]=rhoLiquidT_->value(t[i])*scale;
-        rs[i]=rhoSolidT_->value(t[i])*scale;
+        const scalar sampleT=empty ? Tmin_K_ : t[i];
+        const scalar scale=!empty && bulkModulusPa_>0
+            ? pressureScale((*pressure_)[i]) : scalar(1);
+        rl[i]=rhoLiquidT_->value(sampleT)*scale;
+        rs[i]=rhoSolidT_->value(sampleT)*scale;
         if (!std::isfinite(rl[i]) || !std::isfinite(rs[i])
             || rl[i]<=0 || rs[i]<=0)
             FatalErrorInFunction << "Invalid material density at " << i
@@ -632,6 +633,8 @@ void PhaseMassTransport::solve
     // inventory when constructing the conditional liquid face share.
     mLiquid_.oldTime();
     mSolid_.oldTime();
+    rhoLiquid_.oldTime();
+    rhoSolid_.oldTime();
     checkAndUpdateProperties(T,alphaMetal);
     initializeIfRequired(alphaMetal,T);
     volScalarField liquidShare
@@ -724,6 +727,10 @@ void PhaseMassTransport::replayTrialFromFlux
         }
     }
 
+    // Advection can populate a previously pure-gas cell. Refresh the
+    // intrinsic phase densities from its actual T,p BEFORE Gamma and
+    // volume diagnostics. Never retain the empty-cell reference density.
+    checkAndUpdateProperties(T,metal);
     evaluateGamma(T);
 
     // Step C: equal-and-opposite local mass exchange in the *same*
@@ -784,6 +791,23 @@ scalar PhaseMassTransport::equilibriumDensity(const scalar T) const
 scalar PhaseMassTransport::equilibriumDensity(const scalar T,const scalar p) const
 {
     return equilibriumDensity(T)*pressureScale(p);
+}
+
+scalar PhaseMassTransport::equilibriumTransportDensity
+(
+    scalar T, scalar p, bool hasMetal
+) const
+{
+    if (!std::isfinite(T) || T<=0 || !std::isfinite(p) || p<=0)
+        FatalErrorInFunction << "FS-C08 invalid equilibrium transport T,p"
+            << exit(FatalError);
+    if (!hasMetal && (T<Tmin_K_ || T>Tmax_K_))
+        T=energyReferenceT_K_;
+    const scalar density=equilibriumDensity(T,p);
+    if (!std::isfinite(density) || density<=0)
+        FatalErrorInFunction << "FS-C08 invalid equilibrium transport density"
+            << exit(FatalError);
+    return density;
 }
 
 scalar PhaseMassTransport::liquidCv(const scalar T) const

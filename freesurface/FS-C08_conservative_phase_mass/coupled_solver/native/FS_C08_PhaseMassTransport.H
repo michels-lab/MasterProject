@@ -150,6 +150,10 @@ public:
     const word& phaseChangeClosure() const { return phaseChangeClosure_; }
     scalar equilibriumDensity(const scalar T) const;
     scalar equilibriumDensity(const scalar T, const scalar p) const;
+    // A zero-metal pressure row may use a reference Jacobian only when
+    // T is outside the alloy table. Any transported metal must later
+    // pass the ordinary strict material-property check.
+    scalar equilibriumTransportDensity(scalar T, scalar p, bool hasMetal) const;
     scalar bulkModulusPa() const { return bulkModulusPa_; }
 
     const volScalarField& liquidMass() const { return mLiquid_; }

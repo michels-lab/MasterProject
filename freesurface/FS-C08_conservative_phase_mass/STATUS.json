@@ -2164,4 +2164,24 @@
     "next": "inspect existing native logs; compile isolated candidate",
     "previous_source_candidate": "a8039b0d4b2ca1619ded83350ec17662c9a9b98b"
   }
+,
+  "caso_c_granada_volume_20261208": {
+    "date": "2026-12-08",
+    "base": "49c748043ff230437aa92c07baec94754b28bcf4",
+    "branch": "postprimeravance/caso-c-contraccion",
+    "classification": "NATIVE_SOURCE_CANDIDATE__STANDALONE_CPP_TEST_PASS__WMAKE_PENDING",
+    "native_changes": [
+      "refresh intrinsic density after actual metal mass advection",
+      "empty-row equilibrium Jacobian reference without allowing metal extrapolation",
+      "finite nonnegative pressure mobilities and momentum density",
+      "pristine-start guard",
+      "discrete volume decomposition from actual FV mass flux and Gamma"
+    ],
+    "standalone_cpp_scenarios": 12,
+    "native_build_verified": false,
+    "native_cfd_new": false,
+    "physical_shrinkage_validated": false,
+    "global_cht_validated": false,
+    "log": "freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/CASO_C_GRANADA_VOLUMEN_20261208_ES.md"
+  }
 }

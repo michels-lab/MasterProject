@@ -70,6 +70,22 @@ void solveVolumePressureIncrement
             FatalErrorInFunction << "Invalid FS-C08 pressure Jacobian cell "
                 << i << exit(FatalError);
     }
+    // Mobilities are nonnegative; zero is the admissible closed phase
+    // support. Reject invalid coefficients before constructing fvMatrix.
+    forAll(liquidMobility,facei)
+        if (!std::isfinite(liquidMobility[facei]) || liquidMobility[facei]<0
+            || !std::isfinite(gasMobility[facei]) || gasMobility[facei]<0)
+            FatalErrorInFunction << "FS-C08 invalid internal projection mobility face="
+                << facei << exit(FatalError);
+    forAll(liquidMobility.boundaryField(),patchi)
+        forAll(liquidMobility.boundaryField()[patchi],facei)
+        {
+            const scalar a=liquidMobility.boundaryField()[patchi][facei];
+            const scalar b=gasMobility.boundaryField()[patchi][facei];
+            if (!std::isfinite(a) || a<0 || !std::isfinite(b) || b<0)
+                FatalErrorInFunction << "FS-C08 invalid boundary projection mobility"
+                    << " patch=" << patchi << " face=" << facei << exit(FatalError);
+        }
     // Exact linearisation at frozen T, densities and face mobilities:
     // delta(m_i)=-dt div(deltaF_i), deltaF_i=-M_i grad(dp).S
     // delta(mG/rhoG)=delta(mG)/rhoG-mG*psiG*dp/rhoG^2
@@ -280,11 +296,16 @@ bool admissibleTrial
             ++bad;
             continue;
         }
+        const scalar al=l[i]/rl[i], as=s[i]/rs[i], ag=g[i]/rg[i];
+        if (!std::isfinite(al) || !std::isfinite(as) || !std::isfinite(ag)
+            || !std::isfinite(al+as+ag))
+        {
+            ++bad;
+            continue;
+        }
         // Stationary solid overfill cannot be solved by displacing liquid.
-        if (s[i]/rs[i]>1+1e-12) ++bad;
-        if (requireVolumeClosure &&
-            (l[i]/rl[i]+s[i]/rs[i]>1+1e-12
-             || g[i]/rg[i]>1+1e-12))
+        if (as>1+1e-12) ++bad;
+        if (requireVolumeClosure && (al+as>1+1e-12 || ag>1+1e-12))
             ++bad;
     }
     return returnReduce(bad,sumOp<label>())==0;
@@ -329,6 +350,9 @@ bool projectTrialInventories
     const label maxIterations=30;
     const label maxBacktracks=24;
 
+    if (!std::isfinite(dt.value()) || dt.value()<=0)
+        FatalErrorInFunction << "FS-C08 invalid nonlinear projection dt"
+            << exit(FatalError);
     if (Pstream::parRun())
         FatalErrorInFunction << "FS-C08 first active-set projection is serial only"
             << exit(FatalError);

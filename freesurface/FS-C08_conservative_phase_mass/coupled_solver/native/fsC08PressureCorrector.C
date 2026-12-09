@@ -512,16 +512,23 @@ void Foam::solvers::fsC08ConservativeVoF::pressureCorrector()
                 << "FS-C08 equilibrium volume Jacobian requires equilibrium "
                 << "phase closure; kinetic derivative not implemented"
                 << exit(FatalError);
-        volScalarField rhoEq("fsC08EquilibriumPressureDensity",rL);
-        forAll(T,i)
-            rhoEq[i]=phaseMass_->equilibriumDensity(T[i],p[i]);
-        rhoEq.correctBoundaryConditions();
         const volScalarField& oldSolid=phaseMass_->solidMass().oldTime();
         volScalarField projectedL
         (
             "fsC08ProjectedTransportedLiquid",
             phaseMass_->liquidMass().oldTime()-dt*fvc::div(fl)
         );
+        volScalarField rhoEq("fsC08EquilibriumPressureDensity",rL);
+        forAll(T,i)
+        {
+            if (!std::isfinite(projectedL[i]) || projectedL[i]<0
+                || !std::isfinite(oldSolid[i]) || oldSolid[i]<0)
+                FatalErrorInFunction << "FS-C08 invalid transported equilibrium mass cell="
+                    << i << exit(FatalError);
+            rhoEq[i]=phaseMass_->equilibriumTransportDensity
+                (T[i],p[i],projectedL[i]>0 || oldSolid[i]>0);
+        }
+        rhoEq.correctBoundaryConditions();
         volScalarField projectedG("fsC08ProjectedG",gasMassTrial_);
         volScalarField projectedRhoG("fsC08ProjectedRhoG",rG);
         volScalarField projectedP("fsC08ProjectedP",p);
@@ -530,8 +537,11 @@ void Foam::solvers::fsC08ConservativeVoF::pressureCorrector()
         {
             const scalar v=(projectedL[i]+oldSolid[i])/rhoEq[i]
                 +projectedG[i]/rG[i]-1;
-            maxEquilibriumMismatch=max(maxEquilibriumMismatch,
-                mag(v-initialResidual()[i]));
+            const scalar mismatch=mag(v-initialResidual()[i]);
+            if (!std::isfinite(mismatch))
+                FatalErrorInFunction << "FS-C08 nonfinite equilibrium replay cell="
+                    << i << exit(FatalError);
+            maxEquilibriumMismatch=max(maxEquilibriumMismatch,mismatch);
         }
         Info<< "FS_C08_EQUILIBRIUM_PRESSURE_INVENTORY"
             << " corrector=" << iter

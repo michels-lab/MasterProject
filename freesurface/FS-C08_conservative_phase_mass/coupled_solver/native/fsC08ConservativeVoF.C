@@ -3,6 +3,7 @@
  */
 #include "fsC08ConservativeVoF.H"
 #include "FS_C08_VolumeProjection.H"
+#include "FS_C08_DiscreteVolumeBudget.H"
 #include "addToRunTimeSelectionTable.H"
 #include "fvcDdt.H"
 #include "fvcDiv.H"
@@ -136,6 +137,12 @@ solvers::fsC08ConservativeVoF::fsC08ConservativeVoF(fvMesh& mesh)
             << exit(FatalError);
     }
 
+    // Gas and internal-energy histories are reconstructed at t=0.
+    // A nonzero start time is not a supported conservative restart.
+    if (runTime.value()!=0)
+        FatalErrorInFunction << "FS-C08 restart unsupported: use pristine t=0 case"
+            << exit(FatalError);
+
     // The density curves rhoLiquid(T), rhoSolid(T) have no pressure
     // argument. Thus, within this first EOS closure, metal psi MUST
     // be zero (pressure-incompressible). Gas retains its native
@@ -239,8 +246,20 @@ void solvers::fsC08ConservativeVoF::reconcileMixtureDensity()
     auto& rMetal=rhoMetalEffective_.primitiveFieldRef();
     forAll(rMetal,i)
     {
+        const scalar mg=gasMassTrial_[i];
+        if (!std::isfinite(ml[i]) || !std::isfinite(ms[i]) || !std::isfinite(mg)
+            || ml[i]<0 || ms[i]<0 || mg<0
+            || !std::isfinite(rL[i]) || rL[i]<=0
+            || !std::isfinite(rS[i]) || rS[i]<=0)
+            FatalErrorInFunction << "FS-C08 invalid momentum mass or density cell="
+                << i << exit(FatalError);
         const scalar trialVolume=ml[i]/rL[i]+ms[i]/rS[i];
         rMetal[i]=trialVolume>0 ? (ml[i]+ms[i])/trialVolume : rL[i];
+        if (!std::isfinite(trialVolume) || !std::isfinite(rMetal[i])
+            || rMetal[i]<=0 || !std::isfinite(ml[i]+ms[i]+mg)
+            || ml[i]+ms[i]+mg<=0)
+            FatalErrorInFunction << "FS-C08 inadmissible momentum mixture density cell="
+                << i << exit(FatalError);
     }
     rhoMetalEffective_.correctBoundaryConditions();
     mixtureDensity =
@@ -598,6 +617,15 @@ void solvers::fsC08ConservativeVoF::postSolve()
     // and intrinsic densities, not thresholded interface cells.
     scalar liquidKg=0,solidKg=0,liquidV=0,solidV=0,gasV=0;
     scalar oldMetalV=0,phaseRate=0,thermalRate=0,pressureRate=0,domainV=0,independentGasKg=0;
+    scalar volumeTransport=0,volumeConversion=0,volumeDensity=0;
+    scalar volumeLedgerResidual=0,volumeLedgerL1=0,maxVolumeLedgerResidual=0;
+    scalar maxLiquidMassLedgerResidual=0,maxSolidMassLedgerResidual=0;
+    scalar oldMetalGeometryMismatch=0;
+    const auto& rl0=phaseMass_->liquidDensity().oldTime().primitiveField();
+    const auto& rs0=phaseMass_->solidDensity().oldTime().primitiveField();
+    const auto& gamma=phaseMass_->gamma().primitiveField();
+    const tmp<volScalarField> tLiquidDiv=fvc::div(phaseMass_->liquidMassFlux());
+    const auto& liquidDiv=tLiquidDiv().primitiveField();
     scalar maxLocalEnergy=0,absLocalEnergy=0,energyScale=0,maxU=0;
     scalar maxLocalEnergyRelative=0;
     label worstEnergyCell=-1,maxUCell=-1,maxGasHeatingCell=-1;
@@ -629,6 +657,21 @@ void solvers::fsC08ConservativeVoF::postSolve()
         independentGasKg+=V[i]*gasMassTrial_[i];
         gasV+=V[i]*gasMassTrial_[i]/rGas[i];
         oldMetalV+=V[i]*aOld[i];
+        fsC08::DiscreteVolumeBudget<scalar> volumeBudget{};
+        if (!fsC08::discreteVolumeBudget
+            (l0[i],s0[i],l[i],s[i],rl0[i],rs0[i],rL[i],rS[i],
+             -dt*liquidDiv[i],dt*gamma[i],volumeBudget))
+            FatalErrorInFunction << "FS-C08 invalid discrete volume ledger cell="
+                << i << exit(FatalError);
+        volumeTransport+=V[i]*volumeBudget.transport;
+        volumeConversion+=V[i]*volumeBudget.conversion;
+        volumeDensity+=V[i]*volumeBudget.density;
+        volumeLedgerResidual+=V[i]*volumeBudget.residual;
+        volumeLedgerL1+=V[i]*mag(volumeBudget.residual);
+        maxVolumeLedgerResidual=max(maxVolumeLedgerResidual,mag(volumeBudget.residual));
+        maxLiquidMassLedgerResidual=max(maxLiquidMassLedgerResidual,mag(volumeBudget.liquidMassResidual));
+        maxSolidMassLedgerResidual=max(maxSolidMassLedgerResidual,mag(volumeBudget.solidMassResidual));
+        oldMetalGeometryMismatch=max(oldMetalGeometryMismatch,mag(volumeBudget.oldVolume-aOld[i]));
         phaseRate+=V[i]*phaseSource[i];
         thermalRate+=V[i]*thermalSource[i];
         pressureRate+=V[i]*pressureSource[i];
@@ -694,6 +737,22 @@ void solvers::fsC08ConservativeVoF::postSolve()
         << " Tmax_K=" << max(mixture_.T()).value()
         << " pMin_Pa=" << min(p).value() << " pMax_Pa=" << max(p).value()
         << " maxU_m_s=" << maxU << nl;
+    // Exact discrete decomposition from the actual signed liquid FV flux
+    // and Gamma, not the sum of the instantaneous Svol diagnostics.
+    // Density increment combines thermal and pressure effects; it is
+    // path-dependent, not a separate physical shrinkage certificate.
+    Info<< "FS_C08_DISCRETE_METAL_VOLUME_BUDGET"
+        << " time_s=" << runTime.value() << " dt_s=" << dt
+        << " transport_m3=" << volumeTransport
+        << " conversion_m3=" << volumeConversion
+        << " densityChange_m3=" << volumeDensity
+        << " signedResidual_m3=" << volumeLedgerResidual
+        << " absResidual_m3=" << volumeLedgerL1
+        << " maxCellVolumeResidual=" << maxVolumeLedgerResidual
+        << " maxLiquidMassResidual_kg_m3=" << maxLiquidMassLedgerResidual
+        << " maxSolidMassResidual_kg_m3=" << maxSolidMassLedgerResidual
+        << " maxOldGeometryMismatch=" << oldMetalGeometryMismatch
+        << " diagnosticOnly=1" << nl;
     Info<< "FS_C08_LOCAL_ENERGY_LEDGER"
         << " time_s=" << runTime.value()
         << " maxAbsCellResidual_J_m3=" << maxLocalEnergy
