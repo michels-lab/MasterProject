@@ -1,3 +1,5 @@
+> **08-12-2026 — A1 / v1-blockmesh-conjugado:** nueva identidad organizativa. [Contrato](postprimeravance/NOMENCLATURA_CASOS_ES.md). Fuentes, datos e hitos históricos intactos; no CFD nueva.
+
 > **08-12-2026 — Granada Caso A, análisis científico 200 s:** 17 series publicadas (34017 filas), 1717 filas comunes 10/200 s sin diferencias, 99 pares Courant explícitos; 24 pruebas y CI sobre datos reales PASS. Balance parcial, sensibilidad de muestreo y cronología de fase; no nueva CFD ni validación física, 8/10 operativo sin cambio. [Evidencia](https://github.com/michels-lab/MasterProject/blob/8685f6597eefeba9a4ba8b87ee4f29e286801ce6/docs/granada/C3D04_A_FIXED_200S_PREVIEW_20261208_ES.md).
 
 > **08-12-2026 — Granada Caso A, cierre verificado:** 18 pruebas de lector/comparación, 7 de gate histórico, fidelidad, etapa, paridad y ensayo nativo sintético Foundation14 PASS. 8/10 operativo sin cambio; no CFD de tesis ni validación física. [SHA y evidencia](https://github.com/michels-lab/MasterProject/blob/41a01d4317cbf09c79bdd1c9bcea229f8823d27c/docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md).
