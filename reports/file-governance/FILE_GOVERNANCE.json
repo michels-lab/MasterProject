@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42983,
-  "classified_files_total": 42978,
-  "docs_content_inspected": 278,
+  "tracked_files_total": 42984,
+  "classified_files_total": 42979,
+  "docs_content_inspected": 279,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -12,7 +12,7 @@
     "bitacora": 7,
     "config": 36,
     "data": 43,
-    "document": 231,
+    "document": 232,
     "index": 41,
     "license": 1,
     "simulation_case_file": 141,
@@ -28,12 +28,11 @@
   },
   "finding_counts": {
     "BROKEN_RELATIVE_LINK": 7,
-    "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 1
   },
-  "finding_total": 10,
-  "inventory_fingerprint": "ce0e638b3396992a3c168cf2d3fc40562ce8a6e705f6e0c8c69e90736d99b981",
-  "evidence_fingerprint": "46b5c76726f6d84e10476ac86228bf5d83b3b1028e4473a21318338aaf8fe952",
+  "finding_total": 8,
+  "inventory_fingerprint": "008b7f4398e613607c721487b0fd89f7c938d59d256db28f34d9f9efcbadd1b9",
+  "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -474,21 +473,21 @@
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "1cdcc8be007d9f506681db0b1829c93160fb4db6"
+      "blob": "7059e0ebf2fdf6c345039984c03d7329ee980ae8"
     },
     {
       "path": "PROJECT_AUDIT_LOG_ES.md",
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "76aa53ac98fef6d5720c54f2db56ac14ee6a343c"
+      "blob": "5e84a8cde13aab801087c72c179e0d28d86e20dd"
     },
     {
       "path": "README.md",
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "a6fe5b97d1d7428b3b7d8e3e3a9d3d754f93f0ac"
+      "blob": "bc94a089d5de0e320a1d9af446971ade5f6afc2d"
     },
     {
       "path": "RUN_CASE_REGISTRY.csv",
@@ -299185,7 +299184,7 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "4f9eda753e7c7fbd4a9bf581d8c279e7e48bca76"
+      "blob": "d0091f2b13c9cff1e6ca8d74115029286e5d29e0"
     },
     {
       "path": "docs/DOCUMENT_SYNC_20261110_ES.md",
@@ -299234,7 +299233,7 @@
       "role": "config",
       "purpose": "machine-readable configuration",
       "certainty": "rule",
-      "blob": "02507a333e1af7797a79bece651f38acbeffaaa4"
+      "blob": "2077d5769f2e9df66af2d04fc05bcea64f9a1955"
     },
     {
       "path": "docs/MASTERPROJECT_IDENTITY_ES.md",
@@ -299671,6 +299670,13 @@
       "blob": "3436f43a8148e06fd4a2dbd9b40580f67efcf46c"
     },
     {
+      "path": "docs/granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "a099ce6a2bfecd374a6a651fa0020aa4f4905657"
+    },
+    {
       "path": "docs/granada/MAESTRIA_CAMPANA_200S_ALMACENAMIENTO_COMPACTO_20261124_ES.md",
       "role": "document",
       "purpose": "manual/decision/report/historical note",
@@ -299717,7 +299723,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "dabb3ddd8d32e507b05779b7fb936b56cb445806"
+      "blob": "924631fb820f48de5927699a6620d200a6c65da9"
     },
     {
       "path": "docs/granada/OPENFOAM_HUB_READ_ACCESS_20261021.md",
@@ -300944,24 +300950,6 @@
       "path": "docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md",
       "observation": "Missing: outside-repo",
       "recommendation": "Fix link or restore target",
-      "state": "REVIEW_REQUIRED"
-    },
-    {
-      "id": "626963c38523182c",
-      "code": "POTENTIAL_UNLOGGED_CHANGES",
-      "severity": "review",
-      "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "1 implementation/config paths changed since this log's last commit; examples: postprimeravance/CASE_NAMING.json",
-      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
-      "state": "REVIEW_REQUIRED"
-    },
-    {
-      "id": "2ba4372e52ce8d41",
-      "code": "POTENTIAL_UNLOGGED_CHANGES",
-      "severity": "review",
-      "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "1 implementation/config paths changed since this log's last commit; examples: postprimeravance/CASE_NAMING.json",
-      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
