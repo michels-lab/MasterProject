@@ -42,3 +42,4 @@ jobs:
           /tmp/case-d-fluid-transport
           python3 test_fluid_fixture.py
           python3 -m py_compile run_d1_native.py
+          python3 test_material_receipt.py
