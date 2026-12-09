@@ -15,7 +15,7 @@ NAMES=tuple(phase+"M"+str(j) for phase in ("gamma","eutectic") for j in range(4)
 def fraction(m,cap):
     return cap*(-math.expm1(-4*math.pi/3*m[3]))
 
-def prepare_population(case,end=END):
+def prepare_population(case,end=END,eutectic_barrier=60.):
     prepare(case,False,end)
     p=case/"constant/fvModels"
     s=p.read_text(encoding="utf-8")
@@ -25,7 +25,7 @@ recalescence {{
     rhoRef {RHO};
     dtLimit 0.020000001;
     gamma {{ equilibriumK 1500; sitesM3 1e10; barrierK 60; growth 1e-6; exponent 2; latentJkg 200000; capacity .2; }}
-    eutectic {{ equilibriumK 1400; sitesM3 1e10; barrierK 60; growth 1e-6; exponent 2; latentJkg 220000; capacity .8; }}
+    eutectic {{ equilibriumK 1400; sitesM3 1e10; barrierK {eutectic_barrier}; growth 1e-6; exponent 2; latentJkg 220000; capacity .8; }}
 }}
 """
     p.write_text(s,encoding="utf-8")
@@ -33,7 +33,7 @@ recalescence {{
         name="recalescence:"+n
         (case/"0"/name).write_text(field(name,f"[0 {i%4-3} 0 0 0 0 0]",0),encoding="utf-8")
 
-def reference():
+def reference(eutectic_barrier=60.):
     T=1510.; m=[[0.]*4 for _ in range(2)]
     rows={0:(T,0.,0.)}; moments={0:tuple([0.]*8)}
     for i in range(1,round(END/DT)+1):
@@ -41,7 +41,7 @@ def reference():
         for j,(teq,cap,L) in enumerate(PHASES):
             dT=teq-T; old=fraction(m[j],cap)
             if dT>0 and old<cap:
-                n,a,b,c=m[j]; n=max(n,SITES*math.exp(-BARRIER/dT))
+                n,a,b,c=m[j]; n=max(n,SITES*math.exp(-(BARRIER if j==0 else eutectic_barrier)/dT))
                 dr=GROWTH*dT*dT*DT
                 m[j]=[n,a+dr*n,b+2*dr*a+dr*dr*n,c+3*dr*b+3*dr*dr*a+dr**3*n]
             heat+=L*(fraction(m[j],cap)-old)
@@ -104,6 +104,12 @@ def main():
             if any(abs(a-b)>1e-7 for a,b in zip(row,cases[0][0][i])):
                 raise AssertionError(f"population restart thermal discontinuity {i}")
         check_moments(cases[1][1],cases[0][1],1e-8)
+        # The sensitivity sweep reproduced a subnormal moment false rejection
+        # specifically when the eutectic nucleation barrier doubles.
+        extra=base/"population-double-barrier";prepare_population(extra,END,120.)
+        native(extra,["blockMesh"]);native(extra,["foamRun","-solver","solid"])
+        rows,mom=read_population(extra);ref,refm=reference(120.)
+        compare(rows,ref,True);check_moments(mom,refm)
         bad=base/"population-missing-moment";prepare_population(bad,.02)
         (bad/"0/recalescence:gammaM2").unlink()
         native(bad,["blockMesh"]);native(bad,["foamRun","-solver","solid"],True,"gammaM2")

@@ -1,0 +1,141 @@
+{
+  "schema": "masterproject-research-progress-v1",
+  "repository": "michels-lab/MasterProject",
+  "date": "2026-12-08",
+  "scope": "research lines, no global thesis percentage",
+  "state": "baseline_pending",
+  "progress_percent": null,
+  "verified_milestones": null,
+  "total_milestones": null,
+  "case_D": {
+    "date": "2026-12-08",
+    "case": "D",
+    "branch": "postprimeravance/caso-d-recalentamiento",
+    "scope": "proposed technical gates for physical recalescence only; not thesis or physical validation",
+    "stage": "3/8 technical proposed; D0/D1 native one-cell synthetic verified; CHT and production physics pending",
+    "completed": 3,
+    "total": 8,
+    "percent": 37.5,
+    "baseline_owner_accepted": false,
+    "model_owner_accepted": false,
+    "solver_run": false,
+    "physical_validation": false,
+    "source_main_for_prior_review": "a5fa919769073a3c231c825673e8eaed692043d0",
+    "gates": [
+      [
+        "D1",
+        "synthetic kinetic kernel",
+        "verified_local_cpp"
+      ],
+      [
+        "D2",
+        "native Foundation 14 library",
+        "D0_D1_F14_wmake_and_linkage_pass_7d117e3"
+      ],
+      [
+        "D3",
+        "one-cell causal energy and restart",
+        "D0_D1_native_synthetic_restart_balance_pass_7d117e3; sensitivity guard change pending exact new CI"
+      ],
+      [
+        "D4",
+        "fixed-density CHT conduction",
+        "pending"
+      ],
+      [
+        "D5",
+        "conservative phase/momentum transport",
+        "pending"
+      ],
+      [
+        "D6",
+        "mesh/time independence",
+        "pending"
+      ],
+      [
+        "D7",
+        "composition-specific parameters",
+        "pending"
+      ],
+      [
+        "D8",
+        "independent QuickCup validation",
+        "pending"
+      ]
+    ],
+    "evidence": [
+      "postprimeravance/caso-d/synthetic_results.csv",
+      "postprimeravance/caso-d/test_kinetics.cpp"
+    ],
+    "master_sync": "pending",
+    "prior_exact_sha": "1eee75118471c7fcc0fdf3ac37730636db9578a1",
+    "prior_kernel_ci": {
+      "run": 48196106321,
+      "job": 147936198010,
+      "result": "success"
+    },
+    "D0_native_failure": {
+      "run": 48196454702,
+      "job": 147937425508,
+      "time_s": 35.1,
+      "native_T_K": 1386.72889978,
+      "reference_T_K": 1386.3503285689296,
+      "threshold_guard_K": 1e-8,
+      "root_cause": "hypothesis; exact rerun pending",
+      "resolution": "threshold roundoff correction passed native reference and restart at 7d117e3; cause consistent with floating-point threshold, not physical calibration"
+    },
+    "population_candidate": {
+      "local_cpp": "pass",
+      "native": "pass_synthetic_at_7d117e3; updated subnormal guard pending new exact CI",
+      "model": "two phase radial moments and cumulative nucleation; synthetic only"
+    },
+    "note": "3/8 proposed technical gates historically verified; final guard candidate pending exact new native CI. Not percentage of thesis or physical validation.",
+    "native_verified": {
+      "sha": "7d117e3e9545f449a840abc3a2547abc729c7666",
+      "run": 48197240452,
+      "job": 147940106782,
+      "library_sha256": "e46cab509697a5ff01459386005d09beed50300a33190696dc9c6b569a085995",
+      "D0": {
+        "sampled_rise_K": [
+          3.82830747,
+          7.87545715
+        ],
+        "control_rise_K": [
+          0,
+          0
+        ],
+        "restart_pass": true,
+        "maximum_energy_residual_Jkg": 0.000006400019628927112
+      },
+      "D1": {
+        "sampled_rise_K": [
+          8.75855613,
+          11.283986
+        ],
+        "restart_pass": true,
+        "maximum_energy_residual_Jkg": 0.0000068591616582125425,
+        "maximum_reference_temperature_error_K": 6.758909876225516e-9,
+        "maximum_scaled_moment_error": 3.067703619569405e-9,
+        "restart_scaled_moment_error": 9.261326383378422e-11
+      },
+      "negative_cases": [
+        "wrong density",
+        "missing phase state",
+        "missing population moment"
+      ],
+      "scope": "one stationary synthetic cell, no thesis CFD"
+    },
+    "sensitivity": {
+      "variants": 13,
+      "events": 26,
+      "dt_s": 0.005,
+      "local_cpp": "pass",
+      "max_algebraic_residual_Jkg": 5.292531569e-7,
+      "subnormal_regression": "reproduced M3 ~5.665e-318 with double eutectic barrier; one representable rounding interval, no relaxation of regular moment inequality",
+      "scope": "synthetic parameter study"
+    },
+    "report": "docs/granada/CASE_D_PHYSICAL_RECALESCENCE_20261208_ES.md"
+  },
+  "reason": "Thesis-level denominator not adopted; proposed milestones apply to D only.",
+  "next_audit": "Verify exact final D CI, owner physics decision and separate CHT gate."
+}

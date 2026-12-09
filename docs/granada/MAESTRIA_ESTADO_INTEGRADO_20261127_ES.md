@@ -1,3 +1,5 @@
+> **08-12-2026 — Caso D recalescencia física, avance nativo:** D0/D1 compilaron y ejecutaron Foundation 14 en una celda sintética con calor latente, referencia, reinicio y negativos PASS ([CI 48197240452](https://github.com/michels-lab/MasterProject/actions/runs/48197240452)); 13 variantes de sensibilidad D1 y corrección subnormal local PASS, nueva CI pendiente. Etapa técnica propuesta 3/8 (37.5%), sin validación de hierro ni CFD de tesis. [Informe](CASE_D_PHYSICAL_RECALESCENCE_20261208_ES.md).
+
 > **08-12-2026 — Caso D: recalescencia física.** Núcleo cinético de dos transformaciones y fuente latente candidata F14 en [Caso D](../../postprimeravance/caso-d/README.md). Banco C++ sintético con control sin calor latente, sin CFD ni validación experimental. Ruta técnica propuesta 1/8; modelo concreto pendiente de aprobación; A/B/C intactos.
 
 > **30-11-2026 — Uva + Granada:** auditoría estructural compacta 200 s: contenido topFlow, cabeceras volumétricas, cadencia/ancho de reducciones; cinco regresiones añadidas, CI pendiente. Sin CFD ni cambios de hitos. [Informe](../review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).

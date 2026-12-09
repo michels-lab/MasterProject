@@ -22,6 +22,17 @@ jobs:
           python3 smoke_native.py --reference-only
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic test_population.cpp -o /tmp/test_case_d_population
           /tmp/test_case_d_population
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic population_sensitivity.cpp -o /tmp/case_d_sensitivity
+          /tmp/case_d_sensitivity > /tmp/case_d_sensitivity.csv
+          python3 - <<'PY'
+          import csv
+          rows=list(csv.DictReader(open('/tmp/case_d_sensitivity.csv')))
+          assert len(rows)==26 and len({(r['variant'],r['event_phase']) for r in rows})==26
+          assert all(r['found']=='yes' and float(r['energy_residual_Jkg'])<1e-5 for r in rows)
+          for phase in ('gamma','eutectic'):
+              by={r['variant']:float(r['undercooling_K']) for r in rows if r['event_phase']==phase}
+              assert by[phase+'_barrierK_half']<by['baseline']<by[phase+'_barrierK_double']
+          PY
           python3 smoke_population_native.py --reference-only
   foundation14-build:
     runs-on: ubuntu-24.04

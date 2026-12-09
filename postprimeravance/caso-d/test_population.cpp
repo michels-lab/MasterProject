@@ -36,6 +36,8 @@ int main() {
     reject([]{advancePhase(p[0],{1,2,1,1},1480,.1);});
     reject([]{advancePhase(p[0],{1e11,0,0,0},1480,.1);});
     reject([]{advancePhase(p[0],{},1480,-.1);});
+    // Reproduced subnormal moment at the start of the double-barrier sweep.
+    validate(p[1],{1.5778658214617393e-288,2.4161070474999613e-298,3.6996639293264097e-308,5.6651098555659437e-318});
     auto x=run(.02,true),y=run(.01,true),z=run(.005,true),off=run(.005,false);
     assert(x.g>1&&x.e>1&&z.g>1&&z.e>1&&off.g==0&&off.e==0);
     assert(std::abs(y.g-z.g)<.15&&std::abs(y.e-z.e)<.15);

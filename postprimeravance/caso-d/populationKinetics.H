@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <limits>
 #include <stdexcept>
 
 namespace caseDPopulation {
@@ -24,8 +25,12 @@ inline void validate(const Phase& p,const Moments& m) {
     if(m[0]>p.sitesM3*(1+1e-12) || (m[0]==0 && (m[1]>0||m[2]>0||m[3]>0)))
         throw std::invalid_argument("inconsistent population inventory");
     for(int j=1;j<=2;j++) {
-        const long double lhs=static_cast<long double>(m[j])*m[j];
-        const long double rhs=static_cast<long double>(m[j-1])*m[j+1];
+        // Account for one representable rounding interval in each stored moment;
+        // subnormal M3 can lose relative precision at negligible nucleation.
+        const auto upper=[](double x){const double u=std::nextafter(x,std::numeric_limits<double>::infinity());return finite(u)?u:x;};
+        const long double middle=std::nextafter(m[j],0.0);
+        const long double lhs=middle*middle;
+        const long double rhs=static_cast<long double>(upper(m[j-1]))*upper(m[j+1]);
         if(lhs>rhs*(1+1e-10L)) throw std::invalid_argument("inconsistent population moments");
     }
 }
