@@ -535,5 +535,23 @@
     "embedded_equations_fully_archived": false,
     "native_CFD_modified": false,
     "scientific_milestones_changed": false
+  },
+  "case_b_200s_offline_20261208": {
+    "date": "2026-12-08",
+    "report": "docs/granada/C3D05_B_200S_UMBRAL_FASE_ENERGIA_20261208_ES.md",
+    "base_sha": "a5fa919769073a3c231c825673e8eaed692043d0",
+    "source_commits": {
+      "fixed": "6b012725c860c16cbe3a72cfe7c4a57a6824685c",
+      "cap": "e763cdd5debb16177071be4016b66049266bdc79",
+      "uncap": "d416a79f30ca3fa66db00bfc215af59e4855e2f8"
+    },
+    "series": 24,
+    "rows": 48024,
+    "core_checks_passed": 15,
+    "real_fixed_core_executed": true,
+    "cli_wsl_verified": false,
+    "ci_verified": false,
+    "physical_validation": false,
+    "master_sync": "MASTER_SYNC_BLOCKED_UNREGISTERED_SCIENTIFIC_PROJECT"
   }
 }

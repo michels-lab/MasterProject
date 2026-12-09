@@ -1,3 +1,5 @@
+> **08-12-2026 — Caso B Granada:** etapa 3/7, 2/7 hitos técnicos (29%). Tres campañas de 200 s, 24 series Git, sensibilidad de cruce y fase local/media, balance parcial por ventanas y cadencia, sin nueva CFD ni cierre físico. [Informe](C3D05_B_200S_UMBRAL_FASE_ENERGIA_20261208_ES.md).
+
 > **30-11-2026 — Uva + Granada:** auditoría estructural compacta 200 s: contenido topFlow, cabeceras volumétricas, cadencia/ancho de reducciones; cinco regresiones añadidas, CI pendiente. Sin CFD ni cambios de hitos. [Informe](../review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).
 
 > **30-11-2026 — Uva + Granada:** integridad de exportación FoamLens de barridos C14 A (inventario, cobertura por familia, cabeceras, rutas y SHA); ocho regresiones escritas; CI e importación real pendientes. Sin cambio de hitos. [Informe](../review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md).

@@ -1,3 +1,5 @@
+> **08-12-2026 — Caso B Granada:** etapa 3/7, 2/7 hitos técnicos (29%). Tres campañas de 200 s, 24 series Git, sensibilidad de cruce y fase local/media, balance parcial por ventanas y cadencia, sin nueva CFD ni cierre físico. [Informe](docs/granada/C3D05_B_200S_UMBRAL_FASE_ENERGIA_20261208_ES.md).
+
 > **01-12-2026 — PostPrimerAvance:** [cuatro líneas oficiales A/B/C/D](postprimeravance/README.md) · [inventario histórico y limpieza gradual](postprimeravance/historico/README.md). La estructura anterior se conserva como evidencia; no se han movido resultados ni ejecutado CFD.
 
 > **30-11-2026 — [Primer avance de tesis: registro documental](docs/tesis/primer_avance_20261130/README.md).** Cuatro configuraciones reportadas de 300 s; transcripción de 22 páginas y datos estructurados. Sin nueva ejecución CFD ni cambio de hitos científicos. DOCX y figuras originales pendientes de recuperación.
