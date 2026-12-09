@@ -2142,8 +2142,7 @@
     "alloy_calibrated": false,
     "raw_wsl_artifacts_independently_inspected": false,
     "priority": "Investigate startup acceleration and temporal dependence with strict gates, no tolerance relaxation or repeat of read-only/shadow milestones."
-  }
-,
+  },
   "caso_c_granada_20261208": {
     "date": "2026-12-08",
     "branch": "postprimeravance/caso-c-contraccion",
@@ -2163,13 +2162,12 @@
     "log": "freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/CASO_C_GRANADA_20261208_ES.md",
     "next": "inspect existing native logs; compile isolated candidate",
     "previous_source_candidate": "a8039b0d4b2ca1619ded83350ec17662c9a9b98b"
-  }
-,
+  },
   "caso_c_granada_volume_20261208": {
     "date": "2026-12-08",
     "base": "49c748043ff230437aa92c07baec94754b28bcf4",
     "branch": "postprimeravance/caso-c-contraccion",
-    "classification": "NATIVE_SOURCE_CANDIDATE__STANDALONE_CPP_TEST_PASS__WMAKE_PENDING",
+    "classification": "NATIVE_BUILD_AND_LDD_REPORTED_PASS__CFD_PENDING",
     "native_changes": [
       "refresh intrinsic density after actual metal mass advection",
       "empty-row equilibrium Jacobian reference without allowing metal extrapolation",
@@ -2181,7 +2179,7 @@
       "automatic joined per-step CHT and discrete volume ledger"
     ],
     "standalone_cpp_scenarios": 12,
-    "native_build_verified": false,
+    "native_build_verified": true,
     "native_cfd_new": false,
     "physical_shrinkage_validated": false,
     "global_cht_validated": false,
@@ -2191,11 +2189,11 @@
     "joined_ledger_unit_tests": 12,
     "joined_ledger_unit_tests_passed": 12,
     "mold_patch_count_guard": true,
-    "qa_scope": "standalone local C++17 arithmetic and synthetic Python ledger, native build/CFD not run",
+    "qa_scope": "standalone local C++17 and synthetic parser tests; owner native wmake and ldd -r transcript; CFD not run",
     "batch_summary_joined_ledger": true,
-    "native_log_precision": 16
-  }
-,
+    "native_log_precision": 16,
+    "native_build_evidence_scope": "owner terminal transcript, source SHA pinned; binary hash reported, not independently recomputed"
+  },
   "current_case_identity": {
     "case_id": "C1",
     "version": "v1",
@@ -2204,7 +2202,28 @@
     "source_sha": "9d4e8626378fdefaa1b4a0eb71a4dee69d1eeb4d",
     "legacy_source_directory": "freesurface/FS-C08_conservative_phase_mass",
     "legacy_native_library": "libfsC08ConservativeVoF.so",
-    "classification": "candidate_pending_native_build",
-    "historical_data_renamed": false
+    "classification": "native_build_and_ldd_reported_pass__CFD_pending",
+    "historical_data_renamed": false,
+    "native_build_receipt": {
+      "date": "2026-12-08",
+      "source_sha": "9d4e8626378fdefaa1b4a0eb71a4dee69d1eeb4d",
+      "case_id": "C1",
+      "version": "v1-contraccion-conservativa",
+      "environment": "WSL PC laboratorio / OpenFOAM Foundation 14 / linux64GccDPInt32Opt",
+      "evidence_origin": "owner supplied terminal transcript, not direct binary inspection",
+      "build_command": "wmake -j 4 libso",
+      "cpp_translation_units": 7,
+      "link_reported_success": true,
+      "ldd_r_reported_no_missing_or_undefined": true,
+      "library_sha256": "9ae99aaa8370926c61d421fe5c0a65d0cffd4a1dd9d7943e89c63c2ff28be91b",
+      "library_size_reported": "1.9M",
+      "relative_build_path": "runs-postprimeravance/C/C1/v1-contraccion-conservativa/builds/build-RRT88N7W",
+      "warnings": [
+        "FS_C08_PhaseMassTransport.C:426 unused variable t"
+      ],
+      "dynamic_load_test_performed": false,
+      "new_cfd": false,
+      "scientific_validation": false
+    }
   }
 }
