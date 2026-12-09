@@ -21,3 +21,7 @@ Desde el clon principal, ejecutar `bash postprimeravance/setup-worktrees.sh`. El
 ## Archivado histórico — PC laboratorio, 2026-12-08
 
 `organizar-lab.py` opera exclusivamente en DESKTOP-I00527M y el clon canónico. Sin argumentos presenta un plan; `--apply` traslada únicamente 19 carpetas inventariadas, sin borrar datos, conservando las rutas antiguas con enlaces simbólicos y registrando acciones en JSONL. Excluye worktrees, Git anidado, enlaces internos, destinos ocupados y procesos accesibles que usen la ruta. Cerrar agentes, ParaView/FoamLens y solvers antes de aplicar. La detección no cubre todos los handles Windows ni dependencias relativas entre carpetas; revisar antes de reanudar cálculos. El clon de auditoría y exportación 300 s no se mueven. Instalación y retirada de duplicados ya verificadas; ejecución del archivador en PC pendiente.
+
+## Cierre de infraestructura y reanudación científica — 08-12-2026
+
+PC laboratorio: 4 worktrees oficiales, 4 duplicados retirados, 19/19 carpetas seleccionadas trasladadas, 518 enlaces verificados durante el traslado. Mantener aliases y exclusiones. Laptop diferida por falta de disco. La modalidad `--verified-links` permite dos clases auditadas de enlaces con comprobación de identidad y rollback; no certifica campos físicos. Continuación independiente y evidencia comparativa en [REANUDACION_CIENTIFICA_LAB_20261208_ES.md](REANUDACION_CIENTIFICA_LAB_20261208_ES.md). No repetir la instalación ni fusionar ramas automáticamente. No se ha realizado CFD nuevo.
