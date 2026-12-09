@@ -5,7 +5,7 @@ No file is auto-deleted or declared unused.
 
 ## Coverage
 
-Tracked: 42978; classified: 42973; readable documents: 274; above read cap: 1; findings: 8.
+Tracked: 42979; classified: 42974; readable documents: 275; above read cap: 1; findings: 8.
 
 ## File roles
 
@@ -16,7 +16,7 @@ Tracked: 42978; classified: 42973; readable documents: 274; above read cap: 1; f
 | bitacora | 6 |
 | config | 35 |
 | data | 43 |
-| document | 228 |
+| document | 229 |
 | index | 41 |
 | license | 1 |
 | simulation_case_file | 141 |

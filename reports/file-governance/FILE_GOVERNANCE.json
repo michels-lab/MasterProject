@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42978,
-  "classified_files_total": 42973,
-  "docs_content_inspected": 274,
+  "tracked_files_total": 42979,
+  "classified_files_total": 42974,
+  "docs_content_inspected": 275,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -12,7 +12,7 @@
     "bitacora": 6,
     "config": 35,
     "data": 43,
-    "document": 228,
+    "document": 229,
     "index": 41,
     "license": 1,
     "simulation_case_file": 141,
@@ -31,7 +31,7 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 8,
-  "inventory_fingerprint": "0c4f1fc02e300ce0b2f744f8cdd3da763debbb2c34a0d650ee0aa14c6b80eecd",
+  "inventory_fingerprint": "121a0268adcaccede8e5f26573143155f4807f013b2ed212c85dd3489d618f57",
   "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
   "files": [
     {
@@ -466,14 +466,14 @@
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "ec1ad55bbc7d5630660db6adba378c6bd9e16995"
+      "blob": "1cdcc8be007d9f506681db0b1829c93160fb4db6"
     },
     {
       "path": "PROJECT_AUDIT_LOG_ES.md",
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "9665df75df7ae3255a60342027a37ebe4a94213c"
+      "blob": "76aa53ac98fef6d5720c54f2db56ac14ee6a343c"
     },
     {
       "path": "README.md",
@@ -300535,7 +300535,14 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "51cb8815d8fe37547aba7a00bd0ca31ff5606c47"
+      "blob": "b86634b07943915307d1ad660fa5a810ebb97588"
+    },
+    {
+      "path": "postprimeravance/REANUDACION_CIENTIFICA_LAB_20261208_ES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "d4c0f33ab1bc13a60c030cfa0f8c5e8c03e92208"
     },
     {
       "path": "postprimeravance/auditar-enlaces-lab.py",
