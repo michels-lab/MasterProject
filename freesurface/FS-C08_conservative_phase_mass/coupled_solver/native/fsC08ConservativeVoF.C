@@ -507,14 +507,17 @@ void solvers::fsC08ConservativeVoF::postSolve()
     scalar gasEnergyOut_W=0;
     // Use the cached signed energy face fluxes from the final thermal
     // equation/audit, not a new boundary-temperature reconstruction.
-    const auto& liquidBoundary=phaseLiquidEnergyPhi_.boundaryField();
-    const auto& gasBoundary=phaseGasEnergyPhi_.boundaryField();
-    forAll(liquidBoundary,patchi)
-        forAll(liquidBoundary[patchi],facei)
+    const auto& liquidEnergyBoundary=phaseLiquidEnergyPhi_.boundaryField();
+    const auto& gasEnergyBoundary=phaseGasEnergyPhi_.boundaryField();
+    forAll(liquidEnergyBoundary,patchi)
+        forAll(liquidEnergyBoundary[patchi],facei)
         {
-            liquidEnergyOut_W+=liquidBoundary[patchi][facei];
-            gasEnergyOut_W+=gasBoundary[patchi][facei];
+            liquidEnergyOut_W+=liquidEnergyBoundary[patchi][facei];
+            gasEnergyOut_W+=gasEnergyBoundary[patchi][facei];
         }
+    // Patch mass budgets below still require kg/s, never the W fields.
+    const auto& liquidBoundary=phaseMass_->liquidMassFlux().boundaryField();
+    const auto& gasBoundary=alphaRhoPhi2.boundaryField();
     reduce(liquidEnergyOut_W,sumOp<scalar>());
     reduce(gasEnergyOut_W,sumOp<scalar>());
 

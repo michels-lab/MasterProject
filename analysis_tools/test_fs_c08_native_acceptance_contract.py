@@ -43,8 +43,12 @@ class NativeAcceptanceContract(unittest.TestCase):
         self.assertIn("phaseLiquidEnergyPhi_=liquidEnergyFlux", s)
         self.assertIn("phaseGasEnergyPhi_=gasEnergyFlux", s)
         post = self.source("fsC08ConservativeVoF.C")
-        self.assertIn("liquidBoundary=phaseLiquidEnergyPhi_.boundaryField()", post)
-        self.assertIn("gasBoundary=phaseGasEnergyPhi_.boundaryField()", post)
+        self.assertIn("liquidEnergyBoundary=phaseLiquidEnergyPhi_.boundaryField()", post)
+        self.assertIn("gasEnergyBoundary=phaseGasEnergyPhi_.boundaryField()", post)
+        self.assertIn("liquidBoundary=phaseMass_->liquidMassFlux().boundaryField()", post)
+        self.assertIn("gasBoundary=alphaRhoPhi2.boundaryField()", post)
+        self.assertIn("patchMetal=liquidBoundary[patchi]", post)
+        self.assertIn("patchGas=gasBoundary[patchi]", post)
 
 if __name__ == "__main__":
     unittest.main()
