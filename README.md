@@ -1,3 +1,5 @@
+> **08-12-2026 — D1/v1 Granada transporte fluido:** 4/8=50% técnico propuesto, CHT multicelda previo PASS; núcleo C++ conservativo y candidato fvModel, ejecutor WSL aislado y fixture estático PASS, sensores fijos y recibo material local PASS. D5 nativo, D6 independencia, D7/D8 experimentales abiertos; sin nuevo CFD nativo ni tesis. [Informe](docs/granada/CASE_D1_FLUID_TRANSPORT_20261208_ES.md).
+
 > **08-12-2026 — D1 / v1-recalescencia-cinetica:** nueva identidad organizativa. [Contrato](postprimeravance/NOMENCLATURA_CASOS_ES.md). Fuentes, datos e hitos históricos intactos; no CFD nueva.
 
 > **08-12-2026 — Caso D: CHT físico y transporte.** 4/8=50% de ruta técnica propuesta. Foundation14 dos regiones, D1/control/reinicio/dt fino [PASS](https://github.com/michels-lab/MasterProject/actions/runs/48198645025); referencia conservativa de transporte siete pruebas y espacial siete variantes PASS local, multicelda nativa pendiente. Sin CFD de tesis, calibración ni cambio A/B/C. [Informe](docs/granada/CASE_D_CHT_TRANSPORT_20261208_ES.md).

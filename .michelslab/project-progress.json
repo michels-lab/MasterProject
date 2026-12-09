@@ -12,7 +12,7 @@
     "case": "D",
     "branch": "postprimeravance/caso-d-recalentamiento",
     "scope": "proposed technical gates for physical recalescence only; not thesis or physical validation",
-    "stage": "4/8 proposed technical milestones; closed native synthetic CHT verified; conservative transport reference and spatial candidate",
+    "stage": "D5 fluid transport/momentum candidate; 4/8 verified proposed technical milestones",
     "completed": 4,
     "total": 8,
     "percent": 50,
@@ -45,22 +45,22 @@
       [
         "D5",
         "conservative phase/momentum transport",
-        "conservative co-moving transport mathematical reference seven tests PASS; native fluid/momentum integration pending"
+        "implicit conservative C++ graph core and candidate Foundation14 fvModel source; exact kernel/fixture static CI PASS; native fluid build/run pending"
       ],
       [
         "D6",
         "mesh/time independence",
-        "synthetic 1D spatial/temporal screening 7 variants; not mesh independence; multicell native candidate CI pending"
+        "native 4+4 solid CHT verified; read-only fixed physical probes show no spatial independence"
       ],
       [
         "D7",
         "composition-specific parameters",
-        "pending"
+        "material receipt structural/hash gate seven local synthetic tests PASS; authentic JMatPro, phase kinetics and independent QuickCup inputs absent"
       ],
       [
         "D8",
         "independent QuickCup validation",
-        "pending"
+        "independent experimental QuickCup validation pending"
       ]
     ],
     "evidence": [
@@ -89,7 +89,7 @@
       "native": "pass including double-barrier subnormal regression at 7b6085a, run 48197986744",
       "model": "two phase radial moments and cumulative nucleation; synthetic only"
     },
-    "note": "50% is 4/8 technical proposed gates, not thesis or experimental validation; D5 native fluid transport, D6 independence, D7 composition parameters, D8 QuickCup remain open.",
+    "note": "50% remains 4/8 proposed technical milestones; no new native solve or thesis CFD in this turn; D5 native build/solve, D6 independence, D7 composition and D8 QuickCup remain open. Previous native synthetic evidence preserved. Static CI now only; native runner WSL explicit.",
     "native_verified": {
       "sha": "7d117e3e9545f449a840abc3a2547abc729c7666",
       "run": 48197240452,
@@ -202,14 +202,94 @@
       "variants": 7,
       "local": "pass",
       "ci": 48199343987,
-      "ci_status": "pending_at_observation",
+      "ci_status": "success_at_90c2462",
       "max_residual_J": 1.1555130186025053e-9,
       "scope": "1D FV synthetic reference; no grid independence",
-      "native_4plus4": "candidate"
+      "native_4plus4": "pass"
     },
-    "source_head": "90c2462fdb8e52a06d42cfc385338829035409f4",
-    "report": "docs/granada/CASE_D_CHT_TRANSPORT_20261208_ES.md"
+    "source_head": "a21b97bdf8973d99176444f28488c7eb68d7e8ce",
+    "case_identity": {
+      "case_id": "D1",
+      "version": "v1",
+      "name": "v1-recalescencia-cinetica",
+      "relative_run_root": "runs-postprimeravance/D/D1/v1-recalescencia-cinetica"
+    },
+    "spatial_native": {
+      "sha": "90c2462fdb8e52a06d42cfc385338829035409f4",
+      "run": 48199343987,
+      "job": 147947329930,
+      "kinetic_local_rise_K": [
+        9.792959450499893,
+        9.215468914600024,
+        12.943286331000081,
+        18.746632486799854
+      ],
+      "mean_rise_K": 3.1994565784250426,
+      "max_T_error_K": 2.1592200027953368e-8,
+      "max_fraction_error": 6.97629731760685e-11,
+      "max_global_energy_residual_J": 2.15818545257207e-8,
+      "control_local_rise_K": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "scope": "prior native synthetic two-solid CHT; no spatial independence"
+    },
+    "fluid_candidate": {
+      "source_sha": "a0450208fabf49b977ea0f0dda41cc7552150e10",
+      "core_blob": "e5ccf07bb47f94e4784cfc92dfc0b5a109649aa3",
+      "test_blob": "6afea686f48e07dd4680be099a3d0b39a3329fca",
+      "local_cpp14": "pass",
+      "ci_run": 48201134311,
+      "ci_result": "success",
+      "false_latent_if_recomputed_Jkg": 9770.33460478,
+      "homogeneous_max_phase_difference": 1.44328993201e-15,
+      "negative_cases": 7,
+      "native_build": false,
+      "native_fluid_run": false,
+      "scope": "serial closed fixed-density graph, implicit Euler upwind, reaction-first, 10 independent phase/moment fields, drag source candidate; no buoyancy duplication"
+    },
+    "native_runner": {
+      "source_sha": "55811c903b677de625bbb56a6bcccf30b0d42746",
+      "ci_run": 48201499681,
+      "ci_result": "success",
+      "fixture_static_tests": 3,
+      "prepared_scenarios": [
+        "mix",
+        "reaction",
+        "bad-scheme",
+        "missing-phase",
+        "reaction-restart"
+      ],
+      "native_execution": "not run; researcher WSL only after explicit authorization"
+    },
+    "fixed_probe_audit": {
+      "source_sha": "3f572db1490b5982a9f1a66317a2dc57a0d5390a",
+      "source_blob": "a6e740399e14502b121f00234b3dcc57ab907928",
+      "variants": 7,
+      "rows_total": 7007,
+      "positions_m": [
+        0.0025,
+        0.0075
+      ],
+      "local": "pass",
+      "ci_run": 48201717373,
+      "ci_state": "in_progress_at_observation",
+      "spatial_independence": false
+    },
+    "material_receipt": {
+      "source_sha": "a21b97bdf8973d99176444f28488c7eb68d7e8ce",
+      "source_blob": "d5f0996e1194031af6d8e55bda14cb595a926510",
+      "tests": 7,
+      "local": "pass",
+      "ci_run": 48201974690,
+      "ci_state": "queued_at_observation",
+      "authentic_data_verified": false,
+      "production_ready": false
+    },
+    "report": "docs/granada/CASE_D1_FLUID_TRANSPORT_20261208_ES.md"
   },
   "reason": "Thesis-level denominator not adopted; proposed milestones apply to D only.",
-  "next_audit": "Review exact spatial native CI, then native conservative fluid transport and actual composition input."
+  "next_audit": "Verify exact static CI; native D5 only in authorized WSL; confirm pressure-flux ordering, momentum/energy, then CHT fluid and composition evidence."
 }

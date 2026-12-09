@@ -32,3 +32,6 @@ See [native evidence and calibration contract](../../docs/granada/CASE_D_PHYSICA
 
 ## CHT native and transport continuation
 [Report](../../docs/granada/CASE_D_CHT_TRANSPORT_20261208_ES.md): native two-region closed CHT verified at 6c64ec1; 4/8 proposed technical gates. Conservative transport reference and spatial reference verified locally; native multicell candidate pending. No physical calibration, production CFD, or claims of mesh independence.
+
+## D1/v1 fluid transport candidate and fixed-coordinate audit
+[Report](../../docs/granada/CASE_D1_FLUID_TRANSPORT_20261208_ES.md). 4/8 proposed technical gates remain. New fluid candidate is not native compiled or production approved. See FLUID_D5_CONTRACT.md and run_d1_native.py (plan default, exact SHA, official D1/v1 output root); material_receipt.py is only a structural hash gate, not material authentication. No new CFD in CI.
