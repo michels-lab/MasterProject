@@ -58,7 +58,7 @@
     "postprimeravance/caso-d/synthetic_results.csv",
     "postprimeravance/caso-d/test_kinetics.cpp"
   ],
-  "master_sync": "pending_receipt",
+  "master_sync": "verified_previous_receipt_b8c1658; final CI receipt sync follows",
   "prior_exact_sha": "1eee75118471c7fcc0fdf3ac37730636db9578a1",
   "prior_kernel_ci": {
     "run": 48196106321,
@@ -266,7 +266,7 @@
     ],
     "local": "pass",
     "ci_run": 48201717373,
-    "ci_state": "in_progress_at_observation",
+    "ci_state": "success",
     "spatial_independence": false
   },
   "material_receipt": {
@@ -275,8 +275,15 @@
     "tests": 7,
     "local": "pass",
     "ci_run": 48201974690,
-    "ci_state": "queued_at_observation",
+    "ci_state": "success",
     "authentic_data_verified": false,
     "production_ready": false
+  },
+  "exact_source_static_ci": {
+    "sha": "a21b97bdf8973d99176444f28488c7eb68d7e8ce",
+    "run": 48201974690,
+    "job": 147956310412,
+    "result": "success",
+    "scope": "C++/Python references and synthetic fixture, no native OpenFOAM"
   }
 }

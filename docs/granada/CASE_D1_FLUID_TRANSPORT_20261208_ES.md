@@ -30,3 +30,6 @@ Los tiempos de los máximos también varían; no asumir que los máximos de dife
 
 ## Reentrada
 Compilación y banco nativo D5 en WSL, autorización explícita de física, flujo, presión, energía y momento; después CHT fluido/molde y sensibilidad espacial/temporal por sensor, fuentes reales por composición y validación independiente. No ejecutar producción ni alterar worktree vivo. No liberar artefactos científicos. El porcentaje permanece 50% hasta verificación de tipo exigido.
+
+## Cierre CI de fuente exacta
+[48201717373](https://github.com/michels-lab/MasterProject/actions/runs/48201717373) y [48201974690](https://github.com/michels-lab/MasterProject/actions/runs/48201974690) completadas SUCCESS. Fuente funcional exacta `a21b97bdf8973d99176444f28488c7eb68d7e8ce`, job 147956310412. Se mantienen D5 nativo y D6/D7/D8 abiertos; 4/8 = 50%. El commit de recepción solo actualiza documentación, sin tocar fuente ni workflow.
