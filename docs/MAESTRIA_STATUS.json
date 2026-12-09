@@ -552,7 +552,7 @@
     "cli_wsl_verified": false,
     "ci_verified": false,
     "physical_validation": false,
-    "master_sync": "MASTER_SYNC_BLOCKED_UNREGISTERED_SCIENTIFIC_PROJECT",
+    "master_sync": "VERIFIED_RESEARCH_CASE_PROGRESS",
     "real_adaptive_core_executed": true,
     "cli_synthetic_integration_passed": 8,
     "source_blob_tested": "7aef6a391ba78c827ed929c434c5a6180de5d20d",
@@ -562,6 +562,8 @@
       "cap",
       "uncap"
     ],
-    "master_observed_sha": "583e5c9a71902de2a4b57a708b2918369a0d8929"
+    "master_observed_sha": "583e5c9a71902de2a4b57a708b2918369a0d8929",
+    "master_sync_commit": "b0423b535ef7301ee4fa3f80d761787ed98cde52",
+    "source_receipt_sha": "158ac75efa890615f02c55468c7efc0dd6e6dadb"
   }
 }
