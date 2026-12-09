@@ -25,6 +25,7 @@ jobs:
           sparse-checkout: |
             analysis_tools
             analysis_results/evidence_catalog_20261127/case_b_cooling_20261208
+            analysis_results/evidence_catalog_20261127/case_b_extrema_comparison_20261208.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -52,15 +53,16 @@ jobs:
           for pair in fixed:6b012725c860c16cbe3a72cfe7c4a57a6824685c cap:e763cdd5debb16177071be4016b66049266bdc79 uncap:d416a79f30ca3fa66db00bfc215af59e4855e2f8; do
             mode="${pair%%:*}"
             sha="${pair#*:}"
-            for rel in temperatureProbe/0/T temperatureProbe/0/phaseChangeSource:alpha1 metalMeanLiquidFraction/0/volFieldValue.dat metalLatentHeatPower/0/volFieldValue.dat temperatureProbe/0/U; do
+            for rel in temperatureProbe/0/T temperatureProbe/0/phaseChangeSource:alpha1 metalMeanLiquidFraction/0/volFieldValue.dat metalLatentHeatPower/0/volFieldValue.dat temperatureProbe/0/U metalMaxCourant/0/volFieldValue.dat metalMaxThermalGradient/0/volFieldValue.dat; do
               dest="$work/$mode/postProcessing/metal/$rel"
               mkdir -p "$(dirname "$dest")"
               gh api --method GET "repos/$GITHUB_REPOSITORY/contents/analysis_preview/postProcessing/metal/$rel" -f ref="$sha" -H 'Accept: application/vnd.github.raw+json' > "$dest"
             done
           done
           node analysis_tools/case_b_200s_cooling.mjs "$work/fixed" "$work/cap" "$work/uncap" "$work/out"
-          python - "$work/out" <<'PY'
-          import csv, math, pathlib, sys
+          node analysis_tools/case_b_200s_extrema.mjs "$work/fixed" "$work/cap" "$work/uncap" "$work/extrema.json"
+          python - "$work/out" "$work/extrema.json" <<'PY'
+          import csv, json, math, pathlib, sys
           from xml.etree import ElementTree
           actual = pathlib.Path(sys.argv[1])
           ref = pathlib.Path("analysis_results/evidence_catalog_20261127/case_b_cooling_20261208")
@@ -73,5 +75,16 @@ jobs:
                   for u, v in zip(x, y):
                       assert (u == v == "") or (u != "" and v != "" and math.isclose(float(u), float(v), rel_tol=1e-9, abs_tol=1e-10))
           ElementTree.parse(actual / "cooling.svg")
-          print("PASS exact pinned input CLI and 6003 synchronized rows")
+          def equivalent(a, b):
+              if isinstance(a, dict) and isinstance(b, dict):
+                  return a.keys() == b.keys() and all(equivalent(a[k], b[k]) for k in a)
+              if isinstance(a, list) and isinstance(b, list):
+                  return len(a) == len(b) and all(equivalent(x, y) for x, y in zip(a,b))
+              if type(a) in (int, float) and type(b) in (int, float):
+                  return math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-10)
+              return a == b
+          assert equivalent(json.loads((actual / "summary.json").read_text()), json.loads((ref / "summary.json").read_text()))
+          expected_extrema = ref.parent / "case_b_extrema_comparison_20261208.json"
+          assert equivalent(json.loads(pathlib.Path(sys.argv[2]).read_text()), json.loads(expected_extrema.read_text()))
+          print("PASS both pinned input CLIs, 6003 synchronized rows and scientific JSON")
           PY

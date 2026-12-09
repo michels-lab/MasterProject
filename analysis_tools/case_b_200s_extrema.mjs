@@ -93,7 +93,7 @@ const args=process.argv.slice(2);
 if(args.length===1&&args[0]==='--self-test'){console.log('PASS '+selfTest()+' checks');}
 else {
  need(args.length===4,'usage: node case_b_200s_extrema.mjs FIXED_PREVIEW CAP_PREVIEW UNCAP_PREVIEW NEW.json');
- const roots=args.slice(0,3).map(realpathSync),out=resolve(realpathSync(dirname(args[3])),basename(args[3]));
+ const roots=args.slice(0,3).map(x=>realpathSync(x)),out=resolve(realpathSync(dirname(args[3])),basename(args[3]));
  const inside=(a,b)=>{const r=relative(a,b);return r===''||(!r.startsWith('..'+sep)&&r!=='..'&&!isAbsolute(r));};
  need(new Set(roots).size===3&&roots.every(root=>!inside(root,out)),'distinct read-only input roots and independent output required');
  const data={};for(const [i,mode] of ['fixed','cap','uncap'].entries()){data[mode]={};for(const [k,p] of Object.entries(paths)){const f=realpathSync(resolve(roots[i],'postProcessing/metal',p));need(inside(roots[i],f),'input escapes preview');const raw=readFileSync(f);need(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex')===pins[mode][k],'Git blob mismatch '+mode+'/'+k);data[mode][k]=parse(k,raw.toString('utf8'));}}
