@@ -1,3 +1,5 @@
+> **08-12-2026 — Caso A:** recuperación de regresión MPI e0d1409a y lector offline por rank, SHA y contexto explícito; CI pendiente, sin CFD ni cambio de hitos (8/10, 80% operativo). [Evidencia](https://github.com/michels-lab/MasterProject/blob/postprimeravance/caso-a-blockmesh/docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md).
+
 > **30-11-2026 — [Primer avance de tesis: registro documental](docs/tesis/primer_avance_20261130/README.md).** Cuatro configuraciones reportadas de 300 s; transcripción de 22 páginas y datos estructurados. Sin nueva ejecución CFD ni cambio de hitos científicos. DOCX y figuras originales pendientes de recuperación.
 
 > **30-11-2026 — Uva + Granada:** auditoría estructural de campaña compacta 200 s reforzada, sin reejecutar CFD. [Informe](docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).

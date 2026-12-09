@@ -535,5 +535,12 @@
     "embedded_equations_fully_archived": false,
     "native_CFD_modified": false,
     "scientific_milestones_changed": false
+  },
+  "case_a_rank_diagnostic_20261208": {
+    "scope": "source and synthetic regression; native log and CI not verified",
+    "prior_regression_sha": "e0d1409aef1e658a3dfa347d53d7cec2ad883dba",
+    "report": "docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md",
+    "scientific_gates_changed": false,
+    "new_cfd": false
   }
 }

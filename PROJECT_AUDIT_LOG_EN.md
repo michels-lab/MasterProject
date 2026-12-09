@@ -1,3 +1,5 @@
+> **08-12-2026 — Caso A:** recuperación de regresión MPI e0d1409a y lector offline por rank, SHA y contexto explícito; CI pendiente, sin CFD ni cambio de hitos (8/10, 80% operativo). [Evidencia](https://github.com/michels-lab/MasterProject/blob/postprimeravance/caso-a-blockmesh/docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md).
+
 > **2026-11-30 — Uva + Granada:** compact 200 s structural audit now checks topFlow content, volume headers and reduction widths; five new regressions, CI pending. No CFD or new physical validation. [Report](docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).
 
 > **2026-11-30 — Uva + Granada FoamLens:** sweep inventory, per-family time coverage and path integrity; eight synthetic regressions added, CI and actual import pending. No CFD or real export. [Report](docs/review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md).

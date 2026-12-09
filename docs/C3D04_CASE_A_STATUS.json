@@ -1882,5 +1882,12 @@
     "runner": "tools/run_a2_mesh_quality_foamlens.py",
     "protocol": "docs/granada/C3D04_A2_FOAMLENS_PILOT_20261127_ES.md",
     "progress_unchanged": true
+  },
+  "case_a_rank_diagnostic_20261208": {
+    "scope": "source and synthetic regression; native log and CI not verified",
+    "prior_regression_sha": "e0d1409aef1e658a3dfa347d53d7cec2ad883dba",
+    "report": "docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md",
+    "scientific_gates_changed": false,
+    "new_cfd": false
   }
 }

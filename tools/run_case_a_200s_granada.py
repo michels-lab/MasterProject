@@ -20,6 +20,7 @@ import time
 import run_adaptive_campaign_200s as adaptive
 import run_adaptive_mpi_campaign as mpi
 import transfer_campaign_200s as transfer
+from case_a_failure_evidence import inspect_log
 
 NAME="C14-3DA-200s"
 REPORT=adaptive.REPORT
@@ -38,23 +39,7 @@ def failure(case):
     data={"case":str(case),"status":report.get("status"),"report_error":report.get("error"),
           "solver_completed":report.get("solver_completed",False),"log_exists":p.is_file()}
     if not p.is_file():return data
-    t=dt=co=None;fatal=[];negative=[];n=0
-    with p.open(errors="replace") as f:
-        for line in f:
-            m=re.match(r"^\s*Time\s*=\s*("+NUM+r")\s*s?\s*$",line)
-            if m:t=float(m[1]);n+=1
-            m=re.search(r"deltaT\s*=\s*("+NUM+r")",line)
-            if m:dt=float(m[1])
-            m=re.search(r"Courant Number.*?max:\s*("+NUM+r")",line)
-            if m:co=float(m[1])
-            if "FOAM FATAL" in line:
-                fatal.append({"time_s":t,"deltaT_s":dt,"max_Courant":co,"line":line.strip()})
-            m=re.search(r"Negative initial temperature T0:\s*("+NUM+r")",line)
-            if m:negative.append({"T0_K":float(m[1]),"time_s":t,"deltaT_s":dt,"max_Courant":co})
-    return {**data,"log_sha256":transfer.sha(p),"reported_steps":n,"last_reported_time_s":t,
-            "last_deltaT_s":dt,"last_max_Courant":co,"fatal_markers":fatal,
-            "negative_thermo_initial_temperature":negative,
-            "interpretation":"Negative thermo inversion initial temperature is a failure symptom, not proof of a specific cause or measured cell temperature. Courant control alone does not ensure thermal/source convergence."}
+    return {**data, **inspect_log(p)}
 
 def matching(r,ranks,cap,end):
     return (r.get("validation_class")==mpi.EXPERIMENT and r.get("mpi_ranks")==ranks

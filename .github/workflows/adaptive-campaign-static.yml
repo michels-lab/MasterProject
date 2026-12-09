@@ -1,10 +1,13 @@
 name: Adaptive campaign static checks
 on:
   push:
-    branches: [main]
+    branches: [main, postprimeravance/caso-a-blockmesh]
     paths:
       - 'tools/run_adaptive_campaign_200s.py'
       - 'tools/run_adaptive_mpi_campaign.py'
+      - 'tools/run_case_a_200s_granada.py'
+      - 'tools/case_a_failure_evidence.py'
+      - 'tools/test_case_a_ranked_failure.py'
       - 'tools/finalize_lab_fixed_mpi8.py'
       - 'tools/recover_lab_mpi_reference.py'
       - 'tools/resume_lab_mpi8_deadline.py'
@@ -26,6 +29,9 @@ on:
     paths:
       - 'tools/run_adaptive_campaign_200s.py'
       - 'tools/run_adaptive_mpi_campaign.py'
+      - 'tools/run_case_a_200s_granada.py'
+      - 'tools/case_a_failure_evidence.py'
+      - 'tools/test_case_a_ranked_failure.py'
       - 'tools/finalize_lab_fixed_mpi8.py'
       - 'tools/recover_lab_mpi_reference.py'
       - 'tools/resume_lab_mpi8_deadline.py'
@@ -59,4 +65,5 @@ jobs:
             cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system
       - run: python3 -B tools/test_adaptive_campaign_200s.py -v
       - run: python3 -B tools/test_adaptive_mpi_sequence.py -v
+      - run: python3 -B tools/test_case_a_ranked_failure.py -v
       - run: python3 -B tools/test_lab_fixed_integrity.py -v
