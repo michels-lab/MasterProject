@@ -19,6 +19,7 @@ FIELDS = ('T', 'U', 'p_rgh', 'rho', 'phaseChangeSource:alpha1')
 COORD = (Decimal('.0259'), Decimal('-.02'), Decimal('.0259'))
 REDUCTIONS = ('metalBoundaryEnergyPower', 'metalMoldEnergyPower', 'metalTopEnergyPower', 'metalSensibleEnthalpy', 'metalLatentHeatPower')
 REPORT = 'CAMPAIGN_200S_REPORT.json'
+NUM = r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?'
 
 
 def need(ok, msg):
@@ -47,7 +48,29 @@ def identity(path, expected):
     return {'status': 'match' if digest == expected else 'mismatch', 'sha256': digest}
 
 
-def parse_probe(path, field, expected_count):
+def parse_log(path, steps, mode):
+    times = [Decimal(0)]
+    ranks, ended, fatal = set(), False, False
+    with path.open('rt', encoding='utf8', errors='replace') as f:
+        for line in f:
+            if line.strip() == 'End':
+                ended = True
+            fatal |= 'FOAM FATAL' in line
+            m = re.match(r'^\s*nProcs\s*:\s*(\d+)\s*$', line)
+            if m:
+                ranks.add(int(m[1]))
+            m = re.fullmatch(r'\s*Time\s*=\s*(' + NUM + r')\s*s?\s*', line)
+            if m:
+                t = Decimal(m[1])
+                need(not ended and t.is_finite() and times[-1] < t <= 200 and len(times) <= steps, 'invalid native solver timeline')
+                if mode == 'fixed':
+                    need(abs(t - Decimal(len(times)) * Decimal('.001')) <= Decimal('1e-7'), 'fixed solver grid mismatch')
+                times.append(t)
+    need(ended and not fatal and ranks == {8} and len(times) == steps + 1 and times[-1] == 200, 'native solver log incomplete or rank mismatch')
+    return times
+
+
+def parse_probe(path, field, expected_count, log_times=None, mode=None):
     h, axis = hashlib.sha256(), hashlib.sha256()
     count, previous, first, rows = 0, None, None, {}
     coord, header = False, False
@@ -75,9 +98,16 @@ def parse_probe(path, field, expected_count):
             need(len(values) == (3 if field == 'U' else 1) and all(map(math.isfinite, values)), 'probe width or nonfinite value')
             need(field != FIELDS[-1] or 0 <= values[0] <= 1, 'phase out of range')
             need(field not in ('T', 'rho') or values[0] > 0, 'nonpositive T or rho')
+            need(abs(t.as_tuple().exponent) <= 50, 'unsupported time precision')
+            logged = t
+            if log_times is not None:
+                need(count < len(log_times), 'probe longer than solver timeline')
+                logged = log_times[count]
+                tol = Decimal('1e-7' if mode == 'fixed' else '5.1e-4')
+                need(abs(logged - t) <= tol, 'probe versus solver timeline mismatch')
             key = format(t.normalize(), 'f') if t else '0'
             axis.update((key + '\n').encode())
-            if t <= 1:
+            if logged <= 1:
                 rows[t] = values
             if first is None:
                 first = t
@@ -145,9 +175,16 @@ def inspect_run(root, pin):
         result['errors'].append('report not pinned')
     if result['solver_log']['status'] != 'match':
         result['errors'].append('solver log not pinned')
+    log_times = None
+    if result['solver_log']['status'] == 'match':
+        try:
+            log_times = parse_log(safe(root, 'log.foamMultiRun'), steps, mode)
+            result['solver_timeline'] = {'rows': len(log_times), 'first_second_rows': sum(t <= 1 for t in log_times), 'status': 'verified_pinned_log'}
+        except (OSError, ValueError, InvalidOperation) as exc:
+            result['errors'].append('solver timeline: ' + type(exc).__name__)
     for field in FIELDS:
         try:
-            result['probes'][field], rows[field] = parse_probe(safe(root, 'postProcessing/metal/temperatureProbe/0/' + field), field, count)
+            result['probes'][field], rows[field] = parse_probe(safe(root, 'postProcessing/metal/temperatureProbe/0/' + field), field, count, log_times, mode)
         except (OSError, ValueError, InvalidOperation) as exc:
             result['errors'].append(field + ': ' + type(exc).__name__)
     result['inventory'] = inventory(root)
@@ -156,6 +193,8 @@ def inspect_run(root, pin):
         result['errors'].append('native probe time grids incomplete or different')
     result['native_probe_receipt_ready'] = not result['errors']
     result['scope'] = 'Report/log hashes pinned; probe hashes recorded, not independently archive-attested; inventory is not mold energy closure.'
+    if result['native_probe_receipt_ready']:
+        rows['log_time'] = dict(zip(sorted(rows['T']), ((t,) for t in log_times if t <= 1), strict=True))
     return result, rows if result['native_probe_receipt_ready'] else {}
 
 
@@ -178,9 +217,9 @@ def main(argv=None):
                 path = out / (mode + '_first_second.csv')
                 with path.open('x', newline='') as f:
                     w = csv.writer(f)
-                    w.writerow(['time_s', 'T_K', 'Ux_m_s', 'Uy_m_s', 'Uz_m_s', 'p_rgh_Pa', 'rho_kg_m3', 'alpha1'])
+                    w.writerow(['log_time_s', 'probe_time_s', 'T_K', 'Ux_m_s', 'Uy_m_s', 'Uz_m_s', 'p_rgh_Pa', 'rho_kg_m3', 'alpha1'])
                     for t in sorted(rows['T']):
-                        w.writerow([str(t), *(x for field in FIELDS for x in rows[field][t])])
+                        w.writerow([str(rows['log_time'][t][0]), str(t), *(x for field in FIELDS for x in rows[field][t])])
                 rec['first_second_csv_sha256'] = sha(path)
             summary['runs'][mode] = rec
         except (OSError, ValueError, InvalidOperation, json.JSONDecodeError) as exc:

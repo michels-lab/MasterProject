@@ -22,10 +22,10 @@ class NativeReceipt(unittest.TestCase):
             v = '(1 2 3)' if field == 'U' else '1500' if field == 'T' else '6820' if field == 'rho' else '1'
             (self.probes / field).write_text(self.header + ''.join(f'{t} {v}\n' for t in ('0', '.001', '1', '200')))
         report = self.root / m.REPORT
-        report.write_text(json.dumps(dict(case='C14-3DB-200s', solver_steps=3, final_time_s=200, mpi_ranks=8, time_mode='fixed', solver_completed=True)))
+        report.write_text(json.dumps(dict(case='C14-3DB-200s', solver_steps=3, final_time_s=200, mpi_ranks=8, time_mode='adaptive_capped', solver_completed=True)))
         log = self.root / 'log.foamMultiRun'
-        log.write_text('synthetic test log\n')
-        self.pin = (m.sha(report), m.sha(log), 4, 3, 'fixed')
+        log.write_text('nProcs : 8\nTime = 0.001s\nTime = 1s\nTime = 200s\nEnd\n')
+        self.pin = (m.sha(report), m.sha(log), 4, 3, 'adaptive_capped')
 
     def test_positive(self):
         r, rows = m.inspect_run(self.root, self.pin)
@@ -45,7 +45,7 @@ class NativeReceipt(unittest.TestCase):
         p.write_text(p.read_text().replace('.001', '.002'))
         r, rows = m.inspect_run(self.root, self.pin)
         self.assertFalse(rows)
-        self.assertIn('native probe time grids incomplete or different', r['errors'])
+        self.assertTrue(any('T:' in e for e in r['errors']))
 
     def test_duplicate_time_and_bad_phase(self):
         for field, a, b in [('T', '.001', '0'), (m.FIELDS[-1], '1 1', '1 2')]:
@@ -53,6 +53,34 @@ class NativeReceipt(unittest.TestCase):
             p.write_text(p.read_text().replace(a, b))
             with self.assertRaises(ValueError):
                 m.parse_probe(p, field, 4)
+
+    def test_log_clock_mismatch_and_fatal(self):
+        p = self.root / 'log.foamMultiRun'
+        for bad in ('nProcs : 7', 'FOAM FATAL'):
+            original = p.read_text()
+            p.write_text(original.replace('nProcs : 8', bad))
+            with self.assertRaises(ValueError):
+                m.parse_log(p, 3, 'adaptive_capped')
+            p.write_text(original)
+        with self.assertRaises(ValueError):
+            m.parse_log(p, 3, 'fixed')
+
+    def test_rounded_probe_preserves_log_time(self):
+        p = self.root / 'log.foamMultiRun'
+        p.write_text(p.read_text().replace('0.001s', '0.00100001s'))
+        pin = (self.pin[0], m.sha(p), *self.pin[2:])
+        r, rows = m.inspect_run(self.root, pin)
+        self.assertTrue(r['native_probe_receipt_ready'])
+        self.assertEqual(rows['log_time'][Decimal('.001')], (Decimal('.00100001'),))
+
+    def test_all_probe_axes_same_but_wrong_log(self):
+        for field in m.FIELDS:
+            p = self.probes / field
+            p.write_text(p.read_text().replace('.001', '.002'))
+        r, rows = m.inspect_run(self.root, self.pin)
+        self.assertFalse(rows)
+        self.assertEqual(r['solver_timeline']['status'], 'verified_pinned_log')
+        self.assertFalse(r['probes'])
 
     def test_nested_symlink(self):
         p = self.probes / 'T'
