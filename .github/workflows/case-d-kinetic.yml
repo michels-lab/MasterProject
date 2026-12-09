@@ -34,6 +34,7 @@ jobs:
               assert by[phase+'_barrierK_half']<by['baseline']<by[phase+'_barrierK_double']
           PY
           python3 smoke_population_native.py --reference-only
+          python3 smoke_cht_native.py --reference-only
   foundation14-build:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -65,3 +66,13 @@ jobs:
       - name: D1 native population moments and restart
         if: always() && steps.build.outcome == 'success'
         run: python3 postprimeravance/caso-d/smoke_population_native.py
+      - name: D4 closed metal-mold CHT, control, restart and dt sensitivity
+        if: always() && steps.build.outcome == 'success'
+        run: python3 postprimeravance/caso-d/smoke_cht_native.py --evidence "$RUNNER_TEMP/case-d-cht"
+      - name: Retain synthetic CHT series and manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: case-d-cht-native-evidence
+          path: ${{ runner.temp }}/case-d-cht
+          if-no-files-found: warn
