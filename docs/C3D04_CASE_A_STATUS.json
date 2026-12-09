@@ -1945,13 +1945,28 @@
     }
   },
   "fixed_200s_preview_20261208": {
-    "source_commit": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
-    "series": 17,
-    "rows": 34017,
-    "scope": "published preview; no archive rehash, no new CFD, no scientific gates closed",
+    "source_commit": "8685f6597eefeba9a4ba8b87ee4f29e286801ce6",
+    "published_preview_commit": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
+    "ci_run": 48197567369,
+    "ci_job": 147941233225,
+    "ci": "success",
+    "targeted_tests": 24,
+    "artifact": 16234517435,
     "report": "docs/granada/C3D04_A_FIXED_200S_PREVIEW_20261208_ES.md",
-    "partial_balance_J": -166.0499777,
-    "excluding_first_interval_J": -0.4452777,
-    "ci": "pending"
+    "derived_results": "analysis_results/case_a_fixed_200s_20261208",
+    "series_200s": 17,
+    "rows_200s": 34017,
+    "rows_10s_read": 51217,
+    "common_rows": 1717,
+    "different_rows": 0,
+    "compared_values": 3737,
+    "partial_J": -166.04997770000773,
+    "excluding_initial_interval_J": -0.4452776999823982,
+    "foamlog_pairs": 99,
+    "archive_report_sha256_matches": true,
+    "archive_parts_verified": false,
+    "new_CFD": false,
+    "physical_validation": false,
+    "scope": "published read-only preview analysis and overlap; 8/10 technical gates unchanged"
   }
 }

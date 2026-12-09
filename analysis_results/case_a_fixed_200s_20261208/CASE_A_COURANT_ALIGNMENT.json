@@ -1,0 +1,75 @@
+{
+  "scope": "derived foamLog and saved CoCell; original raw log not independently parsed",
+  "fixed_run_end_s": 10,
+  "fixed_dt_s": 0.001,
+  "time_marker_count": 10000,
+  "unlabeled_first_max": 0,
+  "unlabeled_first_mean": 0,
+  "max_labeled_foamlog_Courant": 0.0240415,
+  "max_labeled_foamlog_time_s": 2.833,
+  "labeled_foamlog_above_025_count": 0,
+  "saved_CoCell_peak_time_value_xyz_cell": [
+    2.8,
+    0.02403445,
+    0.03955949,
+    -0.01944414,
+    0.01037374,
+    4447
+  ],
+  "comparison": {
+    "common_labeled_samples": 99,
+    "first_common_s": 0.1,
+    "last_common_s": 9.9,
+    "unmatched_saved_times_s": [
+      0,
+      10
+    ],
+    "max_abs_difference": 5.000000000143778e-8,
+    "worst_time_s": 2.6,
+    "saved_and_foamlog_at_worst": [
+      0.02371905,
+      0.0237191
+    ],
+    "rmse": 2.1359832027572286e-8
+  },
+  "input_identity": {
+    "logs/Time_0": {
+      "sha256": "51611f6b78e1f954952dd3a2c4961921056d582b6c27cb8fdde5e05c0d18b10f",
+      "git_blob": "62dc47b529983366d8d9eeb6ae1bddaefd03205c"
+    },
+    "logs/CourantMax_0": {
+      "sha256": "a1cf2765ca91f1531b9a2a2f5200bc50465b04148db92ae588fb02155dd8179e",
+      "git_blob": "a049643b94363710bdc8ec1726c9b0101fe3e1bb"
+    },
+    "logs/CourantMean_0": {
+      "sha256": "27dc080b6e57a835d8b536ea6913d06705be4ee65355546ed08e9bd1393be499",
+      "git_blob": "79181eb260bea269d061895d0789ff8b6778b5d9"
+    },
+    "logs/CourantMax_1": {
+      "sha256": "855307347079be6e80f9d62d565ea10a5494386ad4db33fefb46ffb023f37686",
+      "git_blob": "5b7d2a449a014808d3264ab37c3ef089afec46bd"
+    },
+    "logs/CourantMean_1": {
+      "sha256": "855307347079be6e80f9d62d565ea10a5494386ad4db33fefb46ffb023f37686",
+      "git_blob": "5b7d2a449a014808d3264ab37c3ef089afec46bd"
+    },
+    "logs/foamLog.awk": {
+      "sha256": "fb9c63a37bd390881a4a18db4f35427ec80a0b9ddbc059c0dc01e4bc6e3d410a",
+      "git_blob": "489f31dd5199b49db767285cb62ee4067f18e440"
+    },
+    "postProcessing/metal/metalMaxCourant/0/volFieldValue.dat": {
+      "sha256": "8210a3106cbeb74ccfec801b4ee86da5dabbc6a30d01623b6f7c9d89d98cc665",
+      "git_blob": "4b6d0d5f91b55a4f97b82856cddbf0f1b1d828d6"
+    }
+  },
+  "published_ten_blob_pins_verified": true,
+  "limitations": [
+    "Time labels preserved as emitted by foamLog.awk, not reassigned to the next solver step",
+    "unlabeled initial row and unpaired final saved sample not matched",
+    "a matching diagnostic does not establish stability, mass or energy conservation",
+    "200s local execution requires full native logs and corresponding saved CoCell data"
+  ],
+  "physical_validation": false,
+  "temporal_independence": false,
+  "new_CFD": false
+}

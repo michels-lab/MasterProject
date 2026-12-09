@@ -1,0 +1,455 @@
+{
+  "scope": "published 10 s versus fixed 200 s common 0..10 s only",
+  "ten_source_commit": "ecf371fff2f4f50d912483b6191006bc97d42f6d",
+  "fixed200_source_commit": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
+  "ten_report_blob": "ace10ffbfdbca884b3e7e2f519c6e5b3e2f110e1",
+  "fixed200_report_blob": "12088b3e033a48a53d3de56c1fbebf38e9caed84",
+  "series_count": 17,
+  "common_rows": 1717,
+  "different_rows": 0,
+  "compared_values": 3737,
+  "ten_native_rows_read": 51217,
+  "metrics": {
+    "boundary": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0,
+        0,
+        0
+      ],
+      "rmse_by_column": [
+        0,
+        0,
+        0
+      ],
+      "compared_numeric_values_excluding_time": 303,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "43a8230da2df4359166cdcd471804da87da0f273",
+      "fixed200_blob": "6153b92bf65ea39d21ca9aa0af15bd60f70cde8a"
+    },
+    "interface": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0,
+        0,
+        0
+      ],
+      "rmse_by_column": [
+        0,
+        0,
+        0
+      ],
+      "compared_numeric_values_excluding_time": 303,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "ea1bae4dadd282bd212981a97bdb350b9f15762e",
+      "fixed200_blob": "8bb33a865162f69de7580dd227aba9366e1c79b9"
+    },
+    "top": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0,
+        0,
+        0
+      ],
+      "rmse_by_column": [
+        0,
+        0,
+        0
+      ],
+      "compared_numeric_values_excluding_time": 303,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "11083b637f2fac46f671303e91b435882e48b6f7",
+      "fixed200_blob": "8ea51a542eba8f42662307641950b34ab5071ea7"
+    },
+    "H": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0
+      ],
+      "rmse_by_column": [
+        0
+      ],
+      "compared_numeric_values_excluding_time": 101,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "70e7db34c2f3c805375d2088af14dce044c880fa",
+      "fixed200_blob": "14fa41092014af7d8870d73b8785be9e6777bbbc"
+    },
+    "latent": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0
+      ],
+      "rmse_by_column": [
+        0
+      ],
+      "compared_numeric_values_excluding_time": 101,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "e6dc77e1d554484a6786def0da4647023fd586b6",
+      "fixed200_blob": "c109b237d61aa2cd7e5ccf52adcf33a35036b55c"
+    },
+    "alpha": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0
+      ],
+      "rmse_by_column": [
+        0
+      ],
+      "compared_numeric_values_excluding_time": 101,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "bdb8f647fbb4a40b2b45265d066f84520426c381",
+      "fixed200_blob": "05c16939875652f4d94907745118a732a72d2664"
+    },
+    "rate": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0
+      ],
+      "rmse_by_column": [
+        0
+      ],
+      "compared_numeric_values_excluding_time": 101,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "1e671390ebea6e6eab3a27857891265cd1c0f022",
+      "fixed200_blob": "4e9f2e1d8e35ab6871f6d581fa62d9b70b8c3196"
+    },
+    "cool": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0
+      ],
+      "rmse_by_column": [
+        0
+      ],
+      "compared_numeric_values_excluding_time": 101,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "d8f71ff09ff6efdc94286f7baee091b86ea4bf67",
+      "fixed200_blob": "b0cc3fb23847e027c2da7f64fd057afb8b34e09e"
+    },
+    "phi": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0
+      ],
+      "rmse_by_column": [
+        0
+      ],
+      "compared_numeric_values_excluding_time": 101,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "6950e5edfe2b6974779fd89fb28b8fb059328e47",
+      "fixed200_blob": "65324fb1983dd752b53aa64c46ca117341bc22f0"
+    },
+    "Co": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rmse_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "compared_numeric_values_excluding_time": 505,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "4b6d0d5f91b55a4f97b82856cddbf0f1b1d828d6",
+      "fixed200_blob": "d15fa0d9f89ce13ed247a5beff7a8bc0042dd5da"
+    },
+    "gradT": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rmse_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "compared_numeric_values_excluding_time": 505,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "b59ff27b54a5295ed13fa4e7ab8cf205649deb60",
+      "fixed200_blob": "3b9170bfd6938f3147db4f62c481928a09ca0231"
+    },
+    "gradRho": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rmse_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "compared_numeric_values_excluding_time": 505,
+      "ten_source_rows": 101,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "175a2b0615134f20a2cabcf14fe433fee452077d",
+      "fixed200_blob": "e060441b1861081e35859d2b44a928487a9dd24b"
+    },
+    "T": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0
+      ],
+      "rmse_by_column": [
+        0
+      ],
+      "compared_numeric_values_excluding_time": 101,
+      "ten_source_rows": 10001,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "f12ed43f6eb859653ffb7302d5838095e519fd45",
+      "fixed200_blob": "4e33300418b9eb884a37f0076ee6f20aef5b3b23"
+    },
+    "U": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0,
+        0,
+        0
+      ],
+      "rmse_by_column": [
+        0,
+        0,
+        0
+      ],
+      "compared_numeric_values_excluding_time": 303,
+      "ten_source_rows": 10001,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "f1f1a619a4da6dc6cf626f2f16438233437e5c48",
+      "fixed200_blob": "4222ce0c0d1563d9c29aa4d2488f1da3109eabb1"
+    },
+    "probe_alpha": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0
+      ],
+      "rmse_by_column": [
+        0
+      ],
+      "compared_numeric_values_excluding_time": 101,
+      "ten_source_rows": 10001,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "0f8dd3512da8916ff06f457893264e4cc4444191",
+      "fixed200_blob": "c5ef46bc6ceb8ecfadaf4edfb425d92565635919"
+    },
+    "rho": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0
+      ],
+      "rmse_by_column": [
+        0
+      ],
+      "compared_numeric_values_excluding_time": 101,
+      "ten_source_rows": 10001,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "3862112f28fc9c99e90dc44d5e2b4345b456a1e3",
+      "fixed200_blob": "b8efcd7e961a4406069cd19199a5b88c84b9dfb6"
+    },
+    "p": {
+      "common_rows": 101,
+      "different_rows": 0,
+      "max_abs_by_column": [
+        0
+      ],
+      "rmse_by_column": [
+        0
+      ],
+      "compared_numeric_values_excluding_time": 101,
+      "ten_source_rows": 10001,
+      "fixed200_source_rows": 2001,
+      "ten_blob": "d1d1ecab81394d3bc20b6213091965af13c578eb",
+      "fixed200_blob": "3f8af21b8b110c2c6d159e4930a5cb22fe2b5f21"
+    }
+  },
+  "reported_hash_comparison": {
+    "source_sha256": {
+      "common": 17,
+      "equal": 14,
+      "different": {
+        "system/functions": {
+          "ten": "2c9a45b2c2fffb062244140fa3239eb006b1987518b33e692c73ea2eac0496cb",
+          "fixed200": "adbefd65a71f796ec724b016a879b849ecaad720dc69aef3a6fda2dcc3d86d7f"
+        },
+        "system/lineProfiles": {
+          "ten": "37805d3833ea48ef44ca04c53a0a1b9d8aa76094a83da318d610e0cd90175b73",
+          "fixed200": "b3c9e99e54aefd757a11537da7fce02f77d8c08807d1d85f265c6dfbe019ca74"
+        },
+        "system/metal/fvSolution": {
+          "ten": "086f88787a0cb22b41afeb84f7ce3a682029aa21e5992bc593cfd58b1641fbd1",
+          "fixed200": "d276cf0c699572fcb8afca0d5e969c2d556cd89c0c42dffe94554fff5e99684c"
+        }
+      },
+      "only_ten": [
+        "constant/metal/polyMesh/boundary",
+        "constant/metal/polyMesh/cellZones",
+        "constant/metal/polyMesh/faces",
+        "constant/metal/polyMesh/neighbour",
+        "constant/metal/polyMesh/owner",
+        "constant/metal/polyMesh/points",
+        "constant/metal/polyMesh/sets/nonOrthoFaces",
+        "constant/mold/polyMesh/boundary",
+        "constant/mold/polyMesh/cellZones",
+        "constant/mold/polyMesh/faces",
+        "constant/mold/polyMesh/neighbour",
+        "constant/mold/polyMesh/owner",
+        "constant/mold/polyMesh/points",
+        "constant/mold/polyMesh/sets/nonOrthoFaces",
+        "system/additional3DProfiles"
+      ],
+      "only_fixed200": [
+        "constant/mold/materials/steel4140",
+        "constant/mold/materials/steel4140cons",
+        "system/blockMeshDict",
+        "system/createZonesDict",
+        "system/lineProfilesDict",
+        "system/momentumPostProcessing"
+      ]
+    },
+    "source_input_sha256": {
+      "common": 32,
+      "equal": 31,
+      "different": {
+        "system/controlDict": {
+          "ten": "c6db4389d758c31259285e18c8b3cef9fe945767ace1ee3fe147a8e286d7a9ec",
+          "fixed200": "910f6bd65282fafa8752f482d54bef068f7c7ba578703b9cad875d819afe1381"
+        }
+      },
+      "only_ten": [],
+      "only_fixed200": [
+        "0/metal/T",
+        "0/metal/U",
+        "0/metal/latentHeat",
+        "0/metal/p",
+        "0/metal/p_rgh",
+        "0/metal/phaseChangeSolidFraction",
+        "0/metal/phaseChangeSource:alpha1",
+        "0/mold/T",
+        "system/momentumPostProcessing",
+        "system/topSurfaceFlowPostProcessing"
+      ]
+    },
+    "input_sha256": {
+      "common": 32,
+      "equal": 27,
+      "different": {
+        "system/additional3DProfiles": {
+          "ten": "7304539cdd1ae040a2f6df78a287ce5140665cb886d9cc9c9b8a1971fc0b26da",
+          "fixed200": "6eed3928bcfd3ef0a3b285d5817865b4b55afce368442f253beb4740eca4f063"
+        },
+        "system/controlDict": {
+          "ten": "c6db4389d758c31259285e18c8b3cef9fe945767ace1ee3fe147a8e286d7a9ec",
+          "fixed200": "212b6d0db8523e2c6d539be09a6fde578dddf6bbf501c42cee846bee628f5b70"
+        },
+        "system/functions": {
+          "ten": "2c9a45b2c2fffb062244140fa3239eb006b1987518b33e692c73ea2eac0496cb",
+          "fixed200": "b9778ec91e8e2964c078a06a19f31131020370c272088c0db48d282ef155a3f0"
+        },
+        "system/lineProfiles": {
+          "ten": "37805d3833ea48ef44ca04c53a0a1b9d8aa76094a83da318d610e0cd90175b73",
+          "fixed200": "90edf1ef35f26f3fcd62e5d05ccc75fc71b24ab4a913742062c7b814ad1c0447"
+        },
+        "system/researchDiagnostics": {
+          "ten": "58cf0db3e07fce65ba7b2cb797ef9cb62949dc233a716ad63d64af491a6d1ff3",
+          "fixed200": "4169e101ac26fcb49bb3d96041876310683fa4bf51b5a2acb713b595174b1fa3"
+        }
+      },
+      "only_ten": [],
+      "only_fixed200": [
+        "0/metal/T",
+        "0/metal/U",
+        "0/metal/latentHeat",
+        "0/metal/p",
+        "0/metal/p_rgh",
+        "0/metal/phaseChangeSolidFraction",
+        "0/metal/phaseChangeSource:alpha1",
+        "0/mold/T",
+        "system/compactNearTop",
+        "system/momentumPostProcessing",
+        "system/topSurfaceFlowPostProcessing"
+      ]
+    },
+    "mesh_sha256": {
+      "common": 12,
+      "equal": 12,
+      "different": {},
+      "only_ten": [
+        "constant/metal/fvModels",
+        "constant/metal/g",
+        "constant/metal/materials/castIron",
+        "constant/metal/momentumTransport",
+        "constant/metal/pRef",
+        "constant/metal/physicalProperties",
+        "constant/metal/polyMesh/sets/nonOrthoFaces",
+        "constant/mold/materials/silica",
+        "constant/mold/physicalProperties",
+        "constant/mold/polyMesh/sets/nonOrthoFaces",
+        "system/additional3DProfiles",
+        "system/controlDict",
+        "system/functions",
+        "system/fvSolution",
+        "system/lineProfiles",
+        "system/metal/fvSchemes",
+        "system/metal/fvSolution",
+        "system/mold/fvSchemes",
+        "system/mold/fvSolution",
+        "system/researchDiagnostics"
+      ],
+      "only_fixed200": []
+    }
+  },
+  "limitations": [
+    "numeric equality at published precision is not bytewise field equality",
+    "two reports carry different time horizon and I/O controls",
+    "reported hash equality is not an independent mesh-file rehash",
+    "same solver step size; no temporal or spatial independence test",
+    "shared 0..10 s interval must not count as independent validation data"
+  ],
+  "physical_validation": false,
+  "temporal_independence": false,
+  "grid_independence": false
+}

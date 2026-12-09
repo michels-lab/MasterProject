@@ -1,0 +1,368 @@
+{
+  "source_commit": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
+  "manifest_blob": "1631f7f1a205374b34da12a5def805e7677d0338",
+  "preview_report_blob": "12088b3e033a48a53d3de56c1fbebf38e9caed84",
+  "preview_report_sha256": "d20b95d83e21ac1c8d8b9c7f830de72a8611238fd5ba65fe95db6405c1e419f5",
+  "archive_report_sha256": "d20b95d83e21ac1c8d8b9c7f830de72a8611238fd5ba65fe95db6405c1e419f5",
+  "preview_report_matches_archive_hash": true,
+  "archive_parts_metadata_only": true,
+  "series_blobs": {
+    "boundary": "6153b92bf65ea39d21ca9aa0af15bd60f70cde8a",
+    "interface": "8bb33a865162f69de7580dd227aba9366e1c79b9",
+    "top": "8ea51a542eba8f42662307641950b34ab5071ea7",
+    "H": "14fa41092014af7d8870d73b8785be9e6777bbbc",
+    "latent": "c109b237d61aa2cd7e5ccf52adcf33a35036b55c",
+    "alpha": "05c16939875652f4d94907745118a732a72d2664",
+    "rate": "4e9f2e1d8e35ab6871f6d581fa62d9b70b8c3196",
+    "cool": "b0cc3fb23847e027c2da7f64fd057afb8b34e09e",
+    "phi": "65324fb1983dd752b53aa64c46ca117341bc22f0",
+    "Co": "d15fa0d9f89ce13ed247a5beff7a8bc0042dd5da",
+    "gradT": "3b9170bfd6938f3147db4f62c481928a09ca0231",
+    "gradRho": "e060441b1861081e35859d2b44a928487a9dd24b",
+    "T": "4e33300418b9eb884a37f0076ee6f20aef5b3b23",
+    "U": "4222ce0c0d1563d9c29aa4d2488f1da3109eabb1",
+    "probe_alpha": "c5ef46bc6ceb8ecfadaf4edfb425d92565635919",
+    "rho": "b8efcd7e961a4406069cd19199a5b88c84b9dfb6",
+    "p": "3f8af21b8b110c2c6d159e4930a5cb22fe2b5f21"
+  },
+  "series_count": 17,
+  "time_rows": 34017,
+  "sample_spacing_s": 0.1,
+  "scope": "fixed serial C14-3DA 200s preview only; no fields, full logs or archive bytes",
+  "energy": {
+    "full": {
+      "start_s": 0,
+      "sample_stride_s": 0.1,
+      "boundary_J": 147733.198545,
+      "latent_diagnostic_J": 74714.6485227,
+      "delta_sensible_J": -73184.6,
+      "partial_J": -166.04997770000773,
+      "partial_pct_of_boundary": -0.1123985531589424,
+      "solidification_rate_integral": 1.00003507947
+    },
+    "excluding_initial_interval": {
+      "start_s": 0.1,
+      "sample_stride_s": 0.1,
+      "boundary_J": 147572.403245,
+      "latent_diagnostic_J": 74714.6485227,
+      "delta_sensible_J": -72858.19999999998,
+      "partial_J": -0.4452776999823982,
+      "partial_pct_of_boundary": -0.0003017350738966738,
+      "solidification_rate_integral": 1.00003507947
+    },
+    "first_interval": {
+      "end_s": 0.1,
+      "boundary_J": 160.7953,
+      "latent_J": 0,
+      "delta_sensible_J": -326.4000000000233,
+      "partial_J": -165.60470000002329
+    },
+    "largest_absolute_interval_after_initial": {
+      "end_s": 0.9,
+      "boundary_J": 275.5338499999999,
+      "latent_J": 39.01644999999999,
+      "delta_sensible_J": -237.60000000003492,
+      "partial_J": -1.0826000000350007
+    },
+    "coarsened_sampling": [
+      {
+        "start_s": 0,
+        "sample_stride_s": 0.1,
+        "boundary_J": 147733.198545,
+        "latent_diagnostic_J": 74714.6485227,
+        "delta_sensible_J": -73184.6,
+        "partial_J": -166.04997770000773,
+        "partial_pct_of_boundary": -0.1123985531589424,
+        "solidification_rate_integral": 1.00003507947
+      },
+      {
+        "start_s": 0,
+        "sample_stride_s": 0.2,
+        "boundary_J": 147570.15083,
+        "latent_diagnostic_J": 74699.955334,
+        "delta_sensible_J": -73184.6,
+        "partial_J": -314.40450400000555,
+        "partial_pct_of_boundary": -0.21305426756810583,
+        "solidification_rate_integral": 0.99983840742
+      },
+      {
+        "start_s": 0,
+        "sample_stride_s": 0.5,
+        "boundary_J": 147091.130775,
+        "latent_diagnostic_J": 74761.433415,
+        "delta_sensible_J": -73184.6,
+        "partial_J": -854.9026400000148,
+        "partial_pct_of_boundary": -0.5812061104538849,
+        "solidification_rate_integral": 1.000661301
+      },
+      {
+        "start_s": 0,
+        "sample_stride_s": 1,
+        "boundary_J": 146323.73455,
+        "latent_diagnostic_J": 74843.16905,
+        "delta_sensible_J": -73184.6,
+        "partial_J": -1704.0345000000088,
+        "partial_pct_of_boundary": -1.1645646587961618,
+        "solidification_rate_integral": 1.0017553012
+      },
+      {
+        "start_s": 0,
+        "sample_stride_s": 2,
+        "boundary_J": 144887.2141,
+        "latent_diagnostic_J": 74654.45136,
+        "delta_sensible_J": -73184.6,
+        "partial_J": -2951.8372600000002,
+        "partial_pct_of_boundary": -2.03733454213749,
+        "solidification_rate_integral": 0.9992293738
+      },
+      {
+        "start_s": 0,
+        "sample_stride_s": 5,
+        "boundary_J": 141068.72975,
+        "latent_diagnostic_J": 73672.1164,
+        "delta_sensible_J": -73184.6,
+        "partial_J": -5787.986650000006,
+        "partial_pct_of_boundary": -4.102955105824937,
+        "solidification_rate_integral": 0.9860810545
+      },
+      {
+        "start_s": 0,
+        "sample_stride_s": 10,
+        "boundary_J": 135477.7805,
+        "latent_diagnostic_J": 72058.4408,
+        "delta_sensible_J": -73184.6,
+        "partial_J": -9765.260300000009,
+        "partial_pct_of_boundary": -7.208016151401306,
+        "solidification_rate_integral": 0.964482529
+      }
+    ],
+    "top_J": 18415.762736,
+    "interface_metal_side_J": 129317.435315,
+    "advective_J": 0,
+    "max_split_difference_W": 0.0010000000000758291,
+    "max_component_difference_W": 0,
+    "conditional_latent_inventory_J": 74712.0324654,
+    "latent_minus_conditional_inventory_J": 2.6160572999942815,
+    "conditional_model_constants": {
+      "rho_kg_m3": 6820,
+      "L_J_kg": 228600,
+      "V_m3_rounded_header": 0.00004792145
+    },
+    "rate_minus_alpha_drop": 0.00003507946999992129
+  },
+  "phase": {
+    "mean_alpha_first_below_one_s": [
+      0.2,
+      0.3
+    ],
+    "mean_alpha_first_below_half_s": [
+      42.8,
+      42.9
+    ],
+    "mean_alpha_first_recorded_zero_s": [
+      131.9,
+      132
+    ],
+    "mean_alpha_positive_increments": 0,
+    "probe_alpha_first_recorded_zero_s": [
+      119.9,
+      120
+    ],
+    "latent_peak_time_W": [
+      24.5,
+      1070.839
+    ],
+    "solidification_rate_peak_time_per_s": [
+      24.5,
+      0.01433288
+    ]
+  },
+  "probe": {
+    "coordinate_m": [
+      0.0259,
+      -0.02,
+      0.0259
+    ],
+    "T_final_K": 1243.46,
+    "T_first_below_liquidus_s": [
+      3.4,
+      3.5
+    ],
+    "T_first_below_solidus_s": [
+      110.1,
+      110.2
+    ],
+    "warming": {
+      "positive_increments": 66,
+      "episodes": [
+        {
+          "t0_s": 12.9,
+          "t1_s": 13.3,
+          "delta_K": 0.8200000000001637,
+          "n_increments": 4
+        },
+        {
+          "t0_s": 13.4,
+          "t1_s": 13.6,
+          "delta_K": 0.12999999999988177,
+          "n_increments": 2
+        },
+        {
+          "t0_s": 13.9,
+          "t1_s": 15,
+          "delta_K": 0.8800000000001091,
+          "n_increments": 11
+        },
+        {
+          "t0_s": 17.4,
+          "t1_s": 17.7,
+          "delta_K": 0.5199999999999818,
+          "n_increments": 3
+        },
+        {
+          "t0_s": 18.2,
+          "t1_s": 18.5,
+          "delta_K": 1.4300000000000637,
+          "n_increments": 3
+        },
+        {
+          "t0_s": 18.7,
+          "t1_s": 18.8,
+          "delta_K": 0.20000000000004547,
+          "n_increments": 1
+        },
+        {
+          "t0_s": 19,
+          "t1_s": 19.3,
+          "delta_K": 0.8899999999998727,
+          "n_increments": 3
+        },
+        {
+          "t0_s": 19.4,
+          "t1_s": 19.5,
+          "delta_K": 0.13999999999987267,
+          "n_increments": 1
+        },
+        {
+          "t0_s": 19.7,
+          "t1_s": 19.9,
+          "delta_K": 0.9800000000000182,
+          "n_increments": 2
+        },
+        {
+          "t0_s": 20.4,
+          "t1_s": 20.6,
+          "delta_K": 0.5099999999999909,
+          "n_increments": 2
+        },
+        {
+          "t0_s": 20.9,
+          "t1_s": 21.2,
+          "delta_K": 0.6400000000001,
+          "n_increments": 3
+        },
+        {
+          "t0_s": 21.4,
+          "t1_s": 22.1,
+          "delta_K": 2.1000000000001364,
+          "n_increments": 7
+        },
+        {
+          "t0_s": 22.6,
+          "t1_s": 23.1,
+          "delta_K": 0.16999999999984539,
+          "n_increments": 5
+        },
+        {
+          "t0_s": 24.1,
+          "t1_s": 25.9,
+          "delta_K": 0.5,
+          "n_increments": 18
+        },
+        {
+          "t0_s": 26,
+          "t1_s": 26.1,
+          "delta_K": 0.010000000000218279,
+          "n_increments": 1
+        }
+      ],
+      "max_increment": {
+        "t0_s": 18.4,
+        "t1_s": 18.5,
+        "delta_K": 0.75,
+        "probe_alpha_before": 0.827372,
+        "probe_alpha_after": 0.83028
+      },
+      "max_episode": {
+        "t0_s": 21.4,
+        "t1_s": 22.1,
+        "delta_K": 2.1000000000001364,
+        "n_increments": 7
+      },
+      "sum_positive_K": 9.9200000000003,
+      "interpretation": "recorded probe warming, not proof of recalescence"
+    },
+    "rho_minmax_kg_m3": [
+      6820,
+      6820
+    ],
+    "p_rgh_minmax_Pa": [
+      -1388.19,
+      100277
+    ],
+    "speed_peak_time_m_s": [
+      20.2,
+      0.16112952705935063
+    ],
+    "speed_final_m_s": 5.916532469474901e-7
+  },
+  "stability": {
+    "saved_CoCell_peak_time_value_xyz_cell": [
+      22.2,
+      0.9099937,
+      0.03507014,
+      -0.03958788,
+      0.03507014,
+      442
+    ],
+    "saved_CoCell_above_025_samples": 129,
+    "first_last_saved_CoCell_above_025_s": [
+      11,
+      23.8
+    ],
+    "saved_CoCell_above_1_samples": 0,
+    "max_gradT_time_value_xyz_cell": [
+      13.4,
+      27441.97,
+      0.01469206,
+      -0.03958788,
+      0.01469206,
+      312
+    ],
+    "max_gradRho_time_value_xyz_cell": [
+      0,
+      2.308716e-8,
+      0.01198002,
+      -0.03989941,
+      0.03981998,
+      225
+    ],
+    "max_mean_cooling_time_K_s": [
+      0.1,
+      11.89826
+    ],
+    "max_abs_net_top_phi_kg_s": 0
+  },
+  "limitations": [
+    "partial metal saved-sample quadrature, not discrete or global conservation",
+    "zero stored initial flux is a diagnostic value, not a reconstructed true initial flux",
+    "decimation tests sampling, not solver time-step convergence",
+    "phase and probe thresholds are sampled brackets, not TAS or physical onset",
+    "CoCell saved maxima are not a full solver-step Courant audit",
+    "net top phi does not exclude local counterflow",
+    "conditional inventory uses reference constant C14 properties and rounded volume header"
+  ],
+  "discrete_energy_verified": false,
+  "physical_validation": false,
+  "new_CFD": false
+}
