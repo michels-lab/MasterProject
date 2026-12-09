@@ -1,0 +1,52 @@
+name: Case A fixed 200s pinned preview analysis
+on:
+  push:
+    branches: [postprimeravance/caso-a-blockmesh]
+    paths:
+      - 'tools/case_a_fixed_200s_preview.py'
+      - 'tools/test_case_a_fixed_200s_preview.py'
+      - '.github/workflows/case-a-fixed-200s-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ba0d4d29a434fa0576372bbdd14385b1663498d7
+          path: pinned-preview
+          sparse-checkout: |
+            /MANIFEST.json
+            /analysis_preview/**
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Negative regressions
+        run: python3 -B tools/test_case_a_fixed_200s_preview.py -v
+      - name: Check preview-only checkout and calculate from actual published bytes
+        run: |
+          test -z "$(find pinned-preview -maxdepth 1 -name 'archive.tar.gz.part*' -print -quit)"
+          test "$(git -C pinned-preview rev-parse HEAD)" = ba0d4d29a434fa0576372bbdd14385b1663498d7
+          python3 -B tools/case_a_fixed_200s_preview.py pinned-preview > CASE_A_FIXED_200S_PREVIEW.json
+          python3 - <<'PY'
+          import json, math
+          d=json.load(open("CASE_A_FIXED_200S_PREVIEW.json"))
+          assert d["series_count"]==17 and d["time_rows"]==34017
+          assert math.isclose(d["energy"]["full"]["partial_J"],-166.0499777,abs_tol=.0001)
+          assert math.isclose(d["energy"]["excluding_initial_interval"]["partial_J"],-.4452777,abs_tol=.0001)
+          assert d["probe"]["warming"]["positive_increments"]==66
+          assert d["stability"]["saved_CoCell_above_025_samples"]==129
+          assert not d["physical_validation"] and not d["discrete_energy_verified"]
+          print(json.dumps(d,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: case-a-fixed-200s-preview-analysis
+          path: CASE_A_FIXED_200S_PREVIEW.json
+          if-no-files-found: error

@@ -1943,5 +1943,15 @@
       "total_milestones": 10,
       "master_sync_first_commit": "948ad9be9f1c19bf840af6bcc1a0e141eb9f2ece"
     }
+  },
+  "fixed_200s_preview_20261208": {
+    "source_commit": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
+    "series": 17,
+    "rows": 34017,
+    "scope": "published preview; no archive rehash, no new CFD, no scientific gates closed",
+    "report": "docs/granada/C3D04_A_FIXED_200S_PREVIEW_20261208_ES.md",
+    "partial_balance_J": -166.0499777,
+    "excluding_first_interval_J": -0.4452777,
+    "ci": "pending"
   }
 }
