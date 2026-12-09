@@ -18,7 +18,7 @@ IDENTITY='runs-postprimeravance/D/D1/v1-recalescencia-cinetica'
 FILES=('kinetics.H','populationKinetics.H','fluidTransport.H','caseDRecalescence.C','caseDPopulationRecalescence.C',
        'caseDFluidRecalescence.C','Make/files','Make/options','smoke_native.py','smoke_population_native.py',
        'smoke_cht_native.py','smoke_spatial_native.py','spatial_cht_reference.py','transport_reference.py',
-       'fluid_native_fixture.py','run_d1_native.py')
+       'fluid_native_fixture.py','flux_evidence.py','run_d1_native.py')
 def sha256(data):return hashlib.sha256(data).hexdigest()
 def git(repo,*args):
     return subprocess.check_output(['git','-C',str(repo),*args],stderr=subprocess.PIPE)
@@ -88,7 +88,8 @@ def main():
         if a.mode!='build':
             runs.mkdir(parents=True,exist_ok=False)
             sys.path.insert(0,str(src))
-            from fluid_native_fixture import prepare,audit,control,END
+            from fluid_native_fixture import prepare,audit,control,END,DT,RHO,N
+            from flux_evidence import audit as audit_flux
             results={}
             for mode in ('mix','reaction','bad-scheme','missing-phase'):
                 case=runs/mode;prepare(case,mode)
@@ -97,7 +98,7 @@ def main():
                 if 'Mesh OK' not in (case/'log.checkMesh').read_text():raise RuntimeError('mesh gate failed')
                 expect='D5 requires Euler and Gauss upwind' if mode=='bad-scheme' else 'fGamma' if mode=='missing-phase' else None
                 command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun',expect)
-                results[mode]={'expected_rejection':True} if expect else audit(case,mode)
+                results[mode]={'expected_rejection':True} if expect else {**audit(case,mode),**audit_flux(case,DT,END,[RHO*.01**3/N]*N)}
             # Same fixture, split at 0.1 s. Compare all written native T and phase
             # values with uninterrupted output; no destructive restart.
             case=runs/'reaction-restart';prepare(case,'reaction',.1)
@@ -114,7 +115,7 @@ def main():
                 for field in ('T','recalescence:fGamma','recalescence:fEutectic'):
                     if max(abs(x-y) for x,y in zip(scalar_values(d/field),scalar_values(ref/d.name/field)))>1e-7:
                         raise RuntimeError('restart differs from uninterrupted reaction')
-            results['reaction-restart']=audit(case,'reaction')
+            results['reaction-restart']={**audit(case,'reaction'),**audit_flux(case,DT,END,[RHO*.01**3/N]*N)}
             manifest['fluid_results']=results
             if a.mode=='all-synthetic':
                 # Historical synthetic controls preserved; outputs in independent

@@ -18,7 +18,8 @@ class caseDFluidRecalescence : public fvModel
     caseDFluid::Parameters params_;
     scalar rhoRef_, dtLimit_, Cu_, epsilon_;
     mutable PtrList<volScalarField> states_;
-    mutable volScalarField alpha_, latentRate_;
+    mutable volScalarField alpha_, latentRate_, dragRateUsed_;
+    mutable surfaceScalarField energyPhi_;
     mutable label index_;
     mutable std::vector<caseDFluid::Vec> start_;
     mutable std::vector<double> startT_;
@@ -101,6 +102,9 @@ class caseDFluidRecalescence : public fvModel
             // using the current mass flux. The graph H entry is a diagnostic
             // transport only; the native solver owns actual sensible energy.
             const auto next=caseDFluid::step(params_,g,start_,startT_,dt);
+            // Persist the actual flux used by this energy assembly, not the
+            // subsequently pressure-corrected phi written by the solver.
+            energyPhi_.primitiveFieldRef()=phi.primitiveField();
             forAll(rho,i)
             {
                 for(int j=0;j<10;j++)states_[j][i]=next.cells[i][j];
@@ -127,6 +131,10 @@ public:
             mesh,dimensionedScalar(dimless,1),zeroGradientFvPatchScalarField::typeName),
         latentRate_(IOobject(name+":latentRate",mesh.time().name(),mesh,IOobject::NO_READ,IOobject::AUTO_WRITE),
             mesh,dimensionedScalar(dimEnergy/dimMass/dimTime,0),zeroGradientFvPatchScalarField::typeName),
+        dragRateUsed_(IOobject(name+":dragRateUsed",mesh.time().name(),mesh,IOobject::NO_READ,IOobject::AUTO_WRITE),
+            mesh,dimensionedScalar(dimless/dimTime,0),zeroGradientFvPatchScalarField::typeName),
+        energyPhi_(IOobject(name+":energyPhi",mesh.time().name(),mesh,IOobject::NO_READ,IOobject::AUTO_WRITE),
+            mesh,dimensionedScalar(dimMass/dimTime,0)),
         index_(mesh.time().timeIndex())
     {
         if(Pstream::parRun()||mesh.moving()||!std::isfinite(rhoRef_)||rhoRef_<=0||
@@ -180,7 +188,11 @@ public:
         // diagonal in fvModels source gives positive implicit damping on LHS.
         // No additional buoyancy; native fluid owns g and pressure coupling.
         forAll(U,i)
-            eqn.diag()[i]-=mesh().V()[i]*rho[i]*caseDFluid::drag(alpha_[i],Cu_,epsilon_);
+        {
+            dragRateUsed_[i]=caseDFluid::drag(alpha_[i],Cu_,epsilon_);
+            eqn.diag()[i]-=mesh().V()[i]*rho[i]*dragRateUsed_[i];
+        }
+        dragRateUsed_.correctBoundaryConditions();
     }
     bool movePoints() override
     {
