@@ -28,6 +28,7 @@ import sys
 from stage_fs_c08_coupled import BASE_MODULE, ROOT, isolated_new_directory, stage
 from fs_c08_transient_ledger import write_transient_ledger
 from fs_c08_momentum_diagnostics import write_momentum_diagnostics
+from fs_c08_coupled_ledger import audit as audit_coupled_ledger
 
 REQUIRED_FINAL_FIELDS = (
     "rhoAlpha.liquid", "rhoAlpha.solid", "alpha.metal",
@@ -627,6 +628,12 @@ def execute(source: Path, material: Path, output: Path,
         except ValueError as exc:
             report["status"] = "FS_C08_REAL_CFD_NUMERIC_BUDGET_GATE_FAILED"
             report["budget_gate_error"] = str(exc)
+            return report
+        try:
+            report["coupled_mold_volume_ledger"]=audit_coupled_ledger(log,finaltime)
+        except (ValueError,OverflowError) as exc:
+            report["status"]="FS_C08_COUPLED_MOLD_VOLUME_LEDGER_INCOMPLETE"
+            report["budget_gate_error"]=str(exc)
             return report
         report["metal_gas_conservation_gate_records"] = (
             report["native_numeric_budget_gate"]["mass_conservation_pass_records"]

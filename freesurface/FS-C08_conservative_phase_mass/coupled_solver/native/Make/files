@@ -4,5 +4,6 @@ fsC08ConservativeVoF.C
 fsC08MushyMomentum.C
 fsC08PressureCorrector.C
 fsC08ThermophysicalPredictor.C
+fsC08MoldEnergyAudit.C
 
 LIB = $(FOAM_USER_LIBBIN)/libfsC08ConservativeVoF

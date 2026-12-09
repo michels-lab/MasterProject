@@ -306,6 +306,22 @@ void solvers::fsC08ConservativeVoF::updatePhaseInternalEnergy()
 
 void solvers::fsC08ConservativeVoF::prePredictor()
 {
+    // The explicit inventory replay and pressure Jacobian use one-step
+    // Euler differences, not BDF2, CrankNicolson or local time stepping.
+    // Inspect the resolved native scheme (including regex overrides).
+    const word ddtNames[]={
+        "ddt("+phaseMass_->liquidMass().name()+')',
+        "ddt("+phaseMass_->solidMass().name()+')',
+        "ddt("+alpha1.name()+')',
+        "ddt("+rho.name()+','+K.name()+')'
+    };
+    for (const word& key: ddtNames)
+    {
+        const word scheme(mesh.schemes().ddt(key));
+        if (scheme!="Euler")
+            FatalErrorInFunction << "FS-C08 requires Euler for " << key
+                << ", found " << scheme << exit(FatalError);
+    }
     // Snapshot the old physical gas inventory before base MULES can
     // change alpha. Replaying an outer corrector always starts at n.
     const volScalarField gasMassOld

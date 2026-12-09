@@ -2175,13 +2175,18 @@
       "empty-row equilibrium Jacobian reference without allowing metal extrapolation",
       "finite nonnegative pressure mobilities and momentum density",
       "pristine-start guard",
-      "discrete volume decomposition from actual FV mass flux and Gamma"
+      "discrete volume decomposition from actual FV mass flux and Gamma",
+      "Euler resolved scheme guard",
+      "native solid region inventory and discrete conduction audit; original PDE unchanged",
+      "automatic joined per-step CHT and discrete volume ledger"
     ],
     "standalone_cpp_scenarios": 12,
     "native_build_verified": false,
     "native_cfd_new": false,
     "physical_shrinkage_validated": false,
     "global_cht_validated": false,
-    "log": "freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/CASO_C_GRANADA_VOLUMEN_20261208_ES.md"
+    "log": "freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/CASO_C_GRANADA_VOLUMEN_20261208_ES.md",
+    "global_cht_terms_instrumented": true,
+    "interface_pairing_verified": false
   }
 }

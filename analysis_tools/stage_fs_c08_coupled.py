@@ -281,6 +281,12 @@ def stage(source: Path, material: Path, output: Path,
     require("libfsC08ConservativeVoF" not in ctrl,
             "original C07 already contains an FS-C08 solver")
     ctrl=re.sub(old,r"\1fsC08ConservativeVoF\2",ctrl,count=1)
+    mold=r"(?m)^(\s*mold\s+)solid(\s*;)"
+    require(len(re.findall(mold,ctrl))==1,
+            "expected exact mold solid region solver")
+    # Subclass retains solid's original native energy equation; only
+    # accepted-state diagnostics and unsupported-case guards are added.
+    ctrl=re.sub(mold,r"\1fsC08MoldEnergyAudit\2",ctrl,count=1)
     ctrl=ctrl.replace("regionSolvers",
         'libs ("libfsC08ConservativeVoF.so");\n\nregionSolvers',1)
 
@@ -332,6 +338,8 @@ def stage(source: Path, material: Path, output: Path,
         "fsC08MushyMomentum.C",
         "fsC08PressureCorrector.C",
         "fsC08ThermophysicalPredictor.C",
+        "FS_C08_DiscreteVolumeBudget.H",
+        "fsC08MoldEnergyAudit.C","fsC08MoldEnergyAudit.H",
         "Make/files","Make/options",
     ):
         require((BASE_MODULE/need).is_file(),"native solver source missing "+need)
@@ -376,6 +384,8 @@ def stage(source: Path, material: Path, output: Path,
         "source_FS_C07":str(source),
         "case":str(output),
         "model_library":"libfsC08ConservativeVoF.so",
+        "mold_solver":"fsC08MoldEnergyAudit",
+        "mold_original_energy_equation_retained":True,
         "sourced_material_file":str(material),
         "sourced_material_SHA256":sha(material),
         "original_source_sha256_before":sourceSHA,
