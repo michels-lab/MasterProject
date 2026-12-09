@@ -1,0 +1,44 @@
+name: Case D kinetic recalescence candidate
+on:
+  push:
+    branches: [postprimeravance/caso-d-recalentamiento]
+    paths:
+      - 'postprimeravance/caso-d/**'
+      - '.github/workflows/case-d-kinetic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kinetic-kernel:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent synthetic C++ regression
+        run: |
+          set -Eeuo pipefail
+          cd postprimeravance/caso-d
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic test_kinetics.cpp -o /tmp/test_case_d
+          /tmp/test_case_d
+  foundation14-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gerlero/setup-openfoam@v1
+        with:
+          openfoam-version: 14
+      - name: Native candidate library build and linkage (no solver run)
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test "${WM_PROJECT_VERSION:-}" = "14"
+          command -v wmake
+          BUILD="$(mktemp -d)"
+          mkdir -p "$BUILD/lib"
+          cp -a postprimeravance/caso-d "$BUILD/src"
+          export FOAM_USER_LIBBIN="$BUILD/lib"
+          wmake libso "$BUILD/src"
+          test -s "$FOAM_USER_LIBBIN/libcaseDRecalescence.so"
+          sha256sum "$FOAM_USER_LIBBIN/libcaseDRecalescence.so"
+          ldd "$FOAM_USER_LIBBIN/libcaseDRecalescence.so" | tee "$BUILD/link.log"
+          if grep -q 'not found' "$BUILD/link.log"; then exit 1; fi

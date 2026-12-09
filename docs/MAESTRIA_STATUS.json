@@ -535,5 +535,68 @@
     "embedded_equations_fully_archived": false,
     "native_CFD_modified": false,
     "scientific_milestones_changed": false
+  },
+  "case_D": {
+    "date": "2026-12-08",
+    "case": "D",
+    "branch": "postprimeravance/caso-d-recalentamiento",
+    "scope": "proposed technical gates for physical recalescence only; not thesis or physical validation",
+    "stage": "D0 kernel; F14 candidate",
+    "completed": 1,
+    "total": 8,
+    "percent": 12.5,
+    "baseline_owner_accepted": false,
+    "model_owner_accepted": false,
+    "solver_run": false,
+    "physical_validation": false,
+    "source_main_for_prior_review": "a5fa919769073a3c231c825673e8eaed692043d0",
+    "gates": [
+      [
+        "D1",
+        "synthetic kinetic kernel",
+        "verified_local_cpp"
+      ],
+      [
+        "D2",
+        "native Foundation 14 library",
+        "source_candidate"
+      ],
+      [
+        "D3",
+        "one-cell causal energy and restart",
+        "pending"
+      ],
+      [
+        "D4",
+        "fixed-density CHT conduction",
+        "pending"
+      ],
+      [
+        "D5",
+        "conservative phase/momentum transport",
+        "pending"
+      ],
+      [
+        "D6",
+        "mesh/time independence",
+        "pending"
+      ],
+      [
+        "D7",
+        "composition-specific parameters",
+        "pending"
+      ],
+      [
+        "D8",
+        "independent QuickCup validation",
+        "pending"
+      ]
+    ],
+    "evidence": [
+      "postprimeravance/caso-d/synthetic_results.csv",
+      "postprimeravance/caso-d/test_kinetics.cpp"
+    ],
+    "master_sync": "pending",
+    "evidence_path": "postprimeravance/caso-d/README.md"
   }
 }

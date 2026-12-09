@@ -1,3 +1,5 @@
+> **08-12-2026 — Caso D: recalescencia física.** Núcleo cinético de dos transformaciones y fuente latente candidata F14 en [Caso D](postprimeravance/caso-d/README.md). Banco C++ sintético con control sin calor latente, sin CFD ni validación experimental. Ruta técnica propuesta 1/8; modelo concreto pendiente de aprobación; A/B/C intactos.
+
 > **30-11-2026 — [Primer avance de tesis: registro documental](docs/tesis/primer_avance_20261130/README.md).** Cuatro configuraciones reportadas de 300 s; transcripción de 22 páginas y datos estructurados. Sin nueva ejecución CFD ni cambio de hitos científicos. DOCX y figuras originales pendientes de recuperación.
 
 > **30-11-2026 — Uva + Granada:** auditoría estructural de campaña compacta 200 s reforzada, sin reejecutar CFD. [Informe](docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).

@@ -1,3 +1,5 @@
+> **08-12-2026 — Caso D: recalescencia física.** Núcleo cinético de dos transformaciones y fuente latente candidata F14 en [Caso D](../../postprimeravance/caso-d/README.md). Banco C++ sintético con control sin calor latente, sin CFD ni validación experimental. Ruta técnica propuesta 1/8; modelo concreto pendiente de aprobación; A/B/C intactos.
+
 > **30-11-2026 — Uva + Granada:** auditoría estructural compacta 200 s: contenido topFlow, cabeceras volumétricas, cadencia/ancho de reducciones; cinco regresiones añadidas, CI pendiente. Sin CFD ni cambios de hitos. [Informe](../review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).
 
 > **30-11-2026 — Uva + Granada:** integridad de exportación FoamLens de barridos C14 A (inventario, cobertura por familia, cabeceras, rutas y SHA); ocho regresiones escritas; CI e importación real pendientes. Sin cambio de hitos. [Informe](../review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md).

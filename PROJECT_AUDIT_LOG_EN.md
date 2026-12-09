@@ -1,3 +1,5 @@
+> **2026-12-08 — Case D physical recalescence.** Two-transformation kinetic kernel and Foundation 14 source candidate; synthetic C++ benchmark and latent-off counterfactual passed locally. No CFD or experimental validation; proposed technical gates 1/8. See [Case D](postprimeravance/caso-d/README.md).
+
 > **2026-11-30 — Uva + Granada:** compact 200 s structural audit now checks topFlow content, volume headers and reduction widths; five new regressions, CI pending. No CFD or new physical validation. [Report](docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).
 
 > **2026-11-30 — Uva + Granada FoamLens:** sweep inventory, per-family time coverage and path integrity; eight synthetic regressions added, CI and actual import pending. No CFD or real export. [Report](docs/review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md).
