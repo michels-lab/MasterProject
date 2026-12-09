@@ -1,3 +1,5 @@
+> **2026-12-08 — Case D:** native closed two-region CHT active/control/restart/refined dt PASS at 6c64ec1, four of eight proposed technical gates. Conservative transport reference seven tests and seven spatial FV variants local PASS, native spatial candidate CI pending. No thesis CFD or experimental validation. [Report](docs/granada/CASE_D_CHT_TRANSPORT_20261208_ES.md).
+
 > **2026-12-08 — Case D physical recalescence:** D0/D1 native Foundation14 stationary synthetic single-cell coupling, restarts and negative checks PASS at 7d117e3; 13-variant population sweep and subnormal rounding regression local PASS, new CI pending. 3/8 proposed technical milestones only, no thesis CFD or physical acceptance. [Report](docs/granada/CASE_D_PHYSICAL_RECALESCENCE_20261208_ES.md).
 
 > **2026-12-08 — Case D physical recalescence.** Two-transformation kinetic kernel and Foundation 14 source candidate; synthetic C++ benchmark and latent-off counterfactual passed locally. No CFD or experimental validation; proposed technical gates 1/8. See [Case D](postprimeravance/caso-d/README.md).

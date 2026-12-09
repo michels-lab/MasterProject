@@ -12,10 +12,10 @@
     "case": "D",
     "branch": "postprimeravance/caso-d-recalentamiento",
     "scope": "proposed technical gates for physical recalescence only; not thesis or physical validation",
-    "stage": "3/8 technical proposed; D0/D1 native one-cell synthetic verified; CHT and production physics pending",
-    "completed": 3,
+    "stage": "4/8 proposed technical milestones; closed native synthetic CHT verified; conservative transport reference and spatial candidate",
+    "completed": 4,
     "total": 8,
-    "percent": 37.5,
+    "percent": 50,
     "baseline_owner_accepted": false,
     "model_owner_accepted": false,
     "solver_run": false,
@@ -35,22 +35,22 @@
       [
         "D3",
         "one-cell causal energy and restart",
-        "D0_D1_native_synthetic_restart_balance_pass_7d117e3; sensitivity guard change pending exact new CI"
+        "D0_D1 native synthetic restart balance and subnormal regression PASS at 7b6085a"
       ],
       [
         "D4",
         "fixed-density CHT conduction",
-        "pending"
+        "closed two-cell native F14 CHT active/control/restart/refined dt PASS at 6c64ec1"
       ],
       [
         "D5",
         "conservative phase/momentum transport",
-        "pending"
+        "conservative co-moving transport mathematical reference seven tests PASS; native fluid/momentum integration pending"
       ],
       [
         "D6",
         "mesh/time independence",
-        "pending"
+        "synthetic 1D spatial/temporal screening 7 variants; not mesh independence; multicell native candidate CI pending"
       ],
       [
         "D7",
@@ -67,7 +67,7 @@
       "postprimeravance/caso-d/synthetic_results.csv",
       "postprimeravance/caso-d/test_kinetics.cpp"
     ],
-    "master_sync": "pending",
+    "master_sync": "pending_receipt",
     "prior_exact_sha": "1eee75118471c7fcc0fdf3ac37730636db9578a1",
     "prior_kernel_ci": {
       "run": 48196106321,
@@ -86,10 +86,10 @@
     },
     "population_candidate": {
       "local_cpp": "pass",
-      "native": "pass_synthetic_at_7d117e3; updated subnormal guard pending new exact CI",
+      "native": "pass including double-barrier subnormal regression at 7b6085a, run 48197986744",
       "model": "two phase radial moments and cumulative nucleation; synthetic only"
     },
-    "note": "3/8 proposed technical gates historically verified; final guard candidate pending exact new native CI. Not percentage of thesis or physical validation.",
+    "note": "50% is 4/8 technical proposed gates, not thesis or experimental validation; D5 native fluid transport, D6 independence, D7 composition parameters, D8 QuickCup remain open.",
     "native_verified": {
       "sha": "7d117e3e9545f449a840abc3a2547abc729c7666",
       "run": 48197240452,
@@ -134,8 +134,82 @@
       "subnormal_regression": "reproduced M3 ~5.665e-318 with double eutectic barrier; one representable rounding interval, no relaxation of regular moment inequality",
       "scope": "synthetic parameter study"
     },
-    "report": "docs/granada/CASE_D_PHYSICAL_RECALESCENCE_20261208_ES.md"
+    "native_synthetic_cfd": true,
+    "thesis_cfd": false,
+    "cht_native": {
+      "scope": "synthetic closed CHT, one cell per region, no external or volumetric extraction",
+      "sha": "6c64ec1640b9f61d528d302d7a31a8e6ade97d3e",
+      "run": 48198645025,
+      "job": 147944914426,
+      "artifact": {
+        "id": 16233679391,
+        "digest": "sha256:e4ace16d6c2b4faaa660e884dbe84469961e1e9df3f73c6c6754ef9ff4d620d1",
+        "size_bytes": 91493,
+        "zip_bytes_not_independently_downloaded": true
+      },
+      "end_s": 100,
+      "sample_s": 0.1,
+      "kinetic": {
+        "dt_s": 0.02,
+        "rise_K": [
+          8.723685572700106,
+          10.994702972000141
+        ],
+        "max_closed_energy_residual_J": 2.561364453868009e-10,
+        "max_temperature_error_K": 3.0968294595368207e-10,
+        "final_metal_K": 1343.4756472317,
+        "final_mold_K": 409.131088192
+      },
+      "fine": {
+        "dt_s": 0.01,
+        "rise_K": [
+          8.696445110800141,
+          10.976102972200124
+        ],
+        "max_closed_energy_residual_J": 1.439559582649963e-10,
+        "final_metal_K": 1343.4714184675,
+        "final_mold_K": 409.13214538316
+      },
+      "control": {
+        "rise_K": [
+          0,
+          0
+        ],
+        "final_metal_K": 1120.0345675666,
+        "final_mold_K": 397.4913581083
+      },
+      "restart": {
+        "at_s": 40,
+        "pass": true
+      },
+      "comparison": "temperature/moment-derived phase fractions vs independent implicit two-node reference, sampled mold rate vs endpoint conductance; not direct native face flux",
+      "physical_validation": false
+    },
+    "transport_reference": {
+      "source_sha": "85a26d6bd984fe0e1b98cccdb16144bd39080838",
+      "blob": "0253959011ddf4e34930256ec5b1deae55433139",
+      "tests": 7,
+      "local": "pass",
+      "ci_kernel_run": 48198946715,
+      "ci_kernel": "success",
+      "false_latent_if_naive_Jkg": 15377.503954485608,
+      "model": "co-moving fixed-density periodic FV reference; independently transport fractions and total enthalpy, use incremental extended volume for reaction",
+      "native_fluid": false
+    },
+    "spatial_reference": {
+      "source_sha": "90c2462fdb8e52a06d42cfc385338829035409f4",
+      "blob": "1487d7bdc1577e50c6c14f10b7f9e051681d9e12",
+      "variants": 7,
+      "local": "pass",
+      "ci": 48199343987,
+      "ci_status": "pending_at_observation",
+      "max_residual_J": 1.1555130186025053e-9,
+      "scope": "1D FV synthetic reference; no grid independence",
+      "native_4plus4": "candidate"
+    },
+    "source_head": "90c2462fdb8e52a06d42cfc385338829035409f4",
+    "report": "docs/granada/CASE_D_CHT_TRANSPORT_20261208_ES.md"
   },
   "reason": "Thesis-level denominator not adopted; proposed milestones apply to D only.",
-  "next_audit": "Verify exact final D CI, owner physics decision and separate CHT gate."
+  "next_audit": "Review exact spatial native CI, then native conservative fluid transport and actual composition input."
 }

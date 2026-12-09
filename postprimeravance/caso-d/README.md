@@ -29,3 +29,6 @@ populationKinetics.H and test_population.cpp: local C++ compilation and syntheti
 
 ## Observed native acceptance and robustness follow-up
 See [native evidence and calibration contract](../../docs/granada/CASE_D_PHYSICAL_RECALESCENCE_20261208_ES.md). Prior exact 7d117e3 D0/D1 F14 one-cell PASS, including restarts and three negative cases. New subnormal rounding regression and 13-variant local sensitivity PASS; exact latest CI pending. D0/D1 alternative sources, no production approval.
+
+## CHT native and transport continuation
+[Report](../../docs/granada/CASE_D_CHT_TRANSPORT_20261208_ES.md): native two-region closed CHT verified at 6c64ec1; 4/8 proposed technical gates. Conservative transport reference and spatial reference verified locally; native multicell candidate pending. No physical calibration, production CFD, or claims of mesh independence.
