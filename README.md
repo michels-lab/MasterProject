@@ -1,3 +1,5 @@
+> **08-12-2026 — D1/v1, flujo y refinamiento:** 4/8=50% técnico propuesto. Auditoría celda a celda del phi de energía, fixture CHT fluido/molde, nueve variantes sintéticas hasta 64 celdas, seguridad WSL y hashes inicial/reinicio. Regresión estática PASS; no build/run fluido nativo, independencia ni CFD de tesis. [Informe](docs/granada/CASE_D1_FLUX_CHT_REFINEMENT_20261208_ES.md).
+
 > **08-12-2026 — D1/v1 Granada transporte fluido:** 4/8=50% técnico propuesto, CHT multicelda previo PASS; núcleo C++ conservativo y candidato fvModel, ejecutor WSL aislado y fixture estático PASS, sensores fijos y recibo material local PASS. D5 nativo, D6 independencia, D7/D8 experimentales abiertos; sin nuevo CFD nativo ni tesis. [Informe](docs/granada/CASE_D1_FLUID_TRANSPORT_20261208_ES.md).
 
 > **08-12-2026 — D1 / v1-recalescencia-cinetica:** nueva identidad organizativa. [Contrato](postprimeravance/NOMENCLATURA_CASOS_ES.md). Fuentes, datos e hitos históricos intactos; no CFD nueva.

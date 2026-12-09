@@ -541,7 +541,7 @@
     "case": "D",
     "branch": "postprimeravance/caso-d-recalentamiento",
     "scope": "proposed technical gates for physical recalescence only; not thesis or physical validation",
-    "stage": "D5 fluid transport/momentum candidate; 4/8 verified proposed technical milestones",
+    "stage": "D5 fluid transport and native verification candidate, exact flux audit, fluid CHT fixture; 4/8 proposed verified",
     "completed": 4,
     "total": 8,
     "percent": 50,
@@ -574,12 +574,12 @@
       [
         "D5",
         "conservative phase/momentum transport",
-        "implicit conservative C++ graph core and candidate Foundation14 fvModel source; exact kernel/fixture static CI PASS; native fluid build/run pending"
+        "native-source candidate; cellwise phase flux and reaction audit, fluid-module/solid-mold zero-flow fixture, isolated runner hardened; static regression PASS; native WSL build/run pending"
       ],
       [
         "D6",
         "mesh/time independence",
-        "native 4+4 solid CHT verified; read-only fixed physical probes show no spatial independence"
+        "9 additional synthetic 1D FV variants, fixed probe phase-resolved energy attribution, 64 cells/region; no mesh independence"
       ],
       [
         "D7",
@@ -596,7 +596,7 @@
       "postprimeravance/caso-d/synthetic_results.csv",
       "postprimeravance/caso-d/test_kinetics.cpp"
     ],
-    "master_sync": "verified_previous_receipt_b8c1658; final CI receipt sync follows",
+    "master_sync": "pending_final_receipt",
     "prior_exact_sha": "1eee75118471c7fcc0fdf3ac37730636db9578a1",
     "prior_kernel_ci": {
       "run": 48196106321,
@@ -618,7 +618,7 @@
       "native": "pass including double-barrier subnormal regression at 7b6085a, run 48197986744",
       "model": "two phase radial moments and cumulative nucleation; synthetic only"
     },
-    "note": "50% remains 4/8 proposed technical milestones; no new native solve or thesis CFD in this turn; D5 native build/solve, D6 independence, D7 composition and D8 QuickCup remain open. Previous native synthetic evidence preserved. Static CI now only; native runner WSL explicit.",
+    "note": "50% unchanged; no native WSL run or thesis CFD this turn; D5 native, D6 independence, D7 material and D8 experiment remain open",
     "native_verified": {
       "sha": "7d117e3e9545f449a840abc3a2547abc729c7666",
       "run": 48197240452,
@@ -736,7 +736,7 @@
       "scope": "1D FV synthetic reference; no grid independence",
       "native_4plus4": "pass"
     },
-    "source_head": "a21b97bdf8973d99176444f28488c7eb68d7e8ce",
+    "source_head": "d6a4c877263a9303c34e5fcfa81142615412a977",
     "case_identity": {
       "case_id": "D1",
       "version": "v1",
@@ -818,12 +818,65 @@
       "production_ready": false
     },
     "exact_source_static_ci": {
-      "sha": "a21b97bdf8973d99176444f28488c7eb68d7e8ce",
-      "run": 48201974690,
-      "job": 147956310412,
+      "sha": "d6a4c877263a9303c34e5fcfa81142615412a977",
+      "run": 48204284261,
+      "job": 147964112766,
       "result": "success",
-      "scope": "C++/Python references and synthetic fixture, no native OpenFOAM"
+      "scope": "C++/Python references, fixtures and disposable Git tests only"
     },
-    "evidence_path": "docs/granada/CASE_D1_FLUID_TRANSPORT_20261208_ES.md"
+    "flux_evidence": {
+      "source_sha": "4b07c21c53ca64e828b7dbd1fddf9e2c9c3d72e7",
+      "ci_run": 48203549505,
+      "ci": "success",
+      "tests": 6,
+      "scope": "source diagnostics energyPhi and dragRateUsed; independent 10-component cellwise mass-weighted audit from old T/state; native fields unverified",
+      "upstream_foamRun_blob": "ae030ab6eb4f7d2c0e7d9e5de513ec5aa95e39d9",
+      "upstream_fluid_energy_blob": "c71e3e95000317f0a08468ca33020a415a9d63de"
+    },
+    "fluid_cht_fixture": {
+      "source_sha": "548d852e1c6975feecc8efbb7e1576acb90e99c9",
+      "ci_run": 48203704186,
+      "ci": "success",
+      "tests": 3,
+      "scenarios": [
+        "kinetic",
+        "control",
+        "restart",
+        "fine"
+      ],
+      "native_executed": false,
+      "scope": "one fluid-module cell and one solid-mold cell at zero velocity, no gravity, no natural convection"
+    },
+    "refinement_campaign": {
+      "source_sha": "c5c1553de91c1cbcc63abbec2dbd52246b9b5143",
+      "ci_run": 48204125416,
+      "ci": "success",
+      "source_blob": "a85fcd299735a4d5c5abac95307a29326f62157e",
+      "result_blob": "bfce0394a8735f19d7667d4197be1a55f55d140a",
+      "variants": 9,
+      "records": 36,
+      "locations_m": [
+        0.0025,
+        0.0075
+      ],
+      "max_cells_per_region": 64,
+      "min_dt_s": 0.0025,
+      "max_global_residual_J": 3.53297124889e-9,
+      "max_cell_residual_W": 2.21496154751e-11,
+      "max_event_residual_Jkg": 5.09135134052e-8,
+      "control_rise_K": 0,
+      "mesh_independence": false,
+      "scope": "synthetic 1D finite-volume reference, same kinetic parameters, no new OpenFOAM solve"
+    },
+    "runner_safety": {
+      "source_sha": "d6a4c877263a9303c34e5fcfa81142615412a977",
+      "ci_run": 48204284261,
+      "ci_job": 147964112766,
+      "regression_step": "success",
+      "ci": "success",
+      "tests": 6,
+      "scope": "all registered worktrees, nested repo path, no overwrite, initial/restart hash snapshots, no native execution"
+    },
+    "evidence_path": "docs/granada/CASE_D1_FLUX_CHT_REFINEMENT_20261208_ES.md"
   }
 }

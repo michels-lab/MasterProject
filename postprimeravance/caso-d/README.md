@@ -35,3 +35,6 @@ See [native evidence and calibration contract](../../docs/granada/CASE_D_PHYSICA
 
 ## D1/v1 fluid transport candidate and fixed-coordinate audit
 [Report](../../docs/granada/CASE_D1_FLUID_TRANSPORT_20261208_ES.md). 4/8 proposed technical gates remain. New fluid candidate is not native compiled or production approved. See FLUID_D5_CONTRACT.md and run_d1_native.py (plan default, exact SHA, official D1/v1 output root); material_receipt.py is only a structural hash gate, not material authentication. No new CFD in CI.
+
+## D1/v1 flux evidence, CHT fluid fixture and refinement
+[Report](../../docs/granada/CASE_D1_FLUX_CHT_REFINEMENT_20261208_ES.md). Native fluid not executed; source diagnostics and independent cellwise audit, zero-flow fluid-module/mold fixture and safe WSL input snapshots are candidates. The 9-variant synthetic refinement records show no independence. See FLUX_EVIDENCE.md, REFINED_PROBE_ENERGY.md.
