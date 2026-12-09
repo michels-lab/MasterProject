@@ -1,3 +1,7 @@
+## 08-12-2026 — Identidad obligatoria de casos nuevos
+
+Consultar [nomenclatura oficial](postprimeravance/NOMENCLATURA_CASOS_ES.md) y [registro](postprimeravance/CASE_NAMING.json). Para esta rama: **C1 / v1-contraccion-conservativa**, raíz local `runs-postprimeravance/C/C1/v1-contraccion-conservativa/`. No crear nuevas carpetas fuera de ella, ni mover resultados históricos o worktrees. No equivale a nuevo modelo validado. Mantener las fuentes y SHA existentes.
+
 ## PRIORIDAD OBLIGATORIA: Proyecto CFD en OpenFOAM, no proyecto Python (20-11-2026)
 
 **Decisión expresa del investigador:** MasterProject, y en particular FS-C06 contracción, es un proyecto científico de **OpenFOAM Foundation 14**. Python y GitHub Actions son herramientas auxiliares de preparación, diagnóstico, automatización, auditoría y visualización; **nunca el producto físico principal**, ni un sustituto del solver, ni un criterio de avance de la física. No dedicar sucesivas Operaciones Granada a añadir pantallas de Python mientras las ecuaciones, campos, condiciones de frontera y soluciones nativas siguen pendientes.
