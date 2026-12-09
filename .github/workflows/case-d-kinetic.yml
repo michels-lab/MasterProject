@@ -44,3 +44,4 @@ jobs:
           python3 -m py_compile run_d1_native.py
           python3 test_material_receipt.py
           python3 test_flux_evidence.py
+          python3 test_fluid_cht_fixture.py

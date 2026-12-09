@@ -18,7 +18,7 @@ IDENTITY='runs-postprimeravance/D/D1/v1-recalescencia-cinetica'
 FILES=('kinetics.H','populationKinetics.H','fluidTransport.H','caseDRecalescence.C','caseDPopulationRecalescence.C',
        'caseDFluidRecalescence.C','Make/files','Make/options','smoke_native.py','smoke_population_native.py',
        'smoke_cht_native.py','smoke_spatial_native.py','spatial_cht_reference.py','transport_reference.py',
-       'fluid_native_fixture.py','flux_evidence.py','run_d1_native.py')
+       'fluid_native_fixture.py','flux_evidence.py','fluid_cht_fixture.py','run_d1_native.py')
 def sha256(data):return hashlib.sha256(data).hexdigest()
 def git(repo,*args):
     return subprocess.check_output(['git','-C',str(repo),*args],stderr=subprocess.PIPE)
@@ -56,7 +56,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--repo',type=Path,required=True);p.add_argument('--sha',required=True)
     p.add_argument('--openfoam-root',type=Path,required=True);p.add_argument('--id',required=True)
-    p.add_argument('--mode',choices=('plan','build','fluid-smoke','all-synthetic'),default='plan')
+    p.add_argument('--mode',choices=('plan','build','fluid-smoke','fluid-cht','all-synthetic'),default='plan')
     a=p.parse_args()
     builds,runs,contents=plan(a.repo,a.sha,a.openfoam_root,a.id)
     manifest={'case':'D1','version':'v1-recalescencia-cinetica','source_sha':a.sha,'mode':a.mode,
@@ -64,10 +64,23 @@ def main():
               'scope':'synthetic verification only; no thesis CFD','status':'plan'}
     print(json.dumps({**manifest,'builds':str(builds),'runs':str(runs)},indent=2))
     if a.mode=='plan':return
+    if os.environ.get('GITHUB_ACTIONS')=='true' or os.environ.get('CI')=='true':
+        raise RuntimeError('native D1 execution is restricted to researcher WSL, never CI')
+    if not Path('/proc/sys/kernel/osrelease').is_file() or 'microsoft' not in Path('/proc/sys/kernel/osrelease').read_text().lower():
+        raise RuntimeError('native D1 execution requires researcher WSL')
+    if Path(__file__).read_bytes()!=contents['run_d1_native.py']:
+        raise RuntimeError('launcher bytes differ from requested exact SHA')
     if os.environ.get('WM_PROJECT_VERSION')!='14' or not shutil.which('wmake'):
         raise RuntimeError('source actual OpenFOAM Foundation 14 before execution')
     if a.mode!='build' and (not shutil.which('foamRun') or not shutil.which('blockMesh') or not shutil.which('checkMesh')):
         raise RuntimeError('native executables missing')
+    if a.mode in ('fluid-cht','all-synthetic') and not shutil.which('foamMultiRun'):
+        raise RuntimeError('foamMultiRun missing')
+    # Refuse to start if output storage is insufficient; synthetic fixtures only.
+    parent=builds.parent
+    while not parent.exists():parent=parent.parent
+    if shutil.disk_usage(parent).free<512*1024*1024:
+        raise RuntimeError('less than 512 MiB free for isolated synthetic evidence')
     builds.mkdir(parents=True,exist_ok=False)
     receipt=builds/'manifest.json'
     src=builds/'source';src.mkdir()
@@ -88,6 +101,7 @@ def main():
         if a.mode!='build':
             runs.mkdir(parents=True,exist_ok=False)
             sys.path.insert(0,str(src))
+        if a.mode in ('fluid-smoke','all-synthetic'):
             from fluid_native_fixture import prepare,audit,control,END,DT,RHO,N
             from flux_evidence import audit as audit_flux
             results={}
@@ -117,6 +131,24 @@ def main():
                         raise RuntimeError('restart differs from uninterrupted reaction')
             results['reaction-restart']={**audit(case,'reaction'),**audit_flux(case,DT,END,[RHO*.01**3/N]*N)}
             manifest['fluid_results']=results
+        if a.mode in ('fluid-cht','all-synthetic'):
+            from fluid_cht_fixture import prepare as prepare_cht,audit as audit_cht,restart_control
+            from smoke_cht_native import END as CHT_END,check_campaign
+            cht_results={};cht_rows={}
+            for mode in ('kinetic','control','restart','fine'):
+                case=runs/('fluid-cht-'+mode);prepare_cht(case,mode,40. if mode=='restart' else CHT_END)
+                for region in ('metal','mold'):
+                    command(['blockMesh','-region',region,'-case',str(case)],case,env,case/('log.blockMesh.'+region))
+                    command(['checkMesh','-region',region,'-case',str(case),'-allTopology','-allGeometry'],case,env,case/('log.checkMesh.'+region))
+                    if 'Mesh OK' not in (case/('log.checkMesh.'+region)).read_text():raise RuntimeError('CHT mesh gate failed')
+                command(['foamMultiRun','-case',str(case)],case,env,case/'log.foamMultiRun')
+                if mode=='restart':
+                    (case/'system/controlDict').write_text(restart_control(mode))
+                    command(['foamMultiRun','-case',str(case)],case,env,case/'log.foamMultiRun.restart')
+                cht_rows[mode],cht_results[mode]=audit_cht(case,mode)
+            check_campaign(cht_rows)
+            manifest['fluid_cht_results']=cht_results
+        if a.mode!='build':
             if a.mode=='all-synthetic':
                 # Historical synthetic controls preserved; outputs in independent
                 # temporary folders inside the official run root.
@@ -131,5 +163,10 @@ def main():
         raise
     finally:
         manifest['finished_utc']=datetime.now(timezone.utc).isoformat()
+        # Preserve compact provenance for every input and solver log without copying raw results.
+        manifest['build_logs_sha256']={p.name:sha256(p.read_bytes()) for p in builds.glob('*.log') if p.is_file()}
+        if runs.is_dir():
+            manifest['run_logs_sha256']={str(p.relative_to(runs)):sha256(p.read_bytes()) for p in runs.rglob('log.*') if p.is_file()}
+            manifest['run_dictionary_sha256']={str(p.relative_to(runs)):sha256(p.read_bytes()) for p in runs.rglob('*') if p.is_file() and ('system' in p.relative_to(runs).parts or 'constant' in p.relative_to(runs).parts)}
         receipt.write_text(json.dumps(manifest,indent=2)+'\n')
 if __name__=='__main__':main()
