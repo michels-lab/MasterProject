@@ -217,6 +217,15 @@ void Foam::solvers::fsC08ConservativeVoF::pressureCorrector()
         "fsC08CoupledGasSource",
         (fvModels().source(alpha2,mixture_.rho2())&mixture_.rho2())
     );
+    // Volumetric gas sources require a matching discrete mass AND energy
+    // ledger. Boundary venting is unaffected by this restriction.
+    forAll(gasSource,i)
+        if (!std::isfinite(gasSource[i]) || gasSource[i]!=scalar(0))
+            FatalErrorInFunction
+                << "FS-C08 unsupported volumetric gas mass source cell=" << i
+                << " source_kg_m3_s=" << gasSource[i]
+                << "; requires coupled mass and energy source budget"
+                << exit(FatalError);
     const surfaceScalarField predictedPhi
     (
         "fsC08PredictedVolumeFlux",
@@ -669,6 +678,13 @@ void Foam::solvers::fsC08ConservativeVoF::pressureCorrector()
         scalar maxLocalMetal=0,maxLocalGas=0;
         forAll(temperatureBefore,i)
         {
+            if (!std::isfinite(residual()[i]) || !std::isfinite(T[i])
+                || T[i]<=0 || !std::isfinite(temperatureBefore[i])
+                || !std::isfinite(lDefect[i]) || !std::isfinite(sDefect[i])
+                || !std::isfinite(gDefect[i]))
+                FatalErrorInFunction
+                    << "FS-C08 nonfinite coupled acceptance state cell=" << i
+                    << exit(FatalError);
             maxVolume=max(maxVolume,mag(residual()[i]));
             maxDT=max(maxDT,mag(T[i]-temperatureBefore[i]));
             const scalar scale=max(scalar(1),liquidBefore[i]+solidBefore[i]);
@@ -752,9 +768,15 @@ void Foam::solvers::fsC08ConservativeVoF::pressureCorrector()
     // Independent gas inventory must agree with the actual EOS/VOF.
     scalar gasMismatch=0;
     forAll(gasMassTrial_,i)
-        gasMismatch=max(gasMismatch,
-            mag(alpha2[i]*mixture_.rho2()[i]-gasMassTrial_[i])
-            /max(scalar(1),mixture_.rho2()[i]));
+    {
+        const scalar rg=mixture_.rho2()[i];
+        const scalar mismatch=mag(alpha2[i]*rg-gasMassTrial_[i])
+            /max(scalar(1),rg);
+        if (!std::isfinite(rg) || rg<=0 || !std::isfinite(mismatch))
+            FatalErrorInFunction << "FS-C08 nonfinite accepted gas EOS cell="
+                << i << exit(FatalError);
+        gasMismatch=max(gasMismatch,mismatch);
+    }
     reduce(gasMismatch,maxOp<scalar>());
     if (gasMismatch>2*volumeTolerance)
         FatalErrorInFunction << "FS-C08 accepted gas EOS mismatch " << gasMismatch
@@ -795,7 +817,12 @@ void Foam::solvers::fsC08ConservativeVoF::pressureCorrector()
         );
         scalar finalResidual=0;
         forAll(T,i)
+        {
+            if (!std::isfinite(finalVolume()[i]))
+                FatalErrorInFunction << "FS-C08 nonfinite final volume cell="
+                    << i << exit(FatalError);
             finalResidual=max(finalResidual,mag(finalVolume()[i]));
+        }
         reduce(finalResidual,maxOp<scalar>());
         if (finalResidual>volumeTolerance)
             FatalErrorInFunction << "FS-C08 final energy audit reopened volume closure "

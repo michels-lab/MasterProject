@@ -550,15 +550,22 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
             const scalar conduction=dt*heatDiv[i];
             const scalar work=dt*mechanicalWorkDensity_[i];
             const scalar imbalance=mag(storage+advection+conduction+work);
-            if (!std::isfinite(imbalance))
-                FatalErrorInFunction << "Nonfinite FS-C08 thermal residual" << exit(FatalError);
+            const scalar terms=mag(storage)+mag(advection)+mag(conduction)+mag(work);
+            const scalar equivalentK=imbalance/CVvol[i];
+            if (!std::isfinite(imbalance) || !std::isfinite(terms)
+                || !std::isfinite(equivalentK) || !std::isfinite(T[i]) || T[i]<=0)
+                FatalErrorInFunction << "Nonfinite FS-C08 thermal acceptance residual cell="
+                    << i << exit(FatalError);
             absBalance+=mesh.V()[i]*imbalance;
-            absTerms+=mesh.V()[i]*(mag(storage)+mag(advection)+mag(conduction)+mag(work));
-            lastResidualEquivalentK=max(lastResidualEquivalentK,imbalance/CVvol[i]);
+            absTerms+=mesh.V()[i]*terms;
+            lastResidualEquivalentK=max(lastResidualEquivalentK,equivalentK);
         }
         reduce(lastResidualEquivalentK,maxOp<scalar>());
         reduce(absBalance,sumOp<scalar>());
         reduce(absTerms,sumOp<scalar>());
+        if (!std::isfinite(absBalance) || !std::isfinite(absTerms))
+            FatalErrorInFunction << "FS-C08 nonfinite integrated thermal residual"
+                << exit(FatalError);
         Info<< "FS_C08_THERMAL_RESIDUAL_CONTROL time_s=" << runTime.value()
             << " corrector=" << corrector
             << " linearTolerance=" << linearTolerance

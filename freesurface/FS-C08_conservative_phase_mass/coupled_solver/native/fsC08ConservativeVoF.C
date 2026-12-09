@@ -304,6 +304,15 @@ void solvers::fsC08ConservativeVoF::prePredictor()
         "fsC08GasTrialMassSource",
         (fvModels().source(alpha2,mixture_.rho2())&mixture_.rho2())
     );
+    // Volumetric gas sources require a matching discrete mass AND energy
+    // ledger. Boundary venting is unaffected by this restriction.
+    forAll(gasSource,i)
+        if (!std::isfinite(gasSource[i]) || gasSource[i]!=scalar(0))
+            FatalErrorInFunction
+                << "FS-C08 unsupported volumetric gas mass source cell=" << i
+                << " source_kg_m3_s=" << gasSource[i]
+                << "; requires coupled mass and energy source budget"
+                << exit(FatalError);
     const volScalarField gasAvailable
     (
         "fsC08GasPredictorAvailable",gasMassOld+runTime.deltaT()*gasSource
@@ -376,9 +385,15 @@ void solvers::fsC08ConservativeVoF::postSolve()
     // Ensure the base postSolve did not overwrite the accepted gas closure.
     scalar postSolveGasMismatch=0;
     forAll(gasMassTrial_,i)
-        postSolveGasMismatch=max(postSolveGasMismatch,
-            mag(gasMassTrial_[i]-alpha2[i]*mixture_.rho2()[i])
-            /max(scalar(1),mixture_.rho2()[i]));
+    {
+        const scalar rg=mixture_.rho2()[i];
+        const scalar mismatch=mag(gasMassTrial_[i]-alpha2[i]*rg)
+            /max(scalar(1),rg);
+        if (!std::isfinite(rg) || rg<=0 || !std::isfinite(mismatch))
+            FatalErrorInFunction << "FS-C08 nonfinite postSolve gas EOS cell="
+                << i << exit(FatalError);
+        postSolveGasMismatch=max(postSolveGasMismatch,mismatch);
+    }
     reduce(postSolveGasMismatch,maxOp<scalar>());
     if (postSolveGasMismatch>2e-12)
         FatalErrorInFunction
@@ -582,6 +597,12 @@ void solvers::fsC08ConservativeVoF::postSolve()
     scalar maxLocalEnergyRelative=0;
     label worstEnergyCell=-1,maxUCell=-1,maxGasHeatingCell=-1;
     scalar maxGasHeating=0;
+    // Reporting bins only; do not alter transport, mass or Gamma.
+    scalar phaseMaxSpeed[3]={0,0,0};
+    scalar phaseVolume[3]={0,0,0};
+    scalar phaseSpeed2Volume[3]={0,0,0};
+    label phaseCells[3]={0,0,0};
+    label phaseMaxCell[3]={-1,-1,-1};
     const volScalarField& acceptedT=mixture_.T();
     const tmp<volScalarField> tAdvDiv=fvc::div(phaseEnergyPhi_);
     const tmp<volScalarField> tHeatDiv=fvc::div(phaseHeatPhi_);
@@ -607,6 +628,18 @@ void solvers::fsC08ConservativeVoF::postSolve()
         thermalRate+=V[i]*thermalSource[i];
         pressureRate+=V[i]*pressureSource[i];
         const scalar speed=mag(finalU[i]);
+        if (!std::isfinite(speed) || !std::isfinite(aGas[i]))
+            FatalErrorInFunction << "FS-C08 nonfinite accepted speed or gas fraction cell="
+                << i << exit(FatalError);
+        const label bin=aGas[i]>=0.99 ? 0 : (aGas[i]<=0.01 ? 2 : 1);
+        ++phaseCells[bin];
+        phaseVolume[bin]+=V[i];
+        phaseSpeed2Volume[bin]+=V[i]*sqr(speed);
+        if (phaseMaxCell[bin]<0 || speed>phaseMaxSpeed[bin])
+        {
+            phaseMaxSpeed[bin]=speed;
+            phaseMaxCell[bin]=i;
+        }
         if (speed>maxU)
         {
             maxU=speed;
@@ -685,6 +718,26 @@ void solvers::fsC08ConservativeVoF::postSolve()
             << " conductionOut_J_m3=" << dt*heatDiv[i]
             << " mechanicalWork_J_m3=" << dt*workDensity[i] << nl;
     };
+    // The native pressure path is serial. These are mixture velocities
+    // classified by VOF, not independently solved phase velocities.
+    const char* phaseBinNames[3]={"gasDominated","interface","metalDominated"};
+    for (label bin=0;bin<3;++bin)
+    {
+        if (!std::isfinite(phaseSpeed2Volume[bin])
+            || !std::isfinite(phaseVolume[bin]))
+            FatalErrorInFunction << "FS-C08 nonfinite phase velocity inventory"
+                << exit(FatalError);
+        Info<< "FS_C08_PHASE_VELOCITY_SUPPORT time_s=" << runTime.value()
+            << " support=" << phaseBinNames[bin]
+            << " cellCount=" << phaseCells[bin]
+            << " volume_m3=" << phaseVolume[bin]
+            << " maxMixtureSpeed_m_s=" << phaseMaxSpeed[bin]
+            << " rmsMixtureSpeed_m_s="
+            << (phaseVolume[bin]>0 ? std::sqrt(phaseSpeed2Volume[bin]/phaseVolume[bin]) : 0)
+            << " maxCell=" << phaseMaxCell[bin]
+            << " diagnosticOnly=1" << nl;
+        logCell(phaseMaxCell[bin],phaseBinNames[bin]);
+    }
     logCell(maxUCell,"maximumSpeed");
     logCell(maxGasHeatingCell,"maximumGasDominatedHeating");
 

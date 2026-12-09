@@ -2143,4 +2143,22 @@
     "raw_wsl_artifacts_independently_inspected": false,
     "priority": "Investigate startup acceleration and temporal dependence with strict gates, no tolerance relaxation or repeat of read-only/shadow milestones."
   }
+,
+  "caso_c_granada_20261208": {
+    "date": "2026-12-08",
+    "branch": "postprimeravance/caso-c-contraccion",
+    "base": "03aad028d2e1b8977f735577d485f242305d3b1b",
+    "classification": "NATIVE_SOURCE_CANDIDATE__BUILD_AND_CFD_PENDING",
+    "native_changes": [
+      "reject unbudgeted volumetric gas sources",
+      "reject nonfinite coupled residuals",
+      "report phase-support mixture velocity"
+    ],
+    "native_build_verified": false,
+    "physical_shrinkage_validated": false,
+    "global_cht_validated": false,
+    "previous_batch_unchanged": true,
+    "log": "freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/CASO_C_GRANADA_20261208_ES.md",
+    "next": "inspect existing native logs; compile isolated candidate"
+  }
 }

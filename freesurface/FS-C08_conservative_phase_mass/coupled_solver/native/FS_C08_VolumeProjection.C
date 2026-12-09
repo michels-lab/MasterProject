@@ -245,7 +245,13 @@ namespace
 scalar residualNorm(const volScalarField& field)
 {
     scalar result=0;
-    forAll(field,i) result=max(result,mag(field[i]));
+    forAll(field,i)
+    {
+        if (!std::isfinite(field[i]))
+            FatalErrorInFunction << "FS-C08 nonfinite volume projection residual cell="
+                << i << exit(FatalError);
+        result=max(result,mag(field[i]));
+    }
     return returnReduce(result,maxOp<scalar>());
 }
 
