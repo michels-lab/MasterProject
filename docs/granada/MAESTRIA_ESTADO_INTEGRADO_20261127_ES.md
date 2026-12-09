@@ -1,3 +1,5 @@
+> **08-12-2026 — Caso B Granada II:** etapa 3/7, 2/7 hitos técnicos (29%). 15 series de velocidad/extremos/fase, 3 SHA-256 de informes y 69 fragmentos cotejados por metadatos, recuperador nativo del primer segundo con reloj del solver; 16 comprobaciones y 11 pruebas Python, CI exacta PASS. Sin CFD nuevo ni cierre físico. [Informe](C3D05_B_200S_EXTREMOS_Y_EVIDENCIA_NATIVA_20261208_ES.md).
+
 > **08-12-2026 — Caso B Granada:** etapa 3/7, 2/7 hitos técnicos (29%). Tres campañas de 200 s, 24 series Git, sensibilidad de cruce y fase local/media, balance parcial por ventanas y cadencia, sin nueva CFD ni cierre físico. [Informe](C3D05_B_200S_UMBRAL_FASE_ENERGIA_20261208_ES.md).
 
 > **30-11-2026 — Uva + Granada:** auditoría estructural compacta 200 s: contenido topFlow, cabeceras volumétricas, cadencia/ancho de reducciones; cinco regresiones añadidas, CI pendiente. Sin CFD ni cambios de hitos. [Informe](../review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).

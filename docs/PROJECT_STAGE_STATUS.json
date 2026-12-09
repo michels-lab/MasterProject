@@ -995,5 +995,30 @@
     "master_observed_sha": "583e5c9a71902de2a4b57a708b2918369a0d8929",
     "master_sync_commit": "b0423b535ef7301ee4fa3f80d761787ed98cde52",
     "source_receipt_sha": "158ac75efa890615f02c55468c7efc0dd6e6dadb"
+  },
+  "case_b_200s_extrema_native_receipt_20261208": {
+    "date": "2026-12-08",
+    "report": "docs/granada/C3D05_B_200S_EXTREMOS_Y_EVIDENCIA_NATIVA_20261208_ES.md",
+    "source_sha": "0af9bdabe03ac8f720f790ffcf48a5116e9743f8",
+    "candidate_branch": "granada/case-b-200s-offline-20261208",
+    "base_previous_granada": "9b258a913d6835eb21daf96380df902888f5f696",
+    "extrema_result": "analysis_results/evidence_catalog_20261127/case_b_extrema_comparison_20261208.json",
+    "manifest_audit": "analysis_results/evidence_catalog_20261127/case_b_200s_manifest_audit_20261208.json",
+    "series_analyzed": 15,
+    "rows_analyzed": 30015,
+    "manifest_reports_sha256_verified": 3,
+    "parts_metadata_verified": 69,
+    "archive_bytes_declared": 2242505398,
+    "archive_binary_verified": false,
+    "extrema_core_checks_passed": 16,
+    "native_receipt_tests_passed": 11,
+    "ci_run_id": 48197694137,
+    "ci_job_id": 147941677334,
+    "ci_verified": true,
+    "ci_scope": "synthetic and static only",
+    "native_wsl_executed": false,
+    "new_cfd": false,
+    "physical_validation": false,
+    "master_sync": "PENDING_READBACK"
   }
 }
