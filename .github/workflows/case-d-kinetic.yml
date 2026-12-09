@@ -45,3 +45,23 @@ jobs:
           python3 test_material_receipt.py
           python3 test_flux_evidence.py
           python3 test_fluid_cht_fixture.py
+          g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic refine_probes.cpp -o /tmp/d1-refine-probes
+          /tmp/d1-refine-probes > /tmp/d1-refine-probes.csv
+          python3 - <<'PY'
+          import csv,math
+          a=list(csv.DictReader(open('refine_probes.csv')))
+          b=list(csv.DictReader(open('/tmp/d1-refine-probes.csv')))
+          assert len(a)==len(b)==36
+          keys=['cells_per_region','dt_s','latent','x_m','sample_s']
+          assert len({tuple(r[k] for k in keys) for r in b})==36
+          for x,y in zip(a,b):
+              assert all(x[k]==y[k] for k in keys)
+              assert all(math.isfinite(float(v)) for v in y.values())
+              assert abs(float(y['event_residual_Jkg']))<1e-5
+              assert float(y['max_global_residual_J'])<1e-6
+              assert float(y['max_cell_residual_W'])<1e-6
+              for k in ['rise_K','start_s','end_s','gamma_Jkg','eutectic_Jkg','conduction_Jkg']:
+                  assert math.isclose(float(x[k]),float(y[k]),rel_tol=1e-5,abs_tol=1e-5),(k,x,y)
+              if y['latent']=='0':assert float(y['rise_K'])<1e-8
+          print('D1 refined probe/event energy 9 variants / 36 metrics PASS')
+          PY
