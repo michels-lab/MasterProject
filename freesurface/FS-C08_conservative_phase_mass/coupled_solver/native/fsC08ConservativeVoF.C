@@ -10,6 +10,7 @@
 #include "fvc.H"
 #include "zeroGradientFvPatchFields.H"
 #include "PstreamReduceOps.H"
+#include "IOmanip.H"
 #include <cmath>
 
 namespace Foam
@@ -123,6 +124,10 @@ solvers::fsC08ConservativeVoF::fsC08ConservativeVoF(fvMesh& mesh)
         zeroGradientFvPatchScalarField::typeName
     )
 {
+    // Establish one precision for all native time/energy/volume records
+    // before either region advances. Tiny closure defects must not be
+    // hidden by six-significant-digit log output.
+    Info<< setprecision(16);
     // This first native phase-mass/energy formulation assumes the
     // FS-C07 STATIC Eulerian fluid mesh. Using volume V(n+1) for
     // masses at n on a moving/changing mesh would break the GCL and

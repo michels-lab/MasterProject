@@ -23,3 +23,7 @@ Se exige el esquema Euler resuelto por API nativa en ecuaciones de masa, VOF y c
 
 ## QA reproducible del ledger
 Se añade patchCount del mesh para rechazar pérdida de parches incluso en el primer paso, no solo cambios respecto al primero. Doce tests unittest ejecutados en el contenedor del asistente con datos sintéticos, 12/12 OK. Primer intento: 10/11, fixture de dt reemplazaba el orden incorrecto de campos y no mutaba el registro; corregida y extendida con pérdida inicial de parche. Blobs locales probados: parser 7bacbda630578f39def433ae5bf219315394d04e, tests d1b5ab2d6872ea86144dd4c5a87d71558b1ad7e5. No wmake ni CFD. El control de completitud no equivale a validar físicamente el balance; los residuos se exponen sin relajar ni inventar tolerancias.
+
+
+## Integración operativa
+Se amplía la precisión de Info antes de los pasos nativos (IOmanip.H/setprecision, patrón ya utilizado en FS-C08) para evitar la pérdida de resolución en balances pequeños. El resumen existente de run_fs_c08_batch.py, incluso --compact-output, expone el balance combinado de ambos operadores, el balance de frontera diagnóstico, los incrementos de volumen integrados por transporte/conversión/densidad, L1 del residuo y discrepancias de geometría y operador del molde. No rellena resultados ausentes con cero; las métricas sin ledger son null. Se mantiene el comando de campaña existente y su horizonte. Esta integración adicional se inspeccionó en fuente; no se ejecutó una campaña OpenFOAM.

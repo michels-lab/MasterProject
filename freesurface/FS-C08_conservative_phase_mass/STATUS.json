@@ -2191,6 +2191,8 @@
     "joined_ledger_unit_tests": 12,
     "joined_ledger_unit_tests_passed": 12,
     "mold_patch_count_guard": true,
-    "qa_scope": "standalone local C++17 arithmetic and synthetic Python ledger, native build/CFD not run"
+    "qa_scope": "standalone local C++17 arithmetic and synthetic Python ledger, native build/CFD not run",
+    "batch_summary_joined_ledger": true,
+    "native_log_precision": 16
   }
 }

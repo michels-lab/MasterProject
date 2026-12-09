@@ -9,6 +9,7 @@
 #include "fvMatrices.H"
 #include "fvModels.H"
 #include "Pstream.H"
+#include "IOmanip.H"
 #include <cmath>
 
 namespace Foam { namespace solvers {
@@ -21,6 +22,7 @@ fsC08MoldEnergyAudit::fsC08MoldEnergyAudit(fvMesh& mesh)
     previousEnergyDensity_(mesh.nCells(),0),
     previousTimeIndex_(runTime.timeIndex())
 {
+    Info<< setprecision(16);
     if (runTime.value()!=0)
         FatalErrorInFunction << "FS-C08 mold audit requires pristine t=0"
             << exit(FatalError);
