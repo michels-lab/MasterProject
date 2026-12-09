@@ -2187,6 +2187,10 @@
     "global_cht_validated": false,
     "log": "freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/CASO_C_GRANADA_VOLUMEN_20261208_ES.md",
     "global_cht_terms_instrumented": true,
-    "interface_pairing_verified": false
+    "interface_pairing_verified": false,
+    "joined_ledger_unit_tests": 12,
+    "joined_ledger_unit_tests_passed": 12,
+    "mold_patch_count_guard": true,
+    "qa_scope": "standalone local C++17 arithmetic and synthetic Python ledger, native build/CFD not run"
   }
 }

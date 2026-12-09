@@ -151,6 +151,7 @@ void fsC08MoldEnergyAudit::postSolve()
     Info<< "FS_C08_MOLD_ENERGY_BUDGET time_s=" << runTime.value()
         << " dt_s=" << dt << " region=" << mesh_.name()
         << " energyField=" << e.name()
+        << " patchCount=" << mesh_.boundary().size()
         << " previousMoldEnergy_J=" << oldE
         << " moldEnergy_J=" << newE
         << " deltaMoldEnergy_J=" << deltaE

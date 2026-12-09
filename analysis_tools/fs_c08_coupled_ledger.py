@@ -20,7 +20,7 @@ FIELDS = {
         "deltaMoldEnergy_J","nativeStorageRate_W","discreteConductionOut_W",
         "nativeBoundaryHeatOut_W","boundaryMinusOperator_W",
         "moldDiscreteBalance_J","moldCellResidualL1_W",
-        "maxMoldCellResidual_W","storageHistoryL1_J"),
+        "maxMoldCellResidual_W","storageHistoryL1_J","patchCount"),
 }
 PASS = "FS_C08_NATIVE_METAL_AND_GAS_CONSERVATION_GATES_PASSED"
 PATCH = "FS_C08_MOLD_PATCH_BUDGET"
@@ -78,6 +78,8 @@ def audit(log, final_time):
             raise ValueError("inconsistent coupled dt")
         if not close(time-last,dt):
             raise ValueError("noncontiguous coupled ledger")
+        if mold["patchCount"] != len(rec["patches"]):
+            raise ValueError("mold patch count mismatch")
         if expected_patches is None:
             expected_patches=set(rec["patches"])
         if set(rec["patches"])!=expected_patches:
