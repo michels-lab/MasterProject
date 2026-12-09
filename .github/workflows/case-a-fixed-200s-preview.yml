@@ -7,6 +7,8 @@ on:
       - 'tools/test_case_a_fixed_200s_preview.py'
       - 'tools/case_a_fixed_200s_overlap.py'
       - 'tools/test_case_a_fixed_200s_overlap.py'
+      - 'tools/case_a_courant_alignment.py'
+      - 'tools/test_case_a_courant_alignment.py'
       - '.github/workflows/case-a-fixed-200s-preview.yml'
   workflow_dispatch:
 permissions:
@@ -35,6 +37,12 @@ jobs:
           path: pinned-ten
           sparse-checkout: |
             /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/C14_A_FAITHFUL_RUNTIME_REPORT.json
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/logs/CourantMax_0
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/logs/CourantMax_1
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/logs/CourantMean_0
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/logs/CourantMean_1
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/logs/Time_0
+            /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/logs/foamLog.awk
             /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalBoundaryEnergyPower/0/surfaceFieldValue.dat
             /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalMoldEnergyPower/0/surfaceFieldValue.dat
             /cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/metalTopEnergyPower/0/surfaceFieldValue.dat
@@ -58,6 +66,7 @@ jobs:
         run: |
           python3 -B tools/test_case_a_fixed_200s_preview.py -v
           python3 -B tools/test_case_a_fixed_200s_overlap.py -v
+          python3 -B tools/test_case_a_courant_alignment.py -v
       - name: Check preview-only checkout and calculate from actual published bytes
         run: |
           test -z "$(find pinned-preview -maxdepth 1 -name 'archive.tar.gz.part*' -print -quit)"
@@ -89,10 +98,25 @@ jobs:
           assert not d["physical_validation"] and not d["temporal_independence"]
           print(json.dumps(d,indent=2))
           PY
+      - name: Compare saved CoCell and original 10s derived foamLog labels
+        run: |
+          python3 -B tools/case_a_courant_alignment.py pinned-ten/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful --published-ten > CASE_A_COURANT_ALIGNMENT.json
+          python3 - <<'PY'
+          import json,math
+          d=json.load(open("CASE_A_COURANT_ALIGNMENT.json"))
+          assert d["time_marker_count"]==10000
+          assert d["comparison"]["common_labeled_samples"]==99
+          assert d["comparison"]["unmatched_saved_times_s"]==[0.0,10.0]
+          assert math.isclose(d["comparison"]["max_abs_difference"],5e-8,abs_tol=1e-12)
+          assert d["max_labeled_foamlog_Courant"]==.0240415
+          assert not d["physical_validation"]
+          print(json.dumps(d,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: case-a-fixed-200s-preview-analysis
           path: |
             CASE_A_FIXED_200S_PREVIEW.json
             CASE_A_FIXED_200S_OVERLAP.json
+            CASE_A_COURANT_ALIGNMENT.json
           if-no-files-found: error
