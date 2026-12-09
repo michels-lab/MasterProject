@@ -1884,10 +1884,15 @@
     "progress_unchanged": true
   },
   "case_a_rank_diagnostic_20261208": {
-    "scope": "source and synthetic regression; native log and CI not verified",
+    "scope": "documented observation analysis and rank parser regression, native log pending",
     "prior_regression_sha": "e0d1409aef1e658a3dfa347d53d7cec2ad883dba",
     "report": "docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md",
     "scientific_gates_changed": false,
-    "new_cfd": false
+    "new_cfd": false,
+    "rank_parser_tested_commit": "b3677e3cb8f4e2eca83799b66b3bcd94009ee15c",
+    "rank_parser_ci_run": 48195016938,
+    "rank_parser_ci": "success",
+    "observed_comparison_source": "tools/case_a_observed_comparison.py",
+    "observed_comparison_ci": "pending"
   }
 }

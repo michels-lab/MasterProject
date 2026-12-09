@@ -10,3 +10,8 @@ Etapa 09/10, 8/10=80% operativo, sin cambio. Base A 3c66e6440298fc0d97a6b1978f46
 - Conservación discreta, independencia de malla/tiempo y QuickCup siguen abiertas. No cambiar malla, propiedades, solver ni corridas. La PC lab y WSL no son accesibles desde este turno. No se declara causa raíz física ni importación FoamLens.
 
 English: rank-aware read-only log evidence and regression recovery; no native CFD, physics change, or milestone promotion. Native log reanalysis and CI remain pending at source commit.
+
+## Verificación y contraste cuantitativo
+El primer commit b3677e3cb8f4e2eca83799b66b3bcd94009ee15c obtuvo SUCCESS en Adaptive campaign static checks, run 48195016938, job 147932415913, incluidas 10 regresiones de Case A y suites previas. No equivale a CFD.
+Se añadió el analizador reproducible de observaciones documentadas (no campos nativos): `python3 tools/case_a_observed_comparison.py docs/MAESTRIA_STATUS.json`. Ocho pruebas añadidas; CI del nuevo commit pendiente.
+Fuente de cálculo: status blob 49da1a6b757caa4880156c6b1ec884b4e982305a. T de sonda0 (0.03982,-0.0398994,0.01198) m: en .5 s, fija 1466.40 K vs adaptativa 1344.92 K (-121.48 K); en .6 s, 1463.55 vs 1720.55 K (+257 K). .62/.64/.66 sin pares fijos. Cambio adaptativo .62→.64 = -1518.311 K; secante -75915.55 K/s (no tasa física instantánea). dt fallo 20 veces .001 s fijo. Co anterior .188631 inferior .25; no prueba causa exclusiva. La serie fija local y el control MPI8 son fuentes distintas; no comparar extrema global con sonda. No inferir un criterio de aceptación por el valor de la secante.

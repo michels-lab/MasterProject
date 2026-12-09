@@ -8,6 +8,9 @@ on:
       - 'tools/run_case_a_200s_granada.py'
       - 'tools/case_a_failure_evidence.py'
       - 'tools/test_case_a_ranked_failure.py'
+      - 'tools/case_a_observed_comparison.py'
+      - 'tools/test_case_a_observed_comparison.py'
+      - 'docs/MAESTRIA_STATUS.json'
       - 'tools/finalize_lab_fixed_mpi8.py'
       - 'tools/recover_lab_mpi_reference.py'
       - 'tools/resume_lab_mpi8_deadline.py'
@@ -32,6 +35,9 @@ on:
       - 'tools/run_case_a_200s_granada.py'
       - 'tools/case_a_failure_evidence.py'
       - 'tools/test_case_a_ranked_failure.py'
+      - 'tools/case_a_observed_comparison.py'
+      - 'tools/test_case_a_observed_comparison.py'
+      - 'docs/MAESTRIA_STATUS.json'
       - 'tools/finalize_lab_fixed_mpi8.py'
       - 'tools/recover_lab_mpi_reference.py'
       - 'tools/resume_lab_mpi8_deadline.py'
@@ -59,6 +65,7 @@ jobs:
         with:
           sparse-checkout: |
             tools
+            docs/MAESTRIA_STATUS.json
             analysis_tools/topSurfaceFlowPostProcessing
             cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system
             cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system
@@ -66,4 +73,6 @@ jobs:
       - run: python3 -B tools/test_adaptive_campaign_200s.py -v
       - run: python3 -B tools/test_adaptive_mpi_sequence.py -v
       - run: python3 -B tools/test_case_a_ranked_failure.py -v
+      - run: python3 -B tools/test_case_a_observed_comparison.py -v
+      - run: python3 -B tools/case_a_observed_comparison.py docs/MAESTRIA_STATUS.json
       - run: python3 -B tools/test_lab_fixed_integrity.py -v
