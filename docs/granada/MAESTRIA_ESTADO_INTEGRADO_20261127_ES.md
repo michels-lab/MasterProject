@@ -1,3 +1,5 @@
+> **10-12-2026 — A/B: [handoff de revisión](HANDOFF_REVISION_AB_20261210_ES.md).** A fallo adaptativo: causa abierta, fuente pública F14 revisada; B balance parcial y cuadratura existente, comparación térmica prioritaria. A 9/10, 8/10=80%; B 3/7, 2/7=29%. Sin CFD ni cambios de hitos.
+
 > **09-12-2026 — Handoff de revisión Claude #001 (prioridad C1):** [informe y pendientes por caso](HANDOFF_REVISION_CLAUDE_001_20261209_ES.md). C-01: recuperar evidencia de arranque del lote 12 y discriminar saltos de volumen por paso vs tasas físicas; C-07: referencia 1D independiente; C-02 bajo Mach condicionado. C-03…C-06 diferidos a datos/decisión científica. D permanece en su frente, 4/8=50% técnico propuesto, sin cambiar física; A/B conservan sus objetivos y análisis de curvas/derivadas. Bitácora exclusiva de Claude intacta. Sin CFD, sin cambios de hitos ni autorización de versiones nuevas.
 
 > **30-11-2026 — Uva + Granada:** auditoría estructural compacta 200 s: contenido topFlow, cabeceras volumétricas, cadencia/ancho de reducciones; cinco regresiones añadidas, CI pendiente. Sin CFD ni cambios de hitos. [Informe](../review/UVA_COMPACT_200S_CONTENT_20261130_ES.md).

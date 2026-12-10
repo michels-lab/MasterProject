@@ -1,3 +1,5 @@
+> **10-12-2026 — Revisión científica A/B:** [handoff y diagnóstico priorizado](docs/granada/HANDOFF_REVISION_AB_20261210_ES.md). A 9/10, 8/10=80%; B 3/7, 2/7=29% hitos técnicos. Sensibilidad adaptativa A y balance parcial B; reutilizar cuadratura B existente, sin CFD ni cambio de modelo/hitos.
+
 > **09-12-2026 — Revisión científica Claude #001:** [handoff intercasos, prioridad C](docs/granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md). C-01/C-07 primero, D independiente, A/B sin cambio de alcance. Sin CFD ni cierre de hitos.
 
 > **08-12-2026 — Requisito permanente de investigación:** análisis de curvas de enfriamiento, primera derivada y segunda derivada cuando sea resoluble, para todos los estudios térmicos y de solidificación. [Protocolo científico obligatorio](docs/COOLING_CURVE_ANALYSIS_PROTOCOL_ES.md). Sin cambio de física ni de hitos.

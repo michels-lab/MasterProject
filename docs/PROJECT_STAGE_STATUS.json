@@ -965,5 +965,41 @@
       "binary_archive_verified": false,
       "scope": "manifest and report content; not independent binary or numerical validation"
     }
+  },
+  "ab_review_handoff_20261210": {
+    "date": "2026-12-10",
+    "report": "docs/granada/HANDOFF_REVISION_AB_20261210_ES.md",
+    "source_main": "286dbd15b7aed460309f9faeb7384857dd17be38",
+    "case_A_sha": "2742ccdbfa02b4ca83ea09ad24f9c929788fb97d",
+    "case_B_sha": "bc50f19a09e54df06ebe621e59042a4102efb1f5",
+    "scope": "documentary review, existing evidence first",
+    "A_priority": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-05",
+      "A-07",
+      "A-08"
+    ],
+    "B_priority": [
+      "B-02",
+      "B-04",
+      "B-01",
+      "AB-05"
+    ],
+    "conditional": [
+      "B-03"
+    ],
+    "new_CFD_requires_approval": [
+      "A-04",
+      "A-06"
+    ],
+    "B_quadrature_existing": true,
+    "installed_F14_source_verified": false,
+    "root_cause_proven": false,
+    "solver_executed": false,
+    "milestones_changed": false,
+    "physical_validation": false,
+    "claude_log_modified": false
   }
 }
