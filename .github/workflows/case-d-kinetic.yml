@@ -66,3 +66,15 @@ jobs:
           print('D1 refined probe/event energy 9 variants / 36 metrics PASS')
           PY
           python3 test_runner_safety.py
+          g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic model_review.cpp -o /tmp/d1-model-review
+          mkdir /tmp/d1-model-review-results
+          /tmp/d1-model-review campaign > /tmp/d1-model-review-results/campaign.csv
+          /tmp/d1-model-review order > /tmp/d1-model-review-results/order.csv
+          for i in 0 1 2 3; do /tmp/d1-model-review trace "$i" > "/tmp/d1-model-review-results/trace_$i.csv"; done
+          python3 audit_model_review.py /tmp/d1-model-review-results population_sensitivity.csv > /tmp/d1-model-review-results/audit.json
+          cat /tmp/d1-model-review-results/audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d1-review-synthetic-reference
+          path: /tmp/d1-model-review-results/
+          if-no-files-found: error
