@@ -31,7 +31,7 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 8,
-  "inventory_fingerprint": "ec075617b8c6b9ba41a95571d794e71e9b46dd3af9487c6db13309e8e54d33eb",
+  "inventory_fingerprint": "87f945f5d9d2021780e4f9acc7ab0455457783ecf39aa9a33d6ec8ebe4c18673",
   "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
   "files": [
     {
@@ -473,14 +473,14 @@
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "7b12659a936b7f5fd4e99988523954e24ed4a3b9"
+      "blob": "271ff55b166350c3ce8c276f7efabc6c0790d928"
     },
     {
       "path": "PROJECT_AUDIT_LOG_ES.md",
       "role": "bitacora",
       "purpose": "technical/audit change history",
       "certainty": "rule",
-      "blob": "fb90581a2a61041ec2150db161f7cd1d2e13fe3a"
+      "blob": "62b142db0453d335bc82644de9221a5b6c2acdd2"
     },
     {
       "path": "README.md",
