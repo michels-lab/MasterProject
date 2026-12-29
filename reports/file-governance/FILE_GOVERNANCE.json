@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42986,
-  "classified_files_total": 42981,
-  "docs_content_inspected": 281,
+  "tracked_files_total": 42987,
+  "classified_files_total": 42982,
+  "docs_content_inspected": 282,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -12,7 +12,7 @@
     "bitacora": 7,
     "config": 36,
     "data": 43,
-    "document": 234,
+    "document": 235,
     "index": 41,
     "license": 1,
     "simulation_case_file": 141,
@@ -28,11 +28,12 @@
   },
   "finding_counts": {
     "BROKEN_RELATIVE_LINK": 7,
+    "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 1
   },
-  "finding_total": 8,
-  "inventory_fingerprint": "87f945f5d9d2021780e4f9acc7ab0455457783ecf39aa9a33d6ec8ebe4c18673",
-  "evidence_fingerprint": "e7b9f0156261d19bdf73668ed1141a71accec906e79e9524ca8939ff09069206",
+  "finding_total": 10,
+  "inventory_fingerprint": "086e1e1188236a330f5cfb60f03012463b3e11e2d84ee26ff044213af13201ec",
+  "evidence_fingerprint": "ff2d12968b8a11ee6167bdf15fd2ac55f0291345cbf5884a2f31689772ceb64a",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -46,7 +47,7 @@
       "role": "agent",
       "purpose": "assistant role/instructions",
       "certainty": "rule",
-      "blob": "2ea406b78ed70ef469bc2d5ffbee70a0816ca559"
+      "blob": "4d9ceaef91e7dc49bfd3134d06c49494bf7d8097"
     },
     {
       "path": ".github/agents/quickcup-live-observer.agent.md",
@@ -270,7 +271,7 @@
       "role": "workflow",
       "purpose": "GitHub Actions automation",
       "certainty": "rule",
-      "blob": "548666268e98e8801753c689b8c38534709455f5"
+      "blob": "0a3ed37b129db3e6a9e972fb36480a576fba3ec1"
     },
     {
       "path": ".github/workflows/quickcup-research-audit.yml",
@@ -389,7 +390,7 @@
       "role": "agent",
       "purpose": "assistant role/instructions",
       "certainty": "rule",
-      "blob": "e7a255cc2030f99d0c2e6f8b1668cca1a9c93da4"
+      "blob": "67ed53fa65873f41f75f660f161c5570609c5347"
     },
     {
       "path": "BITACORA_CLAUDE_ES.md",
@@ -487,7 +488,7 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "22d64f7cda19b79162fce3775ca28439528c30af"
+      "blob": "1bbabbeef86a80c165ac4c6c7a49a1787abf83be"
     },
     {
       "path": "RUN_CASE_REGISTRY.csv",
@@ -299184,7 +299185,7 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "d0091f2b13c9cff1e6ca8d74115029286e5d29e0"
+      "blob": "c3ae5e22da0fbc79f9adf9bc031c46760c150c4f"
     },
     {
       "path": "docs/DOCUMENT_SYNC_20261110_ES.md",
@@ -299192,6 +299193,13 @@
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
       "blob": "2c3ea9fe0ab20b82d78da6ea9d7220c02f8c8582"
+    },
+    {
+      "path": "docs/HISTORIAL.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "426a8ee48db678dd0a52ad7ed6e5523c9364dff7"
     },
     {
       "path": "docs/HISTORICAL_INVENTORY_20261127.json",
@@ -300689,7 +300697,7 @@
       "role": "source",
       "purpose": "code/test implementation",
       "certainty": "rule",
-      "blob": "a737901aac4d401a323f2f22d37d7d6666acbf5e"
+      "blob": "395c42d727f45b0032b3ee2cb470a0607adc9cef"
     },
     {
       "path": "tools/compact_campaign_200s.py",
@@ -300964,6 +300972,24 @@
       "path": "docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md",
       "observation": "Missing: outside-repo",
       "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "9df3274837dd2b10",
+      "code": "POTENTIAL_UNLOGGED_CHANGES",
+      "severity": "review",
+      "path": "PROJECT_AUDIT_LOG_EN.md",
+      "observation": "2 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, tools/check_project_delivery_contract.py",
+      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "10d93b9a035c8054",
+      "code": "POTENTIAL_UNLOGGED_CHANGES",
+      "severity": "review",
+      "path": "PROJECT_AUDIT_LOG_ES.md",
+      "observation": "2 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, tools/check_project_delivery_contract.py",
+      "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {

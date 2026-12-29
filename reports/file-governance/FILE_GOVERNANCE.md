@@ -5,7 +5,7 @@ No file is auto-deleted or declared unused.
 
 ## Coverage
 
-Tracked: 42986; classified: 42981; readable documents: 281; above read cap: 1; findings: 8.
+Tracked: 42987; classified: 42982; readable documents: 282; above read cap: 1; findings: 10.
 
 ## File roles
 
@@ -16,7 +16,7 @@ Tracked: 42986; classified: 42981; readable documents: 281; above read cap: 1; f
 | bitacora | 7 |
 | config | 36 |
 | data | 43 |
-| document | 234 |
+| document | 235 |
 | index | 41 |
 | license | 1 |
 | simulation_case_file | 141 |
@@ -39,6 +39,8 @@ Tracked: 42986; classified: 42981; readable documents: 281; above read cap: 1; f
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 2 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, tools/check_project_delivery_contract.py. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 9df3274837dd2b10)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 2 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, tools/check_project_delivery_contract.py. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 10d93b9a035c8054)
 - **REVIEW / UNKNOWN_PURPOSE** docs/review/FILE_REVIEW_LEDGER.jsonl: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 70bd3363abfdf819)
 
 Complete path → purpose/role/certainty list lives in FILE_GOVERNANCE.json. SUMMARY.json has counts only for master polling.
