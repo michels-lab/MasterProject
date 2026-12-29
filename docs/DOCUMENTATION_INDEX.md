@@ -1,3 +1,13 @@
+# Índice de documentación
+
+## Portada e historial
+
+- [README — propósito y estado A/B/C/D](../README.md): resumen curado, no bitácora.
+- [Historial cronológico completo](HISTORIAL.md): conserva íntegramente las entradas del README anterior; las rutas relativas se adaptaron al nuevo destino.
+- [Clasificación A/B/C/D y worktrees](../postprimeravance/README.md): líneas oficiales y reglas de operación.
+
+## Documentación técnica e histórica
+
 > **09-12-2026 — [Handoff científico Claude #001, prioridad C](granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md).** Observaciones y dependencias por caso; no cambia física ni hitos.
 
 > **30-11-2026 — [Primer avance de tesis (corte documental de 300 s)](tesis/primer_avance_20261130/README.md).** Transcripción de 22 páginas y datos tabulados; figuras, ecuaciones embebidas y DOCX original pendientes de recuperación. No sustituye los manifiestos de 200 s ni acredita nueva validación.
