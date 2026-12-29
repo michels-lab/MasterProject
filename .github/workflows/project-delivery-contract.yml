@@ -5,6 +5,7 @@ on:
     paths:
       - "AGENTS.md"
       - "README.md"
+      - "docs/HISTORIAL.md"
       - "PROJECT_AUDIT_LOG*.md"
       - "VALIDATION_MATRIX*.md"
       - "RUN_MASTER_PROTOCOL.md"
