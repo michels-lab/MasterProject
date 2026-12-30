@@ -230,6 +230,20 @@
     "omitted_inputs": []
   },
   {
+    "case": "3D/A/C14/Fixed",
+    "serial": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "parallel": {},
+    "processor_count": 0,
+    "omitted_inputs": [
+      "constant/metal/polyMesh",
+      "constant/mold/polyMesh"
+    ]
+  },
+  {
     "case": "3D/B/C14/Adaptive-Capped",
     "serial": {
       "first": 0.0,
