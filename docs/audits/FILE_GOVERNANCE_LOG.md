@@ -3493,3 +3493,23 @@ Automatic evidence deltas, pending human triage. No deletion authority.
 - NEW additional items: 10 (full before/after evidence remains in Git history).
 - NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 10d93b9a035c8054).
 - NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 9df3274837dd2b10).
+
+## 2026-12-30 09:17 UTC
+
+- All tracked 43490; findings 517; inventory d9f4714fd66f; evidence 9a6e4b4741e8. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 489 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 495 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/C14/Adaptive-Uncapped/0/metal/p_rgh` (ID 00bdfffbbd548991).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/B/C14/Adaptive-Capped/system/metal/fvSolution` (ID 01309c0a33f5bffe).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/B/C14/Adaptive-Uncapped/0/metal/coolingRate` (ID 01665f37aec9d35d).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeDragToBuoyancy` (ID 027243affe039089).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Uncapped/constant/metal/materials/castIron` (ID 0469152151414113).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/B/C14/Adaptive-Uncapped/0/metal/magSqrDevGradU` (ID 049e33edf692cac3).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Capped/0/metal/phaseChangeDarcyAcceleration` (ID 051a7d77141c658d).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeBuoyancySu` (ID 06958fced71eef43).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/B/C14/Adaptive-Capped/0/metal/phaseChangeDarcyCoeff` (ID 07407b9f968bb3d0).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeDragToPressure` (ID 082679507e443379).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Compact/0/metal/magPhaseChangeDarcyAcceleration` (ID 0881cbfc35a7ebb9).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Capped/0/metal/U` (ID 0894a4e8b5b6faba).
+- NEW additional items: 477 (full before/after evidence remains in Git history).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID a911d1e2fae3754d).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID f29bac543e13e8b7).
