@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42987,
-  "classified_files_total": 42982,
-  "docs_content_inspected": 282,
+  "tracked_files_total": 42994,
+  "classified_files_total": 42989,
+  "docs_content_inspected": 289,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -13,7 +13,7 @@
     "config": 36,
     "data": 43,
     "document": 235,
-    "index": 41,
+    "index": 48,
     "license": 1,
     "simulation_case_file": 141,
     "simulation_input": 2683,
@@ -32,7 +32,7 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 10,
-  "inventory_fingerprint": "086e1e1188236a330f5cfb60f03012463b3e11e2d84ee26ff044213af13201ec",
+  "inventory_fingerprint": "564d07034947e27d1dd0045acef28746355fa767d3ba36f39f62437061ad60a2",
   "evidence_fingerprint": "ff2d12968b8a11ee6167bdf15fd2ac55f0291345cbf5884a2f31689772ceb64a",
   "files": [
     {
@@ -488,7 +488,7 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "1bbabbeef86a80c165ac4c6c7a49a1787abf83be"
+      "blob": "8049e7856a291b7d850fe8bff4c3626dab02f45c"
     },
     {
       "path": "RUN_CASE_REGISTRY.csv",
@@ -503,6 +503,55 @@
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
       "blob": "93f441ac20d693e8e18088c138800f5d45be7b0e"
+    },
+    {
+      "path": "Simulations/2D/B14/README.md",
+      "role": "index",
+      "purpose": "navigation/onboarding",
+      "certainty": "rule",
+      "blob": "e615819f765ba260f2bd652e87814d0aa57a6dfa"
+    },
+    {
+      "path": "Simulations/2D/C14/README.md",
+      "role": "index",
+      "purpose": "navigation/onboarding",
+      "certainty": "rule",
+      "blob": "8fcb2b19cc8f41274f092dcd661b85888e77fce8"
+    },
+    {
+      "path": "Simulations/3D-A/B14/README.md",
+      "role": "index",
+      "purpose": "navigation/onboarding",
+      "certainty": "rule",
+      "blob": "7c4f3177c53cd0ebc7ef1b13ce2a61f15203ba19"
+    },
+    {
+      "path": "Simulations/3D-A/C14/README.md",
+      "role": "index",
+      "purpose": "navigation/onboarding",
+      "certainty": "rule",
+      "blob": "5c8e126f4b175a0715f2120124d141cea9cc0999"
+    },
+    {
+      "path": "Simulations/3D-B/B14/README.md",
+      "role": "index",
+      "purpose": "navigation/onboarding",
+      "certainty": "rule",
+      "blob": "a06f277c24c4ff30358fb018acedc19c3d34a2d6"
+    },
+    {
+      "path": "Simulations/3D-B/C14/README.md",
+      "role": "index",
+      "purpose": "navigation/onboarding",
+      "certainty": "rule",
+      "blob": "3e066d174ede9ce91531082b4bd439e8c7603e6b"
+    },
+    {
+      "path": "Simulations/README.md",
+      "role": "index",
+      "purpose": "navigation/onboarding",
+      "certainty": "rule",
+      "blob": "163247c28f9805a8f4501ed38650ae1b6e935848"
     },
     {
       "path": "VALIDATION_MATRIX.md",

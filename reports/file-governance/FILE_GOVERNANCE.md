@@ -5,7 +5,7 @@ No file is auto-deleted or declared unused.
 
 ## Coverage
 
-Tracked: 42987; classified: 42982; readable documents: 282; above read cap: 1; findings: 10.
+Tracked: 42994; classified: 42989; readable documents: 289; above read cap: 1; findings: 10.
 
 ## File roles
 
@@ -17,7 +17,7 @@ Tracked: 42987; classified: 42982; readable documents: 282; above read cap: 1; f
 | config | 36 |
 | data | 43 |
 | document | 235 |
-| index | 41 |
+| index | 48 |
 | license | 1 |
 | simulation_case_file | 141 |
 | simulation_input | 2683 |

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42987,
-  "classified_files_total": 42982,
-  "docs_content_inspected": 282,
+  "tracked_files_total": 42994,
+  "classified_files_total": 42989,
+  "docs_content_inspected": 289,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -13,7 +13,7 @@
     "config": 36,
     "data": 43,
     "document": 235,
-    "index": 41,
+    "index": 48,
     "license": 1,
     "simulation_case_file": 141,
     "simulation_input": 2683,
@@ -32,7 +32,7 @@
     "UNKNOWN_PURPOSE": 1
   },
   "finding_total": 10,
-  "inventory_fingerprint": "086e1e1188236a330f5cfb60f03012463b3e11e2d84ee26ff044213af13201ec",
+  "inventory_fingerprint": "564d07034947e27d1dd0045acef28746355fa767d3ba36f39f62437061ad60a2",
   "evidence_fingerprint": "ff2d12968b8a11ee6167bdf15fd2ac55f0291345cbf5884a2f31689772ceb64a",
   "untracked_audited": false,
   "ignored_audited": false,
