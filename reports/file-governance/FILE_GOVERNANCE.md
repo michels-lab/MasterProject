@@ -5,7 +5,7 @@ No file is auto-deleted or declared unused.
 
 ## Coverage
 
-Tracked: 43490; classified: 43485; readable documents: 289; above read cap: 1; findings: 517.
+Tracked: 43548; classified: 43543; readable documents: 289; above read cap: 1; findings: 574.
 
 ## File roles
 
@@ -14,7 +14,7 @@ Tracked: 43490; classified: 43485; readable documents: 289; above read cap: 1; f
 | agent | 9 |
 | analysis_tool | 1 |
 | bitacora | 7 |
-| config | 45 |
+| config | 46 |
 | data | 43 |
 | document | 235 |
 | index | 48 |
@@ -26,7 +26,7 @@ Tracked: 43490; classified: 43485; readable documents: 289; above read cap: 1; f
 | source | 187 |
 | test | 87 |
 | text_metadata | 1 |
-| unknown | 488 |
+| unknown | 545 |
 | web_ui | 1 |
 | workflow | 41 |
 
@@ -59,8 +59,8 @@ Tracked: 43490; classified: 43485; readable documents: 289; above read cap: 1; f
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
 - **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
-- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 12 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .gitignore, Simulations/2D/B14/Adaptive-Capped/case.json, Simulations/2D/B14/Adaptive-Uncapped/case.json, Simulations/2D/C14/Adaptive-Capped/case.json, Simulations/2D/C14/Adaptive-Uncapped/case.json. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 844d8ad0a736b767)
-- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 12 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .gitignore, Simulations/2D/B14/Adaptive-Capped/case.json, Simulations/2D/B14/Adaptive-Uncapped/case.json, Simulations/2D/C14/Adaptive-Capped/case.json, Simulations/2D/C14/Adaptive-Uncapped/case.json. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID a74d9e56db1cc1ba)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 13 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .gitignore, Simulations/2D/B14/Adaptive-Capped/case.json, Simulations/2D/B14/Adaptive-Uncapped/case.json, Simulations/2D/C14/Adaptive-Capped/case.json, Simulations/2D/C14/Adaptive-Uncapped/case.json. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID eba79cd7eb0fdf1e)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 13 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .gitignore, Simulations/2D/B14/Adaptive-Capped/case.json, Simulations/2D/B14/Adaptive-Uncapped/case.json, Simulations/2D/C14/Adaptive-Capped/case.json, Simulations/2D/C14/Adaptive-Uncapped/case.json. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID b17ce5df8cb06b66)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/cellToRegion: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 64db550b4d83bc45)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/metal/CoCell: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 7da9adcf03eaab44)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/metal/T: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 3c210205152f7997)
@@ -152,7 +152,7 @@ Tracked: 43490; classified: 43485; readable documents: 289; above read cap: 1; f
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/magGradT: No reliable purpose category from path. Next: Declare role after reviewing usage (ID eb2dc7a8f30ffa67)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/magPRghAcceleration: No reliable purpose category from path. Next: Declare role after reviewing usage (ID a8daaef0518265c6)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/magPhaseChangeBuoyancyAcceleration: No reliable purpose category from path. Next: Declare role after reviewing usage (ID ded59350d8bc5c18)
-Remaining 397 in complete JSON.
+Remaining 454 in complete JSON.
 
 Complete path → purpose/role/certainty list lives in FILE_GOVERNANCE.json. SUMMARY.json has counts only for master polling.
 A dated file, duplicate, or suspicious name is an **investigation candidate**, not unwanted material.

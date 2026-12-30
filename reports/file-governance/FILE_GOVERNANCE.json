@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 43490,
-  "classified_files_total": 43485,
+  "tracked_files_total": 43548,
+  "classified_files_total": 43543,
   "docs_content_inspected": 289,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
@@ -10,7 +10,7 @@
     "agent": 9,
     "analysis_tool": 1,
     "bitacora": 7,
-    "config": 45,
+    "config": 46,
     "data": 43,
     "document": 235,
     "index": 48,
@@ -22,18 +22,18 @@
     "source": 187,
     "test": 87,
     "text_metadata": 1,
-    "unknown": 488,
+    "unknown": 545,
     "web_ui": 1,
     "workflow": 41
   },
   "finding_counts": {
     "BROKEN_RELATIVE_LINK": 27,
     "POTENTIAL_UNLOGGED_CHANGES": 2,
-    "UNKNOWN_PURPOSE": 488
+    "UNKNOWN_PURPOSE": 545
   },
-  "finding_total": 517,
-  "inventory_fingerprint": "d9f4714fd66fc032bf699605feeebabe2bc5a324a94c88f0bdf22e4cda203adb",
-  "evidence_fingerprint": "9a6e4b4741e8e03a18d33f140bccda8b185a41bd7e70e2059ca463a60c6641b5",
+  "finding_total": 574,
+  "inventory_fingerprint": "8b0ca111a212e74a395836020377010e845f93e7f8995b7dd01f4c773d47ea4a",
+  "evidence_fingerprint": "de894a1671f767522634c3e9548c6077900068fa747a048b890fd15aeb005c28",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -3165,6 +3165,412 @@
       "blob": "b70f24c9b62d3e7e8c1f0e2c32030ba01078eec8"
     },
     {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/CoCell",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "636177e3ffbfc8fb3d11eb3088938e883ed6b2a6"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/T",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "1a050d48e519180a4d5016b4664a596718a35c20"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/U",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "60adc7327660458b46d9b3b9f9b435da359acd35"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/coolingRate",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "20faae35f4c22262414d8af72e7ab10a4913c8b5"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/dAlphaLdt",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "9a9d1ab09edf6755f42232744726e5320295ae0f"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/dTdt",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "d17dd5087a7e29f6059845a2fd3265e8d431b873"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/energyAdvectiveFlux",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "b60e21a33f5d4ab8d11756c9a545fa7dbd8ca170"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/energyFlux",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "75906f68f200bb5ee814be78fdecb2f81ed3f1e4"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/flowType",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "8937aa44d3ccb8ee75f7ddc4da28a0abe5e8e4be"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/gradRho",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "d84c78568e0d8fcac085e214b54d9467bdc9f4b9"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/gradT",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "fee02fa7cdfc43edb784297ebdfabc6911abed2c"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/heatFlux",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "ee15c91273e7ee61fa33cf74ff2412d9e843a1d7"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/latentHeat",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "a5ee69063f8773a2e5f378ac03508c0aa4b664dc"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/latentHeatRateVol",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "83e4750877a0929a81e01f9362947898bbe3d03f"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magGradRho",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "d66895dfa0c5f6e923542935f0454e68137c6bca"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magGradT",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "a7e928c7fb70c8c7dde6265510ec67dc3e113af7"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magPRghAcceleration",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "e791cd4e4a28217e6b25addea4cf51b77ba1ce1d"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magPhaseChangeBuoyancyAcceleration",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "869cfa67f6ff73e760c2b6094fc0f79377d01b4d"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magPhaseChangeDarcyAcceleration",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "b905f43ff1cf8cbb9b3fbeb4861ad3648a87f724"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magSqrDevGradU",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "e3bc6d34100165f88bd3c56905d42ef5eb91b679"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/p",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "efbb66226243d11a8473e86f720434e543762004"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/pRghAcceleration",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "64e5abfaa165a060f5b73bdc9219db8712759cd8"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/p_rgh",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "1af669ba358e87d53d55155c2abe459b07dc4e09"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeBuoyancyAcceleration",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "fc309ebce230508f66e14713f4764db6d80dfb21"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeBuoyancySu",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "c8098e6ce00639d5fe4ff110087541c66447d6dd"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeDarcyAcceleration",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "f8b266e69b7835d3430bbcd619cfd4ffbed3282b"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeDarcyCoeff",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "79cf3b11e928f1e0a29b22d9034a7f89159e1969"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeDarcySp",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "9c7b02981cd1626f1b56d4408e95cdb6067d2f82"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeDragToBuoyancy",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "b3db7aabe35d09b0f607c5fff1c623b5568d2aea"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeDragToPressure",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "546e70b1a4b166574e8437c4c604a91272e2a37f"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeModelDeltaT",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "e22efbf3497e753edcb9afd13290ad03c548b970"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeSolidFraction",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "052eb6a05a33b03a2c9f63f1400f24b9cbe49672"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeSource:alpha1",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "edc8e92d8104142ecd831782af40100b16147632"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/solidificationRate",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "32fd5e1f120c2835a1c6d05ce1ce18bd1ff960b0"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/vorticity",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "f0be05af97b4f34ea255aac6f54450874405c892"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/0/mold/T",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "31dd2a9cbbb8dc7a36c73cd8a8529296e54c6d77"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/case.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "08288354cfaf8a57a59397d609d46ac581c0f4d0"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/fvModels",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "67903ac9804f63e9c40d734d9038f628c6076a95"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/g",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "627a74fa842f4ae7af40501765c87c4a7e26af8e"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/materials/castIron",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "135d272b849f329bfd8a1208d4a0b5987d6e59e8"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/momentumTransport",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "4f307e6dfc36d7e75e886b1e5501d5f114f481fa"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/pRef",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "6a1c70138dfd0ac65eb980eb966c5479efcdcd24"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/physicalProperties",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "24e3eb8a7acc46a0de12e4eda42cdd4e50cc8a3c"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/constant/mold/materials/silica",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "df4bdd5020ab70470b10746a4655c6b38bdd1d8c"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/constant/mold/physicalProperties",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "ff2f209d29f4e789ab1e35d8e6918066e996eb94"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/additional3DProfiles",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "fea0b8dc3b52c23fadbe4bfc2acdc6559c1d2a77"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/compactNearTop",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "d41b6bb1541a647a8b72a0b25a8975860a17bbc8"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/controlDict",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "1f30bad6cb5693386607254b103fa3145c51d95d"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/functions",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "d8f1be20bef131e74ed44575d1aac1fdc8fec585"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/fvSolution",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "350da0b4d1bc92bc2e6e3e3e120a9ac98fd298f8"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/lineProfiles",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "7af6d496739fa3f3e5ed2590b441174268144db1"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/metal/fvSchemes",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "944f82f269b959d0707e1a7598a9d52a8ae43cb7"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/metal/fvSolution",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "d4777e957d6405fc2951e5df188ef7b730e0f962"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/mold/fvSchemes",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "669cdf00e139feb6a28308dfa333e1c056ea86a8"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/mold/fvSolution",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "5bd3b25ed8b043941bd9f681471eb70b6e9f4001"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/momentumPostProcessing",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "687475eb1ae484ea51478a0decaa431dbea1c8c5"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/researchDiagnostics",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "5f79393e4a468c833e7f4189e1639e83ba8a1b97"
+    },
+    {
+      "path": "Simulations/3D/A/C14/Fixed/system/topSurfaceFlowPostProcessing",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "b70f24c9b62d3e7e8c1f0e2c32030ba01078eec8"
+    },
+    {
       "path": "Simulations/3D/A/C14/README.md",
       "role": "index",
       "purpose": "navigation/onboarding",
@@ -4023,7 +4429,7 @@
       "role": "config",
       "purpose": "machine-readable configuration",
       "certainty": "rule",
-      "blob": "d88c1b2bfc5c3441b7afa326f5aee69d6b6da3dd"
+      "blob": "60464343250dc111ec16373b6cc44ebf7c960de1"
     },
     {
       "path": "VALIDATION_MATRIX.md",
@@ -304676,20 +305082,20 @@
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "844d8ad0a736b767",
+      "id": "eba79cd7eb0fdf1e",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "12 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .gitignore, Simulations/2D/B14/Adaptive-Capped/case.json, Simulations/2D/B14/Adaptive-Uncapped/case.json, Simulations/2D/C14/Adaptive-Capped/case.json, Simulations/2D/C14/Adaptive-Uncapped/case.json",
+      "observation": "13 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .gitignore, Simulations/2D/B14/Adaptive-Capped/case.json, Simulations/2D/B14/Adaptive-Uncapped/case.json, Simulations/2D/C14/Adaptive-Capped/case.json, Simulations/2D/C14/Adaptive-Uncapped/case.json",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "a74d9e56db1cc1ba",
+      "id": "b17ce5df8cb06b66",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "12 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .gitignore, Simulations/2D/B14/Adaptive-Capped/case.json, Simulations/2D/B14/Adaptive-Uncapped/case.json, Simulations/2D/C14/Adaptive-Capped/case.json, Simulations/2D/C14/Adaptive-Uncapped/case.json",
+      "observation": "13 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .gitignore, Simulations/2D/B14/Adaptive-Capped/case.json, Simulations/2D/B14/Adaptive-Uncapped/case.json, Simulations/2D/C14/Adaptive-Capped/case.json, Simulations/2D/C14/Adaptive-Uncapped/case.json",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
@@ -308028,6 +308434,519 @@
       "code": "UNKNOWN_PURPOSE",
       "severity": "review",
       "path": "Simulations/3D/A/C14/Compact/system/topSurfaceFlowPostProcessing",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "9530b5de6aebb37c",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/CoCell",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "5db8b9e484101de2",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/T",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "5eda5d550d338124",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/U",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "88393dce59ca13d7",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/coolingRate",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "43bcf7fef2437dad",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/dAlphaLdt",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "9fdfc4c4bdf40f98",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/dTdt",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "30299864413188ff",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/energyAdvectiveFlux",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "a1f59c580979dcc0",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/energyFlux",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "2400cd6b1cf6a4a9",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/flowType",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "745ff7b971763570",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/gradRho",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "3991602c33a0eefd",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/gradT",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "51d841478bc81c0b",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/heatFlux",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "28a7ba02286dec09",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/latentHeat",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "722c4bfe999414fc",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/latentHeatRateVol",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "a7805a151368f148",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magGradRho",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "c08aec800ba9c140",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magGradT",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "f5f4dd1f53611812",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magPRghAcceleration",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "78e89137e0bf9cae",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magPhaseChangeBuoyancyAcceleration",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "fa2d1c51e47fc41d",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magPhaseChangeDarcyAcceleration",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "a956b9242cd4a5d0",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/magSqrDevGradU",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "32e5b90f27398d34",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/p",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "ff2901d01ab7ddfc",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/pRghAcceleration",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "e4e7c2788a518e75",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/p_rgh",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "095fee5db93769ae",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeBuoyancyAcceleration",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "81052d56ba0abb22",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeBuoyancySu",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "50f1405b78ab7f9f",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeDarcyAcceleration",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "848d73fb8b27d18d",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeDarcyCoeff",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "5e574629317e323c",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeDarcySp",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "7bf50691fc015bf3",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeDragToBuoyancy",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "90bb5bca1123c669",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeDragToPressure",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "63dae9aa8e0e5c44",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeModelDeltaT",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "9ef3ed0a02f0d39f",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeSolidFraction",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "b9c1540373380ee6",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/phaseChangeSource:alpha1",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "e37d9845790a5399",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/solidificationRate",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "967f40f463312591",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/metal/vorticity",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "c38977b65c3f396b",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/0/mold/T",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "52464fcc160ebf76",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/fvModels",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "df33a63ed6c0fdaa",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/g",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "21d4262ee35e3133",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/materials/castIron",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "3e5498b7adafad4a",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/momentumTransport",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "faae3576d2fe6b5e",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/pRef",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "8d00f8fa676b6f51",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/constant/metal/physicalProperties",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "0af7a52a609a6963",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/constant/mold/materials/silica",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "02e73bb6b7330595",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/constant/mold/physicalProperties",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "3f541894ebb32368",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/additional3DProfiles",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "20ec0bd80f3c51bb",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/compactNearTop",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "38c9b8ae845f062c",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/controlDict",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "d39df8bd4976064e",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/functions",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "e770e9a8a5e4451b",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/fvSolution",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "43c353d407f34280",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/lineProfiles",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "e74e3e9afd632951",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/metal/fvSchemes",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "89f676c8a027d5db",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/metal/fvSolution",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "7cef6a514b3ac12c",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/mold/fvSchemes",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "d86d0a2b738a9f13",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/mold/fvSolution",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "39614f9f304d56e2",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/momentumPostProcessing",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "3b9f5858e7bbfafc",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/researchDiagnostics",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "0c586a0591f3fa7e",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "Simulations/3D/A/C14/Fixed/system/topSurfaceFlowPostProcessing",
       "observation": "No reliable purpose category from path",
       "recommendation": "Declare role after reviewing usage",
       "state": "REVIEW_REQUIRED"

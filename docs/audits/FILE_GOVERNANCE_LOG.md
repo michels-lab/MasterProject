@@ -3513,3 +3513,23 @@ Automatic evidence deltas, pending human triage. No deletion authority.
 - NEW additional items: 477 (full before/after evidence remains in Git history).
 - NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID a911d1e2fae3754d).
 - NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID f29bac543e13e8b7).
+
+## 2026-12-30 14:53 UTC
+
+- All tracked 43548; findings 574; inventory 8b0ca111a212; evidence de894a1671f7. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 59 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 58 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/constant/mold/physicalProperties` (ID 02e73bb6b7330595).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/0/metal/phaseChangeBuoyancyAcceleration` (ID 095fee5db93769ae).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/constant/mold/materials/silica` (ID 0af7a52a609a6963).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/system/topSurfaceFlowPostProcessing` (ID 0c586a0591f3fa7e).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/system/compactNearTop` (ID 20ec0bd80f3c51bb).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/constant/metal/materials/castIron` (ID 21d4262ee35e3133).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/0/metal/flowType` (ID 2400cd6b1cf6a4a9).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/0/metal/latentHeat` (ID 28a7ba02286dec09).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/0/metal/energyAdvectiveFlux` (ID 30299864413188ff).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/0/metal/p` (ID 32e5b90f27398d34).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/system/controlDict` (ID 38c9b8ae845f062c).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/system/momentumPostProcessing` (ID 39614f9f304d56e2).
+- NEW additional items: 47 (full before/after evidence remains in Git history).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 844d8ad0a736b767).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID a74d9e56db1cc1ba).
