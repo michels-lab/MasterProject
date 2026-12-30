@@ -17,6 +17,8 @@
 
 ## Cómo navegar
 
+- **[Simulations](Simulations/README.md):** acceso por geometría y composición (2D, 3D-A, 3D-B; B14/C14).
+
 - **[Índice de documentación](docs/DOCUMENTATION_INDEX.md):** manuales, protocolos, auditorías e informes técnicos.
 - **[Clasificación A/B/C/D y worktrees](postprimeravance/README.md):** ramas oficiales, límites y reglas de operación.
 - **[Historial cronológico completo](docs/HISTORIAL.md):** entradas históricas preservadas del README anterior.
