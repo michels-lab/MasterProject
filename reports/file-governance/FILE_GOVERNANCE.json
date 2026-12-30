@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 42994,
-  "classified_files_total": 42989,
+  "tracked_files_total": 42995,
+  "classified_files_total": 42990,
   "docs_content_inspected": 289,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
@@ -10,7 +10,7 @@
     "agent": 9,
     "analysis_tool": 1,
     "bitacora": 7,
-    "config": 36,
+    "config": 37,
     "data": 43,
     "document": 235,
     "index": 48,
@@ -27,13 +27,13 @@
     "workflow": 41
   },
   "finding_counts": {
-    "BROKEN_RELATIVE_LINK": 7,
+    "BROKEN_RELATIVE_LINK": 27,
     "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 1
   },
-  "finding_total": 10,
-  "inventory_fingerprint": "564d07034947e27d1dd0045acef28746355fa767d3ba36f39f62437061ad60a2",
-  "evidence_fingerprint": "ff2d12968b8a11ee6167bdf15fd2ac55f0291345cbf5884a2f31689772ceb64a",
+  "finding_total": 30,
+  "inventory_fingerprint": "031bd4e987fc7014873d0cf1ba2cc4d3d43935072248f26ccb573f9c1f544408",
+  "evidence_fingerprint": "6e5990d61282318a3bdf813c7d2a53d7a26f780e8a24790b8db2b24e4434fe07",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -519,28 +519,28 @@
       "blob": "8fcb2b19cc8f41274f092dcd661b85888e77fce8"
     },
     {
-      "path": "Simulations/3D-A/B14/README.md",
+      "path": "Simulations/3D/A/B14/README.md",
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
       "blob": "7c4f3177c53cd0ebc7ef1b13ce2a61f15203ba19"
     },
     {
-      "path": "Simulations/3D-A/C14/README.md",
+      "path": "Simulations/3D/A/C14/README.md",
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
       "blob": "5c8e126f4b175a0715f2120124d141cea9cc0999"
     },
     {
-      "path": "Simulations/3D-B/B14/README.md",
+      "path": "Simulations/3D/B/B14/README.md",
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
       "blob": "a06f277c24c4ff30358fb018acedc19c3d34a2d6"
     },
     {
-      "path": "Simulations/3D-B/C14/README.md",
+      "path": "Simulations/3D/B/C14/README.md",
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
@@ -551,7 +551,14 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "163247c28f9805a8f4501ed38650ae1b6e935848"
+      "blob": "d513f9dd72cfe8d7ff00dad0c89caddd91d29adc"
+    },
+    {
+      "path": "Simulations/catalog.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "d88c1b2bfc5c3441b7afa326f5aee69d6b6da3dd"
     },
     {
       "path": "VALIDATION_MATRIX.md",
@@ -300961,6 +300968,186 @@
   ],
   "findings": [
     {
+      "id": "f57369f4378c9968",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/A/B14/README.md",
+      "observation": "Missing: Simulations/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "1f6d0bfd34f199f7",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/A/B14/README.md",
+      "observation": "Missing: Simulations/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "7fd45adb56744238",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/A/B14/README.md",
+      "observation": "Missing: Simulations/tools/prepare_campaign_200s.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "21daeddfac2117ed",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/A/B14/README.md",
+      "observation": "Missing: Simulations/tools/run_adaptive_mpi_campaign.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "f90c11c1a61db7b9",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/A/B14/README.md",
+      "observation": "Missing: Simulations/tools/run_lab_fixed_mpi8.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "c5ca5a760904acce",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/A/C14/README.md",
+      "observation": "Missing: Simulations/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "1f25bcc98faeeb57",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/A/C14/README.md",
+      "observation": "Missing: Simulations/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "14afd861bdbe8375",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/A/C14/README.md",
+      "observation": "Missing: Simulations/tools/prepare_campaign_200s.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "1f296916f7741e0c",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/A/C14/README.md",
+      "observation": "Missing: Simulations/tools/run_adaptive_mpi_campaign.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "d426f83c5d4a7644",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/A/C14/README.md",
+      "observation": "Missing: Simulations/tools/run_lab_fixed_mpi8.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "73aa2e153dc266fa",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/B/B14/README.md",
+      "observation": "Missing: Simulations/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "0ee43973a520b9a3",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/B/B14/README.md",
+      "observation": "Missing: Simulations/cases_3d/C3D_05_step_gmsh_conformal/c14_physics",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "8b46bd083c8d668c",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/B/B14/README.md",
+      "observation": "Missing: Simulations/tools/prepare_campaign_200s.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "2f7a6b7b99f45b6f",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/B/B14/README.md",
+      "observation": "Missing: Simulations/tools/run_adaptive_mpi_campaign.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "5744e5cdb1773cc4",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/B/B14/README.md",
+      "observation": "Missing: Simulations/tools/run_lab_fixed_mpi8.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "82122d5d30febff4",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/B/C14/README.md",
+      "observation": "Missing: Simulations/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "0c3c536f3ab77962",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/B/C14/README.md",
+      "observation": "Missing: Simulations/cases_3d/C3D_05_step_gmsh_conformal/c14_physics",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "1dbd69f25693873d",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/B/C14/README.md",
+      "observation": "Missing: Simulations/tools/prepare_campaign_200s.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "c64bacf8b74e8b5b",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/B/C14/README.md",
+      "observation": "Missing: Simulations/tools/run_adaptive_mpi_campaign.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "0558b3d764e56483",
+      "code": "BROKEN_RELATIVE_LINK",
+      "severity": "confirmed",
+      "path": "Simulations/3D/B/C14/README.md",
+      "observation": "Missing: Simulations/tools/run_lab_fixed_mpi8.py",
+      "recommendation": "Fix link or restore target",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
       "id": "2fa56a22be90f045",
       "code": "BROKEN_RELATIVE_LINK",
       "severity": "confirmed",
@@ -301024,20 +301211,20 @@
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "9df3274837dd2b10",
+      "id": "f29bac543e13e8b7",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "2 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, tools/check_project_delivery_contract.py",
+      "observation": "3 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, Simulations/catalog.json, tools/check_project_delivery_contract.py",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "10d93b9a035c8054",
+      "id": "a911d1e2fae3754d",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "2 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, tools/check_project_delivery_contract.py",
+      "observation": "3 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, Simulations/catalog.json, tools/check_project_delivery_contract.py",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },

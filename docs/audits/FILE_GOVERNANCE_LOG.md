@@ -3473,3 +3473,23 @@ Automatic evidence deltas, pending human triage. No deletion authority.
 
 - All tracked 42994; findings 10; inventory 564d07034947; evidence ff2d12968b8a. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
 - Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 7 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-30 07:30 UTC
+
+- All tracked 42995; findings 30; inventory 031bd4e987fc; evidence 6e5990d61282. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 22 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 5 new paths, 4 removed paths, 0 reclassified paths.
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 0558b3d764e56483).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 0c3c536f3ab77962).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 0ee43973a520b9a3).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 14afd861bdbe8375).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 1dbd69f25693873d).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 1f25bcc98faeeb57).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 1f296916f7741e0c).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/A/B14/README.md` (ID 1f6d0bfd34f199f7).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/A/B14/README.md` (ID 21daeddfac2117ed).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 2f7a6b7b99f45b6f).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 5744e5cdb1773cc4).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 73aa2e153dc266fa).
+- NEW additional items: 10 (full before/after evidence remains in Git history).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 10d93b9a035c8054).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 9df3274837dd2b10).
