@@ -25,5 +25,16 @@ class MomentumDiagnosticsTest(unittest.TestCase):
         self.assertNotIn("time_s",r["startup_records"][0])
         self.assertFalse(r["force_or_acceleration_validated"])
 
+    def test_startup_volume_fields_are_optional_but_complete(self):
+        base=("FS_C08_STARTUP_PRESSURE_COMPONENT dt_s=1e-6 source=metalThermal "
+              "minDpCell=3 dpAtMinCell_Pa=-20 minDp_Pa=-25 maxDp_Pa=4 localResidual=.01")
+        extra=(" signedVolumeIncrement_m3=-1e-9 absoluteVolumeIncrement_m3=1e-9"
+               " maxCellVolumeIncrement=0.001 worstVolumeCell=8")
+        r=parse(base+extra)
+        self.assertFalse(r["issues"])
+        self.assertEqual(r["startup_records"][0]["signedVolumeIncrement_m3"],-1e-9)
+        self.assertTrue(parse(base+extra.replace("worstVolumeCell=8","worstVolumeCell=-1"))["issues"])
+        self.assertTrue(parse(base+" signedVolumeIncrement_m3=-1e-9")["issues"])
+
 if __name__=="__main__":
     unittest.main()

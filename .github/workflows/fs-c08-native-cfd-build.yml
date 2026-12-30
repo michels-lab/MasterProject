@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/fs-c08-conservative-phase-mass-20261123
+      - postprimeravance/caso-c-contraccion
     paths:
       - 'freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/**'
       - 'analysis_tools/stage_fs_c08_coupled.py'
@@ -17,6 +18,12 @@ on:
       - 'analysis_tools/test_fs_c08_momentum_diagnostics.py'
       - 'analysis_tools/compare_fs_c08_momentum.py'
       - 'analysis_tools/test_compare_fs_c08_momentum.py'
+      - 'analysis_tools/run_c1_v1.py'
+      - 'analysis_tools/test_run_c1_v1.py'
+      - 'analysis_tools/fs_c08_interface_budget.py'
+      - 'analysis_tools/test_fs_c08_interface_budget.py'
+      - 'analysis_tools/fs_c08_coupled_ledger.py'
+      - 'analysis_tools/test_fs_c08_coupled_ledger.py'
       - 'analysis_tools/fs_c08_cht_budget.py'
       - 'analysis_tools/test_fs_c08_cht_budget.py'
       - '.github/workflows/fs-c08-native-cfd-build.yml'
@@ -34,6 +41,12 @@ on:
       - 'analysis_tools/test_fs_c08_momentum_diagnostics.py'
       - 'analysis_tools/compare_fs_c08_momentum.py'
       - 'analysis_tools/test_compare_fs_c08_momentum.py'
+      - 'analysis_tools/run_c1_v1.py'
+      - 'analysis_tools/test_run_c1_v1.py'
+      - 'analysis_tools/fs_c08_interface_budget.py'
+      - 'analysis_tools/test_fs_c08_interface_budget.py'
+      - 'analysis_tools/fs_c08_coupled_ledger.py'
+      - 'analysis_tools/test_fs_c08_coupled_ledger.py'
       - 'analysis_tools/fs_c08_cht_budget.py'
       - 'analysis_tools/test_fs_c08_cht_budget.py'
       - '.github/workflows/fs-c08-native-cfd-build.yml'
@@ -65,6 +78,15 @@ jobs:
           python3 -B -m unittest discover -s analysis_tools -p 'test_fs_c08_momentum_diagnostics.py' -v
           python3 -B -m unittest discover -s analysis_tools -p 'test_compare_fs_c08_momentum.py' -v
           python3 -B -m unittest discover -s analysis_tools -p 'test_fs_c08_cht_budget.py' -v
+          python3 -B -m unittest discover -s analysis_tools -p 'test_fs_c08_coupled_ledger.py' -v
+          python3 -B -m unittest discover -s analysis_tools -p 'test_fs_c08_interface_budget.py' -v
+          python3 -B -m unittest discover -s analysis_tools -p 'test_run_c1_v1.py' -v
+          python3 -B -m unittest discover -s analysis_tools -p 'test_fs_c08_native_acceptance_contract.py' -v
+          native=freesurface/FS-C08_conservative_phase_mass/coupled_solver/native
+          for test in test_discrete_volume test_startup_and_feeding; do
+            g++ -std=c++17 -Wall -Wextra -Werror -pedantic -O2 "${native}/${test}.cpp" -o "${RUNNER_TEMP}/${test}"
+            "${RUNNER_TEMP}/${test}"
+          done
 
       # Public setup-openfoam action supports the Foundation org version 14
       # on ubuntu-24.04. It installs the actual headers and shared libraries,

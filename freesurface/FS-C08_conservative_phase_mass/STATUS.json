@@ -2225,5 +2225,48 @@
       "new_cfd": false,
       "scientific_validation": false
     }
+  },
+  "caso_c_granada_20261230": {
+    "date": "2026-12-30",
+    "base": "234e84c49c968b24224a473cbe0fec318e6eaf89",
+    "branch": "postprimeravance/caso-c-contraccion",
+    "classification": "NATIVE_CANDIDATE_STARTUP_ATTRIBUTION_AND_FEEDING_BENCHMARK__CFD_PENDING",
+    "native_changes": [
+      "split old-metal residual into geometry, pressure, thermal, conversion, reference row before frozen-operator solves",
+      "nonfinite fixed-T replay rejected",
+      "restore full pressure and face increments before line search"
+    ],
+    "unchanged": [
+      "material",
+      "K",
+      "phase law",
+      "grid",
+      "time horizon",
+      "strict gates",
+      "historical results"
+    ],
+    "startup_sources": 8,
+    "C01_root_cause_validated": false,
+    "C07_manufactured_reference_mesh_sign_combinations": 12,
+    "C07_native_CFD_benchmark_verified": false,
+    "standalone_startup_cases": 12,
+    "standalone_volume_regression_cases": 12,
+    "local_fs_c08_unittests_passed": 121,
+    "local_launcher_unittests_passed": 6,
+    "native_build_verified": false,
+    "native_CFD_new": false,
+    "global_CHT_energy_verified": false,
+    "interface_metadata_diagnostic_implemented": true,
+    "actual_interface_pairing_verified": false,
+    "temporal_independence": false,
+    "physical_shrinkage_validated": false,
+    "historical_accepted_steps": 501,
+    "historical_scheduled_steps": 757,
+    "historical_complete_variants": 36,
+    "historical_scheduled_variants": 48,
+    "scientific_milestone_denominator": null,
+    "progress_percent": null,
+    "log": "freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/CASO_C_GRANADA_20261230_ES.md",
+    "next": "isolated Foundation14 build, reference and optional refinement 5 us; return native campaign report"
   }
 }

@@ -423,7 +423,6 @@ void PhaseMassTransport::updateVolumeSources(const volScalarField& T)
         FatalErrorInFunction << "Invalid CFD deltaT for Svol"
                              << exit(FatalError);
 
-    const auto& t=T.primitiveField();
     const auto& t0=T.oldTime().primitiveField();
     // Use the conserved phase masses rather than provisional VOF
     // for material phase-volume and thermal-volume bookkeeping.

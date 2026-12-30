@@ -341,7 +341,7 @@ def stage(source: Path, material: Path, output: Path,
         "fsC08MushyMomentum.C",
         "fsC08PressureCorrector.C",
         "fsC08ThermophysicalPredictor.C",
-        "FS_C08_DiscreteVolumeBudget.H",
+        "FS_C08_DiscreteVolumeBudget.H","FS_C08_StartupVolumeSplit.H",
         "fsC08MoldEnergyAudit.C","fsC08MoldEnergyAudit.H",
         "Make/files","Make/options",
     ):

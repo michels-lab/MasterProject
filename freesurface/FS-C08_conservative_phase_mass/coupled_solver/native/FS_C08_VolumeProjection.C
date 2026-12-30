@@ -500,8 +500,8 @@ bool projectTrialInventories
         if (iter==0 && startupResidualComponents)
         {
             const auto& components=*startupResidualComponents;
-            if (components.size()!=4)
-                FatalErrorInFunction << "FS-C08 expected four startup residual components"
+            if (components.size()!=8)
+                FatalErrorInFunction << "FS-C08 expected eight startup residual components"
                     << exit(FatalError);
             const volScalarField fullDp("fsC08DiagnosticFullDp",dp);
             const surfaceScalarField fullL("fsC08DiagnosticFullL",dfl);
@@ -515,6 +515,9 @@ bool projectTrialInventories
             {
                 scalar sum=0;
                 forAll(components,k) sum+=components[k][i];
+                if (!std::isfinite(sum))
+                    FatalErrorInFunction << "FS-C08 nonfinite sum of startup sources"
+                        << exit(FatalError);
                 sourceClosure=max(sourceClosure,mag(sum-residual()[i]));
             }
             forAll(components,k)
@@ -526,7 +529,26 @@ bool projectTrialInventories
                     components[k],g,rhoL,rg,psiG,mlFace,mgFace,
                     dp,dfl,dfg,referenceCell,finiteK ? &metalStorage : nullptr
                 );
-                forAll(dp,i) sumDp[i]+=dp[i];
+                scalar signedVolume=0,absVolume=0,maxCellResidual=0;
+                label worstCell=0;
+                forAll(dp,i)
+                {
+                    if (!std::isfinite(dp[i]) || !std::isfinite(components[k][i]))
+                        FatalErrorInFunction << "FS-C08 nonfinite startup diagnostic cell="
+                            << i << exit(FatalError);
+                    sumDp[i]+=dp[i];
+                    const scalar local=components[k][i];
+                    signedVolume+=mesh.V()[i]*local;
+                    absVolume+=mesh.V()[i]*mag(local);
+                    if (mag(local)>maxCellResidual)
+                    {
+                        maxCellResidual=mag(local);
+                        worstCell=i;
+                    }
+                }
+                if (!std::isfinite(signedVolume) || !std::isfinite(absVolume))
+                    FatalErrorInFunction << "FS-C08 nonfinite startup volume integral"
+                        << exit(FatalError);
                 Info<< "FS_C08_STARTUP_PRESSURE_COMPONENT"
                     << " dt_s=" << dt.value()
                     << " source=" << components[k].name()
@@ -535,11 +557,20 @@ bool projectTrialInventories
                     << " minDp_Pa=" << min(dp).value()
                     << " maxDp_Pa=" << max(dp).value()
                     << " localResidual=" << components[k][minCell]
+                    << " signedVolumeIncrement_m3=" << signedVolume
+                    << " absoluteVolumeIncrement_m3=" << absVolume
+                    << " maxCellVolumeIncrement=" << maxCellResidual
+                    << " worstVolumeCell=" << worstCell
                     << " diagnosticOnly=1" << nl;
             }
             scalar pressureClosure=0;
             forAll(dp,i)
+            {
+                if (!std::isfinite(sumDp[i]) || !std::isfinite(fullDp[i]))
+                    FatalErrorInFunction << "FS-C08 nonfinite startup pressure superposition"
+                        << exit(FatalError);
                 pressureClosure=max(pressureClosure,mag(sumDp[i]-fullDp[i]));
+            }
             Info<< "FS_C08_STARTUP_PRESSURE_ATTRIBUTION"
                 << " dt_s=" << dt.value()
                 << " minDpCell=" << minCell

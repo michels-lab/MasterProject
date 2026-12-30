@@ -32,6 +32,7 @@ License
 
 #include "fsC08ConservativeVoF.H"
 #include "FS_C08_VolumeProjection.H"
+#include "FS_C08_StartupVolumeSplit.H"
 #include "PstreamReduceOps.H"
 #include "upwind.H"
 #include "harmonic.H"
@@ -550,34 +551,59 @@ void Foam::solvers::fsC08ConservativeVoF::pressureCorrector()
         if (maxEquilibriumMismatch>volumeTolerance)
             FatalErrorInFunction << "FS-C08 equilibrium pressure inventory mismatch"
                 << exit(FatalError);
-        // Exact algebraic split of the initial projection residual.
-        // The material term contains thermal AND equilibrium conversion
-        // of the old metal mass. Gas EOS includes the change in intrinsic
-        // gas density at the pre-projection pressure. The remaining two
-        // terms include the net transport (and gas mass source).
-        // Use the complementary old metal geometry to close the split
-        // exactly; no old gas EOS field history is inferred.
+        // C-01: retain exactly the old material residual, but separate
+        // its old geometry, pressure, T, and equilibrium-conversion
+        // increments before attributing the frozen linear pressure response.
+        // The material terms use the OLD inventory; transported mass is
+        // accounted for separately at the trial equilibrium density.
         const bool auditStartup=(iter==0 && runTime.value()<=1.000001*dt.value());
-        PtrList<volScalarField> startupComponents(auditStartup ? 4 : 0);
+        PtrList<volScalarField> startupComponents(auditStartup ? 8 : 0);
         if (auditStartup)
         {
             const auto& oldLiquid=phaseMass_->liquidMass().oldTime();
-            startupComponents.set(0,new volScalarField
-            (
-                "metalMaterial",
-                (oldLiquid+oldSolid)/rhoEq-alpha1.oldTime()
-            ));
-            startupComponents.set(1,new volScalarField
+            const auto& oldRL=rL.oldTime();
+            const auto& oldRS=rS.oldTime();
+            const auto& oldP=p.oldTime();
+            const auto& oldAlpha=alpha1.oldTime();
+            const char* names[]={"metalOldGeometry","metalPressure",
+                "metalThermal","metalConversion","metalReferenceRow"};
+            for (label k=0;k<5;++k)
+            {
+                startupComponents.set(k,new volScalarField
+                (
+                    IOobject(names[k],runTime.name(),mesh,
+                             IOobject::NO_READ,IOobject::NO_WRITE),
+                    mesh,dimensionedScalar(dimless,0),"zeroGradient"
+                ));
+            }
+            forAll(T,i)
+            {
+                fsC08::StartupVolumeSplit<scalar> split{};
+                if (!fsC08::startupVolumeSplit
+                    (oldLiquid[i],oldSolid[i],oldRL[i],oldRS[i],rL[i],rS[i],
+                     rhoEq[i],oldAlpha[i],oldP[i],p[i],phaseMass_->bulkModulusPa(),
+                     projectedL[i]>0 || oldSolid[i]>0,split))
+                    FatalErrorInFunction << "FS-C08 invalid startup material split cell="
+                        << i << exit(FatalError);
+                startupComponents[0][i]=split.geometry;
+                startupComponents[1][i]=split.pressure;
+                startupComponents[2][i]=split.thermal;
+                startupComponents[3][i]=split.conversion;
+                startupComponents[4][i]=split.reference;
+            }
+            for (label k=0;k<5;++k)
+                startupComponents[k].correctBoundaryConditions();
+            startupComponents.set(5,new volScalarField
             (
                 "metalTransport",
                 (projectedL-oldLiquid)/rhoEq
             ));
-            startupComponents.set(2,new volScalarField
+            startupComponents.set(6,new volScalarField
             (
                 "gasEOS",
-                gasMassOld/rG-(dimensionedScalar(dimless,1)-alpha1.oldTime())
+                gasMassOld/rG-(dimensionedScalar(dimless,1)-oldAlpha)
             ));
-            startupComponents.set(3,new volScalarField
+            startupComponents.set(7,new volScalarField
             (
                 "gasTransportAndSource",
                 (projectedG-gasMassOld)/rG
@@ -609,7 +635,12 @@ void Foam::solvers::fsC08ConservativeVoF::pressureCorrector()
         );
         scalar fixedTReplayDefect=0;
         forAll(T,i)
+        {
+            if (!std::isfinite(replayedVolume()[i]))
+                FatalErrorInFunction << "FS-C08 nonfinite fixed-T replay cell="
+                    << i << exit(FatalError);
             fixedTReplayDefect=max(fixedTReplayDefect,mag(replayedVolume()[i]));
+        }
         Info<< "FS_C08_FIXED_T_EQUILIBRIUM_REPLAY"
             << " corrector=" << iter
             << " maxResidual=" << fixedTReplayDefect << nl;

@@ -59,6 +59,17 @@ def parse(log):
                 values={k:number(fields[k]) for k in STARTUP[marker]}
                 if values["dt_s"]<=0:
                     raise ValueError("invalid startup dt")
+                # New C1 split emits real volume integrals; historic four-component
+                # logs remain readable. Never invent absent increments.
+                extra=("signedVolumeIncrement_m3","absoluteVolumeIncrement_m3",
+                       "maxCellVolumeIncrement","worstVolumeCell")
+                if marker=="FS_C08_STARTUP_PRESSURE_COMPONENT" and any(k in fields for k in extra):
+                    values.update({k:number(fields[k]) for k in extra})
+                    if (values["absoluteVolumeIncrement_m3"]<0
+                        or values["maxCellVolumeIncrement"]<0
+                        or values["worstVolumeCell"]<0
+                        or not values["worstVolumeCell"].is_integer()):
+                        raise ValueError("invalid startup volume integral")
                 # Native startup records have dt, not a physical time marker.
                 startup.append(dict(line=i,marker=marker,source=fields.get("source"),
                     minDpCell=fields.get("minDpCell"),**values))
