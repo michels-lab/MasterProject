@@ -4,7 +4,7 @@ Corte 27-11-2026. Etapa A 9/10, 8/10 hitos (80% técnico). Revisión estática d
 
 ## Paridad de archivos
 
-Base A: `cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/`. Referencia 2D: `cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/`.
+Base A: `Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/`. Referencia 2D: `Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/`.
 
 | Ruta relativa | Resultado |
 |---|---|

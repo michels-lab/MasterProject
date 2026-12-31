@@ -14,7 +14,7 @@ El investigador ejecutó el analizador **de solo lectura** sobre `~/OpenFOAM/C3D
 
 ## Corrección científica nueva
 
-El código `cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_solver_backed_recovery.py` incorpora:
+El código `Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_solver_backed_recovery.py` incorpora:
 
 1. **Éxito semántico:** busca `FOAM FATAL ERROR`, `FOAM FATAL IO ERROR` y `FOAM aborting` en el log completo. Un código de sistema `0` **no** marca PASS si aparece cualquiera de estas señales. Si encuentra la antigua carpeta `_02`, vuelve a clasificar los cuatro grupos como error **sin cambiar su informe original ni reejecutar funciones**.
 2. **Metadatos originales de malla comprobados:** reutiliza `stage_c14_3d_case_a.region_cells` y `whole_region_zone`/ `audit_existing_zone` para validar el metal real (C14 A, 8960 celdas). Antes de clonar, comprueba el total; en nueva copia comprueba hashes byte a byte de `points`, `faces`, `owner`, `neighbour`, `boundary`.

@@ -3,8 +3,8 @@ name: GRANADA B-FS-01 official VOF hydrodynamic analogue (no CFD)
 on:
   pull_request:
     paths:
-      - 'analysis_tools/granada_bfs01_vof_benchmark.py'
-      - 'analysis_tools/test_granada_bfs01_vof_benchmark.py'
+      - 'Analysis/analysis_tools/granada_bfs01_vof_benchmark.py'
+      - 'Analysis/analysis_tools/test_granada_bfs01_vof_benchmark.py'
       - 'docs/granada/B_FS_01_VOF_HYDRO_ANALOGUE_20261020.md'
       - '.github/workflows/granada-bfs01-vof.yml'
   workflow_dispatch:
@@ -22,7 +22,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Python compile
-        run: python3 -m py_compile analysis_tools/granada_bfs01_vof_benchmark.py analysis_tools/test_granada_bfs01_vof_benchmark.py
+        run: python3 -m py_compile Analysis/analysis_tools/granada_bfs01_vof_benchmark.py Analysis/analysis_tools/test_granada_bfs01_vof_benchmark.py
       - name: Fifteen synthetic non-destructive regressions
         run: python3 -m unittest discover -s analysis_tools -p test_granada_bfs01_vof_benchmark.py -v
       - name: Checkout official OpenFOAM Foundation 14 tutorial inputs
@@ -37,7 +37,7 @@ jobs:
             tutorials/compressibleVoF/damBreak
       - name: Stage B-FS-01 from genuine upstream source (no CFD)
         run: |
-          python3 analysis_tools/granada_bfs01_vof_benchmark.py stage \
+          python3 Analysis/analysis_tools/granada_bfs01_vof_benchmark.py stage \
             --tutorial upstream-foundation14/tutorials/compressibleVoF/damBreak \
             --out /tmp/quickcup-bfs01-hydro
           python3 - <<'PY'

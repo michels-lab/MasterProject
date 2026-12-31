@@ -15,7 +15,7 @@ import tempfile
 
 HOME = Path.home() / "OpenFOAM"
 REPO = Path(__file__).resolve().parents[1]
-A = REPO / "cases_3d/C3D_04_rounded_multiblock_pilot"
+A = REPO / "Sources/cases_3d/C3D_04_rounded_multiblock_pilot"
 V4 = A / "candidates/C3D04_V4_TRANSITION_REPAIR"
 sys.path.insert(0, str(A / "scripts"))
 from audit_v4_t02_nonorth import audit, SOURCE_VTK

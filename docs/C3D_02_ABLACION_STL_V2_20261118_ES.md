@@ -47,6 +47,6 @@ Analizar comparativamente el texto completo de `log.snappyHexMesh` de los dos en
 ## Referencias internas
 
 - [Diagnóstico de Foundation 14 y ensayos anteriores](C3D_02_NATIVE_CHECKMESH_20261117_ES.md)
-- [Fuentes binarias STL y procedencia](../cases_3d/C3D_02_metal_sand_clean/constant/geometry/STL_V2_APPROVED_SOURCES.md)
-- [Orquestador nativo ejecutado](../cases_3d/C3D_02_metal_sand_clean/scripts/run_stl_v2_ablation.sh)
+- [Fuentes binarias STL y procedencia](../Sources/cases_3d/C3D_02_metal_sand_clean/constant/geometry/STL_V2_APPROVED_SOURCES.md)
+- [Orquestador nativo ejecutado](../Sources/cases_3d/C3D_02_metal_sand_clean/scripts/run_stl_v2_ablation.sh)
 - [Registro de mallas CSV](C3D_02_MESH_TRIAL_REGISTRY_20261118.csv)

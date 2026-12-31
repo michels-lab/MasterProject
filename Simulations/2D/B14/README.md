@@ -1,7 +1,7 @@
 # B14 — 2D
 
-- [Material and reference inputs](../../../cases_controlled_buoyancy/B14_topFixedFlux_explicitRef)
-- [Geometry and staging source](../../../cases_controlled_buoyancy/B14_topFixedFlux_explicitRef)
+- [Material and reference inputs](../../../Sources/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef)
+- [Geometry and staging source](../../../Sources/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef)
 - [200 s preparation](../../../tools/prepare_campaign_200s.py)
 - [Adaptive MPI runner](../../../tools/run_adaptive_mpi_campaign.py)
 - [Fixed MPI runner](../../../tools/run_lab_fixed_mpi8.py)

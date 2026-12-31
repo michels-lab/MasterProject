@@ -1,6 +1,6 @@
 # Uva + Granada — comparación de sondas nativas A / C14-2D
 
-27-11-2026. Comparación directa de cuatro series originales completas, sin CFD. Fuentes fijadas: A 1ac7269161ce7f12c73d109571efbf35f572481a, 2D 03c543cad38bbc033a44d7d6c62b788f943116ed. Directorios cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful y cases_controlled_buoyancy/C14_topFixedFlux_explicitRef, ambos postProcessing/metal/temperatureProbe/0/.
+27-11-2026. Comparación directa de cuatro series originales completas, sin CFD. Fuentes fijadas: A 1ac7269161ce7f12c73d109571efbf35f572481a, 2D 03c543cad38bbc033a44d7d6c62b788f943116ed. Directorios Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful y Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef, ambos postProcessing/metal/temperatureProbe/0/.
 
 | Modelo | T blob | alpha1 blob | Coordenada m |
 |---|---|---|---|
@@ -23,4 +23,4 @@ RMSE T 6.70587043568 K; sesgo A-2D -1.77617138286 K; diferencia absoluta máxima
 |10|1466.36|1464.19|.973494|.964815|
 
 ## Automatización integral preparada
-analysis_tools/compare_c14_three_models.py y test_compare_c14_three_models.py, workflow manual .github/workflows/c14-three-model-comparison.yml. Fija tres commits, verifica coordenadas nominales de A/2D y reporte B, rechaza colisiones y datos no físicos, usa intersecciones sin interpolación. Objetivo 3838 archivos de perfil y filas de métricas (17*101 por A/B + 4*101 de 2D), 2525 filas comparativas (17*101 A/B + 2*4*101 frente a 2D). Exporta dos CSV y JSON SHA256 de fuentes/salidas a destino independiente. Seis pruebas de software añadidas, no ejecutadas en esta sesión. No existe aún resultado verificado de la campaña integral. El workflow solo postprocesa archivos publicados; no requiere OpenFOAM. La sonda B de 1 ms no está recuperada; no inventar una serie equivalente. Estados A 8/10, B 2/7 y campaña adaptativa 6/8 no cambian.
+Analysis/analysis_tools/compare_c14_three_models.py y test_compare_c14_three_models.py, workflow manual .github/workflows/c14-three-model-comparison.yml. Fija tres commits, verifica coordenadas nominales de A/2D y reporte B, rechaza colisiones y datos no físicos, usa intersecciones sin interpolación. Objetivo 3838 archivos de perfil y filas de métricas (17*101 por A/B + 4*101 de 2D), 2525 filas comparativas (17*101 A/B + 2*4*101 frente a 2D). Exporta dos CSV y JSON SHA256 de fuentes/salidas a destino independiente. Seis pruebas de software añadidas, no ejecutadas en esta sesión. No existe aún resultado verificado de la campaña integral. El workflow solo postprocesa archivos publicados; no requiere OpenFOAM. La sonda B de 1 ms no está recuperada; no inventar una serie equivalente. Estados A 8/10, B 2/7 y campaña adaptativa 6/8 no cambian.

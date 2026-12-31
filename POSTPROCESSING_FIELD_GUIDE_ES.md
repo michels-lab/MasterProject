@@ -12,7 +12,7 @@ C3D01/02 rechazados no tienen CFD; A/B sí tienen campos C14 10 s y B dos 200 s 
 
 
 **Actualización:** 2026-10-08 · **Caso inspeccionado:** C14 (y B14 para paridad de configuración)  
-**Tipo de evidencia:** configuración inspeccionada en Git; conclusiones de ejecución física citadas en analysis_results/v14_bc_comparison/summary.md.  
+**Tipo de evidencia:** configuración inspeccionada en Git; conclusiones de ejecución física citadas en Analysis/analysis_results/v14_bc_comparison/summary.md.  
 **IMPORTANTE:** la sola existencia de un functionObject no demuestra que se haya ejecutado. Los resultados numéricos deben contrastarse con los archivos generados y logs de cada corrida.
 
 > **2026-11-10 — límite de aplicación:** la prueba C3D-01 produjo únicamente una malla local no aceptada, **sin campos CFD 3D**. Los `functionObjects`, sondas, diagnósticos de fracción líquida y cierres energéticos descritos aquí corresponden a **C14/B14 2D**, no deben atribuirse a esa malla 3D. Véase [registro C3D](docs/C3D_01_ESTADO_REAL_20261110_ES.md).
@@ -72,13 +72,13 @@ Estos campos se escriben a los tiempos de escritura del caso. No son mediciones 
 
 ## 4. Qué puede vigilarse en vivo y qué no
 
-**Revisión posterior al push**: `analysis_tools/audit_pushed_results.py` inspecciona logs, perfiles y resultados ya almacenados en Git. No supervisa ni controla un proceso local.
+**Revisión posterior al push**: `Analysis/analysis_tools/audit_pushed_results.py` inspecciona logs, perfiles y resultados ya almacenados en Git. No supervisa ni controla un proceso local.
 
-**Auditor de configuración GitHub**: `analysis_tools/audit_postprocessing_config.py` revisa declaraciones y cobertura de V14. GitHub Actions ejecuta comprobaciones solamente cuando el workflow puede correr; no inicia OpenFOAM ni certifica automáticamente la física.
+**Auditor de configuración GitHub**: `Analysis/analysis_tools/audit_postprocessing_config.py` revisa declaraciones y cobertura de V14. GitHub Actions ejecuta comprobaciones solamente cuando el workflow puede correr; no inicia OpenFOAM ni certifica automáticamente la física.
 
 **Postproceso de campos ya efectuado por el usuario**: una simulación puede alcanzar End, pero pueden fallar foamLog o foamPostProcess. Revisar ambos logs, conteo de archivos/tiempos y los diagnósticos faltantes. No hacer afirmación global de estado sin revisar.
 
-**V14 ya analizado:** analysis_results/v14_bc_comparison/summary.md concluye tapa impermeable comprobada cara por cara y continuidad acumulada casi nula en C14; B14 tiene inconsistencia de continuidad del modelo variable-density en volumen fijo. Esto no es una validación experimental.
+**V14 ya analizado:** Analysis/analysis_results/v14_bc_comparison/summary.md concluye tapa impermeable comprobada cara por cara y continuidad acumulada casi nula en C14; B14 tiene inconsistencia de continuidad del modelo variable-density en volumen fijo. Esto no es una validación experimental.
 
 ## 5. Protocolo de alarma científica y manuales
 
@@ -91,14 +91,14 @@ Estos campos se escriben a los tiempos de escritura del caso. No son mediciones 
 
 ## 6. Referencias rastreables dentro del repositorio
 
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/functions
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/controlDict
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/lineProfiles
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/momentumPostProcessing
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/Allrun
-- analysis_results/v14_bc_comparison/summary.md
-- analysis_results/c11_energy2_test/summary.md
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/functions
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/controlDict
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/lineProfiles
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/momentumPostProcessing
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/Allrun
+- Analysis/analysis_results/v14_bc_comparison/summary.md
+- Analysis/analysis_results/c11_energy2_test/summary.md
 
 El detalle de clases internas de Foundation v14 se debe comprobar contra el código fuente antes de aceptar cambios en sintaxis o comportamientos nuevos. No rellenar lagunas de implementación con suposiciones.
 

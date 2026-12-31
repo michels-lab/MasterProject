@@ -38,7 +38,7 @@ Preserved: /home/michel/OpenFOAM/C3D05_STEP_GMSH_HEX_SUBDIV_COARSE_01
 **Un único comando para el investigador**, coherente con la regla permanente:
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/scripts/run_hex_subdivision_pilot.sh
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_hex_subdivision_pilot.sh
 ```
 
 **Criterios:** éxito de importación del CAD, generación de HEX8/QUAD4, volumen CAD correcto, `Mesh OK` padre/metal/arena sin bajar umbrales, `mappedWall` recíprocos e iguales áreas de contacto. Si el nuevo piloto `_02` falla en otro punto, **conservar ambos intentos HEX** y analizar la causa exacta antes de crear otro experimento.

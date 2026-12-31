@@ -45,4 +45,4 @@ Por tanto, se decidió conservar este piloto exitoso inmutable y construir `C3D_
 - La idea del doctor que funcionó fue **construir cellZones `metal/mold` en `blockMesh` usando caras compartidas**, luego dividir con `splitMeshRegions`; el doctor original era cuasi-2D, este piloto sí es 3D.
 - C3D-02 conserva las pruebas STL fallidas; C14 2D conserva la física verificada.
 
-Referencias: [código de C3D-03](../cases_3d/C3D_03_doctor_multiblock_pilot/README.md), [alternativa C3D-04](../cases_3d/C3D_04_rounded_multiblock_pilot/README.md), [método del doctor](C3D_02_REFERENCIA_DOCTOR_Y_OPCIONES_MALLADO_20261118_ES.md).
+Referencias: [código de C3D-03](../Sources/cases_3d/C3D_03_doctor_multiblock_pilot/README.md), [alternativa C3D-04](../Sources/cases_3d/C3D_04_rounded_multiblock_pilot/README.md), [método del doctor](C3D_02_REFERENCIA_DOCTOR_Y_OPCIONES_MALLADO_20261118_ES.md).

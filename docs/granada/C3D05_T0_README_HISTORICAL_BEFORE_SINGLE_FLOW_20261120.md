@@ -1,6 +1,6 @@
 # Copia histórica de README T0 — 20-11-2026
 
-Este documento preserva el estado del README de T0 **antes** de la consolidación de un único flujo de Granada. Contiene comandos antiguos T0a/T0b, referencias a nueve diccionarios y avisos añadidos cronológicamente. **NO es guía ejecutable vigente**. Referencia actual: [README T0](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/README.md) e [informe energético nativo](C3D05_T0_BALANCE_ENERGETICO_NATIVO_20261120_ES.md).
+Este documento preserva el estado del README de T0 **antes** de la consolidación de un único flujo de Granada. Contiene comandos antiguos T0a/T0b, referencias a nueve diccionarios y avisos añadidos cronológicamente. **NO es guía ejecutable vigente**. Referencia actual: [README T0](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/README.md) e [informe energético nativo](C3D05_T0_BALANCE_ENERGETICO_NATIVO_20261120_ES.md).
 
 ---
 
@@ -77,13 +77,13 @@ solver run. **No automatic CFD**, no claims of thermophysical validity.
 **T0a — preflight only, correct for the current missing inputs:**
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_t0_preflight.sh
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_t0_preflight.sh
 ```
 
 **T0b — guarded materialization, only AFTER T0_INPUTS.json is completed from evidence:**
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_t0_materialize.sh
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_t0_materialize.sh
 ```
 
 To store a parameter file **outside Git** and avoid changing tracked research input

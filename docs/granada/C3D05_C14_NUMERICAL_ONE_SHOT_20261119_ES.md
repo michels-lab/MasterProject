@@ -12,7 +12,7 @@ El modelo T0 tenía la malla aceptada (270,788 HEX8 y contacto recíproco, con 1
 
 ## 1. Datos heredados, cálculo derivado y límites
 
-Archivo fuente: `cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/`. Se releen **cinco archivos originales versionados**, con SHA-256 individual:
+Archivo fuente: `Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/`. Se releen **cinco archivos originales versionados**, con SHA-256 individual:
 
 - `constant/metal/materials/castIron`: `rho=6820 kg/m³`, `Cp=827 J/(kg K)`, `mu=0.0055 Pa s`, `Pr=0.14`, `molWeight=56`. La conducción equivalente heredada `k=Cp*mu/Pr ≈ 32.4893 W/(m K)` es derivada matemáticamente de C14, **no una medición**. **`Cv=Cp` es una hipótesis numérica explícita** para la región metal tratada como sólido a densidad constante, NO una equivalencia termodinámica demostrada.
 - `constant/mold/materials/silica`: `rho=1500 kg/m³`, `Cv=700 J/(kg K)`, `k=2 W/(m K)`, `molWeight=28` del modelo C14. No equivalen a propiedades certificadas de la arena QuickCup real.
@@ -25,15 +25,15 @@ Las condiciones externas de T0 siguen **adiabáticas** y la interfaz metal–are
 
 **Archivos incorporados:**
 
-- [`c14_numerical_reference.py`](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/c14_numerical_reference.py): lectura de fuentes C14, reglas dimensionales, hashes, hipótesis, bloqueo de valores ambiguos, salida no destructiva/idempotente. Se cotejan otra vez **todos los números** y los hashes antes de materializar T0; modificar cualquier valor o dejar una procedencia falsa provoca rechazo.
-- [`run_c14_numerical_granada.sh`](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_c14_numerical_granada.sh): **una sola orden WSL** para fuente C14 → copia de malla aceptada → 10 diccionarios parseados → objetivo energético → (solo con `--solve`) intento nativo corto `foamMultiRun`; no vuelve a ejecutar Gmsh/checkMesh ni sobreescribe referencias.
-- [`t0_energy_reference.py`](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/t0_energy_reference.py): lee los **volúmenes reales preservados** de `log.checkMesh.metal/mold` (con `Mesh OK`) y calcula `C_i = rho_i Cv_i V_i`, `E_0 = Σ C_i T_i(0)` y `T_eq = E_0 / Σ C_i` como **expectativa matemática del sistema cerrado**, con SHA-256 de entradas y logs. No presupone un valor de equilibrio obtenido por el solver ni una tolerancia universal inventada.
-- [`audit_t0_numerical_run.py`](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/audit_t0_numerical_run.py): interpreta la **salida real** del solver, comprueba código de salida, avance temporal, tiempo final, finalización y patrones FATAL/NaN; guarda un reporte por intento, sin confundir `run completed` con `energy closed`.
-- [Regresiones C14](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/test_c14_numerical_reference.py) y [regresiones energéticas/forenses](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/test_t0_energy_forensics.py); ejecutadas mediante el workflow integrado C3D-05 con `bash -n`, sin ejecutar CFD en CI.
+- [`c14_numerical_reference.py`](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/c14_numerical_reference.py): lectura de fuentes C14, reglas dimensionales, hashes, hipótesis, bloqueo de valores ambiguos, salida no destructiva/idempotente. Se cotejan otra vez **todos los números** y los hashes antes de materializar T0; modificar cualquier valor o dejar una procedencia falsa provoca rechazo.
+- [`run_c14_numerical_granada.sh`](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_c14_numerical_granada.sh): **una sola orden WSL** para fuente C14 → copia de malla aceptada → 10 diccionarios parseados → objetivo energético → (solo con `--solve`) intento nativo corto `foamMultiRun`; no vuelve a ejecutar Gmsh/checkMesh ni sobreescribe referencias.
+- [`t0_energy_reference.py`](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/t0_energy_reference.py): lee los **volúmenes reales preservados** de `log.checkMesh.metal/mold` (con `Mesh OK`) y calcula `C_i = rho_i Cv_i V_i`, `E_0 = Σ C_i T_i(0)` y `T_eq = E_0 / Σ C_i` como **expectativa matemática del sistema cerrado**, con SHA-256 de entradas y logs. No presupone un valor de equilibrio obtenido por el solver ni una tolerancia universal inventada.
+- [`audit_t0_numerical_run.py`](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/audit_t0_numerical_run.py): interpreta la **salida real** del solver, comprueba código de salida, avance temporal, tiempo final, finalización y patrones FATAL/NaN; guarda un reporte por intento, sin confundir `run completed` con `energy closed`.
+- [Regresiones C14](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/test_c14_numerical_reference.py) y [regresiones energéticas/forenses](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/test_t0_energy_forensics.py); ejecutadas mediante el workflow integrado C3D-05 con `bash -n`, sin ejecutar CFD en CI.
 
 **Único comando disponible para el futuro hito local** (este documento no pide al investigador hacer pruebas por separado):
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_c14_numerical_granada.sh --solve
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_c14_numerical_granada.sh --solve
 ```
 
 El modo por defecto `--prepare` genera y comprueba los ficheros sin resolver; `--solve` reúne toda la preparación anterior y lanza únicamente el diagnóstico numérico de 100 pasos en **`~/OpenFOAM/C3D05_T0_C14_SHK_01`**, distinto de `C3D05_T0_CONDUCTION_01` del caso físico. La salida y reporte previos no se sobreescriben. Si falta Foundation14 o cambia el SHA del caso aceptado se bloquea antes de ejecutar. La carpeta original CAD/malla sigue protegida.

@@ -38,10 +38,10 @@ def fixture(have_contraction:bool=True):
     run("-C",repo,"push","-u","origin","main")
     run("-C",repo,"checkout","-b","research/fs-c02-metal-air-vof-20261117")
     (repo/"CONTRACTION.txt").write_text("live contraction source\n")
-    fs_source=repo/"freesurface/FS-C06_vof_solidification/README.md"
+    fs_source=repo/"Sources/freesurface/FS-C06_vof_solidification/README.md"
     fs_source.parent.mkdir(parents=True)
     fs_source.write_text("committed FS-C06 native contraction source\n")
-    run("-C",repo,"add","CONTRACTION.txt","freesurface/FS-C06_vof_solidification/README.md")
+    run("-C",repo,"add","CONTRACTION.txt","Sources/freesurface/FS-C06_vof_solidification/README.md")
     run("-C",repo,"commit","-m","contraction")
     run("-C",repo,"push","-u","origin","research/fs-c02-metal-air-vof-20261117")
     run("-C",repo,"checkout","main")

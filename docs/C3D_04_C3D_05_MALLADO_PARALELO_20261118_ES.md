@@ -1,4 +1,4 @@
-> **18-11-2026 — CAD SUBIDO Y ACTIVADO:** los STEP originales de SolidWorks de metal y molde están ahora **subidos y verificados byte a byte en GitHub** ([metal](../cases_3d/C3D_05_step_gmsh_conformal/constant/geometry/metalmm.STEP), [molde](../cases_3d/C3D_05_step_gmsh_conformal/constant/geometry/QuickCupmm.STEP)). En la próxima sincronización de WSL, `C3D-05/Allmesh` los selecciona directamente desde el repositorio. **Ya no está bloqueado por disponibilidad del CAD; la ejecución sigue pendiente** de comprobar instalación Gmsh y veredicto de malla nativa OF14. C3D-04 y C3D-05 aún son dos rutas de mallado *no ejecutadas*; C3D-03 conserva éxito previo verificado. [Auditoría](C3D_05_STEP_SOURCE_AUDIT_20261118_ES.md).
+> **18-11-2026 — CAD SUBIDO Y ACTIVADO:** los STEP originales de SolidWorks de metal y molde están ahora **subidos y verificados byte a byte en GitHub** ([metal](../Sources/cases_3d/C3D_05_step_gmsh_conformal/constant/geometry/metalmm.STEP), [molde](../Sources/cases_3d/C3D_05_step_gmsh_conformal/constant/geometry/QuickCupmm.STEP)). En la próxima sincronización de WSL, `C3D-05/Allmesh` los selecciona directamente desde el repositorio. **Ya no está bloqueado por disponibilidad del CAD; la ejecución sigue pendiente** de comprobar instalación Gmsh y veredicto de malla nativa OF14. C3D-04 y C3D-05 aún son dos rutas de mallado *no ejecutadas*; C3D-03 conserva éxito previo verificado. [Auditoría](C3D_05_STEP_SOURCE_AUDIT_20261118_ES.md).
 
 > **ACTUALIZACIÓN 18-11-2026 — CAMBIO DE ESTADO DE CAD:** se recibieron en chat los dos STEP sólidos reales de SolidWorks, **ya validados como B-Rep auténticos**. Metal 47,988.524998 mm³; arena 102,843.320825 mm³; interfaz CAD estimada por unión booleana 6,352.821119 mm², correspondiente a la referencia STL en +0.00295 %. [Registro primario](C3D_05_STEP_SOURCE_AUDIT_20261118_ES.md). Donde el plan histórico dice «falta STEP» significa **falta disponibilidad de esos archivos en la WSL para ejecutar**, NO que todavía haya que exportarlos. C3D-04 y C3D-05 siguen sin ejecución nueva ni CFD; conservar y comparar ambas vías.
 
@@ -39,19 +39,19 @@ La **segunda alternativa independiente** es `C3D-05`: mallado multivolumen **no 
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-bash cases_3d/C3D_04_rounded_multiblock_pilot/tests/test_rounded_multiblock_static.sh &&
-bash cases_3d/C3D_04_rounded_multiblock_pilot/Allmesh
+bash Sources/cases_3d/C3D_04_rounded_multiblock_pilot/tests/test_rounded_multiblock_static.sh &&
+bash Sources/cases_3d/C3D_04_rounded_multiblock_pilot/Allmesh
 ```
 
-**Ruta B (preparada, depende del STEP):** exportar desde SolidWorks dos cuerpos sólidos, `metal.step` y `mold.step`, con unidades milimétricas, mismo origen y sin duplicación de volumen. Gmsh valida contacto y geometría antes de mallar. El usuario ejecutará después `C3D-05/Allmesh`, según [manual de C3D-05](../cases_3d/C3D_05_step_gmsh_conformal/README.md).
+**Ruta B (preparada, depende del STEP):** exportar desde SolidWorks dos cuerpos sólidos, `metal.step` y `mold.step`, con unidades milimétricas, mismo origen y sin duplicación de volumen. Gmsh valida contacto y geometría antes de mallar. El usuario ejecutará después `C3D-05/Allmesh`, según [manual de C3D-05](../Sources/cases_3d/C3D_05_step_gmsh_conformal/README.md).
 
 **Política de preservación:** no sobrescribir `C3D-03` validado, ni C3D-02 rechazado, ni STEP/STL originales, ni la física C14. Cada ensayo en carpeta WSL distinta; no ejecutar CFD automáticamente.
 
 ## Evidencias
 
-- [El doctor original: blockMesh cuasi-2D](../doctor_original/cht/system/blockMeshDict).
+- [El doctor original: blockMesh cuasi-2D](../Sources/doctor_original/cht/system/blockMeshDict).
 - [C3D-03 malla 3D real aceptada](C3D_03_RESULTADO_NATIVO_20261118_ES.md).
-- [C3D-04 bloque curvo](../cases_3d/C3D_04_rounded_multiblock_pilot/README.md).
-- [C3D-05 CAD STEP y Gmsh](../cases_3d/C3D_05_step_gmsh_conformal/README.md).
+- [C3D-04 bloque curvo](../Sources/cases_3d/C3D_04_rounded_multiblock_pilot/README.md).
+- [C3D-05 CAD STEP y Gmsh](../Sources/cases_3d/C3D_05_step_gmsh_conformal/README.md).
 - [Gmsh tutorial 16, fragment](https://gmsh.info/doc/texinfo/gmsh.html#t16).
 - [Gmsh tutorial 20, import STEP](https://gmsh.info/doc/texinfo/gmsh.html#t20).

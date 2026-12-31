@@ -5,15 +5,15 @@ on:
     paths:
       - '.github/agents/**'
       - '.github/workflows/quickcup-research-audit.yml'
-      - 'analysis_tools/audit_pushed_results.py'
-      - 'analysis_tools/audit_postprocessing_config.py'
-      - 'analysis_tools/preflight_sensitivity_cases.py'
-      - 'analysis_tools/test_preflight_sensitivity.py'
-      - 'analysis_tools/check_run_registry.py'
-      - 'analysis_tools/test_check_run_registry_3d.py'
-      - 'cases_controlled_buoyancy/**'
-      - 'cases_3d/**'
-      - 'analysis_results/**'
+      - 'Analysis/analysis_tools/audit_pushed_results.py'
+      - 'Analysis/analysis_tools/audit_postprocessing_config.py'
+      - 'Analysis/analysis_tools/preflight_sensitivity_cases.py'
+      - 'Analysis/analysis_tools/test_preflight_sensitivity.py'
+      - 'Analysis/analysis_tools/check_run_registry.py'
+      - 'Analysis/analysis_tools/test_check_run_registry_3d.py'
+      - 'Sources/cases_controlled_buoyancy/**'
+      - 'Sources/cases_3d/**'
+      - 'Analysis/analysis_results/**'
       - 'RUN_CASE_REGISTRY.csv'
       - 'RUN_MASTER_PROTOCOL.md'
       - 'POSTPROCESSING_FIELD_GUIDE_ES.md'
@@ -23,13 +23,13 @@ on:
     paths:
       - '.github/agents/**'
       - '.github/workflows/quickcup-research-audit.yml'
-      - 'analysis_tools/audit_pushed_results.py'
-      - 'analysis_tools/preflight_sensitivity_cases.py'
-      - 'analysis_tools/test_preflight_sensitivity.py'
-      - 'analysis_tools/check_run_registry.py'
-      - 'analysis_tools/test_check_run_registry_3d.py'
-      - 'cases_controlled_buoyancy/**'
-      - 'cases_3d/**'
+      - 'Analysis/analysis_tools/audit_pushed_results.py'
+      - 'Analysis/analysis_tools/preflight_sensitivity_cases.py'
+      - 'Analysis/analysis_tools/test_preflight_sensitivity.py'
+      - 'Analysis/analysis_tools/check_run_registry.py'
+      - 'Analysis/analysis_tools/test_check_run_registry_3d.py'
+      - 'Sources/cases_controlled_buoyancy/**'
+      - 'Sources/cases_3d/**'
       - 'RUN_CASE_REGISTRY.csv'
   workflow_dispatch:
   schedule:
@@ -61,19 +61,19 @@ jobs:
       - name: Check V15/V16 controlled input provenance (no CFD)
         run: |
           python3 -m unittest discover -s analysis_tools -p 'test_preflight_sensitivity.py' -v
-          python3 analysis_tools/preflight_sensitivity_cases.py --mode auto --strict
+          python3 Analysis/analysis_tools/preflight_sensitivity_cases.py --mode auto --strict
       - name: Test read-only C3D preliminary STL geometry gate (synthetic only)
         run: python3 -m unittest discover -s analysis_tools -p 'test_preflight_c3d_stl.py' -v
       - name: Static 3D case input tests (no OpenFOAM, no solver)
         run: |
-          python3 -m unittest discover -s cases_3d/C3D_01_metal_mold/scripts -p 'test_c3d_background_case.py' -v
-          bash -n cases_3d/C3D_01_metal_mold/scripts/run_blockMesh_only.sh
+          python3 -m unittest discover -s Sources/cases_3d/C3D_01_metal_mold/scripts -p 'test_c3d_background_case.py' -v
+          bash -n Sources/cases_3d/C3D_01_metal_mold/scripts/run_blockMesh_only.sh
       - name: Test registered 3D path resolution before checking registry
         run: python3 -m unittest discover -s analysis_tools -p 'test_check_run_registry_3d.py' -v
       - name: Check scientific case registry
-        run: python3 analysis_tools/check_run_registry.py
+        run: python3 Analysis/analysis_tools/check_run_registry.py
       - name: Check V14 functionObject definitions and documentation
-        run: python3 analysis_tools/audit_postprocessing_config.py --strict --out analysis_results/agent_checks/static.json
+        run: python3 Analysis/analysis_tools/audit_postprocessing_config.py --strict --out Analysis/analysis_results/agent_checks/static.json
       - name: Audit pushed results, never simulate
         shell: bash
         env:
@@ -83,13 +83,13 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$EVENT" = "push" ]; then
-            python3 analysis_tools/audit_pushed_results.py --changed-base "${PUSH_BASE:-}"
+            python3 Analysis/analysis_tools/audit_pushed_results.py --changed-base "${PUSH_BASE:-}"
           elif [ "$EVENT" = "pull_request" ]; then
-            python3 analysis_tools/audit_pushed_results.py --changed-base "${PR_BASE:-}"
+            python3 Analysis/analysis_tools/audit_pushed_results.py --changed-base "${PR_BASE:-}"
           else
-            python3 analysis_tools/audit_pushed_results.py --all
+            python3 Analysis/analysis_tools/audit_pushed_results.py --all
           fi
-          cat analysis_results/agent_checks/post_push/report.md >> "$GITHUB_STEP_SUMMARY"
+          cat Analysis/analysis_results/agent_checks/post_push/report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve read-only post-push report
         if: always()
         uses: actions/upload-artifact@v4
@@ -98,7 +98,7 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
           path: |
-            analysis_results/agent_checks/static.json
-            analysis_results/agent_checks/post_push/report.md
-            analysis_results/agent_checks/post_push/report.json
+            Analysis/analysis_results/agent_checks/static.json
+            Analysis/analysis_results/agent_checks/post_push/report.md
+            Analysis/analysis_results/agent_checks/post_push/report.json
 # Forbidden here: OpenFOAM installation, Allrun, Allclean, foamMultiRun, blockMesh or any solver launch.

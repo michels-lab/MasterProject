@@ -40,9 +40,9 @@ Fuentes públicas: [Foundation 13, `primitiveMeshCheck.C`, rutina `cellDetermina
 
 ## Herramientas nuevas de lectura, no destructivas
 
-- [`diagnose_existing_mesh.py`](../cases_3d/C3D_05_step_gmsh_conformal/scripts/diagnose_existing_mesh.py): confirma predicates que fallan, números de regiones, volúmenes, y fragmentos nativos del log.
-- [`audit_underdetermined_topology.py`](../cases_3d/C3D_05_step_gmsh_conformal/scripts/audit_underdetermined_topology.py): **lee** `underdeterminedCells`, `owner`, `neighbour`, `boundary` de mallas regionales y resume número de caras de frontera e internas en cada celda rechazada y qué parche toca. Si no existe el `cellSet`, reporta limitación sin modificar evidencia.
-- [`measure_interface_area.py`](../cases_3d/C3D_05_step_gmsh_conformal/scripts/measure_interface_area.py): aunque `Allmesh` se detuvo antes del análisis, se puede ejecutar **aparte** sobre la malla preservada para medir área real sobre caras, con archivo JSON de salida **nuevo**.
+- [`diagnose_existing_mesh.py`](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/diagnose_existing_mesh.py): confirma predicates que fallan, números de regiones, volúmenes, y fragmentos nativos del log.
+- [`audit_underdetermined_topology.py`](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/audit_underdetermined_topology.py): **lee** `underdeterminedCells`, `owner`, `neighbour`, `boundary` de mallas regionales y resume número de caras de frontera e internas en cada celda rechazada y qué parche toca. Si no existe el `cellSet`, reporta limitación sin modificar evidencia.
+- [`measure_interface_area.py`](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/measure_interface_area.py): aunque `Allmesh` se detuvo antes del análisis, se puede ejecutar **aparte** sobre la malla preservada para medir área real sobre caras, con archivo JSON de salida **nuevo**.
 
 ### Comandos para el siguiente diagnóstico del caso B
 
@@ -50,12 +50,12 @@ Fuentes públicas: [Foundation 13, `primitiveMeshCheck.C`, rutina `cellDetermina
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
 
-python3 -m unittest discover -s cases_3d/C3D_05_step_gmsh_conformal/tests -p 'test_audit_underdetermined_topology.py' -v
+python3 -m unittest discover -s Sources/cases_3d/C3D_05_step_gmsh_conformal/tests -p 'test_audit_underdetermined_topology.py' -v
 
-python3 cases_3d/C3D_05_step_gmsh_conformal/scripts/audit_underdetermined_topology.py \
+python3 Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/audit_underdetermined_topology.py \
   ~/OpenFOAM/C3D05_STEP_GMSH_PILOT_01
 
-python3 cases_3d/C3D_05_step_gmsh_conformal/scripts/measure_interface_area.py \
+python3 Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/measure_interface_area.py \
   ~/OpenFOAM/C3D05_STEP_GMSH_PILOT_01 \
   --out ~/OpenFOAM/C3D05_STEP_GMSH_PILOT_01/CONTACT_AREA_DIAGNOSTIC_ONLY.json
 ```

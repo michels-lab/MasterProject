@@ -10,8 +10,8 @@
 |---|---|---|---|
 | **A** | BlockMesh · C3D04 | Revisión priorizada de pendientes; el fallo adaptativo permanece como bloqueo documentado. No se declara causa raíz ni validación física. | [Handoff A/B · 10-12-2026](docs/granada/HANDOFF_REVISION_AB_20261210_ES.md) · [Registro de hitos A](docs/C3D04_CASE_A_STATUS.json) (corte 27-11-2026) |
 | **B** | Gmsh · C3D05 | Referencia funcional. El registro técnico disponible marca 2/7 hitos cerrados; T0, conservación, convergencia y validación física siguen abiertos en ese corte. | [Handoff A/B · 10-12-2026](docs/granada/HANDOFF_REVISION_AB_20261210_ES.md) · [Estado B](docs/PROJECT_STAGE_STATUS.json) (corte 27-11-2026) |
-| **C** | Contracción | Prioridad de revisión C-01/C-07; las diferencias de la rama de investigación frente a las auditorías de `main` deben conciliarse antes de declarar estado consolidado. | [Handoff Claude · 09-12-2026](docs/granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md) · [Clasificación oficial](postprimeravance/README.md) |
-| **D** | Recalentamiento | Punto de partida documentado; física y alcance siguen por definir. No se infiere implementación ni validación. | [Handoff Claude · 09-12-2026](docs/granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md) · [Clasificación oficial](postprimeravance/README.md) |
+| **C** | Contracción | Prioridad de revisión C-01/C-07; las diferencias de la rama de investigación frente a las auditorías de `main` deben conciliarse antes de declarar estado consolidado. | [Handoff Claude · 09-12-2026](docs/granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md) · [Clasificación oficial](Sources/postprimeravance/README.md) |
+| **D** | Recalentamiento | Punto de partida documentado; física y alcance siguen por definir. No se infiere implementación ni validación. | [Handoff Claude · 09-12-2026](docs/granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md) · [Clasificación oficial](Sources/postprimeravance/README.md) |
 
 **Regla de lectura:** no hay un porcentaje global de tesis. Los porcentajes de hitos pertenecen a contratos independientes de cada caso y a cortes fechados; no deben compararse ni reutilizarse entre líneas.
 
@@ -20,7 +20,7 @@
 - **[Simulations](Simulations/README.md):** acceso por geometría y composición (2D, 3D-A, 3D-B; B14/C14).
 
 - **[Índice de documentación](docs/DOCUMENTATION_INDEX.md):** manuales, protocolos, auditorías e informes técnicos.
-- **[Clasificación A/B/C/D y worktrees](postprimeravance/README.md):** ramas oficiales, límites y reglas de operación.
+- **[Clasificación A/B/C/D y worktrees](Sources/postprimeravance/README.md):** ramas oficiales, límites y reglas de operación.
 - **[Historial cronológico completo](docs/HISTORIAL.md):** entradas históricas preservadas del README anterior.
 - **[Estado técnico B](docs/PROJECT_STAGE_STATUS.json)** y **[estado técnico A](docs/C3D04_CASE_A_STATUS.json):** registros estructurados de sus respectivos alcances; respetar sus fechas y contratos.
 - **[Protocolo de curvas de enfriamiento](docs/COOLING_CURVE_ANALYSIS_PROTOCOL_ES.md):** análisis T(t), dT/dt y, cuando sea resoluble, d²T/dt².

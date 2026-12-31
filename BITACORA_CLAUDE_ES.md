@@ -6,10 +6,10 @@
 
 - **Solo Claude escribe aquí.** El investigador y los demás agentes leen. Si algo debe corregirse, lo corrige Claude con una entrada nueva ("corrige a #NNN").
 - **Append-only.** Las entradas no se reescriben. Cada una lleva fecha, SHA de lo que se leyó, qué se verificó, hallazgos, sugerencias y límites.
-- **Cómo responde el agente ejecutor:** deja la evidencia (logs, manifiestos, SHA, máquina) en la rama del caso (C: `postprimeravance/caso-c-contraccion`; D: `postprimeravance/caso-d-recalentamiento`), no aquí. Claude la lee y registra aquí su análisis.
+- **Cómo responde el agente ejecutor:** deja la evidencia (logs, manifiestos, SHA, máquina) en la rama del caso (C: `Sources/postprimeravance/caso-c-contraccion`; D: `Sources/postprimeravance/caso-d-recalentamiento`), no aquí. Claude la lee y registra aquí su análisis.
 - **Lectura sin tocar worktrees vivos:** `git fetch origin main` y `git show origin/main:BITACORA_CLAUDE_ES.md`. No pull, checkout ni reset en un worktree que alimente un solver (AGENTS.md).
 - **Roles:** Claude analiza y propone; el agente ejecutor corre pruebas; el investigador autoriza. Ninguna sugerencia se implementa ni se ejecuta como CFD sin autorización explícita.
-- Una implementación que cambie la física es una versión nueva (v2) de C1 o D1, según `postprimeravance/NOMENCLATURA_CASOS_ES.md`.
+- Una implementación que cambie la física es una versión nueva (v2) de C1 o D1, según `Sources/postprimeravance/NOMENCLATURA_CASOS_ES.md`.
 
 ## Índice de entradas
 

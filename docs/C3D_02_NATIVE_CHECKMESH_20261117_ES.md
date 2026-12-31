@@ -4,8 +4,8 @@
 
 ## Procedencia
 Evidencia **real** remitida por el investigador desde Ubuntu WSL con OpenFOAM Foundation 14:
-`bash cases_3d/C3D_02_metal_sand_clean/Allmesh` produjo `BLOCKED / checkMesh.metal`; el investigador ejecutó
-`bash cases_3d/C3D_02_metal_sand_clean/Allmesh --diagnose`, que leyó el log metálico existente y ejecutó únicamente `checkMesh` para la arena.
+`bash Sources/cases_3d/C3D_02_metal_sand_clean/Allmesh` produjo `BLOCKED / checkMesh.metal`; el investigador ejecutó
+`bash Sources/cases_3d/C3D_02_metal_sand_clean/Allmesh --diagnose`, que leyó el log metálico existente y ejecutó únicamente `checkMesh` para la arena.
 
 Carpeta local de evidencia: `~/OpenFOAM/C3D02_NATIVE_OF14_01`. No se ha corrido `foamMultiRun` ni validado CHT.
 
@@ -44,7 +44,7 @@ Se amplió el mismo `Allmesh --diagnose`: además de consultar los logs, genera 
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-bash cases_3d/C3D_02_metal_sand_clean/Allmesh --diagnose
+bash Sources/cases_3d/C3D_02_metal_sand_clean/Allmesh --diagnose
 ```
 
 Resultado esperado: `~/OpenFOAM/C3D02_NATIVE_OF14_01/NATIVE_DIAGNOSTIC.txt`, los `native_quality/{metal,mold}/log.checkMesh` y los VTK específicos exportados por OpenFOAM. La ejecución del nuevo diagnóstico aún no está confirmada en Ubuntu.
@@ -67,7 +67,7 @@ Para producir una primera comparación numérica reproducible sin depender de Py
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-bash cases_3d/C3D_02_metal_sand_clean/Allmesh --candidate-smooth
+bash Sources/cases_3d/C3D_02_metal_sand_clean/Allmesh --candidate-smooth
 ```
 
 Este comando copia los diccionarios de origen a `~/OpenFOAM/C3D02_NATIVE_SMOOTH_01`, modifica **solo esa copia** mediante `foamDictionary -entry snapControls/nSmoothPatch -set 6`, ejecuta `blockMesh`, `snappyHexMesh`, `splitMeshRegions` y `checkMesh` nativos en **ambos** materiales y entrega una tabla `CANDIDATE_COMPARISON.tsv` con los conteos base/candidato. El caso anterior `C3D02_NATIVE_OF14_01` se utiliza como **referencia de solo lectura**. No sobrescribe carpetas existentes, no baja criterios de calidad, no ejecuta `foamMultiRun`. Si cualquiera de las regiones no pasa, informa rechazo.
@@ -80,7 +80,7 @@ Este comando copia los diccionarios de origen a `~/OpenFOAM/C3D02_NATIVE_SMOOTH_
 El investigador ejecutó en Ubuntu:
 
 ```bash
-bash cases_3d/C3D_02_metal_sand_clean/Allmesh --candidate-smooth
+bash Sources/cases_3d/C3D_02_metal_sand_clean/Allmesh --candidate-smooth
 ```
 
 Resultados de `checkMesh` (ambas regiones):
@@ -103,7 +103,7 @@ Para **recalcular desde los logs existentes sin remallar**, ejecutar:
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-bash cases_3d/C3D_02_metal_sand_clean/Allmesh --compare
+bash Sources/cases_3d/C3D_02_metal_sand_clean/Allmesh --compare
 ```
 
 Salida nueva: `~/OpenFOAM/C3D02_NATIVE_SMOOTH_01/CANDIDATE_COMPARISON_CORRECTED.tsv`. Se preserva la tabla defectuosa original para auditoría, no se sobrescriben logs, no se modifica C14 ni se ejecuta OpenFOAM/CFD. **Aún no se ha ejecutado este modo corregido en Ubuntu del investigador.**
@@ -116,7 +116,7 @@ Revisar espacialmente los VTK de celdas cóncavas, celdas con determinantes bajo
 
 A solicitud expresa del investigador, el siguiente ensayo lleva el nombre **c3d - better**, almacenado como `~/OpenFOAM/c3d-better` para usar una ruta sin espacios compatible con herramientas OpenFOAM.
 
-Comando: `bash cases_3d/C3D_02_metal_sand_clean/Allmesh --better`.
+Comando: `bash Sources/cases_3d/C3D_02_metal_sand_clean/Allmesh --better`.
 
 La prueba repite el mallado original con el diccionario fuente L2 y `nSmoothPatch=3` en nueva carpeta y comprueba **ambas** regiones con OpenFOAM. No continúa automáticamente al solver y no toca los STL, valores físicos C14 ni ensayos históricos. Su tabla `C3D_BETTER_COMPARISON.tsv` conserva métricas de los logs del baseline y nueva malla, incluidos volúmenes totales. El nombre **no expresa un logro de calidad** antes de ejecutar `checkMesh`. Todavía no se ha ejecutado en Ubuntu.
 
@@ -147,7 +147,7 @@ No repetir nuevamente la misma malla, no adoptar `nSmoothPatch=6`, no disminuir 
 
 Evidencia **real** recibida del usuario, luego de `git pull --ff-only` y `check_stl_v2.sh`:
 - `metal_v2.stl` y `mold_v2.stl`: SHA-256 correctos y `surfaceCheck` terminó para ambos en OpenFOAM Foundation 14 (el script suprimía el detalle de superficie; no inferir aún área/cierre del log no recibido).
-- `bash cases_3d/C3D_02_metal_sand_clean/Allmesh --stl-v2` llegó a la validación de parches regionales y terminó con **`ERROR [STAGE_C14_MATERIALS]: metal_to_mold is not mappedWall`**. El mensaje de etapa era **incorrecto**: el archivo de materiales ya había sido copiado y controlado, pero `STAGE` no se actualizaba al iniciar la inspección de interfaz. El error de `mappedWall` puede significar parche ausente, tipo no conforme o un problema del parser; **la terminal compartida no contiene el `polyMesh/boundary` real**. No afirmar todavía cuál de esas posibilidades ocurrió.
+- `bash Sources/cases_3d/C3D_02_metal_sand_clean/Allmesh --stl-v2` llegó a la validación de parches regionales y terminó con **`ERROR [STAGE_C14_MATERIALS]: metal_to_mold is not mappedWall`**. El mensaje de etapa era **incorrecto**: el archivo de materiales ya había sido copiado y controlado, pero `STAGE` no se actualizaba al iniciar la inspección de interfaz. El error de `mappedWall` puede significar parche ausente, tipo no conforme o un problema del parser; **la terminal compartida no contiene el `polyMesh/boundary` real**. No afirmar todavía cuál de esas posibilidades ocurrió.
 - Se conservó `~/OpenFOAM/c3d-better-stl-v2`. Ni el script ejecutó `checkMesh` regional (se detuvo antes), ni se ejecutó `foamMultiRun`. No hay comparación de calidad v2 demostrada aún.
 
 **Corrección de trazabilidad:** el pipeline cambia ahora a `STAGE=CHECK_INTERFACE` después de completar con éxito los materiales de C14. Se añadió `scripts/native_interface_audit.sh` (lector Bash/awk del archivo real `polyMesh/boundary`) y `Allmesh --audit-stl-v2` para diagnosticar **el mallado ya generado**, sin `blockMesh`, `snappyHexMesh` ni `splitMeshRegions` adicionales. El modo genera `STL_V2_INTERFACE_AUDIT.txt` con todos los parches/tipos/`nFaces`, incluye extractos del log original `splitMeshRegions`, y realiza `checkMesh -allGeometry -allTopology -writeSurfaces -writeSets` en los dos `polyMesh` **existentes** para recuperar las métricas de calidad sin volver a mallar. Genera `STL_V2_COMPARISON_AUDIT.tsv` desde los logs, preservando el estado de fallo original. La ejecución del nuevo modo en Ubuntu aún está pendiente.
@@ -155,7 +155,7 @@ Evidencia **real** recibida del usuario, luego de `git pull --ff-only` y `check_
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-bash cases_3d/C3D_02_metal_sand_clean/Allmesh --audit-stl-v2
+bash Sources/cases_3d/C3D_02_metal_sand_clean/Allmesh --audit-stl-v2
 ```
 
 **Criterio de decisión científica:** si la interfaz realmente falta, inspeccionar el contacto CAD y la asignación de celdas y superficies del nuevo STL antes de cambiar `mappedWall` a mano. Si el parche existe como `mappedWall` y el script lo interpretó mal, corregir solamente el parser; si hay un tipo distinto o no coincide el número de caras, no falsificar contacto térmico. Independientemente, evaluar las métricas de ambas mallas regionales, los volúmenes y los defectos VTK antes de autorizar CFD.
@@ -177,7 +177,7 @@ Auditoría geométrica independiente de los STL definitivos (`metal_v2.stl`, `mo
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-bash cases_3d/C3D_02_metal_sand_clean/scripts/diagnose_stl_v2_zones.sh
+bash Sources/cases_3d/C3D_02_metal_sand_clean/scripts/diagnose_stl_v2_zones.sh
 ```
 
 Esta salida debe fijar el punto real de pérdida: no recomendar ajustes arbitrarios de `nSmoothPatch`, `faceType` ni selección de `mappedWall` hasta identificarlo. Mantener `~/OpenFOAM/c3d-better-stl-v2` y la evidencia de STL v2 congelados.
@@ -204,7 +204,7 @@ Se agregaron dos variantes de `Allmesh` que cambian un solo STL desde los binari
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-bash cases_3d/C3D_02_metal_sand_clean/scripts/run_stl_v2_ablation.sh
+bash Sources/cases_3d/C3D_02_metal_sand_clean/scripts/run_stl_v2_ablation.sh
 ```
 
 **Criterio:** primero recuperar de forma objetiva decenas de miles de celdas físicas, volúmenes cercanos a CAD e interfaz metal–arena, antes de discutir concavidad o CFD. Un fallo en una variante y no en la otra identificaría qué cambio de geometría interfiere con `cellZone`; si las dos variantes funcionan y la pareja v2 colapsa, investigar interacción entre ambas triangulaciones coincidentes. No modificar originales ni `mappedWall` a mano. La ejecución de estas dos variantes sigue pendiente en la laptop.

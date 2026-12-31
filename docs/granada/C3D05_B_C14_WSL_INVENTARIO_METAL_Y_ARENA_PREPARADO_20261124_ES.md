@@ -32,11 +32,11 @@ Interpretación:
 
 Script:
 
-`cases_3d/C3D_05_step_gmsh_conformal/c14_physics/quantify_existing_case_b_c14_mold_and_combined_inventory.py`
+`Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/quantify_existing_case_b_c14_mold_and_combined_inventory.py`
 
 Pruebas negativas/de geometría:
 
-`cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_mold_and_combined_inventory.py` (**8 tests en código; ejecución real/CI todavía no confirmada**).
+`Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_mold_and_combined_inventory.py` (**8 tests en código; ejecución real/CI todavía no confirmada**).
 
 Este código nuevo recupera **solo en lectura** la corrida completa C14, el postrun nativo SHA y el inventario metal original y sus firmas, y calcula:
 
@@ -58,7 +58,7 @@ Destino aislado `~/OpenFOAM/C3D05_B_C14_MOLD_COMBINED_REFERENCE_STORAGE_01`, pre
 ### Próxima orden WSL (SOLO LECTURA, NO CFD)
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B -m unittest discover -s cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests -p "test_existing_case_b_c14_mold_and_combined_inventory.py" -v && python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/quantify_existing_case_b_c14_mold_and_combined_inventory.py
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B -m unittest discover -s Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests -p "test_existing_case_b_c14_mold_and_combined_inventory.py" -v && python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/quantify_existing_case_b_c14_mold_and_combined_inventory.py
 ```
 
 **No se ha observado ejecución de este bloque en WSL** y NO se conoce `Delta E_sensible_molde(10s)` ni la suma de almacenamiento todavía. Si las pruebas fallan o la malla no cumple, el segundo comando no corre por `&&`, y los datos existentes quedan preservados.

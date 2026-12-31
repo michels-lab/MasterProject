@@ -12,7 +12,7 @@ La revisión nueva detectó un segundo punto sin verificar: el flujo de código 
 
 ## Bloque 1. Integración con OpenFOAM Foundation 14 real, sin solver
 
-Se añadió [`tests/smoke_native_foundation14_energy.py`](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/smoke_native_foundation14_energy.py) y [CI correspondiente](../../.github/workflows/c3d05-foundation14-energy-smoke.yml), con `gerlero/setup-openfoam@v1` y `openfoam-version: 14` en `ubuntu-24.04`.
+Se añadió [`tests/smoke_native_foundation14_energy.py`](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/smoke_native_foundation14_energy.py) y [CI correspondiente](../../.github/workflows/c3d05-foundation14-energy-smoke.yml), con `gerlero/setup-openfoam@v1` y `openfoam-version: 14` en `ubuntu-24.04`.
 
 En un directorio temporal de runner (NO geometría STEP ni copia aceptada), este test:
 
@@ -30,18 +30,18 @@ La [primera CI nativa de postprocesamiento #44829892575](https://github.com/mich
 
 ## Bloque 2. Comprobación estricta del estado inicial para el balance
 
-[`postprocess_t0_energy.py`](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/postprocess_t0_energy.py) ahora requiere **`t=0` observado y al menos dos instantes de muestra en metal y molde**, además de constatar que `volAverage(T)` del primer instante corresponde a `T_initial_K` de ambas regiones (tolerancia solo de redondeo de salida numérica). Sin este control se podía calcular `ΔE(t)=E(t)-E_0` respecto a un estado inicial que jamás se había observado. Se agregaron regresiones de casos negativos en [`test_postprocess_native_energy.py`](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/test_postprocess_native_energy.py).
+[`postprocess_t0_energy.py`](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/postprocess_t0_energy.py) ahora requiere **`t=0` observado y al menos dos instantes de muestra en metal y molde**, además de constatar que `volAverage(T)` del primer instante corresponde a `T_initial_K` de ambas regiones (tolerancia solo de redondeo de salida numérica). Sin este control se podía calcular `ΔE(t)=E(t)-E_0` respecto a un estado inicial que jamás se había observado. Se agregaron regresiones de casos negativos en [`test_postprocess_native_energy.py`](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/test_postprocess_native_energy.py).
 
 No se fija arbitrariamente un porcentaje aceptable de conservación. El balance sigue calculando `E_r(t)=rho_r Cv_r V_r ⟨T_r⟩_V`; los valores `rho,Cv` de C14 son banco numérico, no JMatPro experimental.
 
 ## Bloque 3. Un solo resumen del expediente numérico cuando exista corrida
 
-[`finalize_t0_granada.py`](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/finalize_t0_granada.py) ahora corre automáticamente como **fase 6/6** del mismo [`run_c14_numerical_granada.sh --solve`](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_c14_numerical_granada.sh) después de energía regional y flujo bilateral:
+[`finalize_t0_granada.py`](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/finalize_t0_granada.py) ahora corre automáticamente como **fase 6/6** del mismo [`run_c14_numerical_granada.sh --solve`](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_c14_numerical_granada.sh) después de energía regional y flujo bilateral:
 
 - Verifica que la preparación corresponda a la entrada C14 SHA, que el log `foamMultiRun` haya sido clasificado como terminado y que la referencia de equilibrio, las temperaturas, el informe de 12,636 caras y los dos CSV identifiquen los **mismos datos**.
 - Revalida los cuatro SHA `manifest.sha256` de la publicación transaccional `T0_NATIVE_FACE_FLUX/`, tiempos 0 a 0.1 s y **12,636 pares por instante**.
 - Escribe `T0_GRANADA_EVIDENCE_SUMMARY.json` con los hashes, máximos errores de cierre energético y de distribución bilateral de flujo, número de muestras, y los campos de estado **`numerical_energy_accepted=false`, `numerical_flux_continuity_accepted=false`, `experimental_validation=false`**. No cambia G3/G4 ni el avance técnico de 29 %. La salida es exclusiva/idempotente y no sobreescribe un expediente incompatible.
-- [Pruebas negativas](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/test_finalize_t0_granada.py) verifican la detección de alteración de CSV y manifiestos, falta de identidad del solver/entrada, tiempos incongruentes, conteo de caras y ausencia de aceptación científica falsa. Estas pruebas usan objetos **sintéticos** y no ejecutan CFD.
+- [Pruebas negativas](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/test_finalize_t0_granada.py) verifican la detección de alteración de CSV y manifiestos, falta de identidad del solver/entrada, tiempos incongruentes, conteo de caras y ausencia de aceptación científica falsa. Estas pruebas usan objetos **sintéticos** y no ejecutan CFD.
 
 ## Qué está comprobado y qué falta
 
