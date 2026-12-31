@@ -2268,5 +2268,18 @@
     "progress_percent": null,
     "log": "freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/CASO_C_GRANADA_20261230_ES.md",
     "next": "isolated Foundation14 build, reference and optional refinement 5 us; return native campaign report"
+  },
+  "caso_c_granada_20261230_native_ci": {
+    "source_sha": "f92fc2bc21d8a8fe79681a82108b1fdf99657805",
+    "run_id": 52781099956,
+    "job_id": 163369948875,
+    "workflow": "https://github.com/michels-lab/MasterProject/actions/runs/52781099956",
+    "conclusion": "success",
+    "native_wmake_ci_verified": true,
+    "ldd_and_elf_dlopen_ci_verified": true,
+    "native_wsl_build_verified": false,
+    "new_cfd": false,
+    "physical_validation": false,
+    "scope": "exact source CI build and native ELF load; no CFD. Owner FS-C07 inputs not available in CI."
   }
 }
