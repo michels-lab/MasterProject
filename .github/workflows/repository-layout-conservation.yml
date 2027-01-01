@@ -13,7 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+      - name: Fetch only the immutable migration baseline
+        run: git fetch --no-tags --depth=1 origin 99412528b67538d53815f443cc180cdbe49dfed9
+      - name: Regression tests for the read-only auditor
+        run: python3 -B -m unittest discover -s tools -p test_audit_repository_layout.py -v
       - name: Verify Git tree preservation, protected content and links
         run: |
           set -o pipefail
