@@ -16,7 +16,7 @@ git fetch --no-tags origin 'refs/heads/postprimeravance/*:refs/remotes/origin/po
 names=(caso-a-blockmesh caso-b-gmsh caso-c-contraccion caso-d-recalentamiento)
 # Preflight all destinations before creating any worktree.
 for name in "${names[@]}"; do
-  branch="Sources/postprimeravance/$name"; dest="$root/$name"
+  branch="postprimeravance/$name"; dest="$root/$name"
   git show-ref --verify --quiet "refs/remotes/origin/$branch" || { echo "Missing remote branch: $branch" >&2; exit 1; }
   [[ ! -L "$dest" ]] || { echo "Symlink refused: $dest" >&2; exit 1; }
   if [[ -e "$dest" ]]; then
@@ -27,7 +27,7 @@ for name in "${names[@]}"; do
 done
 mkdir -p "$root"
 for name in "${names[@]}"; do
-  branch="Sources/postprimeravance/$name"; dest="$root/$name"
+  branch="postprimeravance/$name"; dest="$root/$name"
   if [[ -e "$dest" ]]; then
     echo "Existing worktree preserved: $dest"
   elif git show-ref --verify --quiet "refs/heads/$branch"; then

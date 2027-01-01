@@ -7,7 +7,7 @@
       "case_id": "A1",
       "version": "v1",
       "name": "v1-blockmesh-conjugado",
-      "branch": "Sources/postprimeravance/caso-a-blockmesh",
+      "branch": "postprimeravance/caso-a-blockmesh",
       "relative_run_root": "runs-postprimeravance/A/A1/v1-blockmesh-conjugado",
       "legacy_source": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot"
     },
@@ -15,7 +15,7 @@
       "case_id": "B1",
       "version": "v1",
       "name": "v1-gmsh-conformal",
-      "branch": "Sources/postprimeravance/caso-b-gmsh",
+      "branch": "postprimeravance/caso-b-gmsh",
       "relative_run_root": "runs-postprimeravance/B/B1/v1-gmsh-conformal",
       "legacy_source": "Sources/cases_3d/C3D_05_step_gmsh_conformal"
     },
@@ -23,7 +23,7 @@
       "case_id": "C1",
       "version": "v1",
       "name": "v1-contraccion-conservativa",
-      "branch": "Sources/postprimeravance/caso-c-contraccion",
+      "branch": "postprimeravance/caso-c-contraccion",
       "relative_run_root": "runs-postprimeravance/C/C1/v1-contraccion-conservativa",
       "legacy_source": "Sources/freesurface/FS-C08_conservative_phase_mass"
     },
@@ -31,7 +31,7 @@
       "case_id": "D1",
       "version": "v1",
       "name": "v1-recalescencia-cinetica",
-      "branch": "Sources/postprimeravance/caso-d-recalentamiento",
+      "branch": "postprimeravance/caso-d-recalentamiento",
       "relative_run_root": "runs-postprimeravance/D/D1/v1-recalescencia-cinetica",
       "legacy_source": "Sources/postprimeravance/caso-d"
     }

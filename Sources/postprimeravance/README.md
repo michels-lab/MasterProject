@@ -4,10 +4,10 @@ Clasificación oficial desde el primer avance. No confundir A/B/C/D con los nomb
 
 | Caso | Rama | Base de trabajo |
 |---|---|---|
-| A | Sources/postprimeravance/caso-a-blockmesh | main, línea C3D04-A; fallo adaptativo pendiente |
-| B | Sources/postprimeravance/caso-b-gmsh | main, Sources/cases_3d/C3D_05_step_gmsh_conformal; referencia funcional |
-| C | Sources/postprimeravance/caso-c-contraccion | research/fs-c08-conservative-phase-mass-20261123; revisar diferencias con auditorías main |
-| D | Sources/postprimeravance/caso-d-recalentamiento | main; punto de partida, física por definir |
+| A | postprimeravance/caso-a-blockmesh | main, línea C3D04-A; fallo adaptativo pendiente |
+| B | postprimeravance/caso-b-gmsh | main, Sources/cases_3d/C3D_05_step_gmsh_conformal; referencia funcional |
+| C | postprimeravance/caso-c-contraccion | research/fs-c08-conservative-phase-mass-20261123; revisar diferencias con auditorías main |
+| D | postprimeravance/caso-d-recalentamiento | main; punto de partida, física por definir |
 
 Cada rama tiene un worktree local independiente. Los resultados y ramas anteriores se conservan. No ejecutar CFD ni cambiar física durante la reorganización. No considerar ejecución exitosa equivalente a validación física. Mantener resultados volumétricos fuera de Git y proteger resultados históricos. No fusionar ramas automáticamente. Las ramas contienen el historial y archivos del repositorio completo; el caso activo se determina por esta tabla.
 

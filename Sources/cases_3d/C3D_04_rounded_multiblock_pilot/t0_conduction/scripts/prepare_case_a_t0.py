@@ -38,7 +38,7 @@ SCHEMA = "C3D04_A_T0_1"
 PURPOSE = "TRANSIENT_TWO_SOLID_CONDUCTION_NUMERICAL_CHECK_ONLY_NOT_CAST_IRON_SOLIDIFICATION"
 MODEL = "constIsoSolid_rhoConst_eConst_sensibleInternalEnergy"
 BC = "C14_THERMAL_EXTERIOR_H10_FINITE_CONTACT_TWO_SOLID_SURROGATE"
-C14_ROOT = CASE_A.parents[1]/"Sources/cases_controlled_buoyancy"/"C14_topFixedFlux_explicitRef"
+C14_ROOT = CASE_A.parents[2]/"Sources/cases_controlled_buoyancy"/"C14_topFixedFlux_explicitRef"
 ACK = "T0_NUMERICAL_CHECK_ONLY_NOT_EXPERIMENTAL_VALIDATION"
 FIELDS = {
     "rho_kg_m3": "source_rho",

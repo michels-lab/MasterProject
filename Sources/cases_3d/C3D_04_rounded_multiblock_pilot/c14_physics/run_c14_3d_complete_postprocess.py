@@ -207,7 +207,7 @@ def adapt_diagnostic_files(copy:Path,geometry:dict)->dict:
     txt=replace_sets(txt,"momentumHorizontalProfiles",horiz)
     txt=replace_sets(txt,"momentumVerticalProfiles",vertical)
     f.write_text(txt,encoding="utf-8")
-    top_src=BASE.parents[2]/"Analysis/analysis_tools"/"topSurfaceFlowPostProcessing"
+    top_src=BASE.parents[3]/"Analysis/analysis_tools"/"topSurfaceFlowPostProcessing"
     need(top_src.is_file(),"missing actual C14 top-face diagnostic recipe")
     hashes["topSurfaceFlowPostProcessing"]=volume.sha(top_src)
     txt=top_src.read_text(encoding="utf-8")
