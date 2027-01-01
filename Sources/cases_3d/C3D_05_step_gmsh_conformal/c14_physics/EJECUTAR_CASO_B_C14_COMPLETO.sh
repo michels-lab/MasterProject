@@ -3,11 +3,11 @@
 # No unit tests. No original CFD modifications. No blockMesh/splitMeshRegions.
 set -Eeuo pipefail
 HERE="$(cd -- "$(dirname -- "$0")" && pwd)"
-REPO="$(cd -- "$HERE/../../.." && pwd)"
+REPO="$(cd -- "$HERE/../../../.." && pwd)"
 SRC="$HOME/OpenFOAM/C3D05_B_C14_FLUID_SOLID_FULL_10S_01"
 OUT="$HOME/OpenFOAM/C3D05_B_C14_FUNCIONES_C14_COMPLETAS_10S_01"
-ORIGINAL="$REPO/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef"
-TOP="$REPO/analysis_tools/topSurfaceFlowPostProcessing"
+ORIGINAL="$REPO/Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef"
+TOP="$REPO/Analysis/analysis_tools/topSurfaceFlowPostProcessing"
 LOG="log.foamMultiRun.C14_FULL_FUNCTIONS_10S"
 
 if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--post-only" ) ]]; then

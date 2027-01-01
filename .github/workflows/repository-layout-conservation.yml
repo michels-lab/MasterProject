@@ -1,0 +1,25 @@
+name: Repository layout conservation (NO CFD)
+on:
+  push:
+    branches:
+      - refactor/repository-layout
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conservation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify Git tree preservation, protected content and links
+        run: |
+          set -o pipefail
+          python3 -B tools/audit_repository_layout.py | tee layout-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repository-layout-audit
+          path: layout-audit.json

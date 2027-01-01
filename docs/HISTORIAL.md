@@ -9,6 +9,8 @@ Este archivo conserva el contenido del README anterior a la reorganización. Se 
 
 ---
 
+> **31-12-2026 — Granada de reorganización (candidata, sin integración):** base `99412528`, migración `5d2dd453`; reparación de rutas A/WSL/worktrees `e3367f97` (6/7 workflows aprobados; Uva pendiente), reparación de importaciones B y enlaces `8df1b922` (CI pendiente en este corte). Los cinco archivos protegidos revisados solo cambian rutas/enlaces. Se añade auditoría de conservación Git y regresiones de enlaces sin CFD. A 8/10=80%, B 2/7=29%, C/D sin nuevos hitos. No actualizar main ni worktrees hasta verificar gates y dependencias.
+
 > **10-12-2026 — Revisión científica A/B:** [handoff y diagnóstico priorizado](granada/HANDOFF_REVISION_AB_20261210_ES.md). A 9/10, 8/10=80%; B 3/7, 2/7=29% hitos técnicos. Sensibilidad adaptativa A y balance parcial B; reutilizar cuadratura B existente, sin CFD ni cambio de modelo/hitos.
 
 > **09-12-2026 — Revisión científica Claude #001:** [handoff intercasos, prioridad C](granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md). C-01/C-07 primero, D independiente, A/B sin cambio de alcance. Sin CFD ni cierre de hitos.
