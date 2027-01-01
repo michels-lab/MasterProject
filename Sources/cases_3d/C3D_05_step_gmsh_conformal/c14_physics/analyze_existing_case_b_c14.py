@@ -23,7 +23,7 @@ import sys
 import tempfile
 
 HERE=Path(__file__).resolve().parent
-REPO=HERE.parents[2]
+REPO=HERE.parents[3]
 CASE_A=REPO/"Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics"
 sys.path.insert(0,str(CASE_A))
 import analyze_existing_c14_3d_results as source_reader

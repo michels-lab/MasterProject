@@ -28,7 +28,7 @@ import subprocess
 import sys
 
 HERE=Path(__file__).resolve().parent
-REPO=HERE.parents[2]
+REPO=HERE.parents[3]
 C14=REPO/"Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef"
 TOP=REPO/"Analysis/analysis_tools/topSurfaceFlowPostProcessing"
 ORIGINAL=Path.home()/"OpenFOAM/C3D05_B_C14_FLUID_SOLID_FULL_10S_01"

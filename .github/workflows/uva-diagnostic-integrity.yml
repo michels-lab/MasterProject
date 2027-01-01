@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/**.py'
+      - 'Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/**.py'
       - 'Analysis/analysis_tools/compare_c14_three_models.py'
       - 'Analysis/analysis_tools/test_compare_c14_three_models.py'
       - 'Analysis/analysis_tools/audit_recovered_200s_log.py'
@@ -18,10 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            Analysis/analysis_tools
-            Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/
       - name: Synthetic tests only
         run: |
           python3 -B -m unittest discover -s Analysis/analysis_tools -p test_compare_c14_three_models.py -v

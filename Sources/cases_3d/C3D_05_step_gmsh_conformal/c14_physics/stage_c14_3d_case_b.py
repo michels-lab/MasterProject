@@ -27,7 +27,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 B = HERE.parent
-ROOT = B.parents[1]
+ROOT = B.parents[2]
 A = ROOT/"Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics"
 sys.path.insert(0, str(A))
 import c14_source_fidelity as original
