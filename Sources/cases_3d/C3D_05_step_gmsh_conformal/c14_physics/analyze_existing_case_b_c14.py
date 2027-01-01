@@ -26,6 +26,7 @@ HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[3]
 CASE_A=REPO/"Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics"
 sys.path.insert(0,str(CASE_A))
+sys.path.insert(0,str(HERE))
 import analyze_existing_c14_3d_results as source_reader
 import c14_source_fidelity as physics
 import stage_c14_3d_case_a as a

@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Python input integrity and nomenclature
-        run: python3 -m unittest discover -s analysis_tools -p test_freesurface_fs_c01.py -v
+        run: python3 -m unittest discover -s Analysis/analysis_tools -p test_freesurface_fs_c01.py -v
       - name: Confirm no CFD was run in CI
         run: |
           test ! -d Sources/freesurface/FS-C01/postProcessing

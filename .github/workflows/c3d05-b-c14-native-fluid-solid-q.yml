@@ -74,7 +74,7 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          test "\${WM_PROJECT_VERSION:-}" = "14"
+          test "${WM_PROJECT_VERSION:-}" = "14"
           SRC="Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/native_flux"
           mkdir -p "$RUNNER_TEMP/c3d05-b-c14-native-q-bin"
           export FOAM_USER_APPBIN="$RUNNER_TEMP/c3d05-b-c14-native-q-bin"

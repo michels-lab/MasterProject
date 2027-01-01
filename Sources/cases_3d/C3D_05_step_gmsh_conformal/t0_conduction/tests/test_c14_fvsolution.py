@@ -8,7 +8,7 @@ import unittest
 from unittest import mock
 
 T0 = Path(__file__).resolve().parents[1]
-REPO = T0.parents[2]
+REPO = T0.parents[3]
 SPEC = importlib.util.spec_from_file_location("c14_b_t0", T0 / "scripts/prepare_t0.py")
 PREP = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREP)

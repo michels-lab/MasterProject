@@ -41,8 +41,10 @@ class CaseBOriginalC14Physics(unittest.TestCase):
         self.assertIn("mold        solid",self.bcase["system/controlDict"])
         self.assertEqual(self.original["0/metal/T"],self.bcase["0/metal/T"])
         self.assertEqual(self.original["0/metal/U"],self.bcase["0/metal/U"])
-        self.assertIn("pRefCell          0;",self.bcase["system/metal/fvSolution"])
-        self.assertNotIn("pRefPoint",self.bcase["system/metal/fvSolution"])
+        # The original documentation appendix mentions pRefPoint only in comments.
+        executable = re.sub(r"/\*.*?\*/|//[^\n]*", "", self.bcase["system/metal/fvSolution"], flags=re.S)
+        self.assertRegex(executable, r"(?m)^\s*pRefCell\s+0\s*;")
+        self.assertNotRegex(executable, r"\bpRefPoint\b")
 
     def test_case_b_real_mold_uses_exact_source_h_ta_emissivity_contact(self):
         mold=self.bcase["0/mold/T"]

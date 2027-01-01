@@ -24,7 +24,7 @@ jobs:
       - name: Python compile
         run: python3 -m py_compile Analysis/analysis_tools/granada_bfs01_vof_benchmark.py Analysis/analysis_tools/test_granada_bfs01_vof_benchmark.py
       - name: Fifteen synthetic non-destructive regressions
-        run: python3 -m unittest discover -s analysis_tools -p test_granada_bfs01_vof_benchmark.py -v
+        run: python3 -m unittest discover -s Analysis/analysis_tools -p test_granada_bfs01_vof_benchmark.py -v
       - name: Checkout official OpenFOAM Foundation 14 tutorial inputs
         uses: actions/checkout@v4
         with:

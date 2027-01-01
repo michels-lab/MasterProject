@@ -52,24 +52,24 @@ jobs:
           import ast
           from pathlib import Path
           for name in ("audit_pushed_results","audit_postprocessing_config","check_run_registry","preflight_sensitivity_cases","test_preflight_sensitivity","test_check_run_registry_3d"):
-              p=Path("analysis_tools")/(name+".py")
+              p=Path("Analysis/analysis_tools")/(name+".py")
               ast.parse(p.read_text(encoding="utf-8"),filename=str(p))
               print("Python syntax:",p)
           PY
       - name: Test solver-log End marker parsing
-        run: python3 -m unittest discover -s analysis_tools -p 'test_audit_log_markers.py' -v
+        run: python3 -m unittest discover -s Analysis/analysis_tools -p 'test_audit_log_markers.py' -v
       - name: Check V15/V16 controlled input provenance (no CFD)
         run: |
-          python3 -m unittest discover -s analysis_tools -p 'test_preflight_sensitivity.py' -v
+          python3 -m unittest discover -s Analysis/analysis_tools -p 'test_preflight_sensitivity.py' -v
           python3 Analysis/analysis_tools/preflight_sensitivity_cases.py --mode auto --strict
       - name: Test read-only C3D preliminary STL geometry gate (synthetic only)
-        run: python3 -m unittest discover -s analysis_tools -p 'test_preflight_c3d_stl.py' -v
+        run: python3 -m unittest discover -s Analysis/analysis_tools -p 'test_preflight_c3d_stl.py' -v
       - name: Static 3D case input tests (no OpenFOAM, no solver)
         run: |
           python3 -m unittest discover -s Sources/cases_3d/C3D_01_metal_mold/scripts -p 'test_c3d_background_case.py' -v
           bash -n Sources/cases_3d/C3D_01_metal_mold/scripts/run_blockMesh_only.sh
       - name: Test registered 3D path resolution before checking registry
-        run: python3 -m unittest discover -s analysis_tools -p 'test_check_run_registry_3d.py' -v
+        run: python3 -m unittest discover -s Analysis/analysis_tools -p 'test_check_run_registry_3d.py' -v
       - name: Check scientific case registry
         run: python3 Analysis/analysis_tools/check_run_registry.py
       - name: Check V14 functionObject definitions and documentation

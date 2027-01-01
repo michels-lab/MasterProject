@@ -21,7 +21,7 @@ jobs:
       - name: Validate syntax
         run: python3 -m py_compile Analysis/analysis_tools/granada_energy_phase_evidence.py Analysis/analysis_tools/test_granada_energy_phase_evidence.py
       - name: Synthetic source and scientific-integrity regressions
-        run: python3 -m unittest discover -s analysis_tools -p 'test_granada_energy_phase_evidence.py' -v
+        run: python3 -m unittest discover -s Analysis/analysis_tools -p 'test_granada_energy_phase_evidence.py' -v
       - name: Audit real committed B/C V14-V16 output without CFD
         run: |
           mkdir -p /tmp/quickcup-granada-energy

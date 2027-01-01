@@ -17,7 +17,7 @@ from pathlib import Path
 import re
 
 T0 = Path(__file__).resolve().parents[1]
-REPO = T0.parents[2]
+REPO = T0.parents[3]
 C14 = Path("Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef")
 FILES = {
     "metal": C14 / "constant/metal/materials/castIron",

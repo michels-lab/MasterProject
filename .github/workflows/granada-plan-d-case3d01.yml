@@ -24,7 +24,7 @@ jobs:
       - name: Python syntax preflight
         run: python3 -m py_compile Analysis/analysis_tools/granada_plan_d_case3d01_mesh_gate.py Analysis/analysis_tools/test_granada_plan_d_case3d01_mesh_gate.py
       - name: 20 synthetic regression tests
-        run: python3 -m unittest discover -s analysis_tools -p test_granada_plan_d_case3d01_mesh_gate.py -v
+        run: python3 -m unittest discover -s Analysis/analysis_tools -p test_granada_plan_d_case3d01_mesh_gate.py -v
       - name: Canonical Plan D local stage shell syntax
         run: bash -n Sources/cases_3d/case3d-01/scripts/stage_mesh_only.sh
       - name: Real repository source-only Plan D audit

@@ -22,7 +22,7 @@ jobs:
       - name: Python syntax
         run: python3 -m py_compile Analysis/analysis_tools/granada_mold_bilateral_readiness.py Analysis/analysis_tools/test_granada_mold_bilateral_readiness.py
       - name: Synthetic interface and contract regressions
-        run: python3 -m unittest discover -s analysis_tools -p 'test_granada_mold_bilateral_readiness.py' -v
+        run: python3 -m unittest discover -s Analysis/analysis_tools -p 'test_granada_mold_bilateral_readiness.py' -v
       - name: Read-only actual QuickCup six-case readiness (source strict)
         run: |
           python3 Analysis/analysis_tools/granada_mold_bilateral_readiness.py \
