@@ -1,0 +1,27 @@
+name: AB native assembled conduction energy test
+on:
+  push:
+    branches: [postprimeravance/caso-b-gmsh]
+    paths: ['Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/nativeEnergy/**','.github/workflows/ab-native-energy.yml']
+  workflow_dispatch:
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gerlero/setup-openfoam@v1
+        with:
+          openfoam-version: 14
+      - run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ab-bin"
+          export FOAM_USER_APPBIN="$RUNNER_TEMP/ab-bin"
+          (cd Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/nativeEnergy && wmake)
+          python3 Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/nativeEnergy/prepare.py "$RUNNER_TEMP/ab-fixture"
+          blockMesh -case "$RUNNER_TEMP/ab-fixture"
+          "$FOAM_USER_APPBIN/abEnergyCheck" -case "$RUNNER_TEMP/ab-fixture" | tee "$RUNNER_TEMP/ab-energy.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ab-native-energy
+          path: ${{ runner.temp }}/ab-energy.log
