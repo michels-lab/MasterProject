@@ -12,6 +12,12 @@ class CampaignTests(unittest.TestCase):
         raw="# x T phaseChang...\n.25 10 1\n.5 20 .5\n.75 30 0\n"
         self.assertEqual(len(xy(raw,d)),3)
         with self.assertRaises(ValueError):xy(raw.replace(".5 20 .5\n",""),d)
+    def test_unused_columns_not_required_but_phase_and_temperature_strict(self):
+        d=dict(axis="x",start=[0,0,0],end=[1,0,0],points=2)
+        raw="# x T phaseChang... diagnostic\n0 1000 1 nan\n1 900 .5 inf\n"
+        self.assertEqual(xy(raw,d)[1],((1,0,0),900,.5))
+        with self.assertRaisesRegex(ValueError,"invalid phase"):xy(raw.replace("900 .5","900 1.1"),d)
+        with self.assertRaisesRegex(ValueError,"invalid temperature"):xy(raw.replace("900 .5","nan .5"),d)
     def test_physical_clock_quadratic(self):
         t=[0,.1,.4,.7,1.2];v=[x*x+2*x+3 for x in t]
         a,b=diff(t,v)

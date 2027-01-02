@@ -57,8 +57,11 @@ def xy(text,d):
         need(0<=i<int(d["points"]),"sample outside requested coordinate grid")
         indices.append(i)
         nominal=start[k]+(end[k]-start[k])*i/(int(d["points"])-1)
-        need(abs(q-nominal)<=2e-7 and all(map(math.isfinite,row)) and row[ti]>0 and 0<=row[ai]<=1,
-             "nonmatching sample coordinate or invalid temperature/phase")
+        need(abs(q-nominal)<=2e-7,f"coordinate mismatch: q={q}, nominal={nominal}, index={i}, geometry={d}")
+        need(math.isfinite(row[ti]) and row[ti]>0,f"invalid temperature: q={q}, T={row[ti]}")
+        need(math.isfinite(row[ai]) and 0<=row[ai]<=1,f"invalid phase: q={q}, alpha={row[ai]}")
+        # Only coordinate, temperature and phase participate in this analysis.
+        # Other diagnostic columns are not consumed (e.g. undefined derivatives at t=0).
         xyz=tuple(start[j]+r*(end[j]-start[j]) for j in range(3))
         vals.append((xyz,row[ti],row[ai]))
     need(all(b==a+1 for a,b in zip(indices,indices[1:])),"interior sample gaps; refusing interpolation across holes")
@@ -106,7 +109,9 @@ def collect_archive(root,lines,times,case_name):
                     key="/".join(rel);need(key not in aux,"duplicate archive series")
                 data=tar.extractfile(m).read()
                 hashes[m.name]=hashlib.sha256(data).hexdigest()
-                if isprofile:results[key]=xy(data.decode(),lines[key[1:]])
+                if isprofile:
+                    try: results[key]=xy(data.decode(),lines[key[1:]])
+                    except ValueError as exc: raise ValueError(f'{m.name}: {exc}') from exc
                 else:aux[key]=read_series(data.decode())
     return results,aux,hashes,manifest
 
@@ -117,7 +122,8 @@ def collect_tree(case,lines,times,start_label):
         label=format(t.normalize(),"f")
         for (group,name),d in lines.items():
             p=pp/group/label/(name+".xy")
-            results[(t,group,name)]=xy(p.read_text(),d)
+            try: results[(t,group,name)]=xy(p.read_text(),d)
+            except ValueError as exc: raise ValueError(f"{p}: {exc}") from exc
             hashes[str(p.relative_to(case))]=digest(p)
     for g,name in (("temperatureProbe","T"),("temperatureProbe","phaseChangeSource:alpha1"),
                    ("metalMeanLiquidFraction","volFieldValue.dat")):
