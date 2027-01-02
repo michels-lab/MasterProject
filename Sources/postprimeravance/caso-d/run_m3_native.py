@@ -4,6 +4,20 @@ from pathlib import Path
 from prepare_m3_native import prepare_m3,NAMES,check_initial
 from smoke_native import prepare,control,native,read_scalar,DT,CP,LOSS
 END=100.
+def high_precision_control(end,restart=False):
+    return control(end,restart).replace('writePrecision 12;','writePrecision 17;').replace('timePrecision 12;','timePrecision 17;')
+
+def compare_restart(reference,rows):
+    assert len(reference)==len(rows)
+    maxdiff=[0.] * 17
+    for x,y in zip(reference,rows):
+        for i,(u,v) in enumerate(zip(x[:17],y[:17])):
+            maxdiff[i]=max(maxdiff[i],abs(u-v))
+            atol=1e-8 if i<2 else 1e-12
+            assert math.isclose(u,v,rel_tol=1e-10 if i>=9 else 0.,abs_tol=atol),(i,x,y)
+        # Derived residuals are independently checked by audit().
+    return dict(zip(['time_s','T_K',*NAMES],maxdiff))
+
 def audit(case,active):
     rows=[]
     for t,d in sorted((float(d.name),d) for d in case.iterdir() if d.is_dir() and d.name.replace('.','',1).isdigit()):
@@ -41,21 +55,20 @@ def main():
  rows ((.035 1500 .4 .55) (.039 1465 .45 .5) (.043 1400 .5 .45));
  }''')
             f.write_text(s)
+        (case/'system/controlDict').write_text(high_precision_control(50 if 'restart' in name else END))
         native(case,['blockMesh']);native(case,['foamRun','-solver','solid'])
         if 'restart' in name:
-            (case/'system/controlDict').write_text(control(END,True))
+            (case/'system/controlDict').write_text(high_precision_control(END,True))
             native(case,['foamRun','-solver','solid'])
         rows=audit(case,name!='control')
         if name=='active':reference=rows
         if name=='tabulated':
             reference_table=rows
             assert max(abs(x[1]-y[1]) for x,y in zip(reference,rows))>.01
-        if name=='restart':
-            for x,y in zip(reference_table if name.startswith('tabulated') else reference,rows):
-                assert all(math.isclose(u,v,rel_tol=1e-7,abs_tol=1e-7) for u,v in zip(x,y)),(x,y)
+        restart_diff=compare_restart(reference_table if name.startswith('tabulated') else reference,rows) if 'restart' in name else None
         with (a.out/(name+'.csv')).open('x') as f:
             w=csv.writer(f);w.writerow(['time_s','T_K',*NAMES,'phase_residual','carbon_residual','energy_residual_Jkg']);w.writerows(rows)
-        results[name]={'states':len(rows),'max_energy_residual_Jkg':max(abs(r[-1]) for r in rows),'max_carbon_residual':max(abs(r[-2]) for r in rows),'max_phase_residual':max(abs(r[-3]) for r in rows)}
+        results[name]={'states':len(rows),'restart_max_abs_by_field':restart_diff,'max_energy_residual_Jkg':max(abs(r[-1]) for r in rows),'max_carbon_residual':max(abs(r[-2]) for r in rows),'max_phase_residual':max(abs(r[-3]) for r in rows)}
     (a.out/'summary.json').write_text(json.dumps(results,indent=2))
     print(json.dumps(results,indent=2))
 if __name__=='__main__':main()
