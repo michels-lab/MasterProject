@@ -1,0 +1,11 @@
+{
+  "date": "2027-01-02",
+  "scope": "C1 independent manufactured spatial reference",
+  "base_commit": "3931588e3c941d46cf5575c5ade6d36295a543bd",
+  "native_solver_changed": false,
+  "physical_validation": false,
+  "quickcup_native_geometry": false,
+  "native_CFD_executed": false,
+  "ci": "pending verification",
+  "next_gate": "historical FS-C07 complete source and native startup probe; then VOF and common-time convergence"
+}

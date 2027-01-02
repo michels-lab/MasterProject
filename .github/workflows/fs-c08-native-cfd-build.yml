@@ -20,6 +20,8 @@ on:
       - 'Analysis/analysis_tools/test_fs_c08_momentum_diagnostics.py'
       - 'Analysis/analysis_tools/compare_fs_c08_momentum.py'
       - 'Analysis/analysis_tools/test_compare_fs_c08_momentum.py'
+      - 'Analysis/analysis_tools/fs_c08_spatial_reference.py'
+      - 'Analysis/analysis_tools/test_fs_c08_spatial_reference.py'
       - 'Analysis/analysis_tools/run_c1_v1.py'
       - 'Analysis/analysis_tools/test_run_c1_v1.py'
       - 'Analysis/analysis_tools/fs_c08_interface_budget.py'
@@ -43,6 +45,8 @@ on:
       - 'Analysis/analysis_tools/test_fs_c08_momentum_diagnostics.py'
       - 'Analysis/analysis_tools/compare_fs_c08_momentum.py'
       - 'Analysis/analysis_tools/test_compare_fs_c08_momentum.py'
+      - 'Analysis/analysis_tools/fs_c08_spatial_reference.py'
+      - 'Analysis/analysis_tools/test_fs_c08_spatial_reference.py'
       - 'Analysis/analysis_tools/run_c1_v1.py'
       - 'Analysis/analysis_tools/test_run_c1_v1.py'
       - 'Analysis/analysis_tools/fs_c08_interface_budget.py'
@@ -84,6 +88,7 @@ jobs:
           python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c08_interface_budget.py' -v
           python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_run_c1_v1.py' -v
           python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c08_native_acceptance_contract.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c08_spatial_reference.py' -v
           native=Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/native
           for test in test_discrete_volume test_startup_and_feeding test_pressure_support test_equilibrium_energy; do
             g++ -std=c++17 -Wall -Wextra -Werror -pedantic -O2 "${native}/${test}.cpp" -o "${RUNNER_TEMP}/${test}"
