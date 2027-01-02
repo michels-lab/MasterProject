@@ -76,6 +76,39 @@
   ],
   "peak_latent_power_W": 1070.839,
   "minimum_latent_power_W": 0,
+  "native_geometry_metadata": {
+    "H": {
+      "Cells": 8960,
+      "Volume": 0.00004792145
+    },
+    "L": {
+      "Cells": 8960,
+      "Volume": 0.00004792145
+    },
+    "Q": {
+      "Faces": 2752,
+      "Area": 0.007670156
+    },
+    "M": {
+      "Faces": 2496,
+      "Area": 0.006343772
+    },
+    "S": {
+      "Faces": 256,
+      "Area": 0.001326384
+    },
+    "a": {
+      "Cells": 8960,
+      "Volume": 0.00004792145
+    }
+  },
+  "metal_native_volume_m3": 0.00004792145,
+  "final_per_native_metal_volume_J_m3": {
+    "delta_H_J": -1527178330.3718898,
+    "Q_out_J": 3082819875.9636817,
+    "L_diagnostic_J": 1559106590.5288754,
+    "residual_J": -3465044.9370834334
+  },
   "input_sha256": {
     "metalSensibleEnthalpy/0/volFieldValue.dat": "c055ec5a6b32317f644b665f314794d1a2aaad656ab0861f18cd3641f29d0c03",
     "metalLatentHeatPower/0/volFieldValue.dat": "f30b57321652734513de9f7b76a0e1212bcb65774892b4bb54ee178af2a9d020",
@@ -94,10 +127,10 @@
   ],
   "source_sha": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
   "evidence": {
-    "analysis_sha": "ed7a41295d7f04881568d42726ededa65f271cdf",
-    "run_id": 53284095517,
-    "job_id": 165013295430,
-    "artifact_id": 18459828408,
-    "artifact_digest": "sha256:1ad7abe1930a398205a0a4540d090c2d1c7b7ffb60f6883d8bed3b9a20546c90"
+    "analysis_sha": "741def577a01ba279720dbf05d29a2f7465cd74b",
+    "run_id": 53285148425,
+    "job_id": 165016690406,
+    "artifact_id": 18460302461,
+    "artifact_digest": "sha256:c10303fc95e90e506362eada4d27320c3d94c4281bc65d61eb12bc3073e0721d"
   }
 }

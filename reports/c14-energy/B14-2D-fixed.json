@@ -1,0 +1,136 @@
+{
+  "scope": "SAVED_TIME_METAL_SENSIBLE_LATENT_BOUNDARY_DIAGNOSTIC_NOT_DISCRETE_CLOSURE",
+  "samples": 2001,
+  "window_s": [
+    0,
+    200
+  ],
+  "duration_s": 200,
+  "first_interval": {
+    "time_s": 0.1,
+    "alphaL_mean": 1,
+    "H_sensible_J": 108059.1,
+    "delta_H_J": -58.5,
+    "latent_power_W": 0,
+    "boundary_power_W": 665.0724,
+    "Q_out_J": 33.253620000000005,
+    "Q_mold_J": 31.303395000000002,
+    "Q_top_J": 1.9502255000000002,
+    "L_diagnostic_J": 0,
+    "residual_J": -25.246379999999995,
+    "residual_over_abs_Q": -0.7592069675421801,
+    "boundary_partition_residual_J": -4.999999969612645e-7,
+    "residual_since_first_positive_saved_time_J": null
+  },
+  "final": {
+    "time_s": 200,
+    "alphaL_mean": 0.1828724,
+    "H_sensible_J": 101301.3,
+    "delta_H_J": -6816.300000000003,
+    "latent_power_W": 80.64128,
+    "boundary_power_W": 98.85043,
+    "Q_out_J": 29033.04523950002,
+    "Q_mold_J": 22547.365489500015,
+    "Q_top_J": 6485.6796909999985,
+    "L_diagnostic_J": 20594.124169100014,
+    "residual_J": 1622.621070400004,
+    "residual_over_abs_Q": 0.05588876595667604,
+    "boundary_partition_residual_J": 0.000059000008150178473,
+    "residual_since_first_positive_saved_time_J": 1647.8674504000041
+  },
+  "last_positive_alpha_time_s": 200,
+  "first_saved_zero_after_last_positive_s": null,
+  "first_interval_endpoint_power_W": [
+    0,
+    665.0724
+  ],
+  "initial_interval_endpoint_quadrature_spread_J": 66.50724000000001,
+  "residual_drift_after_first_interval_J": 1647.8674504000041,
+  "max_instantaneous_boundary_partition_error_W": 0.00009999999999621423,
+  "max_instantaneous_flux_component_error_W": 2.842170943040401e-14,
+  "quadrature_sensitivity": [
+    {
+      "stride_saved_states": 1,
+      "Q_out_J": 29033.04523950002,
+      "L_diagnostic_J": 20594.124169100014,
+      "residual_J": 1622.621070400004
+    },
+    {
+      "stride_saved_states": 2,
+      "Q_out_J": 28998.918187000003,
+      "L_diagnostic_J": 20600.460674999988,
+      "residual_J": 1582.1575120000125
+    },
+    {
+      "stride_saved_states": 5,
+      "Q_out_J": 28900.913297500025,
+      "L_diagnostic_J": 20591.075735000006,
+      "residual_J": 1493.537562500016
+    },
+    {
+      "stride_saved_states": 10,
+      "Q_out_J": 28747.588974999984,
+      "L_diagnostic_J": 20601.203550000006,
+      "residual_J": 1330.0854249999757
+    }
+  ],
+  "peak_latent_power_W": 158.5395,
+  "minimum_latent_power_W": 0,
+  "native_geometry_metadata": {
+    "H": {
+      "Cells": 6400,
+      "Volume": 0.000016
+    },
+    "L": {
+      "Cells": 6400,
+      "Volume": 0.000016
+    },
+    "Q": {
+      "Faces": 320,
+      "Area": 0.0016
+    },
+    "M": {
+      "Faces": 240,
+      "Area": 0.0012
+    },
+    "S": {
+      "Faces": 80,
+      "Area": 0.0004
+    },
+    "a": {
+      "Cells": 6400,
+      "Volume": 0.000016
+    }
+  },
+  "metal_native_volume_m3": 0.000016,
+  "final_per_native_metal_volume_J_m3": {
+    "delta_H_J": -426018750.0000002,
+    "Q_out_J": 1814565327.4687514,
+    "L_diagnostic_J": 1287132760.5687509,
+    "residual_J": 101413816.90000026
+  },
+  "input_sha256": {
+    "metalSensibleEnthalpy/0/volFieldValue.dat": "5c99d9681ee6e85b547c5d21de85d5ec7aaae9c854f58ca24411e91ab4c686f8",
+    "metalLatentHeatPower/0/volFieldValue.dat": "c51b63e6bfc08bd296bce112238905a1aced470dcb6f40cc190d7996c8aaef44",
+    "metalBoundaryEnergyPower/0/surfaceFieldValue.dat": "8dcb8b86139244be32db3cde7006b8dc865dbb1c5b309499796f52d1d5b66693",
+    "metalMoldEnergyPower/0/surfaceFieldValue.dat": "a12faeff4eb3e3e2ca8eb502dbb62790b1249702dcc443baccce85dfe892aebf",
+    "metalTopEnergyPower/0/surfaceFieldValue.dat": "596fd8a86eaf61608dfd3e620d9a580b824324d817efdb4f086687539ebbcc1e",
+    "metalMeanLiquidFraction/0/volFieldValue.dat": "d723de0e34947077fdba3812b43beffebedbb60163553c929e56c6e5995d7ae4"
+  },
+  "physical_validation": false,
+  "discrete_energy_conservation_verified": false,
+  "limitations": [
+    "Stored sensible enthalpy is not total energy.",
+    "Latent diagnostic uses sampled rho*L*(-ddt(alphaL)), not integrated native source at every solver step.",
+    "Saved-time trapezoids omit substep history, pressure/kinetic work and any other terms outside these diagnostics.",
+    "Endpoint spread is a quadrature sensitivity, not a bound on actual heat flux or a residual correction."
+  ],
+  "source_sha": "18262a16a19d96decd0b54b39775dd98f28f9a79",
+  "evidence": {
+    "analysis_sha": "741def577a01ba279720dbf05d29a2f7465cd74b",
+    "run_id": 53285148425,
+    "job_id": 165016690414,
+    "artifact_id": 18460782231,
+    "artifact_digest": "sha256:0e213d52c67485ec605a41e486ba9798f6bffcff8dd17d7305cf39187aef69be"
+  }
+}
