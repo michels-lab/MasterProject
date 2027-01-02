@@ -30,7 +30,7 @@ def plan(repo,sha,foam_root,run_id):
     if git(repo,'rev-parse',sha+'^{commit}').decode().strip()!=sha:raise ValueError('not an exact commit')
     # Resolve source location from the exact requested commit, never from CWD.
     candidates=('Sources/postprimeravance','postprimeravance')
-    available=[x for x in candidates if git(repo,'ls-tree','--name-only',sha,'--',x+'/CASE_NAMING.json').decode().strip()]
+    available=[x for x in candidates if git(repo,'ls-tree','--full-tree','--name-only',sha,'--',x+'/CASE_NAMING.json').decode().strip()]
     if len(available)!=1:raise ValueError('missing or ambiguous source layout at exact SHA')
     prefix=available[0]
     naming=json.loads(git(repo,'show',sha+':'+prefix+'/CASE_NAMING.json'))['cases']['D']
