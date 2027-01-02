@@ -1,0 +1,12 @@
+name: Volume thermal tracking and axial sensor reference
+on:
+  push:
+    branches: [main]
+    paths: ['tools/volume_thermal_tracking.py','tools/thermocouple_axial.py','tools/test_volume_sensor.py','.github/workflows/volume-sensor.yml']
+  workflow_dispatch:
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/test_volume_sensor.py
