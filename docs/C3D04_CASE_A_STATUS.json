@@ -2004,5 +2004,11 @@
     "new_CFD": false,
     "physical_validation": false,
     "scope": "published read-only preview analysis and overlap; 8/10 technical gates unchanged"
+  },
+  "thermal_operator_granada_20270102": {
+    "scope": "frozen isolated matrix diagnostic with implicit conductance and explicitly supplied correction, analytical synthetic control",
+    "ci": "pending exact commit",
+    "native_operator_extracted": false,
+    "root_cause_verified": false
   }
 }

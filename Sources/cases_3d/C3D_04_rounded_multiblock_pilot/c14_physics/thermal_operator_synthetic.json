@@ -1,0 +1,23 @@
+{
+  "scope": "isolated_closed_linearized_thermal_patch",
+  "classification": "synthetic not actual A1",
+  "cells": [
+    {
+      "cell": "a",
+      "capacity_J_K": 1
+    },
+    {
+      "cell": "b",
+      "capacity_J_K": 1
+    }
+  ],
+  "faces": [
+    {
+      "face": "f",
+      "owner": "a",
+      "neighbour": "b",
+      "implicit_W_K": 1,
+      "explicit_correction_W_K": 20
+    }
+  ]
+}

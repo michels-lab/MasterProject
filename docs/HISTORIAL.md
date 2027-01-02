@@ -307,3 +307,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 - Original tracked files preserved before path edits.
 - Canonical migration map: REPOSITORY_LAYOUT_MAP.json.
 - Scientific validation: not performed.
+
+> **02-01-2027 — A1 Granada:** diagnóstico de operador térmico linealizado en parche aislado con conductancia implícita/corrección explícita y control de modo constante; fixture analítica. No se infiere corrección a partir del ángulo ni causa A1 sin coeficientes reales. CI pendiente, 8/10 hitos.

@@ -1,0 +1,19 @@
+name: A1 frozen thermal operator diagnostic (NO CFD)
+on:
+  push:
+    branches: [postprimeravance/caso-a-blockmesh]
+    paths: ['Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/thermal_operator_patch.py','Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/test_thermal_operator_patch.py','Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/thermal_operator_synthetic.json','.github/workflows/a1-thermal-operator.yml']
+  workflow_dispatch:
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/test_thermal_operator_patch.py
+          python3 Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/thermal_operator_patch.py --operator Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/thermal_operator_synthetic.json --dt .001 .02 .1 --out /tmp/a1-operator
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a1-operator
+          path: /tmp/a1-operator
+          if-no-files-found: error
