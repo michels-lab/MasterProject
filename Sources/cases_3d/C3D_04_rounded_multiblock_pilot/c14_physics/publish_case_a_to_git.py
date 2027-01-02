@@ -17,7 +17,7 @@ PARENT=Path("Sources/cases_3d/C3D_04_rounded_multiblock_pilot")
 REL=PARENT/"C14_3D_A_faithful"
 SOURCE=HOME/"C3D04_A_C14_FAITHFUL_RUNTIME_10S_01"
 REPORT="C14_A_FAITHFUL_RUNTIME_REPORT.json"
-MANIFEST="Analysis/analysis_results/GIT_PUBLICATION_MANIFEST.json"
+MANIFEST="analysis_results/GIT_PUBLICATION_MANIFEST.json"
 TIMES=[i/10 for i in range(101)]
 PROBE_TIMES=[i/1000 for i in range(10001)]
 
@@ -96,11 +96,11 @@ samples per native probe variable. Preferred A scientific reference.
 Same policy as the 2D cases: 0/, constant/, system/, postProcessing/, logs/,
 raw solver logs and scientific evidence. Calculated volume directories
 0.1..10, generated polyMesh, dynamicCode and ParaView marker stay in the
-original WSL run unchanged. Analysis/analysis_results/GIT_PUBLICATION_MANIFEST.json
+original WSL run unchanged. analysis_results/GIT_PUBLICATION_MANIFEST.json
 records file hashes, mesh hashes and provenance. Import this folder in
 FoamLens for spatial/temporal data; full 3D visualization needs local
 native mesh and calculated fields. If available, the previous baseline
-comparison with C14 2D is archived in Analysis/analysis_results/previous_A_baseline_vs_C14_2D,
+comparison with C14 2D is archived in analysis_results/previous_A_baseline_vs_C14_2D,
 explicitly distinct from this new faithful run.
 
 ## Reproduction
@@ -168,7 +168,7 @@ def execute(source):
         originals={}
         for p,rel in selected(source):
             inventory[str(rel)]=copy_one(p,dest/rel);originals[str(rel)]=p
-        for filename,body in (("README.md",README),("CASE_VARIANT.md","# C14 3D-A variant\n\nParent: C14_topFixedFlux_explicitRef (2D). Only 3D geometry, patch mapping, pressure reference cell and sampling coordinates differ; original runtime diagnostics retained. See README.md and Analysis/analysis_results/GIT_PUBLICATION_MANIFEST.json. Native WSL run complete; experimental and discretization validation pending.\n"),("Allrun",ALLRUN),("Allclean",ALLCLEAN)):
+        for filename,body in (("README.md",README),("CASE_VARIANT.md","# C14 3D-A variant\n\nParent: C14_topFixedFlux_explicitRef (2D). Only 3D geometry, patch mapping, pressure reference cell and sampling coordinates differ; original runtime diagnostics retained. See README.md and analysis_results/GIT_PUBLICATION_MANIFEST.json. Native WSL run complete; experimental and discretization validation pending.\n"),("Allrun",ALLRUN),("Allclean",ALLCLEAN)):
             p=dest/filename;p.write_text(body,encoding="utf-8")
             if filename.startswith("All"):p.chmod(0o755)
             inventory[filename]={"bytes":p.stat().st_size,"sha256":sha(p)}
@@ -182,7 +182,7 @@ def execute(source):
             need(report["status"]=="ARCHIVED_C14_2D_3D_COMPARISON_READY","prior comparison not accepted")
             for name in ("C14_ARCHIVED_COMPARISON_REPORT.json","cooling_curves_101.csv","global_thermal_101.csv","spatial_profiles_common_grid.csv","profile_metrics.csv"):
                 p=previous/name
-                rel="Analysis/analysis_results/previous_A_baseline_vs_C14_2D/"+name
+                rel="analysis_results/previous_A_baseline_vs_C14_2D/"+name
                 inventory[rel]=copy_one(p,dest/rel);originals[rel]=p
             prior_status="included_separately_not_faithful_runtime"
         mesh={k:v for k,v in r["input_sha256"].items() if "/polyMesh/" in k}

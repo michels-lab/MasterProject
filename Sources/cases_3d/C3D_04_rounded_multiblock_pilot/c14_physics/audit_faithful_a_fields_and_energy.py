@@ -125,7 +125,7 @@ def get_q(case,old_q,out,reusable):
 
 def execute(base,case,old_q,out):
     base,case,old_q,out=(p.expanduser().resolve() for p in (base,case,old_q,out))
-    need(base!=case and out.parent==case/"Analysis/analysis_results" and not out.exists(),"fresh analysis_results subdirectory required")
+    need(base!=case and out.parent==case/"analysis_results" and not out.exists(),"fresh analysis_results subdirectory required")
     report=read_json(case/"C14_A_FAITHFUL_RUNTIME_REPORT.json")
     need(report["status"]=="FAITHFUL_C14_RUNTIME_READY" and report["solver_completed"] and report["native_diagnostic_parity"],"faithful run not accepted")
     need(sha(case/"log.foamMultiRun")==report["solver"]["log_sha256"],"faithful log changed")
@@ -217,7 +217,7 @@ def main():
     p.add_argument("--out",type=Path)
     a=p.parse_args()
     try:
-        r=execute(a.base,a.case,a.prior_q,a.out or a.case/"Analysis/analysis_results/field_and_energy_audit_01")
+        r=execute(a.base,a.case,a.prior_q,a.out or a.case/"analysis_results/field_and_energy_audit_01")
         print(json.dumps(r,indent=2));return 0
     except (OSError,ValueError,KeyError,TypeError,RuntimeError) as e:
         print("FAITHFUL_FIELDS_AND_ENERGY_BLOCKED:",e,file=sys.stderr);return 2

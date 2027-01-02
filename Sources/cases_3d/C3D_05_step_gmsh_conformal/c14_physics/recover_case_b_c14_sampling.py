@@ -207,7 +207,8 @@ def publish(work,repo,groups):
         subprocess.run(["git","-C",str(cwd),*args],check=True)
     git("fetch","origin")
     git("worktree","add","--detach",str(pub),PUBLISHED_PARENT)
-    dest=pub/"Analysis/analysis_results/C3D05_B_C14"/("corrected-"+stamp)
+    # PUBLISHED_PARENT is an immutable pre-layout commit; use its actual tree.
+    dest=pub/"analysis_results/C3D05_B_C14"/("corrected-"+stamp)
     dest.mkdir(parents=True)
     pp=work/"postProcessing/metal"
     for suffix in ("","Density"):

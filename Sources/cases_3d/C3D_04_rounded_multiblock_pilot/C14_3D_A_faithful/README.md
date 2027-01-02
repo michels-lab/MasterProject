@@ -9,11 +9,11 @@ samples per native probe variable. Preferred A scientific reference.
 Same policy as the 2D cases: 0/, constant/, system/, postProcessing/, logs/,
 raw solver logs and scientific evidence. Calculated volume directories
 0.1..10, generated polyMesh, dynamicCode and ParaView marker stay in the
-original WSL run unchanged. Analysis/analysis_results/GIT_PUBLICATION_MANIFEST.json
+original WSL run unchanged. analysis_results/GIT_PUBLICATION_MANIFEST.json
 records file hashes, mesh hashes and provenance. Import this folder in
 FoamLens for spatial/temporal data; full 3D visualization needs local
 native mesh and calculated fields. If available, the previous baseline
-comparison with C14 2D is archived in Analysis/analysis_results/previous_A_baseline_vs_C14_2D,
+comparison with C14 2D is archived in analysis_results/previous_A_baseline_vs_C14_2D,
 explicitly distinct from this new faithful run.
 
 ## Reproduction

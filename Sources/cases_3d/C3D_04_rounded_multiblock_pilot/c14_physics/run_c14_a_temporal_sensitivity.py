@@ -225,7 +225,7 @@ def execute(ref,source,root):
     for name,dt,interval in LEVELS[1:]:
         out=root/name
         run_level(ref,r,source,out,dt,interval,tools);cases.append(out)
-    dest=root/"Analysis/analysis_results"
+    dest=root/"analysis_results"
     if dest.exists():
         summary=load(dest/SUMMARY)
     else:

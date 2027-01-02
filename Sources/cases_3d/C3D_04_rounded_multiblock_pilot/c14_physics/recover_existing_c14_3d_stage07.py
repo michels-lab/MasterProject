@@ -19,7 +19,7 @@ from pathlib import Path
 import sys
 
 BASE = Path(__file__).resolve().parent
-REPO = BASE.parents[2]
+REPO = BASE.parents[3]
 C14 = REPO / "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef"
 CONTRACT = BASE / "C14_3D_PHYSICS_CONTRACT.json"
 CSV_IN = "C3D04_A_C14_3D_VOLUMETRIC_101_STATES.csv"

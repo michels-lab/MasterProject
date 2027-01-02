@@ -20,7 +20,7 @@ import continue_c14_stage07_grouped_evidence as evidence
 import c14_3d_postprocess_parity as volume
 
 HERE=Path(__file__).resolve().parent
-ROOT=HERE.parents[2]
+ROOT=HERE.parents[3]
 NAME="C14_topFixedFlux_explicitRef"
 FIELDS={"temperature":("T",1),"velocity":("U",3),"liquid":("phaseChangeSource:alpha1",1),
         "pressure":("p_rgh",1),"gradient":("gradT",3)}
@@ -45,7 +45,7 @@ def numeric_times(case):
 def discover(home,explicit):
     if explicit:
         return explicit.expanduser().resolve()
-    preferred=[home/"MasterProject/cases_controlled_buoyancy"/NAME,ROOT/"Sources/cases_controlled_buoyancy"/NAME,home/NAME]
+    preferred=[home/"MasterProject/Sources/cases_controlled_buoyancy"/NAME,home/"MasterProject/cases_controlled_buoyancy"/NAME,ROOT/"Sources/cases_controlled_buoyancy"/NAME,home/NAME]
     found=set()
     for p in preferred:
         if len(numeric_times(p))>=2 and (p/"constant/metal/polyMesh/points").is_file():found.add(p.resolve())
