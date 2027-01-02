@@ -84,7 +84,7 @@ jobs:
           python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_run_c1_v1.py' -v
           python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c08_native_acceptance_contract.py' -v
           native=Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/native
-          for test in test_discrete_volume test_startup_and_feeding; do
+          for test in test_discrete_volume test_startup_and_feeding test_pressure_support; do
             g++ -std=c++17 -Wall -Wextra -Werror -pedantic -O2 "${native}/${test}.cpp" -o "${RUNNER_TEMP}/${test}"
             "${RUNNER_TEMP}/${test}"
           done

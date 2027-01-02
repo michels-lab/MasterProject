@@ -6,6 +6,7 @@
  */
 #include "FS_C08_VolumeProjection.H"
 #include "FS_C08_DonorCapacity.H"
+#include "FS_C08_PressureSupport.H"
 #include <vector>
 #include <algorithm>
 #include "fvcDiv.H"
@@ -123,6 +124,68 @@ void solveVolumePressureIncrement
     // cannot repair a nonzero net expansion in a rigid sealed cavity.
     if (referenceCell>=0)
         volumeEqn.setReference(referenceCell,0);
+    // Fully stationary incompressible metal, without any mobile phase
+    // on incident faces, may have exactly zero pressure support. The
+    // native matrix then contains 0*dp=R/dt. Do not insert artificial
+    // phase compressibility or mobility to invert that row. If R is
+    // nonzero it remains unresolved in the exact nonlinear residual;
+    // the existing physical acceptance gate is unchanged.
+    boolList physicalSupport(dp.size(),false);
+    const auto& own=mesh.owner();
+    const auto& nei=mesh.neighbour();
+    forAll(nei,facei)
+        if (liquidMobility[facei]>0 || gasMobility[facei]>0)
+        {
+            physicalSupport[own[facei]]=true;
+            physicalSupport[nei[facei]]=true;
+        }
+    forAll(mesh.boundary(),patchi)
+        if (dp.boundaryField()[patchi].fixesValue())
+        {
+            const auto& cells=mesh.boundary()[patchi].faceCells();
+            forAll(cells,facei)
+                if (liquidMobility.boundaryField()[patchi][facei]>0
+                    || gasMobility.boundaryField()[patchi][facei]>0)
+                    physicalSupport[cells[facei]]=true;
+        }
+    forAll(dp,i)
+        if (gasCompressibility[i]>0
+            || (diagnosticMetalStorage && (*diagnosticMetalStorage)[i]>0))
+            physicalSupport[i]=true;
+    const scalarField assembledDiagonal(volumeEqn.D()());
+    scalar gaugeScale=0;
+    forAll(assembledDiagonal,i)
+    {
+        if (pressureRow(assembledDiagonal[i],physicalSupport[i])
+            == PressureRow::invalid)
+            FatalErrorInFunction << "FS-C08 invalid pressure matrix diagonal cell="
+                << i << " diagonal=" << assembledDiagonal[i]
+                << " physicalSupport=" << physicalSupport[i] << exit(FatalError);
+        gaugeScale=max(gaugeScale,assembledDiagonal[i]);
+    }
+    // The scale has no physical meaning and multiplies only dp=0 in an
+    // isolated row. Match the active diagonal scale for conditioning.
+    if (gaugeScale==0) gaugeScale=1;
+    label gaugeRows=0;
+    scalar unresolvedVolume=0;
+    forAll(assembledDiagonal,i)
+        if (pressureRow(assembledDiagonal[i],physicalSupport[i])
+            == PressureRow::isolatedGauge)
+        {
+            // Neither phase matrix has any incident active flux here.
+            // Leave those matrices and all conserved fields untouched.
+            volumeEqn.diag()[i]=gaugeScale;
+            volumeEqn.source()[i]=0;
+            dp[i]=0;
+            ++gaugeRows;
+            unresolvedVolume=max(unresolvedVolume,mag(residual[i]));
+        }
+    if (gaugeRows)
+        Info<< "FS_C08_PRESSURE_ISOLATED_GAUGE"
+            << " time_s=" << mesh.time().value()
+            << " rows=" << gaugeRows
+            << " maxUnresolvedVolumeResidual=" << unresolvedVolume
+            << " physicalResidualModified=0" << nl;
     volumeEqn.solve();
 
     // Use the exact assembled per-phase matrix flux, not an unrelated

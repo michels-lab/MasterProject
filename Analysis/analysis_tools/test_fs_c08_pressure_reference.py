@@ -49,7 +49,12 @@ class PressureReferenceTests(unittest.TestCase):
         self.assertEqual(closed_cell_pressure(1.8,0,.05,2,3,1,1e5,0,60000,1e7)["status"],"NO_ROOT_IN_POSITIVE_PRESSURE_BRACKET")
     def test_disconnected_pressure_gauge_not_regularized(self):
         with self.assertRaisesRegex(ValueError,"unanchored"):
-            pressure_projection([0,1,2],1,1,[1,1],[1,1],[0,0],[0,0],[0,0,1],[0,0,0])
+            pressure_projection([0,1,2,3],1,1,[1]*3,[1]*3,[0]*3,[0]*3,[0,1,0,1],[0]*4)
+        q=pressure_projection([0,1,2],1,1,[1,1],[1,1],[0,0],[.02,.1],[0,0,1],[0,0,0])
+        self.assertEqual(q["dp_Pa"],[0,.1])
+        self.assertEqual(q["isolated_gauge_cells"],[0])
+        self.assertEqual(q["volume_residual"],[.02,0.])
+        self.assertEqual(q["max_unresolved_isolated_volume"],.02)
         q=pressure_projection([0,1,2],1,1,[1,1],[1,1],[1,0],[.2,.1],[0,0,1],[0,0,0])
         self.assertEqual(q["dp_Pa"],[.2,.1])
 if __name__=="__main__":unittest.main()
