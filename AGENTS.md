@@ -1,3 +1,7 @@
+## 02-01-2027 — Mandato permanente: recomendaciones de FoamLens derivadas de la tesis
+
+Mantener el [registro vivo de recomendaciones](docs/FOAMLENS_RECOMENDACIONES_TESIS_ES.md) sincronizado con el otro repositorio (MasterProject / FoamLens) al identificar oportunidades científicas durante cualquier investigación o Granada. Registrar con ID, evidencia, alcance, criterio de aceptación y estado. **Todas son propuestas sin autorización de implementación hasta instrucción expresa de Michel que identifique su alcance.** Esta regla prevalece para estas recomendaciones sobre cualquier permiso genérico de Granada, backlog o release. No implementar, abrir PR funcional ni publicar por el hecho de registrarlas. Continuar el trabajo científico ya autorizado sin introducir funcionalidad FoamLens por inferencia. Mantener independencia de producto y procedencia científica. La autorización de registrar no autoriza cambios de software.
+
 ## 02-01-2027 — F1 aprobado
 F1 desarrolla propiedades variables y continuidad independientemente de A1/B1/C1/D1. Usar su rama y raíz del registro CASE_NAMING; no abrir E1 ni modificar contracción por F1. B14 histórico se conserva. No autoriza CFD ni doble flotación o calor latente.
 

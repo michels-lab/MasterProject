@@ -1,5 +1,7 @@
 # Índice de documentación
 
+- [Registro vivo de recomendaciones FoamLens desde la tesis](FOAMLENS_RECOMENDACIONES_TESIS_ES.md) — propuestas; requieren autorización explícita antes de implementar.
+
 ## Portada e historial
 
 - [README — propósito y estado A/B/C/D](../README.md): resumen curado, no bitácora.
