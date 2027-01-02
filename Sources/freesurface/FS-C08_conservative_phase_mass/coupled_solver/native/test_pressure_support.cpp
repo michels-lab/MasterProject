@@ -23,5 +23,7 @@ int main()
     assert(graph.references().empty());
     PressureComponents reversed(3);reversed.connect(2,1);reversed.connect(1,0);
     assert((reversed.references()==std::vector<std::size_t>{0}));
+    assert((reversed.references(2)==std::vector<std::size_t>{2}));
+    reversed.anchor(1);assert(reversed.references(2).empty());
     std::cout<<"FS_C08_PRESSURE_SUPPORT_CLASSIFICATION_PASS__NO_CFD\n";
 }

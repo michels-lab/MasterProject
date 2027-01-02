@@ -5,6 +5,7 @@
 #include <vector>
 #include <utility>
 #include <stdexcept>
+#include <limits>
 namespace Foam { namespace fsC08 {
 // A zero operator row has no pressure response. Choosing dp=0 there
 // fixes only an undetermined increment, NOT the local volume residual.
@@ -43,11 +44,17 @@ public:
         parent_[j]=i;anchored_[i]=anchored_[i]||anchored_[j];
     }
     void anchor(std::size_t i){anchored_[root(i)]=true;}
-    std::vector<std::size_t> references()
+    std::vector<std::size_t> references
+    (
+        std::size_t preferred=std::numeric_limits<std::size_t>::max()
+    )
     {
+        const auto none=std::numeric_limits<std::size_t>::max();
+        const auto preferredRoot=preferred==none ? none : root(preferred);
         std::vector<std::size_t> r;
         for(std::size_t i=0;i<parent_.size();++i)
-            if(root(i)==i&&!anchored_[i])r.push_back(i);
+            if(root(i)==i&&!anchored_[i])
+                r.push_back(i==preferredRoot?preferred:i);
         return r;
     }
 };

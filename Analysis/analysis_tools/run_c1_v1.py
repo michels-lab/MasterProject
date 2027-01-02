@@ -5,6 +5,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 import re
 import secrets
@@ -71,6 +72,48 @@ def first_step_split(log,dt):
             "absoluteVolumeRate_m3_s":r["absoluteVolumeIncrement_m3"]/dt} for r in rows},
         "root_cause_validated":False,
         "scope":"first step only; varying dt changes physical time; compare increment vs rate separately"}
+
+
+def startup_scaling(variants):
+    """Measured first-step volume forcing vs dt, separately from common-time data.
+    A pressure exponent is reported only when the minimum-dp cell is identical.
+    No source is labelled causal by a two-point scaling alone.
+    """
+    rows=[]
+    for v in variants:
+        q=v.get("startup_material_split",{})
+        if q.get("status")!="FIRST_STEP_FROZEN_OPERATOR_DIAGNOSTIC":continue
+        dt=q["physical_time_s"]
+        if not math.isfinite(dt) or dt<=0:continue
+        rows.append((dt,q,v.get("completed",False)))
+    rows.sort(key=lambda x:x[0],reverse=True)
+    if len(rows)<2 or len(set(x[0] for x in rows))!=len(rows):
+        return {"status":"INSUFFICIENT_DISTINCT_FIRST_STEPS","observed_steps":len(rows),
+                "root_cause_validated":False}
+    def exponent(a,b,dt_a,dt_b):
+        if not (math.isfinite(a) and math.isfinite(b)) or a==0 or b==0 or (a>0)!=(b>0):return None
+        return (math.log(abs(b))-math.log(abs(a)))/(math.log(dt_b)-math.log(dt_a))
+    result=[]
+    for (da,a,ca),(db,b,cb) in zip(rows,rows[1:]):
+        cells=[a["pressure_attribution"].get("minDpCell"),b["pressure_attribution"].get("minDpCell")]
+        same=cells[0] is not None and cells[0]==cells[1]
+        sources={}
+        for name in sorted(SPLIT_SOURCES):
+            u,v=a["sources"][name],b["sources"][name]
+            p_same=same and u.get("minDpCell")==v.get("minDpCell")==cells[0]
+            sources[name]={
+                "volume_increment_L1_m3":[u["absoluteVolumeIncrement_m3"],v["absoluteVolumeIncrement_m3"]],
+                "volume_rate_L1_m3_s":[u["absoluteVolumeRate_m3_s"],v["absoluteVolumeRate_m3_s"]],
+                "volume_increment_exponent":exponent(u["absoluteVolumeIncrement_m3"],v["absoluteVolumeIncrement_m3"],da,db),
+                "signed_pressure_at_min_cell_Pa":[u["dpAtMinCell_Pa"],v["dpAtMinCell_Pa"]],
+                "pressure_exponent_same_cell":exponent(u["dpAtMinCell_Pa"],v["dpAtMinCell_Pa"],da,db) if p_same else None}
+        result.append(dict(dt_s=[da,db],variants_completed=[ca,cb],min_dp_cell=cells,
+            same_min_dp_cell=same,full_pressure_exponent_same_cell=exponent(
+                a["pressure_attribution"]["fullDpAtMinCell_Pa"],
+                b["pressure_attribution"]["fullDpAtMinCell_Pa"],da,db) if same else None,
+            sources=sources))
+    return dict(status="FIRST_STEP_SCALING_AVAILABLE",pairs=result,root_cause_validated=False,
+        interpretation="Exponent near 0 means a fixed increment; near 1 a rate-like increment. Pressure exponents depend on mobility, storage and active-set changes. First steps have different physical times; this is not temporal convergence.")
 
 def run_campaign(source,source_sha,refinement,timeout,jobs,equilibrium_storage=False):
     storage_mode="equilibriumCoupled" if equilibrium_storage else "frozenPhase"
@@ -178,6 +221,7 @@ def run_campaign(source,source_sha,refinement,timeout,jobs,equilibrium_storage=F
                 # spend 65 more native steps on a broken candidate.
                 if name==REFERENCE[0] and not row["completed"]:
                     break
+            report["startup_scaling"]=startup_scaling(report["variants"])
             report["common_saved_time_comparison"]=common_time_comparison(report["variants"],report["comparison_tick_s"])
             if report["variants"]:
                 report["common_momentum"]=compare_batch(report)

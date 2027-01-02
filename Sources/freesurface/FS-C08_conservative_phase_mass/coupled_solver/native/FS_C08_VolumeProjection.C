@@ -123,8 +123,8 @@ void solveVolumePressureIncrement
     // Only supply a reference when the pressure BC and EOS require it.
     // The caller must check closed-domain compatibility; a reference
     // cannot repair a nonzero net expansion in a rigid sealed cavity.
-    if (referenceCell>=0)
-        volumeEqn.setReference(referenceCell,0);
+    if (referenceCell < -1 || referenceCell>=dp.size())
+        FatalErrorInFunction << "FS-C08 invalid pressure reference cell" << exit(FatalError);
     // Fully stationary incompressible metal, without any mobile phase
     // on incident faces, may have exactly zero pressure support. The
     // native matrix then contains 0*dp=R/dt. Do not insert artificial
@@ -199,7 +199,11 @@ void solveVolumePressureIncrement
     // solid, yet still have internal pressure gradients. Gauge each such
     // component once. A single global vent does not anchor every block.
     // Keep the previous absolute pressure at its reference cell (dp=0).
-    const auto references=components.references();
+    // Honour a requested reference only for its own unanchored component;
+    // never impose a second gauge or pin a component with physical storage.
+    const auto references=components.references(referenceCell>=0
+        ? static_cast<std::size_t>(referenceCell)
+        : std::numeric_limits<std::size_t>::max());
     DynamicList<label> connectedReferences;
     for (const auto cell:references)
         if (pressureRow(assembledDiagonal[cell],physicalSupport[cell])

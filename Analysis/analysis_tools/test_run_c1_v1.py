@@ -38,7 +38,7 @@ class Launcher(unittest.TestCase):
         return {"status":"MOCK","real_CFD_completed":True,
                 "accepted_pressure_records":kwargs["startup_probe_steps"],
                 "diagnostics":str(diagnostics),"output_case":str(output)}
-    def campaign(self,refinement=False,execute=None,build=None):
+    def campaign(self,refinement=False,execute=None,build=None,equilibrium_storage=False):
         with patch.multiple(c,VERSION=self.version,BASE_MODULE=self.native,MATERIAL=self.material),\
              patch.dict(os.environ,{"WM_PROJECT_VERSION":"14"}),\
              patch.object(c.shutil,"which",return_value="/test/tool"),\
@@ -46,7 +46,7 @@ class Launcher(unittest.TestCase):
              patch.object(c,"run_logged",side_effect=build or self.fake_build),\
              patch.object(c.subprocess,"run",return_value=type("Ldd",(),{"returncode":0,"stdout":"","stderr":""})()),\
              patch.object(c,"execute",side_effect=execute or self.fake_execute):
-            return c.run_campaign(self.source,"1"*40,refinement,1,4)
+            return c.run_campaign(self.source,"1"*40,refinement,1,4,equilibrium_storage)
     def test_reference_and_refinement_preserve_inputs(self):
         r=self.campaign(True)
         self.assertEqual(r["status"],"STARTUP_CAMPAIGN_COMPLETE_NOT_PHYSICAL_VALIDATION")
@@ -56,6 +56,23 @@ class Launcher(unittest.TestCase):
         self.assertTrue(r["source_inputs_unchanged"])
         self.assertFalse(r["temporal_independence_demonstrated"])
         self.assertEqual(len(set(o for o,_ in self.seen)),4)
+    def test_coupled_storage_mode_does_not_change_gates_or_horizon(self):
+        r=self.campaign(equilibrium_storage=True)
+        self.assertEqual(r["energy_phase_storage"],"equilibriumCoupled")
+        self.assertEqual(self.seen[0][1]["energy_phase_storage"],"equilibriumCoupled")
+        self.assertEqual(self.seen[0][1]["energy_linear_tolerance"],1e-12)
+        self.assertEqual(self.seen[0][1]["startup_probe_steps"],10)
+    def test_startup_scaling_compares_only_same_cell(self):
+        def row(dt,cell):
+            lines=[f"FS_C08_STARTUP_PRESSURE_COMPONENT dt_s={dt} source={name} minDpCell={cell} dpAtMinCell_Pa={-2/dt} minDp_Pa={-2/dt} maxDp_Pa=0 localResidual=0 signedVolumeIncrement_m3={-3*dt} absoluteVolumeIncrement_m3={3*dt} maxCellVolumeIncrement=0.1 worstVolumeCell=0" for name in sorted(c.SPLIT_SOURCES)]
+            lines.append(f"FS_C08_STARTUP_PRESSURE_ATTRIBUTION dt_s={dt} minDpCell={cell} fullDpAtMinCell_Pa={-16/dt} sumComponentDpAtMinCell_Pa={-16/dt} maxResidualDecompositionError=0 maxPressureSuperpositionError_Pa=0")
+            return {"startup_material_split":c.first_step_split("\n".join(lines),dt),"completed":False}
+        r=c.startup_scaling([row(1e-6,"7"),row(.5e-6,"7"),row(.25e-6,"8")])
+        self.assertEqual(r["status"],"FIRST_STEP_SCALING_AVAILABLE")
+        self.assertAlmostEqual(r["pairs"][0]["sources"]["metalThermal"]["volume_increment_exponent"],1)
+        self.assertAlmostEqual(r["pairs"][0]["full_pressure_exponent_same_cell"],-1)
+        self.assertIsNone(r["pairs"][1]["full_pressure_exponent_same_cell"])
+        self.assertFalse(r["root_cause_validated"])
     def test_reference_failure_does_not_launch_remaining_probes(self):
         def fail(*a,**kw):
             self.seen.append(a)
