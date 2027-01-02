@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 FIELDS={
@@ -20,11 +21,15 @@ def need(ok,msg):
     if not ok:raise ValueError(msg)
 
 def read(path,expected):
-    data=path.read_bytes();header=None;rows=[]
+    data=path.read_bytes();header=None;rows=[];metadata={}
     for line in data.decode().splitlines():
         line=line.strip()
         if not line:continue
         if line.startswith("#"):
+            m=re.fullmatch(r"#\s*(Volume|Area|Cells|Faces)\s*:\s*([-+\d.eE]+)\s*",line)
+            if m:
+                value=float(m[2]);need(math.isfinite(value) and value>0 and m[1] not in metadata,"invalid geometric metadata")
+                metadata[m[1]]=value
             words=line[1:].strip().split()
             if words and words[0]=="Time":
                 need(header is None and words[1:]==expected,"unexpected column semantics: "+str(path))
@@ -36,7 +41,7 @@ def read(path,expected):
         need(not rows or row[0]>rows[-1][0],"nonmonotonic saved times")
         rows.append(row)
     need(header and len(rows)>=2,"missing observations")
-    return rows,hashlib.sha256(data).hexdigest()
+    return rows,hashlib.sha256(data).hexdigest(),metadata
 
 def integrate(t,v):
     out=[0.]
@@ -45,10 +50,13 @@ def integrate(t,v):
     return out
 
 def audit(root,start_label="0"):
-    tables={};hashes={}
+    tables={};hashes={};geometry={}
     for k,(group,name,header) in FIELDS.items():
         p=root/group/start_label/name
-        tables[k],hashes[str(p.relative_to(root))]=read(p,header)
+        tables[k],hashes[str(p.relative_to(root))],geometry[k]=read(p,header)
+    volumes=[geometry[k].get("Volume") for k in ("H","L","a")]
+    if any(x is not None for x in volumes):need(all(x is not None for x in volumes) and len(set(volumes))==1,"native volume metadata disagree")
+    volume=volumes[0]
     t=[r[0] for r in tables["H"]]
     need(all([r[0] for r in a]==t for a in tables.values()),"series clocks differ; no interpolation")
     v={k:[r[-1] for r in rows] for k,rows in tables.items()}
@@ -90,6 +98,8 @@ def audit(root,start_label="0"):
                  max_instantaneous_boundary_partition_error_W=max(abs(q-m-s) for q,m,s in zip(v["Q"],v["M"],v["S"])),
                  max_instantaneous_flux_component_error_W=max(abs(r[1]+r[2]-r[3]) for k in ("Q","M","S") for r in tables[k]),
                  quadrature_sensitivity=quadrature,peak_latent_power_W=max(v["L"]),minimum_latent_power_W=min(v["L"]),
+                 native_geometry_metadata=geometry,metal_native_volume_m3=volume,
+                 final_per_native_metal_volume_J_m3={k:last[k]/volume for k in ("delta_H_J","Q_out_J","L_diagnostic_J","residual_J")} if volume else None,
                  input_sha256=hashes,physical_validation=False,discrete_energy_conservation_verified=False,
                  limitations=["Stored sensible enthalpy is not total energy.",
                     "Latent diagnostic uses sampled rho*L*(-ddt(alphaL)), not integrated native source at every solver step.",

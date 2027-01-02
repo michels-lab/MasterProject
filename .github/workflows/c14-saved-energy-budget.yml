@@ -1,7 +1,7 @@
 name: C14 archived energy budgets (NO CFD)
 on:
   push:
-    branches: [research/c14-energy-budget]
+    branches: [research/c14-energy-budget, research/c14-energy-geometry]
   pull_request:
     paths: ['tools/c14_saved_energy_budget.py','tools/test_c14_saved_energy_budget.py','.github/workflows/c14-saved-energy-budget.yml']
   workflow_dispatch:
@@ -22,6 +22,18 @@ jobs:
             sha: e763cdd5debb16177071be4016b66049266bdc79
           - case: B-adaptive-uncapped
             sha: d416a79f30ca3fa66db00bfc215af59e4855e2f8
+          - case: C14-2D-fixed
+            sha: f2b4b1901bcde5f22f6625e3554244235b137ea7
+          - case: B14-2D-fixed
+            sha: 18262a16a19d96decd0b54b39775dd98f28f9a79
+          - case: C14-2D-adaptive-MPI
+            sha: 3dbcbee41095d42b38b7b4c3dab46ea7bfee3da6
+          - case: C14-2D-adaptive-serial
+            sha: 936e890789d0037b199cb13eda9b9222ca425b1e
+          - case: B14-2D-adaptive-capped
+            sha: b02ef4a97670ba8b43e05447dcc55b7342edd767
+          - case: B14-2D-adaptive-uncapped
+            sha: e066adf90a62988f7b8bd416115055af8d586811
     steps:
       - uses: actions/checkout@v4
         with:
