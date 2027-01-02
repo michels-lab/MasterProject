@@ -241,3 +241,9 @@ Este índice organiza la documentación **sin mover ni reemplazar** archivos exi
 
 **Norma:** cambios científicos aquí, manuales científicos aquí, resultados reales aquí. Un informe de GitHub/CI no equivale a validación experimental. Para reubicar un documento debe existir un inventario de referencias y una migración revisada por separado.
 - [Granada: constancia de acceso coordinador en modo lectura](granada/OPENFOAM_HUB_READ_ACCESS_20261021.md)
+
+## Evidencia C1 preservada
+
+- [Fuentes de superficie libre](../Sources/freesurface/README.md).
+- [FS-C07 diagnóstico de 20 estados](granada/FS_C07_20_ESTADOS_REALES_FRACCION_SOLIDA_Y_VOF_20261123_ES.md).
+- [FS-C08 modelo conservativo](../Sources/freesurface/FS-C08_conservative_phase_mass/README.md).

@@ -4,20 +4,22 @@ on:
   push:
     branches:
       - research/fs-c02-metal-air-vof-20261117
+      - postprimeravance/caso-c-contraccion
+      - integration/caso-c-layout
     paths:
-      - 'analysis_tools/stage_fs_c06_vof_solidification.py'
-      - 'analysis_tools/test_stage_fs_c06_vof_solidification.py'
-      - 'analysis_tools/screen_fs_c06_density_contraction.py'
-      - 'analysis_tools/test_screen_fs_c06_density_contraction.py'
-      - 'freesurface/FS-C06_vof_solidification/**'
+      - 'Analysis/analysis_tools/stage_fs_c06_vof_solidification.py'
+      - 'Analysis/analysis_tools/test_stage_fs_c06_vof_solidification.py'
+      - 'Analysis/analysis_tools/screen_fs_c06_density_contraction.py'
+      - 'Analysis/analysis_tools/test_screen_fs_c06_density_contraction.py'
+      - 'Sources/freesurface/FS-C06_vof_solidification/**'
       - '.github/workflows/fs-c06-static.yml'
   pull_request:
     paths:
-      - 'analysis_tools/stage_fs_c06_vof_solidification.py'
-      - 'analysis_tools/test_stage_fs_c06_vof_solidification.py'
-      - 'analysis_tools/screen_fs_c06_density_contraction.py'
-      - 'analysis_tools/test_screen_fs_c06_density_contraction.py'
-      - 'freesurface/FS-C06_vof_solidification/**'
+      - 'Analysis/analysis_tools/stage_fs_c06_vof_solidification.py'
+      - 'Analysis/analysis_tools/test_stage_fs_c06_vof_solidification.py'
+      - 'Analysis/analysis_tools/screen_fs_c06_density_contraction.py'
+      - 'Analysis/analysis_tools/test_screen_fs_c06_density_contraction.py'
+      - 'Sources/freesurface/FS-C06_vof_solidification/**'
       - '.github/workflows/fs-c06-static.yml'
   workflow_dispatch:
 
@@ -31,10 +33,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: FS-C06 native shell gate syntax (no solver)
-        run: bash -n freesurface/FS-C06_vof_solidification/run_native_gate.sh
+        run: bash -n Sources/freesurface/FS-C06_vof_solidification/run_native_gate.sh
       - name: FS-C06 compile (no solver)
-        run: python3 -m py_compile analysis_tools/stage_fs_c06_vof_solidification.py analysis_tools/test_stage_fs_c06_vof_solidification.py analysis_tools/screen_fs_c06_density_contraction.py analysis_tools/test_screen_fs_c06_density_contraction.py
+        run: python3 -m py_compile Analysis/analysis_tools/stage_fs_c06_vof_solidification.py Analysis/analysis_tools/test_stage_fs_c06_vof_solidification.py Analysis/analysis_tools/screen_fs_c06_density_contraction.py Analysis/analysis_tools/test_screen_fs_c06_density_contraction.py
       - name: FS-C06 physics and isolation guards (no solver)
         run: |
-          python3 -m unittest discover -s analysis_tools -p test_stage_fs_c06_vof_solidification.py -v
-          python3 -m unittest discover -s analysis_tools -p test_screen_fs_c06_density_contraction.py -v
+          python3 -m unittest discover -s Analysis/analysis_tools -p test_stage_fs_c06_vof_solidification.py -v
+          python3 -m unittest discover -s Analysis/analysis_tools -p test_screen_fs_c06_density_contraction.py -v

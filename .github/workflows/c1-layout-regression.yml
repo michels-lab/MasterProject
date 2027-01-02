@@ -1,0 +1,21 @@
+name: C1 canonical layout and source isolation regression
+on:
+  push:
+    branches: [integration/caso-c-layout, postprimeravance/caso-c-contraccion]
+    paths: ['Analysis/analysis_tools/**','Sources/freesurface/**','.github/workflows/c1-layout-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-and-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify C scripts and regression suite without solver
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_*fs_c*.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_granada_bfs01_vof_benchmark.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_run_c1_v1.py' -v
+          test ! -d Sources/freesurface/FS-C01/postProcessing
+          test ! -d Sources/freesurface/FS-C01/constant/polyMesh

@@ -5,50 +5,51 @@ on:
     branches:
       - research/fs-c08-conservative-phase-mass-20261123
       - postprimeravance/caso-c-contraccion
+      - integration/caso-c-layout
     paths:
-      - 'freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/**'
-      - 'analysis_tools/stage_fs_c08_coupled.py'
-      - 'analysis_tools/run_fs_c08_real_cfd.py'
-      - 'analysis_tools/test_run_fs_c08_real_cfd.py'
-      - 'analysis_tools/fs_c08_transient_ledger.py'
-      - 'analysis_tools/test_fs_c08_transient_ledger.py'
-      - 'analysis_tools/run_fs_c08_batch.py'
-      - 'analysis_tools/test_run_fs_c08_batch.py'
-      - 'analysis_tools/fs_c08_momentum_diagnostics.py'
-      - 'analysis_tools/test_fs_c08_momentum_diagnostics.py'
-      - 'analysis_tools/compare_fs_c08_momentum.py'
-      - 'analysis_tools/test_compare_fs_c08_momentum.py'
-      - 'analysis_tools/run_c1_v1.py'
-      - 'analysis_tools/test_run_c1_v1.py'
-      - 'analysis_tools/fs_c08_interface_budget.py'
-      - 'analysis_tools/test_fs_c08_interface_budget.py'
-      - 'analysis_tools/fs_c08_coupled_ledger.py'
-      - 'analysis_tools/test_fs_c08_coupled_ledger.py'
-      - 'analysis_tools/fs_c08_cht_budget.py'
-      - 'analysis_tools/test_fs_c08_cht_budget.py'
+      - 'Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/**'
+      - 'Analysis/analysis_tools/stage_fs_c08_coupled.py'
+      - 'Analysis/analysis_tools/run_fs_c08_real_cfd.py'
+      - 'Analysis/analysis_tools/test_run_fs_c08_real_cfd.py'
+      - 'Analysis/analysis_tools/fs_c08_transient_ledger.py'
+      - 'Analysis/analysis_tools/test_fs_c08_transient_ledger.py'
+      - 'Analysis/analysis_tools/run_fs_c08_batch.py'
+      - 'Analysis/analysis_tools/test_run_fs_c08_batch.py'
+      - 'Analysis/analysis_tools/fs_c08_momentum_diagnostics.py'
+      - 'Analysis/analysis_tools/test_fs_c08_momentum_diagnostics.py'
+      - 'Analysis/analysis_tools/compare_fs_c08_momentum.py'
+      - 'Analysis/analysis_tools/test_compare_fs_c08_momentum.py'
+      - 'Analysis/analysis_tools/run_c1_v1.py'
+      - 'Analysis/analysis_tools/test_run_c1_v1.py'
+      - 'Analysis/analysis_tools/fs_c08_interface_budget.py'
+      - 'Analysis/analysis_tools/test_fs_c08_interface_budget.py'
+      - 'Analysis/analysis_tools/fs_c08_coupled_ledger.py'
+      - 'Analysis/analysis_tools/test_fs_c08_coupled_ledger.py'
+      - 'Analysis/analysis_tools/fs_c08_cht_budget.py'
+      - 'Analysis/analysis_tools/test_fs_c08_cht_budget.py'
       - '.github/workflows/fs-c08-native-cfd-build.yml'
   pull_request:
     paths:
-      - 'freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/**'
-      - 'analysis_tools/stage_fs_c08_coupled.py'
-      - 'analysis_tools/run_fs_c08_real_cfd.py'
-      - 'analysis_tools/test_run_fs_c08_real_cfd.py'
-      - 'analysis_tools/fs_c08_transient_ledger.py'
-      - 'analysis_tools/test_fs_c08_transient_ledger.py'
-      - 'analysis_tools/run_fs_c08_batch.py'
-      - 'analysis_tools/test_run_fs_c08_batch.py'
-      - 'analysis_tools/fs_c08_momentum_diagnostics.py'
-      - 'analysis_tools/test_fs_c08_momentum_diagnostics.py'
-      - 'analysis_tools/compare_fs_c08_momentum.py'
-      - 'analysis_tools/test_compare_fs_c08_momentum.py'
-      - 'analysis_tools/run_c1_v1.py'
-      - 'analysis_tools/test_run_c1_v1.py'
-      - 'analysis_tools/fs_c08_interface_budget.py'
-      - 'analysis_tools/test_fs_c08_interface_budget.py'
-      - 'analysis_tools/fs_c08_coupled_ledger.py'
-      - 'analysis_tools/test_fs_c08_coupled_ledger.py'
-      - 'analysis_tools/fs_c08_cht_budget.py'
-      - 'analysis_tools/test_fs_c08_cht_budget.py'
+      - 'Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/**'
+      - 'Analysis/analysis_tools/stage_fs_c08_coupled.py'
+      - 'Analysis/analysis_tools/run_fs_c08_real_cfd.py'
+      - 'Analysis/analysis_tools/test_run_fs_c08_real_cfd.py'
+      - 'Analysis/analysis_tools/fs_c08_transient_ledger.py'
+      - 'Analysis/analysis_tools/test_fs_c08_transient_ledger.py'
+      - 'Analysis/analysis_tools/run_fs_c08_batch.py'
+      - 'Analysis/analysis_tools/test_run_fs_c08_batch.py'
+      - 'Analysis/analysis_tools/fs_c08_momentum_diagnostics.py'
+      - 'Analysis/analysis_tools/test_fs_c08_momentum_diagnostics.py'
+      - 'Analysis/analysis_tools/compare_fs_c08_momentum.py'
+      - 'Analysis/analysis_tools/test_compare_fs_c08_momentum.py'
+      - 'Analysis/analysis_tools/run_c1_v1.py'
+      - 'Analysis/analysis_tools/test_run_c1_v1.py'
+      - 'Analysis/analysis_tools/fs_c08_interface_budget.py'
+      - 'Analysis/analysis_tools/test_fs_c08_interface_budget.py'
+      - 'Analysis/analysis_tools/fs_c08_coupled_ledger.py'
+      - 'Analysis/analysis_tools/test_fs_c08_coupled_ledger.py'
+      - 'Analysis/analysis_tools/fs_c08_cht_budget.py'
+      - 'Analysis/analysis_tools/test_fs_c08_cht_budget.py'
       - '.github/workflows/fs-c08-native-cfd-build.yml'
   workflow_dispatch:
 
@@ -72,17 +73,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s analysis_tools -p 'test_run_fs_c08_real_cfd.py' -v
-          python3 -B -m unittest discover -s analysis_tools -p 'test_fs_c08_transient_ledger.py' -v
-          python3 -B -m unittest discover -s analysis_tools -p 'test_run_fs_c08_batch.py' -v
-          python3 -B -m unittest discover -s analysis_tools -p 'test_fs_c08_momentum_diagnostics.py' -v
-          python3 -B -m unittest discover -s analysis_tools -p 'test_compare_fs_c08_momentum.py' -v
-          python3 -B -m unittest discover -s analysis_tools -p 'test_fs_c08_cht_budget.py' -v
-          python3 -B -m unittest discover -s analysis_tools -p 'test_fs_c08_coupled_ledger.py' -v
-          python3 -B -m unittest discover -s analysis_tools -p 'test_fs_c08_interface_budget.py' -v
-          python3 -B -m unittest discover -s analysis_tools -p 'test_run_c1_v1.py' -v
-          python3 -B -m unittest discover -s analysis_tools -p 'test_fs_c08_native_acceptance_contract.py' -v
-          native=freesurface/FS-C08_conservative_phase_mass/coupled_solver/native
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_run_fs_c08_real_cfd.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c08_transient_ledger.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_run_fs_c08_batch.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c08_momentum_diagnostics.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_compare_fs_c08_momentum.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c08_cht_budget.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c08_coupled_ledger.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c08_interface_budget.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_run_c1_v1.py' -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c08_native_acceptance_contract.py' -v
+          native=Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/native
           for test in test_discrete_volume test_startup_and_feeding; do
             g++ -std=c++17 -Wall -Wextra -Werror -pedantic -O2 "${native}/${test}.cpp" -o "${RUNNER_TEMP}/${test}"
             "${RUNNER_TEMP}/${test}"
@@ -110,7 +111,7 @@ jobs:
           test -n "${FOAM_MODULES:-}"
           echo "WM_PROJECT_VERSION=${WM_PROJECT_VERSION}"
           echo "FOAM_MODULES=${FOAM_MODULES}"
-          cd freesurface/FS-C08_conservative_phase_mass/coupled_solver/native
+          cd Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/native
           wmake libso 2>&1 | tee "${RUNNER_TEMP}/fs-c08-native-wmake.log"
           test -f "${FOAM_USER_LIBBIN}/libfsC08ConservativeVoF.so"
           echo 'FS_C08_REAL_OPENFOAM14_SOLVER_LIBRARY_WMAKE_PASS__NO_CFD_RUN'

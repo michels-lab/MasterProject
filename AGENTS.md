@@ -1,3 +1,7 @@
+## Identidad C1 / v1-contraccion-conservativa
+
+Fuentes `Sources/freesurface`, herramientas `Analysis/analysis_tools`, registro [oficial](Sources/postprimeravance/CASE_NAMING.json). Nuevas ejecuciones aisladas en `runs-postprimeravance/C/C1/v1-contraccion-conservativa`; no modificar ni mover worktrees/CFD históricos. La homologación no acredita nueva física.
+
 ## 09-12-2026 — Requisito permanente del investigador: un solo bloque de comandos
 
 Cuando se entreguen instrucciones para ejecutar en terminal (PowerShell, Bash/Ubuntu/WSL u otra), agrupar en **un único bloque copiable por intervención** todos los comandos compatibles de la misma fase, terminal y equipo. Identificar claramente la terminal, equipo, permisos y directorio requeridos. Evitar micropruebas separadas, comandos repetidos, prompts y salidas mezclados con comandos. Usar encabezados de diagnóstico dentro del bloque, comprobaciones previas, dependencias ordenadas y parada ante fallos críticos. No mezclar sintaxis de terminales distintas; si una operación requiere otra terminal, confirmación, revisión de resultados o una barrera de seguridad, detenerse en esa frontera y entregar el siguiente bloque solo cuando corresponda. No convertir diagnósticos de solo lectura en reparaciones automáticas ni agrupar acciones destructivas sin autorización. Esta preferencia se aplica a todas las conversaciones de MasterProject y no cambia las reglas científicas ni de seguridad.

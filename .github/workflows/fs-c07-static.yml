@@ -4,34 +4,36 @@ on:
   push:
     branches:
       - research/fs-c02-metal-air-vof-20261117
+      - postprimeravance/caso-c-contraccion
+      - integration/caso-c-layout
     paths:
-      - 'analysis_tools/stage_fs_c07_native.py'
-      - 'analysis_tools/test_stage_fs_c07_native.py'
-      - 'analysis_tools/inspect_existing_fs_c07.py'
-      - 'analysis_tools/test_inspect_existing_fs_c07.py'
-      - 'analysis_tools/diagnose_fs_c07_phase_allocation.py'
-      - 'analysis_tools/test_diagnose_fs_c07_phase_allocation.py'
-      - 'analysis_tools/recover_fs_c07_native_phase_metrics.py'
-      - 'analysis_tools/test_recover_fs_c07_native_phase_metrics.py'
-      - 'analysis_tools/locate_fs_c07_phase_violation.py'
-      - 'analysis_tools/test_locate_fs_c07_phase_violation.py'
-      - 'analysis_tools/test_fs_c07_20_native_evidence.py'
-      - 'freesurface/FS-C07_thermal_transition/**'
+      - 'Analysis/analysis_tools/stage_fs_c07_native.py'
+      - 'Analysis/analysis_tools/test_stage_fs_c07_native.py'
+      - 'Analysis/analysis_tools/inspect_existing_fs_c07.py'
+      - 'Analysis/analysis_tools/test_inspect_existing_fs_c07.py'
+      - 'Analysis/analysis_tools/diagnose_fs_c07_phase_allocation.py'
+      - 'Analysis/analysis_tools/test_diagnose_fs_c07_phase_allocation.py'
+      - 'Analysis/analysis_tools/recover_fs_c07_native_phase_metrics.py'
+      - 'Analysis/analysis_tools/test_recover_fs_c07_native_phase_metrics.py'
+      - 'Analysis/analysis_tools/locate_fs_c07_phase_violation.py'
+      - 'Analysis/analysis_tools/test_locate_fs_c07_phase_violation.py'
+      - 'Analysis/analysis_tools/test_fs_c07_20_native_evidence.py'
+      - 'Sources/freesurface/FS-C07_thermal_transition/**'
       - '.github/workflows/fs-c07-static.yml'
   pull_request:
     paths:
-      - 'analysis_tools/stage_fs_c07_native.py'
-      - 'analysis_tools/test_stage_fs_c07_native.py'
-      - 'analysis_tools/inspect_existing_fs_c07.py'
-      - 'analysis_tools/test_inspect_existing_fs_c07.py'
-      - 'analysis_tools/diagnose_fs_c07_phase_allocation.py'
-      - 'analysis_tools/test_diagnose_fs_c07_phase_allocation.py'
-      - 'analysis_tools/recover_fs_c07_native_phase_metrics.py'
-      - 'analysis_tools/test_recover_fs_c07_native_phase_metrics.py'
-      - 'analysis_tools/locate_fs_c07_phase_violation.py'
-      - 'analysis_tools/test_locate_fs_c07_phase_violation.py'
-      - 'analysis_tools/test_fs_c07_20_native_evidence.py'
-      - 'freesurface/FS-C07_thermal_transition/**'
+      - 'Analysis/analysis_tools/stage_fs_c07_native.py'
+      - 'Analysis/analysis_tools/test_stage_fs_c07_native.py'
+      - 'Analysis/analysis_tools/inspect_existing_fs_c07.py'
+      - 'Analysis/analysis_tools/test_inspect_existing_fs_c07.py'
+      - 'Analysis/analysis_tools/diagnose_fs_c07_phase_allocation.py'
+      - 'Analysis/analysis_tools/test_diagnose_fs_c07_phase_allocation.py'
+      - 'Analysis/analysis_tools/recover_fs_c07_native_phase_metrics.py'
+      - 'Analysis/analysis_tools/test_recover_fs_c07_native_phase_metrics.py'
+      - 'Analysis/analysis_tools/locate_fs_c07_phase_violation.py'
+      - 'Analysis/analysis_tools/test_locate_fs_c07_phase_violation.py'
+      - 'Analysis/analysis_tools/test_fs_c07_20_native_evidence.py'
+      - 'Sources/freesurface/FS-C07_thermal_transition/**'
       - '.github/workflows/fs-c07-static.yml'
   workflow_dispatch:
 
@@ -46,12 +48,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Python native stager syntax (does not run foamMultiRun)
         run: |
-          python3 -m py_compile analysis_tools/stage_fs_c07_native.py analysis_tools/test_stage_fs_c07_native.py analysis_tools/inspect_existing_fs_c07.py analysis_tools/test_inspect_existing_fs_c07.py analysis_tools/diagnose_fs_c07_phase_allocation.py analysis_tools/test_diagnose_fs_c07_phase_allocation.py analysis_tools/recover_fs_c07_native_phase_metrics.py analysis_tools/test_recover_fs_c07_native_phase_metrics.py analysis_tools/locate_fs_c07_phase_violation.py analysis_tools/test_locate_fs_c07_phase_violation.py analysis_tools/test_fs_c07_20_native_evidence.py
+          python3 -m py_compile Analysis/analysis_tools/stage_fs_c07_native.py Analysis/analysis_tools/test_stage_fs_c07_native.py Analysis/analysis_tools/inspect_existing_fs_c07.py Analysis/analysis_tools/test_inspect_existing_fs_c07.py Analysis/analysis_tools/diagnose_fs_c07_phase_allocation.py Analysis/analysis_tools/test_diagnose_fs_c07_phase_allocation.py Analysis/analysis_tools/recover_fs_c07_native_phase_metrics.py Analysis/analysis_tools/test_recover_fs_c07_native_phase_metrics.py Analysis/analysis_tools/locate_fs_c07_phase_violation.py Analysis/analysis_tools/test_locate_fs_c07_phase_violation.py Analysis/analysis_tools/test_fs_c07_20_native_evidence.py
       - name: FS-C07 source preflight, native input and source isolation regressions
         run: |
-          python3 -m unittest discover -s analysis_tools -p 'test_stage_fs_c07_native.py' -v
-          python3 -m unittest discover -s analysis_tools -p 'test_inspect_existing_fs_c07.py' -v
-          python3 -m unittest discover -s analysis_tools -p 'test_diagnose_fs_c07_phase_allocation.py' -v
-          python3 -m unittest discover -s analysis_tools -p 'test_recover_fs_c07_native_phase_metrics.py' -v
-          python3 -m unittest discover -s analysis_tools -p 'test_locate_fs_c07_phase_violation.py' -v
-          python3 -m unittest discover -s analysis_tools -p 'test_fs_c07_20_native_evidence.py' -v
+          python3 -m unittest discover -s Analysis/analysis_tools -p 'test_stage_fs_c07_native.py' -v
+          python3 -m unittest discover -s Analysis/analysis_tools -p 'test_inspect_existing_fs_c07.py' -v
+          python3 -m unittest discover -s Analysis/analysis_tools -p 'test_diagnose_fs_c07_phase_allocation.py' -v
+          python3 -m unittest discover -s Analysis/analysis_tools -p 'test_recover_fs_c07_native_phase_metrics.py' -v
+          python3 -m unittest discover -s Analysis/analysis_tools -p 'test_locate_fs_c07_phase_violation.py' -v
+          python3 -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c07_20_native_evidence.py' -v
