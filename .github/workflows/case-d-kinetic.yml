@@ -23,6 +23,8 @@ jobs:
           /tmp/metallurgy-cache
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic metallurgy/test_phase_diagram.cpp -o /tmp/metallurgy-v2
           /tmp/metallurgy-v2
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic metallurgy/test_graph_transport.cpp -o /tmp/metallurgy-graph
+          /tmp/metallurgy-graph
           python3 prepare_m3_native.py
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic metallurgy/compare_models.cpp -o /tmp/metallurgy-compare
           mkdir /tmp/metallurgy-results
