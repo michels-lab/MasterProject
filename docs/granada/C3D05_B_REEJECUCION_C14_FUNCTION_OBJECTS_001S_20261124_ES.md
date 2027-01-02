@@ -10,12 +10,12 @@ La primera simulación del Caso B, ya realizada, calculó de 0 a 10 s con `delta
 
 Archivo publicado en el repositorio:
 
-`cases_3d/C3D_05_step_gmsh_conformal/c14_physics/EJECUTAR_CASO_B_C14_COMPLETO.sh`
+`Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/EJECUTAR_CASO_B_C14_COMPLETO.sh`
 
 **Comando único en WSL desde `~/OpenFOAM/MasterProject`:**
 
 ```bash
-git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/c14_physics/EJECUTAR_CASO_B_C14_COMPLETO.sh
+git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/EJECUTAR_CASO_B_C14_COMPLETO.sh
 ```
 
 Crea una carpeta **nueva**:
@@ -28,7 +28,7 @@ Solamente copia físicamente `0/`, `constant/` y `system/` del **CFD original 3D
 - `system/functions` con `temperatureProbe` (en cada paso), `topFlow`, y los `#include` originales de `researchDiagnostics` y `lineProfiles`.
 - `system/researchDiagnostics`: gradientes, vorticidad, topología, Courant, flujos de energía, tasas térmicas y de fase, indicadores de energía/solidificación del modelo.
 - `system/lineProfiles`: perfiles horizontales y verticales, con **coordenadas originales del C14 2D sin ajustar**.
-- `system/momentumPostProcessing` y el original `analysis_tools/topSurfaceFlowPostProcessing`, ejecutados con `foamPostProcess` al terminar `foamMultiRun`.
+- `system/momentumPostProcessing` y el original `Analysis/analysis_tools/topSurfaceFlowPostProcessing`, ejecutados con `foamPostProcess` al terminar `foamMultiRun`.
 - `foamLog` como en el `Allrun` original, para continuidad, residuales y Courant.
 
 **No se lanza `blockMesh` ni `splitMeshRegions`**: son pasos del `Allrun` 2D que NO se deben repetir sobre la malla 3D aceptada de metal (92,200 HEX8) y arena (178,588 HEX8).
@@ -44,7 +44,7 @@ La ejecución es real: el lanzador usa `foamMultiRun` Foundation14, muestra el l
 No repetir los 10 segundos. Ejecutar, dentro de `~/OpenFOAM/MasterProject`:
 
 ```bash
-bash cases_3d/C3D_05_step_gmsh_conformal/c14_physics/EJECUTAR_CASO_B_C14_COMPLETO.sh --post-only
+bash Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/EJECUTAR_CASO_B_C14_COMPLETO.sh --post-only
 ```
 
 Conserva logs previos de la etapa fallida y reintenta solamente `foamPostProcess` o `foamLog`. Cada etapa correcta recibe archivo `.DONE`.

@@ -2,7 +2,7 @@
 24-11-2026. Etapa 09/10, 8/10 hitos operativos (80%). Prioridad expresa del investigador: copiar fielmente C14 en 3D, incluyendo diagnóstico en ejecución, antes de sensibilidad numérica.
 
 ## Entrega integral
-`cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_a_faithful_runtime.py` prepara y ejecuta una **nueva corrida autorizada** desde t=0 sobre V4/T02 aceptada (8960 celdas metal, 12352 arena). Conserva el CFD previo, su postproceso, barridos y comparación. Ninguna modificación de los casos B o contracción ni FoamLens.
+`Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_a_faithful_runtime.py` prepara y ejecuta una **nueva corrida autorizada** desde t=0 sobre V4/T02 aceptada (8960 celdas metal, 12352 arena). Conserva el CFD previo, su postproceso, barridos y comparación. Ninguna modificación de los casos B o contracción ni FoamLens.
 
 - `system/controlDict` idéntico byte a byte tanto a C14 original como a la corrida base; 10 s, dt=.001 s, writeInterval=100. Las propiedades y los diccionarios físicos y numéricos se cotejan con la corrida base; se mantiene su pRefCell y metal cellZone. Los hashes de malla deben coincidir.
 - `researchDiagnostics` original íntegro, sin cambiar ecuaciones ni frecuencias. `functions` y `lineProfiles` conservan objetos, campos y frecuencias; únicamente coordenadas 3D y una inclusión adicional. El probe central se ubica a 20 mm desde la base, en centro XZ real.

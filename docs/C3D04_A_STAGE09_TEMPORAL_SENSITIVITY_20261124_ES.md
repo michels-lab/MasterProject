@@ -26,4 +26,4 @@ git -C "$A" fetch origin &&
 git -C "$A" merge --ff-only origin/main &&
 python3 -B "$P/run_c14_a_temporal_sensitivity.py"
 ```
-Salida: ~/OpenFOAM/C3D04_A_C14_TEMPORAL_SENSITIVITY_01, casos dt_00005 y dt_000025, analysis_results/C14_A_TEMPORAL_SENSITIVITY_REPORT.json. Código publicado (cc602ba150881374a877bbf5f0d3ca0bacc24ba5); sin ejecución WSL, no afirmar independencia. CSV de auditoría A3/A4 local aún pendientes de archivo Git. No cambiar porcentaje hasta evidencia. 
+Salida: ~/OpenFOAM/C3D04_A_C14_TEMPORAL_SENSITIVITY_01, casos dt_00005 y dt_000025, Analysis/analysis_results/C14_A_TEMPORAL_SENSITIVITY_REPORT.json. Código publicado (cc602ba150881374a877bbf5f0d3ca0bacc24ba5); sin ejecución WSL, no afirmar independencia. CSV de auditoría A3/A4 local aún pendientes de archivo Git. No cambiar porcentaje hasta evidencia. 

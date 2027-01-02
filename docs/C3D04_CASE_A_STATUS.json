@@ -3,7 +3,7 @@
   "project": "MasterProject",
   "scope": "CASE_A_C3D_04_V4_T02_ONLY",
   "updated_local_date": "2026-11-27",
-  "source_of_truth": "AGENTS.md + cases_3d/C3D_04_rounded_multiblock_pilot/AGENTS.md",
+  "source_of_truth": "AGENTS.md + Sources/cases_3d/C3D_04_rounded_multiblock_pilot/AGENTS.md",
   "reference_mesh": "~/OpenFOAM/C3D04_V4_TRANSITION_REPAIR_01/T02",
   "current_stage": "09_VERIFICATION_AND_GRID",
   "current_stage_label": "Verificación de conservación y sensibilidad de discretización",
@@ -212,9 +212,9 @@
   },
   "required_research_physics_C14_3D": {
     "decision_date": "2026-11-20",
-    "source": "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
-    "contract": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/C14_3D_PHYSICS_CONTRACT.json",
-    "validator": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_source_fidelity.py",
+    "source": "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
+    "contract": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/C14_3D_PHYSICS_CONTRACT.json",
+    "validator": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_source_fidelity.py",
     "model": "C14 original metal=fluid (heRhoThermo,hConst,Cp,enthalpy,U,p,p_rgh), mold=solid (heSolidThermo,eConst,Cv), solidificationMeltingSource",
     "required_phase_parameters": "Tsol,Tliq,L,alpha1e,beta,rhoRef,relax,Cu,q",
     "source_faithful_files_in_memory": 22,
@@ -238,7 +238,7 @@
       "cellZone metal covers all actual regional metal cells",
       "only required equivalent OpenFOAM14 dictionary syntax"
     ],
-    "native_automatic_enforcement": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/stage_c14_3d_case_a.py: enforce_C14_3D_only_delta",
+    "native_automatic_enforcement": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/stage_c14_3d_case_a.py: enforce_C14_3D_only_delta",
     "synthetic_smoke_separate": "Two time steps only in diagnostic output, never research production time or C14 calibration",
     "actual_V4_T02_C14_fluid_solid_CFD_run": true,
     "source_fidelity_native_synthetic_smoke_url": "https://github.com/michels-lab/MasterProject/actions/runs/44859479359",
@@ -283,8 +283,8 @@
     "phase_change_conservation_verified": false,
     "physical_validation": false,
     "grid_independence": false,
-    "staged_source": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/stage_c14_3d_case_a.py",
-    "one_shot_WSL_runner": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_native_milestone.sh",
+    "staged_source": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/stage_c14_3d_case_a.py",
+    "one_shot_WSL_runner": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_native_milestone.sh",
     "operational_progress_unchanged": "6/10 milestones=60% (stage 07 IN_PROGRESS)",
     "PR": "https://github.com/michels-lab/MasterProject/pull/59",
     "merged_commit": "68d984a69316be8d2b0cbc1ccac855bd248962b7",
@@ -294,7 +294,7 @@
     "real_WSL_evidence": "docs/C3D_04_C14_V4_T02_REAL_10S_20261123_ES.md"
   },
   "original_C14_full_10s_3D_gate": {
-    "source_C14": "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
+    "source_C14": "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
     "final_merge_PR": "https://github.com/michels-lab/MasterProject/pull/60",
     "merged_commit": "d3b1f865076f2527976ae0db481bc6a5aaec5bbd",
     "CI_native_run_full_staging": "https://github.com/michels-lab/MasterProject/actions/runs/44860515973",
@@ -305,7 +305,7 @@
     "physical_validation": false,
     "all_C14_scientific_parameters_unchanged": true,
     "full_10s_controlDict_byte_identical_original": true,
-    "full_run_entrypoint": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_native_milestone.sh --run-full",
+    "full_run_entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_native_milestone.sh --run-full",
     "source_mesh_expected": "~/OpenFOAM/C3D04_V4_TRANSITION_REPAIR_01/T02",
     "isolated_full_output_default": "~/OpenFOAM/C3D04_A_C14_FLUID_SOLID_FULL_10S_RUN_01",
     "scientific_milestone_unchanged": "Stage 07/10 IN_PROGRESS; 6/10 completed=60% operational; no energy, grid, physical or QuickCup validation",
@@ -357,17 +357,17 @@
     "unweighted_by_cell": true,
     "energy_balance_verified": false,
     "mesh_time_independence_verified": false,
-    "phase_timeline_next_script": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/summarize_existing_c14_phase_timeline.py"
+    "phase_timeline_next_script": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/summarize_existing_c14_phase_timeline.py"
   },
   "postprocessing_C14_3D_parity": {
     "request_date": "2026-11-23",
     "scope": "match ALL original C14 postProcessing/functionObjects/foamLog and extend to authentic 3D",
     "source_diagnostics": [
-      "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/functions",
-      "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics",
-      "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/lineProfiles",
-      "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/momentumPostProcessing",
-      "analysis_tools/topSurfaceFlowPostProcessing"
+      "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/functions",
+      "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics",
+      "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/lineProfiles",
+      "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/momentumPostProcessing",
+      "Analysis/analysis_tools/topSurfaceFlowPostProcessing"
     ],
     "progress_preserved": "STAGE_07_IN_PROGRESS_6_OF_10_60_PERCENT",
     "volume_weighted_postrun_code_committed": true,
@@ -378,13 +378,13 @@
     "original_solver_rerun_required": false,
     "source_resolution_limitation": "101 snapshots 0.1s vs C14 native probes 0.001s; cannot recover 10001 probe samples",
     "evidence_contract": "docs/C3D_04_C14_3D_POSTPROCESS_PARITY_MATRIX_20261123_ES.md",
-    "analyzer_path": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_3d_postprocess_parity.py",
+    "analyzer_path": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_3d_postprocess_parity.py",
     "work_branch": "science/c3d04-a-c14-postprocessing-parity-stage07"
   },
   "stage07_existing_artifacts_readonly_recovery": {
     "date": "2026-11-23",
     "status": "REAL_WSL_101_STATE_RECOVERY_COMPLETED__NATIVE_SOURCE_VERIFIED_BUT_COMMANDS_NOT_FULLY_VERIFIED",
-    "source": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/recover_existing_c14_3d_stage07.py",
+    "source": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/recover_existing_c14_3d_stage07.py",
     "evidence_from_investigator_terminal": {
       "original_10s_case_directory_exists": true,
       "volume_101_state_directory_exists": true,
@@ -437,7 +437,7 @@
   },
   "stage07_native_postprocess_failure_forensics": {
     "date": "2026-11-23",
-    "code": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_existing_native_c14_stage07.py",
+    "code": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_existing_native_c14_stage07.py",
     "scope": "SHA-bound four native subprocess exit codes, actual C14 object gaps, profile coverage, log failure markers, original ddt offline limitation, and existing native energy tables, read-only",
     "native_report_hashed_real_WSL_forensic_executed": false,
     "expected_output": "~/OpenFOAM/C3D04_A_C14_NATIVE_STAGE07_FORENSICS_01",
@@ -472,7 +472,7 @@
       "https://cpp.openfoam.org/v14/foamPostProcess_8C_source.html"
     ],
     "isolated_recovery": {
-      "program": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_solver_backed_recovery.py",
+      "program": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_solver_backed_recovery.py",
       "output": "~/OpenFOAM/C3D04_A_C14_SOLVER_BACKED_POSTPROCESS_02",
       "groups": [
         "core",
@@ -632,7 +632,7 @@
     "specific_foam_loaded_mesh_instance_verified": false,
     "source_active_full_zone_file_in_original_cfd_verified": false,
     "new_next_step": "READ_ONLY inspect original-vs-_03 constant metal cellZones and time-local polyMesh metadata; do not start another bulk copy before narrowing why F14 registry shows 0 zones",
-    "new_tool": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_c14_stage07_active_cellzone.py",
+    "new_tool": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_c14_stage07_active_cellzone.py",
     "stage07_complete": false,
     "milestone_progress_unchanged": "6/10 = 60%"
   },
@@ -660,7 +660,7 @@
     "actual_global_energy_conservation_verified": false,
     "root_cause_hypothesis": "Real WSL controlled comparison reproduces time-loop-dependent registry symptom. Exact C++ cause (mesh.readUpdate or objectRegistry::clear or another lifecycle issue) not established.",
     "official_F14_source": "https://cpp.openfoam.org/v14/foamPostProcess_8C_source.html",
-    "new_native_diagnostic": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/probe_c14_native_f14_single_vs_multi_time.py",
+    "new_native_diagnostic": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/probe_c14_native_f14_single_vs_multi_time.py",
     "next_probe_real_WSL_executed": true,
     "test_scope": "Real 0,0.1,10 independent vs same 3 combined; creates four NEW minimal physical copies only, not 101-state re-postprocess",
     "old_CFD_or_postprocess_modified": false,
@@ -756,7 +756,7 @@
       "native_test_executed": true,
       "code_implemented": true,
       "delivery_commit": "5017ec57e96f74dcdf2172fa572eb6a2dafd62fd",
-      "entrypoint": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_grouped_native_recovery.py",
+      "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_grouped_native_recovery.py",
       "regressions_added": 5,
       "gates": [
         "Exact full metal membership and source/probe hashes",
@@ -836,7 +836,7 @@
       "remaining": "Investigate vertical sampling geometry on native mesh; audit additional outputs; integrate fluxes and metal/mold inventories, bilateral interface flux and discrete phase source before balance; no CFD rerun for existing snapshots."
     },
     "next_integrated_continuation": {
-      "code": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/continue_c14_stage07_grouped_evidence.py",
+      "code": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/continue_c14_stage07_grouped_evidence.py",
       "commit": "0fd379152277b1d38d687045a1c4edb1702e641b",
       "regressions_added": 5,
       "regressions_observed": true,
@@ -891,7 +891,7 @@
       }
     },
     "next_bilateral_flux": {
-      "entrypoint": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_bilateral_native_flux.py",
+      "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_bilateral_native_flux.py",
       "commit": "fb966ba1dba4954dabb4d957f2b1a9e570f0253b",
       "scope": "101 x 8 native patch heat-flux values, independent metal and mold q(), 2496 interface faces each, five mold exterior patches; compare metal q with prior grouped heatFlux and nominal inventories from 0.1 to 10s; isolated explicit harmonic kappa scheme only if needed.",
       "native_compile_observed": true,
@@ -937,7 +937,7 @@
     },
     "stage07_completed_operationally": true,
     "stage08_visualization": {
-      "entrypoint": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_visualization_and_solidification.py",
+      "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_visualization_and_solidification.py",
       "commit": "33daf35888e98190320a34bce10fc3eaf6c3ccc7",
       "status": "REAL_WSL_VISUALIZATION_AND_SOLIDIFICATION_READY",
       "scope": "standalone .foam case from 101 grouped saved states, corrected vertical profiles, original native log, bilateral CSV/face data, 101-state volume-weighted phase and momentum analysis. No new CFD or native replay.",
@@ -996,7 +996,7 @@
   "stage09_C14_2D_3D_comparison": {
     "date": "2026-11-24",
     "priority": "Direct original C14 2D vs C3D04-A cooling curves and spatial profiles before further CFD/mesh changes",
-    "reference_case": "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
+    "reference_case": "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
     "visual_case": "~/OpenFOAM/C3D04_A_C14_VISUALIZATION_01",
     "status": "REAL_WSL_ARCHIVED_C14_2D_3D_COMPARISON_READY",
     "reference_probe_m": [
@@ -1038,7 +1038,7 @@
     ],
     "blocker": "Comparison complete. Scientific stage09 remains open: discrete energy closure and same-geometry spatial/temporal sensitivity; QuickCup stage10 pending.",
     "GUI_open_user_confirmed": true,
-    "entrypoint": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/compare_c14_2d_3d_a.py",
+    "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/compare_c14_2d_3d_a.py",
     "commit": "355d6bc0fc7de667c40a82fa09b25d37d31991ce",
     "doc": "docs/C3D04_A_STAGE09_C14_2D_3D_COMPARISON_20261124_ES.md",
     "output": "~/OpenFOAM/C3D04_A_C14_2D_3D_COMPARISON_01",
@@ -1050,7 +1050,7 @@
       "coverage and RMSE CSV, volume means, preserved 2D native probe files"
     ],
     "archived_comparison": {
-      "entrypoint": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/compare_c14_archived_results.py",
+      "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/compare_c14_archived_results.py",
       "commit": "4ddf49b21cbdc360b4369dd09459829dd1fa7b43",
       "doc": "docs/C3D04_A_STAGE09_ARCHIVED_C14_COMPARISON_20261124_ES.md",
       "reference_center_probe_samples": 10001,
@@ -1180,7 +1180,7 @@
   },
   "stage09_multidirectional_3D": {
     "status": "EXISTING_SWEEPS_CONFIRMED_USABLE_BY_REAL_ARCHIVED_COMPARISON",
-    "entrypoint": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/analyze_c14_a_multidirectional.py",
+    "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/analyze_c14_a_multidirectional.py",
     "commit": "acdf8625bdb9eff327471a31ba298fdfb18b0ad4",
     "doc": "docs/C3D04_A_STAGE09_MULTIDIRECTIONAL_20261124_ES.md",
     "source": "~/OpenFOAM/C3D04_A_C14_VISUALIZATION_01",
@@ -1198,7 +1198,7 @@
     "notes": "Existing 2D comparison still separate and pending actual reference; no CFD or manual tests. Radial velocity projections and coverage recorded; no extrapolation.",
     "foamlens_export": {
       "status": "CODE_PUBLISHED_LOCAL_EXPORT_PENDING",
-      "entrypoint": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_foamlens_sweeps.py",
+      "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_foamlens_sweeps.py",
       "commit": "f726fce3804b0843dc554dc0ef45553d19b980b7",
       "destination": "~/OpenFOAM/C3D04_A_C14_VISUALIZATION_01/postProcessing/metal/FoamLensSweeps",
       "profile_files": 2929,
@@ -1216,8 +1216,8 @@
     "owner_requirement": "Faithful 3D copy of C14 including runtime functionObjects and sampling cadence; only mesh-dependent coordinates/patches adapted.",
     "original_controlDict_byte_identical_at_launch": true,
     "source_full_run": "~/OpenFOAM/C3D04_A_C14_FLUID_SOLID_FULL_10S_RUN_01",
-    "source_stage_generator": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/stage_c14_3d_case_a.py",
-    "source_fileset": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_source_fidelity.py",
+    "source_stage_generator": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/stage_c14_3d_case_a.py",
+    "source_fileset": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_source_fidelity.py",
     "omitted_runtime_dictionaries": [
       "system/functions",
       "system/researchDiagnostics",
@@ -1228,7 +1228,7 @@
     "required_native_runtime_probe_samples_target": 10001,
     "planned": "Prepare separate same-V4/T02 3D C14 reproduction from t0 with original functionObjects, only coordinate/patch/syntax changes necessary, preserve 10s/dt=.001/writeInterval=100 and base run; verify native cadence and diagnostic coverage, no claim until actual run. No mesh/time study before baseline diagnostic parity if researcher prioritizes fidelity.",
     "new_run_executed": true,
-    "entrypoint": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_a_faithful_runtime.py",
+    "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_a_faithful_runtime.py",
     "commit": "7f528b69e03023b9dd4106817807a07bc44fa6d5",
     "doc": "docs/C3D04_A_STAGE09_FAITHFUL_C14_RUNTIME_20261124_ES.md",
     "new_run_output": "~/OpenFOAM/C3D04_A_C14_FAITHFUL_RUNTIME_10S_01",
@@ -1292,8 +1292,8 @@
     "provenance": "Actual researcher WSL stdout, not direct retrieval of new run field values.",
     "git_archive": {
       "status": "SCIENTIFIC_ARCHIVE_INCLUDED_IN_PUBLICATION_COMMIT",
-      "path": "cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful",
-      "manifest": "cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/analysis_results/GIT_PUBLICATION_MANIFEST.json",
+      "path": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful",
+      "manifest": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/analysis_results/GIT_PUBLICATION_MANIFEST.json",
       "files": 3726,
       "bytes": 176484972,
       "excluded_calculated_volume_times": true,
@@ -1302,7 +1302,7 @@
     "native_analysis": {
       "status": "REAL_WSL_EXACT_REPRODUCTION_AND_BILATERAL_SAVED_STATE_DIAGNOSTIC_READY",
       "doc": "docs/C3D04_A_STAGE09_FAITHFUL_NATIVE_ANALYSIS_20261124_ES.md",
-      "thermal_energy_csv": "cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/analysis_results/faithful_native_analysis_20261124/thermal_energy_101.csv",
+      "thermal_energy_csv": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/analysis_results/faithful_native_analysis_20261124/thermal_energy_101.csv",
       "native_probe_temperature_rmse_K": 6.7058704356831935,
       "probe_T_final_2D_K": 1464.19,
       "probe_T_final_3D_K": 1466.36,
@@ -1316,7 +1316,7 @@
       "metal_energy_residual_power_0p1_to_10_J": -2.9287647000164725,
       "metal_energy_residual_inventory_0_to_10_J": -164.09061644837948,
       "metal_energy_residual_power_0_to_10_J": -168.53346470003817,
-      "local_audit_entrypoint": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_faithful_a_fields_and_energy.py",
+      "local_audit_entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_faithful_a_fields_and_energy.py",
       "local_audit_executed": true,
       "discrete_conservation_verified": false,
       "all_606_primary_files_identical": true,
@@ -1511,7 +1511,7 @@
   "stage09_temporal_sensitivity": {
     "status": "DEFERRED_BY_RESEARCHER_PRIORITY_200S",
     "doc": "docs/C3D04_A_STAGE09_TEMPORAL_SENSITIVITY_20261124_ES.md",
-    "entrypoint": "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_a_temporal_sensitivity.py",
+    "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_a_temporal_sensitivity.py",
     "dt_s": [
       0.001,
       0.0005,
@@ -1882,5 +1882,41 @@
     "runner": "tools/run_a2_mesh_quality_foamlens.py",
     "protocol": "docs/granada/C3D04_A2_FOAMLENS_PILOT_20261127_ES.md",
     "progress_unchanged": true
+  },
+  "ab_review_handoff_20261210": {
+    "date": "2026-12-10",
+    "report": "docs/granada/HANDOFF_REVISION_AB_20261210_ES.md",
+    "source_main": "286dbd15b7aed460309f9faeb7384857dd17be38",
+    "case_A_sha": "2742ccdbfa02b4ca83ea09ad24f9c929788fb97d",
+    "case_B_sha": "bc50f19a09e54df06ebe621e59042a4102efb1f5",
+    "scope": "documentary review, existing evidence first",
+    "A_priority": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-05",
+      "A-07",
+      "A-08"
+    ],
+    "B_priority": [
+      "B-02",
+      "B-04",
+      "B-01",
+      "AB-05"
+    ],
+    "conditional": [
+      "B-03"
+    ],
+    "new_CFD_requires_approval": [
+      "A-04",
+      "A-06"
+    ],
+    "B_quadrature_existing": true,
+    "installed_F14_source_verified": false,
+    "root_cause_proven": false,
+    "solver_executed": false,
+    "milestones_changed": false,
+    "physical_validation": false,
+    "claude_log_modified": false
   }
 }

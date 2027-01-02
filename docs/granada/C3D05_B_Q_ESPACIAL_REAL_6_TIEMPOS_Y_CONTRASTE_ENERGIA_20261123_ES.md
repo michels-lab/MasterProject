@@ -6,7 +6,7 @@
 
 ## 1. Ejecución observada y conservación de evidencias
 
-El investigador ejecutó `python3 -B cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/analyze_existing_t0_spatial.py` después de `git pull --ff-only`. La herramienta imprimió:
+El investigador ejecutó `python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/analyze_existing_t0_spatial.py` después de `git pull --ff-only`. La herramienta imprimió:
 
 ```text
 C3D05_B_SPATIAL_NATIVE_Q_PUBLISHED_NOT_PHYSICALLY_ACCEPTED

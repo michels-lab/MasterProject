@@ -25,13 +25,13 @@
 
 **Investigación y calidad:** [plan 2026-10-08 con adenda](../NEXT_RESEARCH_ROADMAP_ES.md), [matriz ES](../VALIDATION_MATRIX_ES.md), [matriz EN](../VALIDATION_MATRIX_EN.md), [selector de matrices](../VALIDATION_MATRIX.md), [postprocesamiento 2D](../POSTPROCESSING_FIELD_GUIDE_ES.md), [gate JMatPro](../JMATPRO_OPENFOAM_TRACEABILITY_ES.md), [gate de Plan D](granada/PLAN_D_CASE3D_01_MESH_GATE_20261021.md).
 
-**Geometría y árbol 3D:** [índice 3D](../cases_3d/README.md), [identificador canónico](../cases_3d/case3d-01/README.md), [README técnico](../cases_3d/C3D_01_metal_mold/README.md), [STL y unidades](../cases_3d/C3D_01_metal_mold/constant/geometry/README.md) y [ruta triSurface heredada](../cases_3d/C3D_01_metal_mold/constant/triSurface/README.md).
+**Geometría y árbol 3D:** [índice 3D](../Sources/cases_3d/README.md), [identificador canónico](../Sources/cases_3d/case3d-01/README.md), [README técnico](../Sources/cases_3d/C3D_01_metal_mold/README.md), [STL y unidades](../Sources/cases_3d/C3D_01_metal_mold/constant/geometry/README.md) y [ruta triSurface heredada](../Sources/cases_3d/C3D_01_metal_mold/constant/triSurface/README.md).
 
 ## Normas de interpretación
 
 1. Las notas históricas de octubre describen el estado en su fecha: **no deben reescribirse como si se hubieran ejecutado simulaciones que todavía no existían**. Se añadieron adendas recientes con enlaces al registro científico.
 2. El **manual de comandos** distingue acciones ejecutadas (por ejemplo `topoSet`, `subsetMesh -cellSet`, `splitMeshRegions -disconnected`) de propuestas sin prueba (`-cellZones 'metal'`); evita comandos destructivos sobre mallas ya recortadas.
-3. La bitácora automatizada `docs/audits/FILE_GOVERNANCE_LOG.md` pertenece al robot auditor, y `analysis_results/` y `cases_controlled_buoyancy/` contienen evidencia histórica. No se alteran sus datos, fechas, campos físicos, salidas ni registros de corrida.
+3. La bitácora automatizada `docs/audits/FILE_GOVERNANCE_LOG.md` pertenece al robot auditor, y `Analysis/analysis_results/` y `Sources/cases_controlled_buoyancy/` contienen evidencia histórica. No se alteran sus datos, fechas, campos físicos, salidas ni registros de corrida.
 4. La línea B/C 2D, referencia C14, propiedades JMatPro J0 y validación G1 conservan puertas abiertas según su propia evidencia. **No se actualizó `RUN_CASE_REGISTRY.csv`** a estados que no están comprobados.
 5. **Sincronización Git distinta de evidencia CFD:** los commits documentales existen en `main`, pero las mallas, sets VTK y logs completos citados se mantienen en carpetas locales del investigador.
 6. El [PR #33](https://github.com/michels-lab/MasterProject/pull/33) conserva **seis propuestas documentales anteriores** pendientes de reconciliar con PR #18, #19 y #28. Sus cambios **no se declaran integrados**; las adendas de estado actual se añadieron directamente a los documentos vigentes en `main`.

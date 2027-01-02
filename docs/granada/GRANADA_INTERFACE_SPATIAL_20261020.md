@@ -8,7 +8,7 @@ La campaña B14/C14/B15/C15/B16/C16 guarda salidas del lado metal para topFlow, 
 
 ## Paquete de tres entregables
 
-**A. Frontera superior, face-by-face:** analysis_tools/granada_boundary_spatial_gate.py recupera original topFlow por tiempo físico, centroides, velocidad por componentes y phi de cada cara. Compara con diagnóstico independiente topPatchFaceFields (solo columnas presentes) y reduce máximo abs(phi), suma abs(phi) y suma firmada, contrastándola con metalTopPhiSum. La cancelación de flujos opuestos se señala como riesgo; suma(phi)=0 no es certificación de impermeabilidad. Uy se usa como componente normal de la tapa orientada en Y de este caso, pero no como sustituto de la normal Sf calculada de la malla.
+**A. Frontera superior, face-by-face:** Analysis/analysis_tools/granada_boundary_spatial_gate.py recupera original topFlow por tiempo físico, centroides, velocidad por componentes y phi de cada cara. Compara con diagnóstico independiente topPatchFaceFields (solo columnas presentes) y reduce máximo abs(phi), suma abs(phi) y suma firmada, contrastándola con metalTopPhiSum. La cancelación de flujos opuestos se señala como riesgo; suma(phi)=0 no es certificación de impermeabilidad. Uy se usa como componente normal de la tapa orientada en Y de este caso, pero no como sustituto de la normal Sf calculada de la malla.
 
 **B. Interfaz y perfiles científicos:** verifica que boundary=top+mold para los tres canales energéticos por tiempo y que energyFlux=energyAdvectiveFlux+heatFlux, sin contar un tercer mecanismo. Conserva solo el flujo del lado metal hacia el molde; no afirma reciprocidad bilateral. Resume fracción líquida de los perfiles originales y usa thresholds de visualización operativos alphaL<=0.05 (sólido), 0.05<alphaL<0.95 (pastoso) y alphaL>=0.95 (líquido), advirtiendo explícitamente que los puntos no son volúmenes.
 
@@ -19,7 +19,7 @@ La campaña B14/C14/B15/C15/B16/C16 guarda salidas del lado metal para topFlow, 
 Desde la raíz del clon:
 
     python3 -m unittest discover -s analysis_tools -p test_granada_boundary_spatial_gate.py -v
-    python3 analysis_tools/granada_boundary_spatial_gate.py --root . --out /tmp/quickcup-boundary-spatial-evidence
+    python3 Analysis/analysis_tools/granada_boundary_spatial_gate.py --root . --out /tmp/quickcup-boundary-spatial-evidence
 
 Opción --strict exige ausencia de alertas para devolver cero. El destino debe estar vacío y fuera de la carpeta de casos CFD. El esquema constituye un contrato diagnóstico QuickCup, no prueba de que FoamLens ya lo importe.
 

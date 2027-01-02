@@ -18,7 +18,7 @@ Alias FINAL_C14_2D_200s, FINAL_C14_3DA_200s, FINAL_C14_3DB_200s (comparación pr
 |C14-3DA|1243.46|100|.9099937|22.2|
 |C14-3DB|1237.46|100|.2670542|2.9|
 CoCell: analysis_preview/postProcessing/metal/metalMaxCourant/0/volFieldValue.dat, máximo espacial en instantes guardados; NO máximo de todos los pasos. A requiere inspección de log completo y celda crítica; maxCo .25 inactivo con dt fijo. No confundir con estabilidad garantizada.
-C14/C16 10s: relax .10/.25, T1464.19/1464.22 K, alpha .964815/.964914, Co de series históricas .0650864/.0651054, RMSE T .020079761 K sobre 1001 tiempos. Fuente [cribado](../analysis_results/v15_v16_postpush_20261015/README.md); auditoría integral C16 pendiente.
+C14/C16 10s: relax .10/.25, T1464.19/1464.22 K, alpha .964815/.964914, Co de series históricas .0650864/.0651054, RMSE T .020079761 K sobre 1001 tiempos. Fuente [cribado](../Analysis/analysis_results/v15_v16_postpush_20261015/README.md); auditoría integral C16 pendiente.
 ## Checklist entrega
 - [x] Selección de cuatro datasets completos fijos 200s (4 manifiestos verificados).
 - [x] IC/BC/propiedades registradas; tablas comparativas, sonda X20 adicional y balance aproximado.

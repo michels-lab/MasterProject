@@ -37,7 +37,7 @@ T0 no incorpora `alpha`, latente, eutéctico, austenita primaria/proeutéctica, 
 
 ## 3. Esquema exacto de archivos creados
 
-Nueva ruta de fuente: `cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/`.
+Nueva ruta de fuente: `Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/`.
 
 | Archivo versionado | Función |
 |---|---|
@@ -75,7 +75,7 @@ El archivo `fvSolution` propone `nNonOrthogonalCorrectors 2`, frente a **0 en el
 ## 5. Primera instrucción WSL — solo preflight
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_t0_preflight.sh
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_t0_preflight.sh
 ```
 
 La orden revisa las regresiones y el caso HEX8 de origen, comprueba que Foundation 14 y `foamMultiRun`/`foamDictionary` estén disponibles y enumera los parámetros no establecidos. **No genera ni modifica mallas, no ejecuta `foamMultiRun`, no crea el caso T0 si los parámetros siguen nulos**.

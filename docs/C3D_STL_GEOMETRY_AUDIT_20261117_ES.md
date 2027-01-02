@@ -18,7 +18,7 @@ En los ensayos antiguos `C3D01`, muchas concavidades estaban fuera de los dos vo
 
 ## Inspección adicional directa de los tres archivos STL versionados en GitHub
 
-Se leyeron los archivos STL actuales de `cases_3d/C3D_02_metal_sand_clean/constant/geometry/`, incluyendo sus triángulos (binarios en metal/molde original y ASCII en molde reparado). Se reconstruyeron longitudes de aristas y ángulos internos a partir de las coordenadas de cada triángulo en milímetros. **Estos son indicadores geométricos descriptivos**, no una certificación de que los STL sean inválidos ni una ejecución de `surfaceCheck` en Ubuntu.
+Se leyeron los archivos STL actuales de `Sources/cases_3d/C3D_02_metal_sand_clean/constant/geometry/`, incluyendo sus triángulos (binarios en metal/molde original y ASCII en molde reparado). Se reconstruyeron longitudes de aristas y ángulos internos a partir de las coordenadas de cada triángulo en milímetros. **Estos son indicadores geométricos descriptivos**, no una certificación de que los STL sean inválidos ni una ejecución de `surfaceCheck` en Ubuntu.
 
 | Indicador | `metal.stl` | `mold.stl` | `mold_repaired.stl` |
 |---|---:|---:|---:|
@@ -58,7 +58,7 @@ El investigador confirmó que los **archivos definitivos** son `metalmm(2).STL` 
 
 | Característica | metal v2 | mold v2 |
 |---|---:|---:|
-| Ruta Git | `cases_3d/C3D_02_metal_sand_clean/constant/geometry/metal_v2.stl` | `cases_3d/C3D_02_metal_sand_clean/constant/geometry/mold_v2.stl` |
+| Ruta Git | `Sources/cases_3d/C3D_02_metal_sand_clean/constant/geometry/metal_v2.stl` | `Sources/cases_3d/C3D_02_metal_sand_clean/constant/geometry/mold_v2.stl` |
 | Origen | `metalmm(2).STL` | `QuickCupmm.STL` |
 | Triángulos | 4,628 | 3,716 |
 | Volumen | 47.987697 cm³ | 102.843333 cm³ |

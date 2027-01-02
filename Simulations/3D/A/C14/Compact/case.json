@@ -1,0 +1,11 @@
+{
+  "case": "3D/A/C14/Compact",
+  "serial": {
+    "first": 0.0,
+    "last": 9.0,
+    "count": 10
+  },
+  "parallel": {},
+  "processor_count": 0,
+  "omitted_inputs": []
+}

@@ -40,7 +40,7 @@ El investigador ejecutó en WSL `audit_existing_native_c14_stage07.py` sobre la 
 
 Nuevo programa:
 
-`cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_solver_backed_recovery.py`
+`Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_solver_backed_recovery.py`
 
 Antes de copiar datos autentica por SHA-256: `system/controlDict` original C14, `log.foamMultiRun` del CFD real y de la copia fallida, informe auténtico de cinética 101 estados, informe forense de 4 subcomandos reales y archivos de entrada del último estado `10/metal`. Si cualquiera no coincide o el destino está ocupado, aborta; no fuerza, no borra ni reescribe nada.
 

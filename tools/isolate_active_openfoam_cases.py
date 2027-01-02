@@ -104,8 +104,9 @@ def verified_fs_contraction(repo: Path, dest: Path, info: dict[str, str],
     source = "refs/remotes/origin/" + source_branch
     if not has_ref(repo, source):
         raise Blocked("contraction: missing remote research source " + source)
-    marker = "HEAD:freesurface/FS-C06_vof_solidification/README.md"
-    if git(dest, "cat-file", "-e", marker, check=False).returncode:
+    markers = ("HEAD:Sources/freesurface/FS-C06_vof_solidification/README.md",
+               "HEAD:freesurface/FS-C06_vof_solidification/README.md")
+    if all(git(dest, "cat-file", "-e", marker, check=False).returncode for marker in markers):
         raise Blocked(
             "contraction: committed FS-C06 source marker absent at detached "
             "HEAD; worktree identity cannot be safely established"

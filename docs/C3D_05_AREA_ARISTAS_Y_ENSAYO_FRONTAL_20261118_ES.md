@@ -58,12 +58,12 @@ El siguiente ensayo cambia **SOLAMENTE** el generador volumétrico 3D de Gmsh:
 | `checkMesh` | estricto, padre+regiones | **idéntico** |
 | Archivo de salida | carpeta original, **intocable** | carpeta nueva, **sin sobrescribir** |
 
-El código `build_step_mesh.py` ahora acepta `--algorithm-3d {1,4,10}`, con valor predeterminado **1** para preservar el protocolo original. `Allmesh` acepta `C3D05_ALGORITHM3D` (predeterminado 1). La nueva ruta **4 Frontal** se ejecuta en un único comando mediante [`scripts/run_frontal_pilot.sh`](../cases_3d/C3D_05_step_gmsh_conformal/scripts/run_frontal_pilot.sh). Este runner ejecuta pruebas, Gmsh, conversión OpenFOAM14, `checkMesh`, separación regional, diagnóstico automático y área real del contacto **en una sola invocación**. **El candidato NO ha sido ejecutado todavía**, por lo que no se puede afirmar que disminuyan las celdas rechazadas.
+El código `build_step_mesh.py` ahora acepta `--algorithm-3d {1,4,10}`, con valor predeterminado **1** para preservar el protocolo original. `Allmesh` acepta `C3D05_ALGORITHM3D` (predeterminado 1). La nueva ruta **4 Frontal** se ejecuta en un único comando mediante [`scripts/run_frontal_pilot.sh`](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_frontal_pilot.sh). Este runner ejecuta pruebas, Gmsh, conversión OpenFOAM14, `checkMesh`, separación regional, diagnóstico automático y área real del contacto **en una sola invocación**. **El candidato NO ha sido ejecutado todavía**, por lo que no se puede afirmar que disminuyan las celdas rechazadas.
 
 **Comando único en WSL** (conserva el control):
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/scripts/run_frontal_pilot.sh
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_frontal_pilot.sh
 ```
 
 **Criterio de éxito:** `Mesh OK` estricto padre + metal + arena, cero celdas `small determinant`, concordancia de volumen y área, parches recíprocos. Si falla, guardar evidencia, comparar los tres recuentos y decidir entre malla híbrida, refinamiento de aristas, ajuste de topología o algoritmo alternativo; no probar al azar una serie de ajustes ni pasar a CFD.
