@@ -338,3 +338,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 
 
 > **02-01-2027 — Decisión C1/D1 → E1 (D1):** desarrollo independiente aprobado por el investigador. D1 conserva modelos de comparación y se prepara para entregar inventarios de fase/carbono y calor latente a C1 en futura integración independiente E1. [Contrato](CASE_CD_INTEGRATION_CONTRACT_ES.md) y [registro](CASE_CD_INTEGRATION_STATUS.json). Sin cambio de código físico, ejecución, hitos ni validación.
+
+> **02-01-2027 — D1 Granada:** candidato fvModel M3 sólido estacionario con 15 estados persistentes y fuente por fase; caché de evaluación gruesa en subdivisión izquierda, regresión de equivalencia exacta. Sin compilación nativa ni CFD. 4/8 hitos.

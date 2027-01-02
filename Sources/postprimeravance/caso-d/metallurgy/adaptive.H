@@ -29,12 +29,12 @@ inline double localError(const Config& p,const State& a,const State& b,const Tol
     return e;
 }
 inline Step combine(const Step& a,const Step& b){return {b.state,a.heat+b.heat,a.primaryHeat+b.primaryHeat,a.eutecticHeat+b.eutecticHeat};}
-inline Step adaptive(const Config& p,const State& s,double dt,double loss,const Tolerance& tol,Work& w){
+inline Step adaptiveCached(const Config& p,const State& s,double dt,double loss,const Tolerance& tol,Work& w,const Step* cached){
     require(s.model==Model::M2||s.model==Model::M3,"adaptive step only for kinetic models");
     require(finite(dt)&&dt>=1e-8,"adaptive minimum dt reached");
     for(double x:{tol.temperatureK,tol.phaseFraction,tol.carbonMass,tol.momentRelative})require(finite(x)&&x>0,"invalid tolerance");
-    const auto whole=advance(p,s,dt,loss),first=advance(p,s,dt/2,loss),second=advance(p,first.state,dt/2,loss);
-    w.trialSteps+=3;
+    const auto whole=cached?*cached:advance(p,s,dt,loss),first=advance(p,s,dt/2,loss),second=advance(p,first.state,dt/2,loss);
+    w.trialSteps+=cached?2:3;
     const double e=localError(p,whole.state,second.state,tol);
     require(finite(e),"nonfinite local error");
     if(e<=1){
@@ -42,9 +42,10 @@ inline Step adaptive(const Config& p,const State& s,double dt,double loss,const 
         return combine(first,second);
     }
     ++w.rejected;
-    auto a=adaptive(p,s,dt/2,loss,tol,w);
-    auto b=adaptive(p,a.state,dt/2,loss,tol,w);
+    auto a=adaptiveCached(p,s,dt/2,loss,tol,w,&first);
+    auto b=adaptiveCached(p,a.state,dt/2,loss,tol,w,nullptr);
     return combine(a,b);
 }
+inline Step adaptive(const Config& p,const State& s,double dt,double loss,const Tolerance& tol,Work& w){return adaptiveCached(p,s,dt,loss,tol,w,nullptr);}
 }
 #endif

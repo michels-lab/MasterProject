@@ -460,12 +460,13 @@
   "metallurgy_comparison_20270102": {
     "scope": "independent comparative metallurgy 0D laboratory, M0 local Foundation14 update, M1 synthetic enthalpy, M2 preserved D1, M3 reduced carbon-conservative hypothesis",
     "source_base": "75cd161ed2459ec057725b5bbb41947c17ffeb93",
-    "ci": "pending exact commit",
+    "ci": "success",
     "native_cfd": false,
     "physical_validation": false,
-    "milestones_changed": false
-  }
-,
+    "milestones_changed": false,
+    "source_sha": "a21b9a669cce3f2351794f69fad71e05d44dd297",
+    "run_id": 53293510699
+  },
   "cd_integration_decision_20270102": {
     "decision": "owner_accepted_separate_development_future_integration",
     "contract": "docs/CASE_CD_INTEGRATION_CONTRACT_ES.md",
@@ -474,6 +475,13 @@
     "scope": "D1 independent; future E1 uses one kinetic authority and C1 volume response; models M0-M3 remain comparative",
     "physics_modified": false,
     "scientific_milestones_changed": false,
+    "physical_validation": false
+  },
+  "m3_native_candidate_20270102": {
+    "scope": "solid module candidate with 15 persistent states, per-phase heat, causal old-time T and once-per-step update; adaptive cache exact equivalence regression",
+    "ci": "pending exact commit",
+    "native_build": false,
+    "native_run": false,
     "physical_validation": false
   }
 }
