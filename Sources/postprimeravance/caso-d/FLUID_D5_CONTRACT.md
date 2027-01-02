@@ -46,3 +46,7 @@ Three physical positions are interpolated inside cell-centre support only; all v
 ## Separated refinement after sensitivity finding
 
 The `refine` mode holds dt=.003125 s for 8/16/32/64 cells and holds 16 cells for dt=.0125/.00625/.003125/.0015625 s. The common 16-cell .003125 case is reused. All three physical probes are compared against the finest discrete comparator separately, including event amplitudes and phase timing. No threshold-based closure or claim of asymptotic convergence is made. The preceding measured mesh/time differences exceed the explored parameter effects; do not calibrate them away.
+
+## Native flowing CHT fixture candidate
+
+`fluid_cht_flow_fixture.py` extends the zero-flow fixture to 4+4 cells with initial circulation and heterogeneous two-phase moments. The isolated WSL runner adds two cases (uninterrupted and restart), checks the actual assembly flux and phase heat every saved solver step, verifies mold sensible gain, records combined endpoint energy, compares T/p/U and ten persistent metal fields. The contact is thermally coupled and mass impermeable. Direct assembled interface heat flux and mechanical work closure remain unverified; a static fixture is not a native solve. D5 remains open.

@@ -1,3 +1,5 @@
+> **2027-01-02 — D1 multicell native flowing CHT fixture:** 4+4 cells, nonzero initial velocity, both active phases, thermal contact, per-step flux audit and mold sensible gain, combined endpoint inventory, restart T/p/U and ten fields. Preparation/static tests only; no native run, direct interface heat-flux verification or D5 closure. CI pending; 4/8=50%.
+
 > **2027-01-02 — D1 separated refinement:** prior sensitivity PASS; grid/time differences (38.13/15.83 K) exceed tested kinetic sensitivity (1.48 K). New campaign separates four grids at fixed dt and four dt at fixed 16 cells (seven unique variants), matched probes. CI pending; no independence/calibration, D5 4/8=50%.
 
 > **2027-01-02 — D1 native instrumentation:** read-only native ASCII adapter with C/V, static mesh, mass fractions, phase source fields, common probe engine, nonuniform time derivatives and VTK maxima. Synthetic file end-to-end test and same-total wrong-partition negative gate. Sparse snapshot rates are not integrated. CI pending, D5 4/8=50%.

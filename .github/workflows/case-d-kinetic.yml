@@ -61,6 +61,7 @@ jobs:
           python3 test_flux_evidence.py
           python3 test_native_energy_audit.py
           python3 test_fluid_cht_fixture.py
+          python3 test_fluid_cht_flow_fixture.py
           g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic refine_probes.cpp -o /tmp/d1-refine-probes
           /tmp/d1-refine-probes > /tmp/d1-refine-probes.csv
           python3 - <<'PY'

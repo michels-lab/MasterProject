@@ -1020,16 +1020,27 @@
     "native_spatial_adapter_20270102": {
       "scope": "D1 native static field adapter with actual C/V, mass fraction identity, phase-specific source identity, fixed-probe common engine, irregular clock derivatives and source maxima VTK",
       "source_base": "ee56f3ca13694f01b86aa25b7a4357926b0938f1",
-      "ci": "pending exact commit",
+      "ci": "success",
       "native_run": false,
       "physical_validation": false,
-      "milestones_changed": false
+      "milestones_changed": false,
+      "source_sha": "80c4e6c8c3867a40e161da88bcb36090d6d701de",
+      "run_id": 53290835219
     },
     "separated_refinement_20270102": {
       "scope": "four meshes at dt=.003125 s and four time steps on 16 cells, seven unique variants, same three physical probes and sampled event metrics",
       "source_base": "80c4e6c8c3867a40e161da88bcb36090d6d701de",
       "ci": "pending exact commit",
       "mesh_independence": false,
+      "physical_validation": false,
+      "milestones_changed": false
+    },
+    "native_flow_cht_fixture_20270102": {
+      "scope": "4+4-cell native CHT candidate with initial circulation, both phases, mold warming, every-step output, cellwise flux audit, endpoint combined energy and restart T/p/U/ten persistent fields",
+      "source_base": "200195cac5b0b440f5ab3f3b5c2e69447faed0e1",
+      "ci": "pending exact commit",
+      "native_run": false,
+      "direct_interface_flux_verified": false,
       "physical_validation": false,
       "milestones_changed": false
     }

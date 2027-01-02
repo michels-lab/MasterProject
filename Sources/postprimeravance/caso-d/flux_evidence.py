@@ -85,8 +85,8 @@ def check_step(old,new,T,source,mass,faces,dt,phase_source=None):
             'concurrent_two_phase_flux_kg_s':max_flux if min(reaction_mass)>0 else 0.}
 
 FIELDS=[f'{p}M{j}' for p in ('gamma','eutectic') for j in range(4)]+['fGamma','fEutectic']
-def audit(case,dt,end,mass):
-    mesh=case/'constant/polyMesh';o=labels(mesh/'owner');k=labels(mesh/'neighbour')
+def audit(case,dt,end,mass,region=''):
+    mesh=case/'constant'/region/'polyMesh';o=labels(mesh/'owner');k=labels(mesh/'neighbour')
     if not k or len(o)<len(k):raise ValueError('invalid internal addressing')
     n=len(mass);nf=len(k)
     times={}
@@ -96,7 +96,7 @@ def audit(case,dt,end,mass):
         except ValueError:continue
         i=round(t/dt)
         if not math.isfinite(t) or abs(t-i*dt)>1e-10 or i in times:raise ValueError('invalid native clock')
-        times[i]=p
+        times[i]=p/region
     if sorted(times)!=list(range(round(end/dt)+1)):raise ValueError('incomplete native time coverage')
     def state(p):return [list(v) for v in zip(*(scalar(p/('recalescence:'+f),n) for f in FIELDS))]
     metrics={};phi_gap=0.;drag_max=0.;reaction_total=[0.,0.];concurrent_steps=0;both_steps=0

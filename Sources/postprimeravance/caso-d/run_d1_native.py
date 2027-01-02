@@ -19,7 +19,7 @@ IDENTITY='runs-postprimeravance/D/D1/v1-recalescencia-cinetica'
 FILES=('kinetics.H','populationKinetics.H','fluidTransport.H','caseDRecalescence.C','caseDPopulationRecalescence.C',
        'caseDFluidRecalescence.C','Make/files','Make/options','smoke_native.py','smoke_population_native.py',
        'smoke_cht_native.py','smoke_spatial_native.py','spatial_cht_reference.py','transport_reference.py',
-       'fluid_native_fixture.py','flux_evidence.py','fluid_cht_fixture.py','native_energy_audit.py','run_d1_native.py')
+       'fluid_native_fixture.py','flux_evidence.py','fluid_cht_fixture.py','fluid_cht_flow_fixture.py','native_energy_audit.py','run_d1_native.py')
 def sha256(data):return hashlib.sha256(data).hexdigest()
 def git(repo,*args):
     return subprocess.check_output(['git','-C',str(repo),*args],stderr=subprocess.PIPE)
@@ -189,6 +189,27 @@ def main():
                 cht_rows[mode],cht_results[mode]=audit_cht(case,mode)
             check_campaign(cht_rows)
             manifest['fluid_cht_results']=cht_results
+            # Multicell CHT with initial circulating velocity and active phases.
+            # Do not substitute the zero-flow benchmark for this gate.
+            from fluid_cht_flow_fixture import prepare as prepare_flow_cht, audit as audit_flow_cht, compare_restart as compare_flow_restart, control as flow_cht_control
+            from fluid_native_fixture import END as FLOW_END
+            flow_results={}
+            for mode in ('coupled','coupled-restart'):
+                label='fluid-cht-flow-'+mode;case=runs/label
+                prepare_flow_cht(case,.1 if mode.endswith('restart') else FLOW_END)
+                for region in ('metal','mold'):
+                    command(['blockMesh','-region',region,'-case',str(case)],case,env,case/('log.blockMesh.'+region))
+                    command(['checkMesh','-region',region,'-case',str(case),'-allTopology','-allGeometry'],case,env,case/('log.checkMesh.'+region))
+                    if 'Mesh OK' not in (case/('log.checkMesh.'+region)).read_text():raise RuntimeError('flow CHT mesh gate failed')
+                manifest['input_snapshots_sha256'][label+'/initial']=input_hashes(case,('0','constant','system'))
+                command(['foamMultiRun','-case',str(case)],case,env,case/'log.foamMultiRun')
+                if mode.endswith('restart'):
+                    (case/'system/controlDict').write_text(flow_cht_control(FLOW_END,True))
+                    manifest['input_snapshots_sha256'][label+'/restart']=input_hashes(case,('0.1','constant','system'))
+                    command(['foamMultiRun','-case',str(case)],case,env,case/'log.foamMultiRun.restart')
+                    compare_flow_restart(case,runs/'fluid-cht-flow-coupled')
+                flow_results[mode]=audit_flow_cht(case)
+            manifest['fluid_cht_flow_results']=flow_results
         if a.mode!='build':
             if a.mode=='all-synthetic':
                 # Historical synthetic controls preserved; outputs in independent

@@ -36,7 +36,7 @@ def inventory(mass,rho,T,p,U,fg,fe):
     result['total_endpoint_J']=math.fsum(result.values())
     return result
 
-def audit(case,dt,end,mass,rho,out):
+def audit(case,dt,end,mass,rho,out,region='',mold_mass=None):
     times={}
     if not math.isfinite(dt) or dt<=0 or not math.isfinite(end) or end<=0:raise ValueError('invalid clock')
     for p in case.iterdir():
@@ -49,9 +49,16 @@ def audit(case,dt,end,mass,rho,out):
         times[i]=p
     if sorted(times)!=list(range(round(end/dt)+1)):raise ValueError('incomplete energy clock')
     rows=[];base=None;n=len(mass)
-    for i,d in sorted(times.items()):
+    for i,state in sorted(times.items()):
+        d=state/region
         r=inventory(mass,rho,scalar(d/'T',n),scalar(d/'p',n),vectors(d/'U',n),
                     scalar(d/'recalescence:fGamma',n),scalar(d/'recalescence:fEutectic',n))
+        if mold_mass is not None:
+            if not mold_mass or any(not math.isfinite(m) or m<=0 for m in mold_mass):raise ValueError('invalid mold mass')
+            mold_T=scalar(state/'mold/T',len(mold_mass))
+            if min(mold_T)<=0:raise ValueError('invalid mold T')
+            r['mold_sensible_J']=math.fsum(m*CP*t for m,t in zip(mold_mass,mold_T))
+            r['total_endpoint_J']=math.fsum(v for k,v in r.items() if k!='total_endpoint_J')
         if base is None:base=r
         # Sum individual changes rather than subtracting two large total values.
         delta={k:v-base[k] for k,v in r.items() if k!='total_endpoint_J'}
@@ -59,7 +66,7 @@ def audit(case,dt,end,mass,rho,out):
         rows.append(dict(time_s=i*dt,**r,**{'delta_'+k:v for k,v in delta.items()},endpoint_residual_J=residual))
     with out.open('x',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-    return dict(scope='closed adiabatic endpoint energy diagnostic only',samples=len(rows),
+    return dict(scope='closed adiabatic endpoint energy diagnostic only',samples=len(rows),includes_mold=mold_mass is not None,
                 max_endpoint_residual_J=max(abs(r['endpoint_residual_J']) for r in rows),
                 max_kinetic_change_J=max(abs(r['delta_kinetic_J']) for r in rows),
                 max_pressure_volume_change_J=max(abs(r['delta_minus_pressure_volume_J']) for r in rows),

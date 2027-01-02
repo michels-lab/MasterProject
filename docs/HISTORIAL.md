@@ -332,3 +332,6 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 
 
 > **02-01-2027 — D1 refinamiento separado:** sensibilidad previa PASS; diferencias discretas 38.13 K / 15.83 K superan sensibilidad cinética 1.48 K en las sondas. Nueva campaña separa cuatro mallas a dt fijo y cuatro dt en 16 celdas (siete variantes únicas), con comparación homologada. CI pendiente; sin independencia ni calibración, D5 4/8=50%.
+
+
+> **02-01-2027 — D1 fixture nativo CHT fluido multicelda:** 4+4 celdas, velocidad inicial no nula, ambas fases activas, contacto térmico, auditoría de flujo por paso y ganancia sensible del molde, inventario total de extremo, reinicio comparado T/p/U y diez campos. Solo preparación y regresiones estáticas; no CFD, flujo térmico directo ni cierre D5. CI pendiente; 4/8=50%.
