@@ -314,3 +314,6 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 
 
 > **02-01-2027 — Decisión C1/D1 → E1:** el investigador acepta desarrollo independiente de contracción y recalescencia, interfaz común metalúrgica másica y acoplamiento posterior en E1 independiente, sujeto a gates. [Contrato](CASE_CD_INTEGRATION_CONTRACT_ES.md) y [registro](CASE_CD_INTEGRATION_STATUS.json). No rama E, CFD, cambio de física ni avance científico añadido.
+
+
+> **02-01-2027 — F1 densidad variable:** investigador aprueba rama independiente; referencia B14 2D, tabla histórica y límites de procedencia, diagnóstico conservativo 0D candidato. Sin nuevo CFD, propiedades medidas ni modificación de A/B/C/D. Etapa 2/7, 1/7 hitos operativos de referencia; CI pendiente.
