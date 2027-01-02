@@ -1,0 +1,103 @@
+{
+  "scope": "SAVED_TIME_METAL_SENSIBLE_LATENT_BOUNDARY_DIAGNOSTIC_NOT_DISCRETE_CLOSURE",
+  "samples": 2001,
+  "window_s": [
+    0,
+    200
+  ],
+  "duration_s": 200,
+  "first_interval": {
+    "time_s": 0.1,
+    "alphaL_mean": 1,
+    "H_sensible_J": 324864.9,
+    "delta_H_J": -346.0999999999767,
+    "latent_power_W": 0,
+    "boundary_power_W": 3369.935,
+    "Q_out_J": 168.49675000000002,
+    "Q_mold_J": 162.06455000000003,
+    "Q_top_J": 6.432214999999999,
+    "L_diagnostic_J": 0,
+    "residual_J": -177.6032499999767,
+    "residual_over_abs_Q": -1.0540455528072599,
+    "boundary_partition_residual_J": -0.000015000000004761205,
+    "residual_since_first_positive_saved_time_J": null
+  },
+  "final": {
+    "time_s": 200,
+    "alphaL_mean": 0,
+    "H_sensible_J": 250526.7,
+    "delta_H_J": -74684.29999999999,
+    "latent_power_W": 0,
+    "boundary_power_W": 393.9454,
+    "Q_out_J": 149319.73201000024,
+    "Q_mold_J": 130900.65877500005,
+    "Q_top_J": 18419.07385599998,
+    "L_diagnostic_J": 74881.39796917002,
+    "residual_J": -245.96595916977094,
+    "residual_over_abs_Q": -0.0016472435079999883,
+    "boundary_partition_residual_J": -0.0006209997882251628,
+    "residual_since_first_positive_saved_time_J": -68.36270916979424
+  },
+  "last_positive_alpha_time_s": 129.9,
+  "first_saved_zero_after_last_positive_s": 130,
+  "first_interval_endpoint_power_W": [
+    0,
+    3369.935
+  ],
+  "initial_interval_endpoint_quadrature_spread_J": 336.99350000000004,
+  "residual_drift_after_first_interval_J": -68.36270916979424,
+  "max_instantaneous_boundary_partition_error_W": 0.0009000000001719854,
+  "max_instantaneous_flux_component_error_W": 0,
+  "quadrature_sensitivity": [
+    {
+      "stride_saved_states": 1,
+      "Q_out_J": 149319.73201000024,
+      "L_diagnostic_J": 74881.39796917002,
+      "residual_J": -245.96595916977094
+    },
+    {
+      "stride_saved_states": 2,
+      "Q_out_J": 149147.4947999998,
+      "L_diagnostic_J": 74902.33796259988,
+      "residual_J": -439.1431626000558
+    },
+    {
+      "stride_saved_states": 5,
+      "Q_out_J": 148649.52965000007,
+      "L_diagnostic_J": 74865.89228999997,
+      "residual_J": -900.6626399998931
+    },
+    {
+      "stride_saved_states": 10,
+      "Q_out_J": 147863.9586999998,
+      "L_diagnostic_J": 74902.35564000002,
+      "residual_J": -1722.696940000198
+    }
+  ],
+  "peak_latent_power_W": 1080.061,
+  "minimum_latent_power_W": 0,
+  "input_sha256": {
+    "metalSensibleEnthalpy/0/volFieldValue.dat": "00e114e0d99ec5ce9030fe38e7eb351b7b08c151c97824917021197518cc5c91",
+    "metalLatentHeatPower/0/volFieldValue.dat": "c7c382f47cb2c5aa020b76a33306cc51de566cf5aa8ec01edc185f969b7235ba",
+    "metalBoundaryEnergyPower/0/surfaceFieldValue.dat": "9902952dd527428f6c83a2fdab886e6ca1a855de0fff19175c0d44ad2e3fa0f1",
+    "metalMoldEnergyPower/0/surfaceFieldValue.dat": "567bdef73973e33213992df26de7f069bbe640e08b286da87d55381c98e213ae",
+    "metalTopEnergyPower/0/surfaceFieldValue.dat": "c1f17155854df8116e47cd883710e63e5bbe4475750a9d3e1e98b888e52e4723",
+    "metalMeanLiquidFraction/0/volFieldValue.dat": "18e18d183592497a7be643f996bdf43f4448c32270c4e1d43b54de2d1bb1b744"
+  },
+  "physical_validation": false,
+  "discrete_energy_conservation_verified": false,
+  "limitations": [
+    "Stored sensible enthalpy is not total energy.",
+    "Latent diagnostic uses sampled rho*L*(-ddt(alphaL)), not integrated native source at every solver step.",
+    "Saved-time trapezoids omit substep history, pressure/kinetic work and any other terms outside these diagnostics.",
+    "Endpoint spread is a quadrature sensitivity, not a bound on actual heat flux or a residual correction."
+  ],
+  "source_sha": "e763cdd5debb16177071be4016b66049266bdc79",
+  "evidence": {
+    "analysis_sha": "ed7a41295d7f04881568d42726ededa65f271cdf",
+    "run_id": 53284095517,
+    "job_id": 165013295519,
+    "artifact_id": 18459423346,
+    "artifact_digest": "sha256:7b6de76a46317fef8d4c66db716e68648cacb15064dcd79e269fcf30ae0e356d"
+  }
+}
