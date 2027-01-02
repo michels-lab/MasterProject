@@ -63,12 +63,12 @@ inline double hazard(Growth g,Moments& m,double undercool,double dt){
     return -std::expm1(-sphere*delta);
 }
 struct Reaction {MicroState state;double primaryHeat=0,eutecticHeat=0;};
-inline Reaction react(const Material& p,const MicroState& old,double T,double dt){
+inline Reaction reactAtLiquidus(const Material& p,const MicroState& old,double T,double dt,double liquidus){
     check(p,old);require(finite(T)&&T>0&&finite(dt)&&dt>=0,"invalid reaction clock");
     Reaction r{old,0,0};auto& s=r.state;
     if(dt==0||s.liquid<=1e-14)return r;
     const double cl=liquidCarbon(s);
-    const double liquidus=p.eutecticK+p.liquidusSlope*(p.carbonEutectic-cl);
+    require(finite(liquidus)&&liquidus>=p.eutecticK,"invalid liquidus table value");
     // Analytic Scheil update for perfectly mixed residual liquid, constant k,
     // negligible solid diffusion. Cap at the declared eutectic composition.
     if(cl<p.carbonEutectic-1e-14&&T<liquidus){
@@ -99,6 +99,10 @@ inline Reaction react(const Material& p,const MicroState& old,double T,double dt
     require(finite(r.primaryHeat)&&finite(r.eutecticHeat)&&r.primaryHeat>=0&&r.eutecticHeat>=0,"invalid reaction heat");
     require(std::abs(latent(p,s)-latent(p,old)-r.primaryHeat-r.eutecticHeat)<1e-7,"latent inventory");
     return r;
+}
+inline Reaction react(const Material& p,const MicroState& old,double T,double dt){
+    const double cl=old.liquid>1e-14?liquidCarbon(old):p.carbonEutectic;
+    return reactAtLiquidus(p,old,T,dt,p.eutecticK+p.liquidusSlope*(p.carbonEutectic-cl));
 }
 }
 #endif

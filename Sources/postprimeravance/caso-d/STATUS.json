@@ -479,8 +479,27 @@
   },
   "m3_native_candidate_20270102": {
     "scope": "solid module candidate with 15 persistent states, per-phase heat, causal old-time T and once-per-step update; adaptive cache exact equivalence regression",
-    "ci": "pending exact commit",
+    "ci": "success",
     "native_build": false,
+    "native_run": false,
+    "physical_validation": false,
+    "source_sha": "07a4658b09008efdedd835bd24d398013e1c1aa8",
+    "run_id": 53295964745,
+    "job_id": 165050728703,
+    "cache_evals": {
+      "M2": [
+        144906,
+        121255
+      ],
+      "M3": [
+        87150,
+        73125
+      ]
+    }
+  },
+  "m3_v2_phase_diagram": {
+    "scope": "tabulated hypoeutectic liquidus and partition coefficients per nominal Si slice, no extrapolation; two-cell conservative mixing, native M3 fixture static",
+    "ci": "pending exact commit",
     "native_run": false,
     "physical_validation": false
   }
