@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 43574,
-  "classified_files_total": 43569,
+  "tracked_files_total": 43580,
+  "classified_files_total": 43575,
   "docs_content_inspected": 290,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
@@ -19,20 +19,20 @@
     "simulation_input": 2683,
     "simulation_log": 3264,
     "simulation_output": 36203,
-    "source": 193,
+    "source": 196,
     "test": 92,
     "text_metadata": 1,
-    "unknown": 545,
+    "unknown": 547,
     "web_ui": 1,
-    "workflow": 45
+    "workflow": 46
   },
   "finding_counts": {
     "POTENTIAL_UNLOGGED_CHANGES": 2,
-    "UNKNOWN_PURPOSE": 545
+    "UNKNOWN_PURPOSE": 547
   },
-  "finding_total": 547,
-  "inventory_fingerprint": "4f5713180562aa4470c8120e99fa0dcf678e2214cb74f9534a4001c06d428189",
-  "evidence_fingerprint": "772394963bb66f2910145f58505a6489a9c61ea9a2e193f072c8fbcf93a9622e",
+  "finding_total": 549,
+  "inventory_fingerprint": "93a291294d84c34c07e144310269d2d24edaddd4e4ff0d8f83273ac394e8dd32",
+  "evidence_fingerprint": "6828cb46b7c2f634c06e044f2b428dfd3407797a0f2e03e911c7a620a7d9286d",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -299,6 +299,13 @@
       "purpose": "GitHub Actions automation",
       "certainty": "rule",
       "blob": "5982be8814385d54c6f13cf500426e4acbb5c69d"
+    },
+    {
+      "path": ".github/workflows/thermal-native-containment.yml",
+      "role": "workflow",
+      "purpose": "GitHub Actions automation",
+      "certainty": "rule",
+      "blob": "9d9190d681a60b2ed7a456904753653a4977510a"
     },
     {
       "path": ".github/workflows/thermal-probe-engine.yml",
@@ -303937,7 +303944,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "0840c7d27f57f8cd886ad8fdc2147b0c72d9b51d"
+      "blob": "92534a98d43229bb303ca8c9192e69d16409725c"
     },
     {
       "path": "docs/REGLA_INSTRUCCIONES_UNIFICADAS_ES.md",
@@ -304773,6 +304780,27 @@
       "blob": "6d7e0f0f16c5a6c5c240e14a9dec58f53c5e22fc"
     },
     {
+      "path": "tools/native_thermal_probe/Make/files",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "9f59fe265480159264ca973c08a1a32db07a3d89"
+    },
+    {
+      "path": "tools/native_thermal_probe/Make/options",
+      "role": "unknown",
+      "purpose": "function unknown: owner classification required",
+      "certainty": "unknown",
+      "blob": "d27c95d033dd5d7b1995c8ff8dc406e35ca1f586"
+    },
+    {
+      "path": "tools/native_thermal_probe/thermalProbeExtract.C",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "6128d73cd93a08286794d0c6d1e20ff364f7009f"
+    },
+    {
       "path": "tools/prepare_campaign_200s.py",
       "role": "source",
       "purpose": "code/test implementation",
@@ -305004,11 +305032,25 @@
       "blob": "70656a29a95c13d3b39b731f768d18f281229098"
     },
     {
+      "path": "tools/thermal_probe_foundation.py",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "2c268ac2ae4272a525009d296913f3252e86f6af"
+    },
+    {
+      "path": "tools/thermal_probe_foundation_smoke.py",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "ee8dbd534fe820618e47e39061a78d9260820a83"
+    },
+    {
       "path": "tools/thermal_probe_native.py",
       "role": "source",
       "purpose": "code/test implementation",
       "certainty": "rule",
-      "blob": "714ecb1c07f1b3a423f4f2f54d1b86d518fcf63e"
+      "blob": "b448dc61ecb2ca157ff98cb38fae2abc78e58c40"
     },
     {
       "path": "tools/transfer_campaign_200s.py",
@@ -305020,20 +305062,20 @@
   ],
   "findings": [
     {
-      "id": "c7b6b1e727d3313e",
+      "id": "53a41a145a9c8964",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "58 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml",
+      "observation": "62 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "126957a5a884e179",
+      "id": "13df261e3f0dbac3",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "58 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml",
+      "observation": "62 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
@@ -309938,6 +309980,24 @@
       "code": "UNKNOWN_PURPOSE",
       "severity": "review",
       "path": "docs/review/FILE_REVIEW_LEDGER.jsonl",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "70f3aa193f795793",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "tools/native_thermal_probe/Make/files",
+      "observation": "No reliable purpose category from path",
+      "recommendation": "Declare role after reviewing usage",
+      "state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "e01ee45c28e75cc3",
+      "code": "UNKNOWN_PURPOSE",
+      "severity": "review",
+      "path": "tools/native_thermal_probe/Make/options",
       "observation": "No reliable purpose category from path",
       "recommendation": "Declare role after reviewing usage",
       "state": "REVIEW_REQUIRED"

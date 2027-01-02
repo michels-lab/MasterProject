@@ -3562,3 +3562,14 @@ Automatic evidence deltas, pending human triage. No deletion authority.
 - NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID c7b6b1e727d3313e).
 - NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 2899ede82878ecdb).
 - NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID e7c8536eaf96a1bd).
+
+## 2027-01-02 06:58 UTC
+
+- All tracked 43580; findings 549; inventory 93a291294d84; evidence 6828cb46b7c2. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 4 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 6 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 13df261e3f0dbac3).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 53a41a145a9c8964).
+- NEW — UNKNOWN_PURPOSE at `tools/native_thermal_probe/Make/files` (ID 70f3aa193f795793).
+- NEW — UNKNOWN_PURPOSE at `tools/native_thermal_probe/Make/options` (ID e01ee45c28e75cc3).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 126957a5a884e179).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID c7b6b1e727d3313e).

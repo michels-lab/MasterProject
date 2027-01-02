@@ -5,7 +5,7 @@ No file is auto-deleted or declared unused.
 
 ## Coverage
 
-Tracked: 43574; classified: 43569; readable documents: 290; above read cap: 1; findings: 547.
+Tracked: 43580; classified: 43575; readable documents: 290; above read cap: 1; findings: 549.
 
 ## File roles
 
@@ -23,17 +23,17 @@ Tracked: 43574; classified: 43569; readable documents: 290; above read cap: 1; f
 | simulation_input | 2683 |
 | simulation_log | 3264 |
 | simulation_output | 36203 |
-| source | 193 |
+| source | 196 |
 | test | 92 |
 | text_metadata | 1 |
-| unknown | 545 |
+| unknown | 547 |
 | web_ui | 1 |
-| workflow | 45 |
+| workflow | 46 |
 
 ## Findings (human review required)
 
-- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 58 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID c7b6b1e727d3313e)
-- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 58 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 126957a5a884e179)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 62 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 53a41a145a9c8964)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 62 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 13df261e3f0dbac3)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/cellToRegion: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 64db550b4d83bc45)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/metal/CoCell: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 7da9adcf03eaab44)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/metal/T: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 3c210205152f7997)
@@ -152,7 +152,7 @@ Tracked: 43574; classified: 43569; readable documents: 290; above read cap: 1; f
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/constant/metal/momentumTransport: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 2d749fea1d3c8a16)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/constant/metal/pRef: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 614f7c1d6751bdab)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/constant/metal/physicalProperties: No reliable purpose category from path. Next: Declare role after reviewing usage (ID e86824cb7bc0839e)
-Remaining 427 in complete JSON.
+Remaining 429 in complete JSON.
 
 Complete path → purpose/role/certainty list lives in FILE_GOVERNANCE.json. SUMMARY.json has counts only for master polling.
 A dated file, duplicate, or suspicious name is an **investigation candidate**, not unwanted material.
