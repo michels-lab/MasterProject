@@ -38,3 +38,7 @@ See [native evidence and calibration contract](../../docs/granada/CASE_D_PHYSICA
 
 ## D1/v1 flux evidence, CHT fluid fixture and refinement
 [Report](../../docs/granada/CASE_D1_FLUX_CHT_REFINEMENT_20261208_ES.md). Native fluid not executed; source diagnostics and independent cellwise audit, zero-flow fluid-module/mold fixture and safe WSL input snapshots are candidates. The 9-variant synthetic refinement records show no independence. See FLUX_EVIDENCE.md, REFINED_PROBE_ENERGY.md.
+
+## Instrumentación virtual común
+
+`thermal_probe_reference.py` usa el motor transversal de MasterProject para procesar las siete referencias FV 1D sintéticas existentes, con fase líquida másica `1-fGamma-fEutectic`, curvas por centro de celda y comparación con controles sin calor latente. No se alteran la cinética, los parámetros ni el solver. Este control no demuestra física QuickCup ni autoriza una posición de termopar.
