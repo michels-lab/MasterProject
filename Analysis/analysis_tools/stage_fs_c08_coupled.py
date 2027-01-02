@@ -375,7 +375,8 @@ def stage(source: Path, material: Path, output: Path,
         f"energyDonorMode {energy_donor_mode};\n"
         f"pressureTransportSupport {pressure_transport_support};\n"
         f"energyLinearTolerance {energy_linear_tolerance:.16g};\n"
-        f"energyPhaseStorage {energy_phase_storage};\n",
+        f"energyPhaseStorage {energy_phase_storage};\n"
+        "feedingTopologyDiagnostics on;\n",
         encoding="utf-8")
     staged_material=output/"constant/fluid/fsC08Material"
     shutil.copy2(material,staged_material)
@@ -412,6 +413,7 @@ def stage(source: Path, material: Path, output: Path,
         "metal_bulk_modulus_pa":metal_bulk_modulus_pa,
         "energy_linear_tolerance":energy_linear_tolerance,
         "energy_phase_storage":energy_phase_storage,
+        "feeding_topology_diagnostics":"accepted_saved_states_only",
         "staged_material_SHA256":sha(staged_material),
         "caloric_pressure_dependence_validated":False,
         "startup_probe_dt_s":startup_probe_dt,

@@ -12,6 +12,8 @@
 #include "PstreamReduceOps.H"
 #include "IOmanip.H"
 #include "FS_C08_CHTPatchMap.H"
+#include "FS_C08_FeedingSnapshot.H"
+#include "IOdictionary.H"
 #include <cmath>
 
 namespace Foam
@@ -914,6 +916,17 @@ void solvers::fsC08ConservativeVoF::postSolve()
         << " gasResidual_kg=" << gasContinuityDefect
         << " metalResidual_kg=" << metalResidual
         << " energyNotYetValidated=1" << nl;
+    if (runTime.writeTime())
+    {
+        const IOdictionary numerics
+        (
+            IOobject("fsC08Numerics",runTime.constant(),mesh,
+                     IOobject::READ_IF_PRESENT,IOobject::NO_WRITE)
+        );
+        if (numerics.found("feedingTopologyDiagnostics")
+            && numerics.lookup<word>("feedingTopologyDiagnostics")=="on")
+            fsC08::writeFeedingSnapshot(mesh,*phaseMass_,mixture_.T(),p,dt);
+    }
 }
 
 } // namespace Foam
