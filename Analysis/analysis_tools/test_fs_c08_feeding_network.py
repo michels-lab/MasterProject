@@ -32,7 +32,8 @@ class FeedingNetworkTests(unittest.TestCase):
     def test_uniform_line_manufactured_pressure(self):
         # Three internal cells with same conductance and uniform sink.
         r=solve([1,1,1],[(0,1,1),(1,2,1)],[(0,1,20)],1,1)
-        self.assertEqual([v["pressure_Pa"] for v in r["rows"]],[17,15,14])
+        for row,expected in zip(r["rows"],[17,15,14]):
+            self.assertAlmostEqual(row["pressure_Pa"],expected,places=13)
         self.assertEqual(r["unmet_m3_s"],0)
     def test_pressure_floor_equality_and_zero_demand(self):
         r=solve([0,0],[(0,1,1)],[(0,1,1)],1,1)

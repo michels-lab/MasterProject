@@ -40,3 +40,10 @@ jobs:
           name: c1-feeding-inventory
           path: ${{ runner.temp }}/c1-feeding-inventory
           if-no-files-found: error
+      - name: Verify 2D feeding pressure convergence and lateral paths
+        run: python3 Analysis/analysis_tools/fs_c08_feeding_manufactured.py --out "$RUNNER_TEMP/c1-feeding-manufactured"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c1-feeding-manufactured
+          path: ${{ runner.temp }}/c1-feeding-manufactured
+          if-no-files-found: error
