@@ -1,7 +1,7 @@
 name: C1 canonical layout and source isolation regression
 on:
   push:
-    branches: [integration/caso-c-layout, postprimeravance/caso-c-contraccion, research/c1-equilibrium-energy]
+    branches: [integration/caso-c-layout, postprimeravance/caso-c-contraccion, research/c1-equilibrium-energy, research/c1-feeding-network]
     paths: ['Analysis/analysis_tools/**','Sources/freesurface/**','.github/workflows/c1-layout-regression.yml']
   workflow_dispatch:
 permissions:
@@ -25,4 +25,11 @@ jobs:
         with:
           name: c1-pressure-reference
           path: ${{ runner.temp }}/c1-pressure-reference
+          if-no-files-found: error
+      - name: Solve independent pressure-limited feeding network (no CFD)
+        run: python3 Analysis/analysis_tools/fs_c08_feeding_network.py --out "$RUNNER_TEMP/c1-feeding-network"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c1-feeding-network
+          path: ${{ runner.temp }}/c1-feeding-network
           if-no-files-found: error
