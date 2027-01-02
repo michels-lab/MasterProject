@@ -17,6 +17,7 @@ jobs:
           python3 Sources/postprimeravance/caso-f/test_thermophysical.py
           python3 Sources/postprimeravance/caso-f/test_gmsh_overlay.py
           python3 Sources/postprimeravance/caso-f/test_pressure_compatibility.py
+          python3 Sources/postprimeravance/caso-f/test_open_boundary.py
           python3 Sources/postprimeravance/caso-f/prepare_gmsh_overlay.py --out /tmp/f1-gmsh-overlay
           python3 Sources/postprimeravance/caso-f/campaign.py --out /tmp/f1-reference
       - uses: actions/upload-artifact@v4
