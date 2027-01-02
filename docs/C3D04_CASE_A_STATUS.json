@@ -1920,16 +1920,106 @@
     "claude_log_modified": false
   },
   "hotspot_campaign_20270102": {
-    "scope": "existing evidence, no milestone changes",
+    "scope": "17 native sampling lines, not volume, no milestone changes",
     "source_fixed_200s": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
     "central_probe_first_zero_s": 120,
     "volume_mean_first_zero_s": 132,
-    "full_spatial_analysis": "pending rerun after strict consumed-field diagnostics",
+    "full_spatial_analysis": "PASSED",
     "diagnostic_commit": "1660f63cb89af26b81a2a5e3bca0d7049a11f9a4",
     "diagnostic_run": 53259108446,
     "report": "docs/QUICKCUP_HOTSPOT_THERMOCOUPLE_ES.md",
     "solver_executed": false,
     "physical_validation": false,
-    "milestones_changed": false
+    "milestones_changed": false,
+    "verified_run": 53260827136,
+    "verified_job": 164939498370,
+    "sampled_states": 2001,
+    "samples_per_state": 1300,
+    "eligible_spatial_candidates": 1300,
+    "phase_roundoff_corrections": {
+      "tolerance": 1e-12,
+      "count": 449,
+      "max_abs_correction": 3.36049e-16
+    },
+    "latest_spatial_summary": "reports/quickcup-hotspot/spatial_A_fixed_200s_summary.json",
+    "sampled_last_liquid": [
+      {
+        "threshold": 0.01,
+        "last_sample_above_s": 131.8,
+        "right_censored": false,
+        "sample_count": 5,
+        "height_min_mm": 25.25,
+        "height_max_mm": 27.250000000000004,
+        "distinct_sample_xyz_m": [
+          [
+            0.0259,
+            -0.01475,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.014249999999999999,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.013749999999999998,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.013249999999999998,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.012749999999999997,
+            0.0259
+          ]
+        ]
+      },
+      {
+        "threshold": 0.001,
+        "last_sample_above_s": 131.9,
+        "right_censored": false,
+        "sample_count": 6,
+        "height_min_mm": 24.75,
+        "height_max_mm": 27.250000000000004,
+        "distinct_sample_xyz_m": [
+          [
+            0.0259,
+            -0.01525,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.01475,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.014249999999999999,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.013749999999999998,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.013249999999999998,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.012749999999999997,
+            0.0259
+          ]
+        ]
+      }
+    ],
+    "installed_position_selected": false,
+    "prior_diagnostic": "pending rerun after strict consumed-field diagnostics"
   }
 }
