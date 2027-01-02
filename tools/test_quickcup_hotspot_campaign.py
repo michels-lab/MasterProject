@@ -1,5 +1,5 @@
 import unittest
-from quickcup_hotspot_campaign import xy, diff, slope_window, clock, read_series, checked_alpha, roundoff_stats, sampled_probe_study
+from quickcup_hotspot_campaign import xy, diff, slope_window, clock, read_series, checked_alpha, roundoff_stats, sampled_probe_study, derived_candidate_rows
 
 class CampaignTests(unittest.TestCase):
     def test_diagonal_mapping_and_phase(self):
@@ -39,6 +39,13 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual(w["eligible_count"],1)
         self.assertEqual(w["rank_last_liquid"],["g/a/1"])
         self.assertFalse(w["candidates"][0]["eligible"])
+    def test_derivatives_do_not_bridge_missing_probe(self):
+        rows=derived_candidate_rows([0.,1.,2.,3.,4.,5.,6.],"p",[(10,1),(11,.9),(12,.8),None,(20,.5),(21,.4),(22,.3)])
+        self.assertEqual(rows[1]["dTdt_K_s"],1)
+        self.assertIsNone(rows[2]["dTdt_K_s"])
+        self.assertIsNone(rows[3]["T_K"])
+        self.assertIsNone(rows[4]["dTdt_K_s"])
+        self.assertEqual(rows[5]["dTdt_K_s"],1)
     def test_physical_clock_quadratic(self):
         t=[0,.1,.4,.7,1.2];v=[x*x+2*x+3 for x in t]
         a,b=diff(t,v)

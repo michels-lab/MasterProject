@@ -293,13 +293,63 @@ def sampled_probe_study(results,lines,times,curves,phase,config=None):
              coordinate_match_decimals_m=9,sample_stride=stride,solver_executed=False)
     return r
 
-def export_sampled_study(out,study,curves):
+
+def selected_curve_ids(study,requested=()):
+    names=set()
+    for w in study["windows"].values():
+        available={r["candidate"] for r in w["candidates"]}
+        need(set(requested)<=available,"unknown requested curve candidate")
+        names.update(requested)
+        for key in ("rank_rms","rank_worst","rank_last_liquid"):
+            names.update(w[key][:3])
+    return sorted(names)
+
+def derived_candidate_rows(times,name,values):
+    """Derivatives only inside contiguous valid saved-state segments."""
+    need(len(times)==len(values),"candidate curve clock mismatch")
+    rows=[dict(time_s=t,candidate=name,T_K=None if v is None else v[0],alphaL=None if v is None else v[1],
+               dTdt_K_s=None,d2Tdt2_K_s2_raw=None,slope_0p4s_K_s=None,slope_1s_K_s=None)
+          for t,v in zip(times,values)]
+    i=0
+    while i<len(values):
+        if values[i] is None:i+=1;continue
+        j=i+1
+        while j<len(values) and values[j] is not None:j+=1
+        t=times[i:j];v=[x[0] for x in values[i:j]]
+        a,b=diff(t,v);w1=slope_window(t,v,.2);w2=slope_window(t,v,.5)
+        for k,(der,curv,q,r) in enumerate(zip(a,b,w1,w2),i):
+            rows[k].update(dTdt_K_s=der,d2Tdt2_K_s2_raw=curv,slope_0p4s_K_s=q,slope_1s_K_s=r)
+        i=j
+    return rows
+
+def export_sampled_curves(out,study,results,times,requested=()):
+    ids=selected_curve_ids(study,requested)
+    if not ids:return ids
+    candidates={r["candidate"]:r for w in study["windows"].values() for r in w["candidates"]}
+    keys={}
+    for name in ids:
+        r=candidates[name];g,n=r["source"].split("/")
+        keys[name]=(g,n,tuple(round(x,9) for x in r["xyz_m"]))
+    groups={(g,n) for g,n,_ in keys.values()}
+    series={name:[] for name in ids}
+    for t in times:
+        lookup={(g,n,tuple(round(x,9) for x in xyz)):(T,a) for g,n in groups for xyz,T,a in results[(t,g,n)]}
+        for name,key in keys.items():series[name].append(lookup.get(key))
+    rows=[row for name in ids for row in derived_candidate_rows(list(map(float,times)),name,series[name])]
+    csvwrite(out/"candidate_thermal_curves.csv",rows)
+    return ids
+
+def export_sampled_study(out,study,curves,results,times,phase_regions,config=None):
     p=out/"spatial_candidates";p.mkdir()
     export_candidates(p,study)
     (p/"summary.json").write_text(json.dumps(study,indent=2,allow_nan=False)+"\n")
     write_points(p/"sampled_hot_trajectory.vtp",
         [(r["hot_sample_centroid_x_m"],r["hot_sample_centroid_y_m"],r["hot_sample_centroid_z_m"]) for r in curves],
         {"time_s":[r["time_s"] for r in curves],"Tmax_sampled_K":[r["Tmax_sampled_K"] for r in curves]})
+    ids=export_sampled_curves(p,study,results,times,(config or {}).get("curve_candidates",[]))
+    for row in phase_regions:
+        pts=row["distinct_sample_xyz_m"]
+        if pts:write_points(p/f"last_liquid_alpha_{row['threshold']}.vtp",pts,{"time_s":[row["last_sample_above_s"]]*len(pts)})
     compact={}
     for k,w in study["windows"].items():
         rows={r["candidate"]:r for r in w["candidates"]}
@@ -308,7 +358,7 @@ def export_sampled_study(out,study,curves):
             "best_worst":[rows[x] for x in w["rank_worst"][:3]],
             "best_last_liquid":[rows[x] for x in w["rank_last_liquid"][:3]],
             "pareto_count":len(w["pareto_phase_thermal"])}
-    return compact
+    return compact,ids
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -333,7 +383,7 @@ def main():
     config=json.loads(a.probe_config.read_text()) if a.probe_config else None
     study=sampled_probe_study(results,lines,times,curves,summary["phase"],config)
     out.mkdir(parents=True,exist_ok=False)
-    summary["spatial_probe_study"]=export_sampled_study(out,study,curves)
+    summary["spatial_probe_study"],summary["exported_candidate_curve_ids"]=export_sampled_study(out,study,curves,results,times,summary["sampled_last_liquid"],config)
     csvwrite(out/"trajectory_and_cooling.csv",curves);csvwrite(out/"native_probe_cooling.csv",probe)
     (out/"summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n")
     print(json.dumps({k:v for k,v in summary.items() if k not in ("source_manifest","input_sha256")},indent=2,allow_nan=False))

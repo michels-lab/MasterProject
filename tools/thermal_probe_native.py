@@ -14,7 +14,7 @@ from collections import defaultdict
 
 from thermal_probe_engine import Candidate, Study, require, finite, write_points, export_candidates
 from quickcup_hotspot import native_field, digest, NUM
-from quickcup_hotspot_campaign import checked_alpha, roundoff_stats
+from quickcup_hotspot_campaign import checked_alpha, roundoff_stats, selected_curve_ids, derived_candidate_rows, csvwrite
 
 D0=(0,0,0,0,0,0,0)
 DT=(0,0,0,1,0,0,0)
@@ -134,7 +134,9 @@ def native_run(case,out,cfg):
     mode=cfg["mesh_mode"];require(mode in ("static","per_state"),"unsupported mesh mode")
     region=cfg["region"]
     if region:field_name(region)
-    Tname=field_name(cfg["temperature_field"]);aname=field_name(cfg["liquid_fraction_field"])
+    Tname=field_name(cfg["temperature_field"])
+    require(("phase_field" in cfg)!=("liquid_fraction_field" in cfg),"provide phase_field (or legacy liquid_fraction_field) exactly once")
+    aname=field_name(cfg.get("phase_field",cfg.get("liquid_fraction_field")))
     occ=cfg.get("metal_occupancy_field")
     if occ:field_name(occ)
     cutoff=cfg.get("minimum_metal_occupancy",.5)
@@ -233,6 +235,16 @@ def native_run(case,out,cfg):
         result["last_liquid_snapshot"]={"time_s":stamp,"cells":len(points),"right_censored":stamp==states[-1]["time_s"]}
     else:result["last_liquid_snapshot"]=None
     export_candidates(out,result)
+    ids=selected_curve_ids(result,cfg.get("curve_candidates",[]))
+    if ids:
+        series={name:[] for name in ids}
+        with (out/"probe_curves.csv").open(newline="",encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if row["candidate"] in series:
+                    series[row["candidate"]].append(None if not row["T_K"] else (float(row["T_K"]),float(row["alphaL"])))
+        rows=[row for name in ids for row in derived_candidate_rows([s["time_s"] for s in states],name,series[name])]
+        csvwrite(out/"candidate_thermal_curves.csv",rows)
+    result["exported_candidate_curve_ids"]=ids
     (out/"summary.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     return result
 
@@ -241,5 +253,8 @@ def main():
     p.add_argument("--config",type=Path,required=True);p.add_argument("--out",type=Path,required=True)
     a=p.parse_args();case=a.case.resolve();out=a.out.resolve()
     require(case.is_dir() and not out.exists() and not out.is_relative_to(case) and not case.is_relative_to(out),"fresh external output required")
-    cfg=json.loads(a.config.read_text());native_run(case,out,cfg)
+    cfg=json.loads(a.config.read_text());cfg_sha=digest(a.config)
+    result=native_run(case,out,cfg)
+    # Preserve the input configuration separately from the native field hashes.
+    (out/"run_config.json").write_text(json.dumps({"config_sha256":cfg_sha,"config":cfg},indent=2,allow_nan=False)+"\n")
 if __name__=="__main__":main()

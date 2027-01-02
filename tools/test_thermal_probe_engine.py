@@ -55,6 +55,26 @@ class ProbeEngineTests(unittest.TestCase):
             r=discover_states(case,"metal",cfg,"per_state")
             self.assertEqual([x["label"] for x in r],["0",".1",".2"])
             with self.assertRaises(ValueError):discover_states(case,"metal",{"discover_states":{"start_s":0,"end_s":.3,"step_s":.1}},"per_state")
+    def test_static_case_auto_states_and_support(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);case=root/"case";out=root/"out";mesh=case/"constant/polyMesh";mesh.mkdir(parents=True)
+            for name in ("points","faces","owner","neighbour","boundary"):(mesh/name).write_text("fixture")
+            field(case/"0/C","vector","0 1 0 0 0 0 0",[(0,0,0),(.01,0,0)])
+            field(case/"0/V","scalar","0 3 0 0 0 0 0",[1,1])
+            for t in (0,1,2):
+                field(case/str(t)/"T","scalar","0 0 0 1 0 0 0",[1500-10*t,1490-5*t])
+                field(case/str(t)/"liquid","scalar","0 0 0 0 0 0 0",[1-t/2,1-t/2])
+            cfg=dict(phase_convention="liquid_fraction_in_metal",phase_basis="mass",mesh_mode="static",region="",
+                temperature_field="T",phase_field="liquid",domain_convention="metal_only",
+                max_mapping_distance_m=.003,geometry_label="0",
+                discover_states=dict(start_s=0,end_s=2,step_s=1),
+                candidate_support=dict(source="initial_metal_cell_centres",spacing_m=.005))
+            r=native_run(case,out,cfg)
+            self.assertEqual(r["candidate_count"],2)
+            self.assertEqual(r["phase_basis"],"mass")
+            self.assertTrue((out/"candidate_thermal_curves.csv").exists())
+            self.assertTrue((out/"last_sampled_liquid.vtp").exists())
+            self.assertEqual(r["last_liquid_snapshot"]["time_s"],1)
     def test_dynamic_occupancy_and_exports(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);case=root/"case";out=root/"out"

@@ -1,0 +1,39 @@
+{
+  "region": "metal",
+  "mesh_mode": "static",
+  "geometry_label": "0",
+  "temperature_field": "T",
+  "phase_field": "phaseChangeSource:alpha1",
+  "phase_convention": "liquid_fraction_in_metal",
+  "phase_basis": "volume",
+  "domain_convention": "metal_only",
+  "discover_states": {
+    "start_s": 0,
+    "end_s": 10,
+    "step_s": 1
+  },
+  "candidate_support": {
+    "source": "initial_metal_cell_centres",
+    "spacing_m": 0.004
+  },
+  "max_candidates": 2500,
+  "max_mapping_distance_m": 0.001,
+  "hot_band_K": 0.5,
+  "criteria": {
+    "threshold": 0.001,
+    "min_rise": 0.2,
+    "min_duration": 0.1,
+    "min_rate": 0.1
+  },
+  "windows": {
+    "full": [
+      0,
+      10
+    ],
+    "early": [
+      0,
+      5
+    ]
+  },
+  "vtk_stride": 1
+}
