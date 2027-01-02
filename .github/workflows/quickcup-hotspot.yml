@@ -16,6 +16,7 @@ jobs:
         with:
           sparse-checkout: |
             tools
+            reports/quickcup-hotspot
             cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/verticalProfiles
             Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/verticalProfiles
       - run: python3 -B -m unittest discover -s tools -p test_quickcup_hotspot.py -v
@@ -26,8 +27,43 @@ jobs:
           rel=cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful
           if [ -d "Sources/$rel" ]; then rel="Sources/$rel"; fi
           python3 tools/quickcup_hotspot.py profiles --case "$rel" --end 10 --step 0.1 --out "$RUNNER_TEMP/hotspot"
+      - name: Checkout immutable corrected B sampling evidence
+        uses: actions/checkout@v4
+        with:
+          ref: 8f8135876275434363f8cd37a32f73190417f578
+          path: historical-b
+          sparse-checkout: |
+            analysis_results/C3D05_B_C14/corrected-20261124-162048/postProcessing/metal/verticalProfilesB3D
+      - name: All 101 corrected Gmsh axial states
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/quickcup_hotspot.py profiles --case historical-b/analysis_results/C3D05_B_C14/corrected-20261124-162048 --profile-group verticalProfilesB3D --end 10 --step 0.1 --out "$RUNNER_TEMP/hotspot-B"
+      - name: Reproduce independently extracted A/B ranking
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import csv,json,math,os
+          from pathlib import Path
+          tmp=Path(os.environ["RUNNER_TEMP"])
+          a,b=(json.loads((tmp/x/"summary.json").read_text()) for x in ("hotspot","hotspot-B"))
+          assert a["saved_states"]==b["saved_states"]==101
+          ar,br=({float(x["candidate"]):x for x in r["ranking"]} for r in (a,b))
+          with open("reports/quickcup-hotspot/axial_AB_ranking.csv",newline="") as f:
+              rows=list(csv.DictReader(f))
+          assert len(rows)==len(ar)==len(br)==14
+          for r in rows:
+              h=float(r["height_mm"])
+              aa,bb=ar[h],br[h]
+              expected=[aa["rms_K"],aa["max_error_K"],bb["rms_K"],bb["max_error_K"],math.sqrt((aa["rms_K"]**2+bb["rms_K"]**2)/2),max(aa["max_error_K"],bb["max_error_K"])]
+              for value,key in zip(expected,("A_rms_K","A_max_K","B_rms_K","B_max_K","joint_rms_K","joint_max_K")):
+                  assert abs(value-float(r[key]))<0.00006,(h,key,value,r[key])
+          print("PASS: 202 actual axial profiles, 14 shared candidate heights")
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: quickcup-hotspot-101-axial-states
-          path: ${{ runner.temp }}/hotspot
+          name: quickcup-hotspot-202-axial-states
+          path: |
+            ${{ runner.temp }}/hotspot
+            ${{ runner.temp }}/hotspot-B
           if-no-files-found: error

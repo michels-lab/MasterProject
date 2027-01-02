@@ -31,3 +31,13 @@ Ajustar número de celdas y calendario a cada caso real, no extrapolar datos fal
 Caso A C14 fiel, base 99412528b67538d53815f443cc180cdbe49dfed9. Perfil axial de 80 muestras por estado, cada 0.5 s, temperatura interpolada linealmente. Máximo a 2 s: 29.25–29.75 mm; a 4 y 4.5 s: 38.75 mm; a 10 s: 34.25 mm. En 0–10 s, RMSE aproximado 8.590 K a 20 mm, 2.215 K a 35 mm, 1.554 K a 36 mm, 1.346 K a 37 mm, 2.063 K a 38 mm. Mejor entre diez alturas ensayadas: 37 mm, no óptimo experimental. En 5–10 s el menor RMSE es 36 mm (0.264 K). Al final, fracción líquida volumétrica media 0.897245: no se conoce el último punto en solidificar.
 
 Próximo criterio: comparar A/B con ventana completa de solidificación, temperatura máxima, región caliente, último líquido, curvas de enfriamiento, sensibilidad de posición y restricciones de inmersión y protección del sensor. No se cambia la ubicación física antes de esa evaluación.
+
+## Comparación ampliada A/B: 202 estados, 14 alturas
+
+Fuente A: commit 99412528b67538d53815f443cc180cdbe49dfed9, archivo C14_3D_A_faithful/postProcessing/metal/verticalProfiles. Fuente B: commit 8f8135876275434363f8cd37a32f73190417f578, analysis_results/C3D05_B_C14/corrected-20261124-162048/postProcessing/metal/verticalProfilesB3D; recuperación de muestreo con geometría corregida, no nuevo solver. Cada perfil tiene 80 muestras, misma línea x=z=25.9 mm, de y=-39.75 a -0.25 mm, 0–10 s cada 0.1 s. Total 16160 muestras. Las temperaturas publicadas tienen precisión limitada; no confundir décimas de milímetro o centésimas de K con incertidumbre física.
+
+En A el máximo axial alcanza 38.75 mm a 3.8–4.9 s; en B a 3.6–4.7 s. Ambos terminan con máximo axial a 34.25 mm (A: 1471.05 K; B: 1471.51 K). En estados con empate se conserva el intervalo de altura, no un máximo ficticiamente único.
+
+Resultados reproducibles: [tabla A/B](../reports/quickcup-hotspot/axial_AB_ranking.csv). RMS integrado por trapecios, ponderación igual entre ambos modelos, error máximo sobre estados guardados. Entre 14 alturas, 36.5 mm minimiza RMS conjunto (1.3194 K), 37 mm minimiza peor error (2.725 K), frente a 8.3315 K RMS conjunto y 22.555 K peor error a 20 mm. El intervalo 36.5–37 mm corresponde a 3–3.5 mm bajo la superficie nominal, demasiado cerca para aprobar sin verificar inmersión, tolerancia de llenado, protección y tamaño de unión. No es una recomendación de fabricación. La similitud A/B es corroboración cualitativa, no independencia formal de malla. El análisis se limita a 0–10 s, no a solidificación completa.
+
+El workflow comprueba los 202 estados contra la tabla y conserva trayectorias y huellas de entrada. Para ejecutar B localmente utilizar el checkout histórico y `--profile-group verticalProfilesB3D` en modo profiles.

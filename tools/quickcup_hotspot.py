@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 NUM = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
-HEIGHTS = (20,25,30,32,33,34,35,36,37,38)
+HEIGHTS = (20,25,30,32,33,34,35,36,36.5,37,37.5,38,38.5,39)
 
 def need(ok, msg):
     if not ok:
@@ -57,10 +57,10 @@ def ranking(times, series):
         return dict(candidate=name,rms_K=math.sqrt(area/duration),max_error_K=max(e))
     return sorted((result(k,v) for k,v in series.items()),key=lambda r:(r["rms_K"],r["max_error_K"],r["candidate"]))
 
-def profiles(case, times, heights, bottom, band):
+def profiles(case, times, heights, bottom, band, group="verticalProfiles"):
     summary=[]; errors={str(h):[] for h in heights}; hashes={}
     for t,label in times:
-        p=case/"postProcessing/metal/verticalProfiles"/label/"line_x20mm.xy"
+        p=case/"postProcessing/metal"/group/label/"line_x20mm.xy"
         rows=profile(p); hashes[str(p.relative_to(case))]=digest(p)
         mx=max(v for _,v in rows)
         exact=[(y-bottom)*1000 for y,v in rows if v==mx]
@@ -176,6 +176,7 @@ def main():
     p.add_argument("--start",default="0");p.add_argument("--end",required=True);p.add_argument("--step",required=True)
     p.add_argument("--heights",type=float,nargs="+",default=HEIGHTS)
     p.add_argument("--bottom-y",type=float,default=-.04);p.add_argument("--band",type=float,default=.5)
+    p.add_argument("--profile-group",choices=("verticalProfiles","verticalProfilesB3D"),default="verticalProfiles")
     p.add_argument("--expected-cells",type=int);p.add_argument("--geometry-time",default="0")
     p.add_argument("--liquid-threshold",type=float,default=.01)
     p.add_argument("--x",type=float,default=.0259);p.add_argument("--z",type=float,default=.0259)
@@ -188,7 +189,7 @@ def main():
          and 0<=a.liquid_threshold<1,"invalid candidate/band/threshold")
     times=schedule(case,a.start,a.end,a.step)
     if a.mode=="profiles":
-        rows,report=profiles(case,times,a.heights,a.bottom_y,a.band)
+        rows,report=profiles(case,times,a.heights,a.bottom_y,a.band,a.profile_group)
     else:
         need(a.expected_cells and a.expected_cells>0,"--expected-cells required for volume")
         need(re.fullmatch(NUM,a.geometry_time),"geometry time must be numeric")
