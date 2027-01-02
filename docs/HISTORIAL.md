@@ -325,3 +325,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 > **02-01-2027 — F1 candidato Gmsh:** overlay aislado EOS y beta, rango histórico original, resto C14 intacto. Se documenta h=p/rho del EOS y bloqueo de continuidad en volumen cerrado; sin materializar ni ejecutar. CI de termofísica/masa aprobada; overlay CI pendiente. 2/7 hitos.
 
 > **02-01-2027 — F1 compatibilidad EOS:** prueba de presión termodinámica uniforme con módulo volumétrico hipotético, conserva masa solo cuando presión requerida cae en rango admisible. No acepta presión negativa, no es solver ni contracción. Overlay Gmsh CI PASS; nueva referencia CI pendiente. 2/7 hitos.
+
+> **02-01-2027 — F1 Granada CI:** referencia presión PASS 53297025940, rango positivo rechaza presión requerida −2.49087 GPa (K hipotético 100 GPa). Previews reales B14: rho sonda 6798.52–6900.03, flujo superior neto guardado casi nulo, defecto energético diagnóstico persistente 5.68%; no inventario global ni flujo discreto. 2/7 hitos, sin CFD.

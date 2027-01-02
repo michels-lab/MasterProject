@@ -94,7 +94,41 @@
   },
   "pressure_compatibility": {
     "scope": "synthetic constant bulk modulus exponential EOS; exact uniform-pressure mass compatibility with positive declared pressure range",
-    "ci": "pending exact commit",
+    "ci": "success",
+    "physical_validation": false,
+    "source_sha": "7e5c44d22c9ff7baab58924804d87e9c698510cc",
+    "run_id": 53297025940,
+    "job_id": 165054086841,
+    "synthetic_bulk_modulus_Pa": 100000000000,
+    "required_uniform_pressure_Pa": -2490871285.5362725,
+    "feasible": false
+  },
+  "archived_b14_probe_audit": {
+    "source_sha": "e44ee6a2b09129c648c02f5cb875119aaa3bf5d9",
+    "run_id": 53296945310,
+    "job_id": 165053823853,
+    "scope": "actual published compact preview at 0.1 s; local rho and signed net top phi, not full continuity",
+    "rho_range_kg_m3": [
+      6798.52,
+      6900.03
+    ],
+    "max_abs_net_top_phi_native": [
+      2.964615e-21,
+      7.623297e-20,
+      6.733912e-20
+    ],
+    "native_global_mass_available": false,
     "physical_validation": false
+  },
+  "archived_energy_comparison": {
+    "source_sha": "92e5a5f7647cbb15a31ec1409ebe17ed777a760f",
+    "run_id": 53296250694,
+    "job_id": 165051642557,
+    "B14_post_first_interval_pct": [
+      5.677074374689843,
+      5.677200146185386,
+      5.6823423837705995
+    ],
+    "discrete_closure": false
   }
 }
