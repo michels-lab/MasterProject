@@ -17,19 +17,19 @@ jobs:
         with:
           path: reference
           sparse-checkout: |
-            analysis_tools
+            Analysis/analysis_tools
             Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/postProcessing/metal
       - uses: actions/checkout@v4
         with:
-          ref: results/c3d05-b-c14-corrected-20261124-162048
+          ref: 8f8135876275434363f8cd37a32f73190417f578
           path: published
           sparse-checkout: |
-            Analysis/analysis_results/C3D05_B_C14/corrected-20261124-162048
+            analysis_results/C3D05_B_C14/corrected-20261124-162048
       - name: Analyze real published data only
         run: |
-          python3 reference/analysis_tools/analyze_c3d05_b_corrected_profiles.py \
+          python3 reference/Analysis/analysis_tools/analyze_c3d05_b_corrected_profiles.py \
             --b published/analysis_results/C3D05_B_C14/corrected-20261124-162048 \
-            --ref reference/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef \
+            --ref reference/Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef \
             --out output
       - uses: actions/upload-artifact@v4
         with:
