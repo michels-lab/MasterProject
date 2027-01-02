@@ -107,7 +107,7 @@ class ShadowNativeOutputTests(unittest.TestCase):
         cpp=(native/"fsC08NativeShadowStep.C").read_text(encoding="utf-8")
         opts=(native/"Make/options").read_text(encoding="utf-8")
         mk=(native/"Make/files").read_text(encoding="utf-8")
-        header=(run.ROOT/"freesurface/FS-C08_conservative_phase_mass/native_cpp/"
+        header=(run.ROOT/"Sources/freesurface/FS-C08_conservative_phase_mass/native_cpp/"
                 "ConservativePhaseNetwork.H").read_text(encoding="utf-8")
         fixture=run.FIXTURE.read_text(encoding="utf-8")
         self.assertIn("mesh.owner()[facei]",cpp)

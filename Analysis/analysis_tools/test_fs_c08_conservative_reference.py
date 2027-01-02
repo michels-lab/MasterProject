@@ -158,7 +158,7 @@ class ConservativeControlVolume(unittest.TestCase):
         self.assertAlmostEqual(result["cells"][0].m_solid_kg,0.01999)
 
     def test_synthetic_scenario_load_and_cli_json_is_explicitly_unvalidated(self):
-        case=(Path(__file__).resolve().parents[1] / "freesurface/FS-C08_conservative_phase_mass/fixtures/SYNTHETIC_TWO_CELL_REFERENCE.json")
+        case=(Path(__file__).resolve().parents[2] / "Sources/freesurface/FS-C08_conservative_phase_mass/fixtures/SYNTHETIC_TWO_CELL_REFERENCE.json")
         th,cs,step,doc=m.load_scenario(case)
         result=m.printable(m.advance(cs,th,step),doc)
         self.assertEqual(result["case_purpose"],"SYNTHETIC_TEST_ONLY")
@@ -229,8 +229,8 @@ class LinearMushyEquilibriumReferenceTests(unittest.TestCase):
     def test_equilibrium_CLI_fixture_solves_gamma_without_external_gamma(self):
         import contextlib
         import io
-        scenario=(Path(__file__).resolve().parents[1]/
-                  "freesurface/FS-C08_conservative_phase_mass/fixtures/SYNTHETIC_ONE_CELL_MUSHY_EQUILIBRIUM.json")
+        scenario=(Path(__file__).resolve().parents[2]/
+                  "Sources/freesurface/FS-C08_conservative_phase_mass/fixtures/SYNTHETIC_ONE_CELL_MUSHY_EQUILIBRIUM.json")
         stdout=io.StringIO()
         with contextlib.redirect_stdout(stdout):
             status=m.main(["--mode","closed-cell-mushy-equilibrium",str(scenario)])

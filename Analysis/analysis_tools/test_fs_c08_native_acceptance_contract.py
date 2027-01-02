@@ -2,7 +2,7 @@
 from pathlib import Path
 import unittest
 
-NATIVE = Path(__file__).resolve().parents[1] / "freesurface/FS-C08_conservative_phase_mass/coupled_solver/native"
+NATIVE = Path(__file__).resolve().parents[2] / "Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/native"
 
 class NativeAcceptanceContract(unittest.TestCase):
     def source(self, name):
