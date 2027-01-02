@@ -17,7 +17,7 @@ import re
 import sys
 
 NUMBER=r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
-SOURCE=Path(__file__).resolve().parents[1]/"freesurface/FS-C03_exterior_air_pilot/system/blockMeshDict"
+SOURCE=Path(__file__).resolve().parents[2]/"Sources/freesurface/FS-C03_exterior_air_pilot/system/blockMeshDict"
 EXPECTED_REGIONS={"metal":2368,"mold":7680,"air":32000}
 EXPECTED_INTERFACES={"air_metal":1,"air_mold":24,"metal_mold":13}
 EXPECTED_PATCHES={

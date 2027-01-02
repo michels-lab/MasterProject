@@ -20,8 +20,8 @@ from audit_fs_c03_exterior_mesh import (
     faces_of, face_key, parse as parse_reference, section, require,
 )
 
-SOURCE=(Path(__file__).resolve().parents[1] /
-        "freesurface/FS-C04_fluid_mold_mesh_pilot/system/blockMeshDict")
+SOURCE=(Path(__file__).resolve().parents[2] /
+        "Sources/freesurface/FS-C04_fluid_mold_mesh_pilot/system/blockMeshDict")
 EXPECTED_CELLS={"fluid":34368,"mold":7680}
 EXPECTED_BLOCKS={"fluid":32,"mold":21}
 EXPECTED_INTERFACES=37
