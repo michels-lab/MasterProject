@@ -311,3 +311,6 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 - Original tracked files preserved before path edits.
 - Canonical migration map: REPOSITORY_LAYOUT_MAP.json.
 - Scientific validation: not performed.
+
+
+> **02-01-2027 — Decisión C1/D1 → E1:** el investigador acepta desarrollo independiente de contracción y recalescencia, interfaz común metalúrgica másica y acoplamiento posterior en E1 independiente, sujeto a gates. [Contrato](CASE_CD_INTEGRATION_CONTRACT_ES.md) y [registro](CASE_CD_INTEGRATION_STATUS.json). No rama E, CFD, cambio de física ni avance científico añadido.
