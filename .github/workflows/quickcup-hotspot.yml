@@ -1,0 +1,33 @@
+name: QuickCup hotspot and thermocouple evidence (NO CFD)
+on:
+  push:
+    branches: [research/hotspot-thermocouple]
+    paths: ['tools/quickcup_hotspot.py', 'tools/test_quickcup_hotspot.py', '.github/workflows/quickcup-hotspot.yml']
+  pull_request:
+    paths: ['tools/quickcup_hotspot.py', 'tools/test_quickcup_hotspot.py', '.github/workflows/quickcup-hotspot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  axial-and-synthetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/verticalProfiles
+            Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/verticalProfiles
+      - run: python3 -B -m unittest discover -s tools -p test_quickcup_hotspot.py -v
+      - name: All 101 archived axial states
+        shell: bash
+        run: |
+          set -euo pipefail
+          rel=cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful
+          if [ -d "Sources/$rel" ]; then rel="Sources/$rel"; fi
+          python3 tools/quickcup_hotspot.py profiles --case "$rel" --end 10 --step 0.1 --out "$RUNNER_TEMP/hotspot"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quickcup-hotspot-101-axial-states
+          path: ${{ runner.temp }}/hotspot
+          if-no-files-found: error
