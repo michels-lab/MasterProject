@@ -1,7 +1,7 @@
 name: C1 canonical layout and source isolation regression
 on:
   push:
-    branches: [integration/caso-c-layout, postprimeravance/caso-c-contraccion]
+    branches: [integration/caso-c-layout, postprimeravance/caso-c-contraccion, research/c1-equilibrium-energy]
     paths: ['Analysis/analysis_tools/**','Sources/freesurface/**','.github/workflows/c1-layout-regression.yml']
   workflow_dispatch:
 permissions:

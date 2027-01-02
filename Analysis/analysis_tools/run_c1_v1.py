@@ -72,7 +72,8 @@ def first_step_split(log,dt):
         "root_cause_validated":False,
         "scope":"first step only; varying dt changes physical time; compare increment vs rate separately"}
 
-def run_campaign(source,source_sha,refinement,timeout,jobs):
+def run_campaign(source,source_sha,refinement,timeout,jobs,equilibrium_storage=False):
+    storage_mode="equilibriumCoupled" if equilibrium_storage else "frozenPhase"
     require(os.environ.get("WM_PROJECT_VERSION")=="14","load Foundation14")
     require(re.fullmatch(r"[0-9a-f]{40}",source_sha) is not None,"exact archive commit required")
     require(timeout>=1 and 1<=jobs<=8,"invalid timeout or build jobs")
@@ -105,7 +106,7 @@ def run_campaign(source,source_sha,refinement,timeout,jobs):
     report={"case":"C1","version":"v1-contraccion-conservativa","archive_commit":source_sha,
         "native_source_sha256":src_hashes,"source_case":str(source),"source_manifest":manifest,
         "material_sha256":digest(MATERIAL),"K_pa":K,"alloy_calibrated":False,
-        "energy_linear_tolerance":1e-12,"requested_end_s":5e-6,
+        "energy_linear_tolerance":1e-12,"energy_phase_storage":storage_mode,"requested_end_s":5e-6,
         "scheduled":[dict(variant=n,dt_s=dt,steps=k) for n,dt,k in schedule],
         "comparison_tick_s":1e-6 if refinement else 5e-7,"variants":[],
         "status":"BUILD_PENDING","physical_shrinkage_validated":False,
@@ -144,9 +145,11 @@ def run_campaign(source,source_sha,refinement,timeout,jobs):
                 native_report=execute(source,MATERIAL,run/"case",run/"diagnostics",timeout,
                     laminar_reference=True,startup_probe_dt=dt,startup_probe_steps=steps,
                     momentum_matrix_coupling="refreshBeforePressure",metal_bulk_modulus_pa=K,
-                    energy_linear_tolerance=1e-12,verified_batch_build=receipt)
+                    energy_linear_tolerance=1e-12,verified_batch_build=receipt,
+                    energy_phase_storage=storage_mode)
                 row=summarize(name,"refreshBeforePressure","separate","incremental","legacy","trial",
                     native_report,dt,steps,compact=True)
+                row["energy_phase_storage"]=storage_mode
                 # Only compare actually paired patch dictionaries and actual
                 # accepted fluid/mold ledgers. Missing pairing is diagnostic,
                 # never evidence of zero flux or an extra run acceptance gate.
@@ -203,10 +206,11 @@ def main():
     ap.add_argument("--source-sha",required=True,help="exact Git archive commit")
     ap.add_argument("--timeout-minutes",type=int,default=120)
     ap.add_argument("--jobs",type=int,default=4,help="wmake jobs; native CFD serial")
+    ap.add_argument("--equilibrium-storage",action="store_true",help="experimental coupled phase-energy storage; strict final gates unchanged")
     ap.add_argument("--refinement",action="store_true",help="same 5 us; first reference then remaining three dt variants")
     args=ap.parse_args()
     try:
-        result=run_campaign(args.source.expanduser(),args.source_sha,args.refinement,args.timeout_minutes,args.jobs)
+        result=run_campaign(args.source.expanduser(),args.source_sha,args.refinement,args.timeout_minutes,args.jobs,args.equilibrium_storage)
         return 0 if result["status"]=="STARTUP_CAMPAIGN_COMPLETE_NOT_PHYSICAL_VALIDATION" else 2
     except (OSError,RuntimeError,ValueError) as exc:
         print("C1 BLOCKED:",exc,file=sys.stderr)

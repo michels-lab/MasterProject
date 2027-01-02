@@ -20,6 +20,7 @@
 #include "fvmDdt.H"
 #include "fvcDiv.H"
 #include "fvMatrices.H"
+#include "FS_C08_EquilibriumEnergy.H"
 
 namespace Foam
 {
@@ -165,6 +166,7 @@ public:
 
     // Signed phase internal energies J/kg, referenced to same Tref.
     // Current liquid energy includes latent heat through its reference.
+    EquilibriumEnergyState<scalar> equilibriumThermalStorage(scalar T) const;
     scalar liquidInternalEnergy(const scalar T) const;
     scalar solidInternalEnergy(const scalar T) const;
     scalar liquidCv(const scalar T) const;

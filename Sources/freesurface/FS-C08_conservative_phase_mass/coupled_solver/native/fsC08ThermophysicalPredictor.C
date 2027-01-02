@@ -178,6 +178,19 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
     if (!std::isfinite(linearTolerance) || linearTolerance<0 || linearTolerance>1)
         FatalErrorInFunction << "Invalid FS-C08 energyLinearTolerance" << exit(FatalError);
     const bool residualControlled=linearTolerance>0;
+    const word storageMode=numerics.found("energyPhaseStorage")
+        ? numerics.lookup<word>("energyPhaseStorage") : word("frozenPhase");
+    if (storageMode!="frozenPhase" && storageMode!="equilibriumCoupled")
+        FatalErrorInFunction << "FS-C08 unknown energyPhaseStorage " << storageMode
+            << exit(FatalError);
+    if (storageMode=="equilibriumCoupled" && (!residualControlled
+        || phaseMass_->phaseChangeClosure()!="equilibrium"))
+        FatalErrorInFunction << "FS-C08 coupled energy requires equilibrium and strict residual control"
+            << exit(FatalError);
+    // Fixed-state audit ALWAYS uses actual replayed masses and the original
+    // sensible-Cv acceptance scale, even in the new nonlinear predictor.
+    const bool equilibriumStorage=!auditOnly && storageMode=="equilibriumCoupled";
+    volScalarField CVjac("fsC08EnergyStorageJacobian",CVvol);
     const label maxEnergyCorrectors=residualControlled ? 36 : 18;
     scalar lastResidualEquivalentK=GREAT;
     const scalar energyToleranceK=1e-6;
@@ -230,6 +243,8 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
 
         auto& e=Eguess.primitiveFieldRef();
         auto& c=CVvol.primitiveFieldRef();
+        auto& jac=CVjac.primitiveFieldRef();
+        scalar maxStorageRatio=1;
         auto& ul=uLiquid.primitiveFieldRef();
 
         forAll(temp,i)
@@ -263,17 +278,31 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
             // CURRENT exact internal-energy inventory at Tguess.
             e[i]=ml[i]*ul_i+ms[i]*us_i+mg[i]*ug[i];
             c[i]=ml[i]*cvL+ms[i]*cvS+mg[i]*gasC[i];
+            jac[i]=c[i];
+            if (equilibriumStorage && ml[i]+ms[i]>0)
+            {
+                const auto eq=phaseMass_->equilibriumThermalStorage(temp[i]);
+                const scalar metal=ml[i]+ms[i];
+                e[i]=metal*eq.u+mg[i]*ug[i];
+                jac[i]=metal*eq.tangent+mg[i]*gasC[i];
+            }
             if (!std::isfinite(e[i]) || !std::isfinite(c[i])
-                || c[i]<=0)
+                || c[i]<=0 || !std::isfinite(jac[i]) || jac[i]<=0)
             {
                 FatalErrorInFunction
                     << "FS-C08 nonfinite/nonpositive thermodynamic Cv "
                     << "or energy in cell " << i
                     << exit(FatalError);
             }
+            maxStorageRatio=max(maxStorageRatio,jac[i]/c[i]);
         }
         Eguess.correctBoundaryConditions();
         CVvol.correctBoundaryConditions();
+        CVjac.correctBoundaryConditions();
+        if (equilibriumStorage)
+            Info<< "FS_C08_EQUILIBRIUM_STORAGE time_s=" << runTime.value()
+                << " corrector=" << corrector << " maxJacobianToSensibleCvRatio="
+                << maxStorageRatio << " finalAuditScaleUnchanged=1" << nl;
         uLiquid.correctBoundaryConditions();
 
         // Donor-consistent signed internal-energy flux. The exact same
@@ -475,11 +504,11 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
         );
         fvScalarMatrix TEqn
         (
-            fvm::Sp(CVvol/runTime.deltaT(),T)
+            fvm::Sp(CVjac/runTime.deltaT(),T)
           + heatEqn
           + mechanicalWorkDensity_
          ==
-            (Eold-Eguess+CVvol*T)/runTime.deltaT()
+            (Eold-Eguess+CVjac*T)/runTime.deltaT()
           - fvc::div(internalEnergyFlux)
         );
 
@@ -545,7 +574,7 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
                 << " mechanicalWork_J_m3=" << dt*mechanicalWorkDensity_[i]
                 << " diagnosticOnly=1" << nl;
             const scalar storageLinear=
-                (Eguess[i]-Eold[i]+CVvol[i]*(T[i]-T_before[i]))/dt;
+                (Eguess[i]-Eold[i]+CVjac[i]*(T[i]-T_before[i]))/dt;
             Info<< "FS_C08_CELL_THERMAL_BUDGET"
                 << " cell=" << i
                 << " corrector=" << corrector
@@ -556,6 +585,7 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
                 << " Tnew_K=" << T[i]
                 << " gasMass_kg_m3=" << gasMassTrial_[i]
                 << " CvVol_J_m3K=" << CVvol[i]
+                << " storageJacobian_J_m3K=" << CVjac[i]
                 << " kCell_W_mK=" << kappaFsC08[i]
                 << " storage_W_m3=" << storageLinear
                 << " conductionOut_W_m3=" << heatDiv[i]
@@ -577,8 +607,13 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
         {
             scalar updatedEnergy=gasMassTrial_[i]*newUg[i];
             if (mL[i]+mS[i]>0)
-                updatedEnergy+=mL[i]*phaseMass_->liquidInternalEnergy(T[i])
-                    +mS[i]*phaseMass_->solidInternalEnergy(T[i]);
+            {
+                if (equilibriumStorage)
+                    updatedEnergy+=(mL[i]+mS[i])*phaseMass_->equilibriumThermalStorage(T[i]).u;
+                else
+                    updatedEnergy+=mL[i]*phaseMass_->liquidInternalEnergy(T[i])
+                        +mS[i]*phaseMass_->solidInternalEnergy(T[i]);
+            }
             const scalar storage=updatedEnergy-Eold[i];
             const scalar advection=dt*energyDiv[i];
             const scalar conduction=dt*heatDiv[i];
@@ -657,6 +692,11 @@ bool Foam::solvers::fsC08ConservativeVoF::thermalPredictorImpl(const bool auditO
 
     // Energy solve must update rho_l(T), rho_s(T), and thus occupied
     // VOF volume BEFORE native PIMPLE pressure. Never apply Gamma twice.
+    // Commit only the trial equilibrium partition by replaying from time n
+    // and the SAME conservative liquid mass flux. No second Gamma increment.
+    // The caller still projects volume and audits the common final state.
+    if (equilibriumStorage)
+        phaseMass_->replayTrialFromFlux(T,alpha1,phaseMass_->liquidMassFlux());
     phaseMass_->refreshTrialProperties(T,alpha1);
     const tmp<volScalarField> volumeResidual=fsC08::trialVolumeResidual
     (

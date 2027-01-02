@@ -422,7 +422,8 @@ def execute(source: Path, material: Path, output: Path,
             pressure_transport_support: str = "trial",
             metal_bulk_modulus_pa: float = 0.0,
             energy_linear_tolerance: float = 0.0,
-            *, verified_batch_build: dict | None = None) -> dict:
+            *, verified_batch_build: dict | None = None,
+            energy_phase_storage: str = "frozenPhase") -> dict:
     require(os.environ.get("WM_PROJECT_VERSION") == "14",
             "load OpenFOAM Foundation14 before executing the actual solver")
     require(shutil.which("wmake") is not None, "wmake unavailable")
@@ -460,6 +461,7 @@ def execute(source: Path, material: Path, output: Path,
         "pressure_transport_support": pressure_transport_support,
         "metal_bulk_modulus_pa": metal_bulk_modulus_pa,
         "energy_linear_tolerance":energy_linear_tolerance,
+        "energy_phase_storage":energy_phase_storage,
         "caloric_pressure_dependence_validated":False,
         "startup_probe_dt_s": startup_probe_dt,
         "startup_probe_steps": startup_probe_steps if startup_probe_dt is not None else None,
@@ -493,7 +495,7 @@ def execute(source: Path, material: Path, output: Path,
         require(libfile.is_file() and digest(libfile) == receipt["native_library_sha256"],
                 "native library differs from verified build")
         report["native_OpenFOAM14_wmake_verified"] = True
-        staged = stage(source, material, output, laminar_reference, startup_probe_dt, startup_probe_steps, momentum_face_mobility, momentum_matrix_coupling, phase_pressure_mobility, momentum_flux_mode, energy_donor_mode, pressure_transport_support, metal_bulk_modulus_pa, energy_linear_tolerance)
+        staged = stage(source, material, output, laminar_reference, startup_probe_dt, startup_probe_steps, momentum_face_mobility, momentum_matrix_coupling, phase_pressure_mobility, momentum_flux_mode, energy_donor_mode, pressure_transport_support, metal_bulk_modulus_pa, energy_linear_tolerance, energy_phase_storage=energy_phase_storage)
         report["isolated_case_stage_status"] = staged["status"]
         report["source_sha256_before"] = source_before
         report["source_sha256_after_stage"] = {
@@ -729,6 +731,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pressure-transport-support",choices=("trial","oldLiquid","oldGas","oldBoth"),default="trial")
     ap.add_argument("--metal-bulk-modulus-pa",type=float,default=0.0)
     ap.add_argument("--energy-linear-tolerance",type=float,default=0.0)
+    ap.add_argument("--energy-phase-storage",choices=("frozenPhase","equilibriumCoupled"),default="frozenPhase")
     args = ap.parse_args(argv)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     suffix = secrets.token_hex(4)
@@ -744,7 +747,7 @@ def main(argv: list[str] | None = None) -> int:
         with native_library_lock():
             report = execute(args.source, args.material, output,
                              diagnostics, args.timeout_minutes, args.laminar_reference,
-                             args.startup_probe_dt, args.startup_probe_steps, args.momentum_face_mobility, args.momentum_matrix_coupling, args.phase_pressure_mobility, args.momentum_flux_mode, args.energy_donor_mode, args.pressure_transport_support, args.metal_bulk_modulus_pa, args.energy_linear_tolerance)
+                             args.startup_probe_dt, args.startup_probe_steps, args.momentum_face_mobility, args.momentum_matrix_coupling, args.phase_pressure_mobility, args.momentum_flux_mode, args.energy_donor_mode, args.pressure_transport_support, args.metal_bulk_modulus_pa, args.energy_linear_tolerance,energy_phase_storage=args.energy_phase_storage)
     except (RuntimeError, OSError, ValueError) as exc:
         print(str(exc), file=sys.stderr)
         return 2

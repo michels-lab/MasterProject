@@ -2,6 +2,7 @@
    Material tables REQUIRED. Not a shadow, no fabricated properties.
    SPDX-License-Identifier: GPL-3.0-or-later */
 #include "FS_C08_PhaseMassTransport.H"
+#include "Table.H"
 #include "FS_C08_VolumeProjection.H"
 #include "upwind.H"
 #include "fvc.H"
@@ -807,6 +808,57 @@ scalar PhaseMassTransport::equilibriumTransportDensity
         FatalErrorInFunction << "FS-C08 invalid equilibrium transport density"
             << exit(FatalError);
     return density;
+}
+
+EquilibriumEnergyState<scalar> PhaseMassTransport::equilibriumThermalStorage
+(
+    scalar T
+) const
+{
+    if (phaseChangeClosure_!="equilibrium" || !std::isfinite(T)
+        || T<Tmin_K_ || T>Tmax_K_)
+        FatalErrorInFunction << "FS-C08 equilibrium storage outside valid closure/T"
+            << exit(FatalError);
+    // Use the exact linear table slope, not a deltaT-dependent numerical
+    // derivative or artificially smoothed latent heat. At a knot use the
+    // larger admissible one-sided tangent (semismooth Newton linearisation).
+    const auto* table=dynamic_cast<const Function1s::Table<scalar>*>
+        (&solidMassFractionT_());
+    if (!table || table->interpolationScheme()!="linear")
+        FatalErrorInFunction << "FS-C08 coupled energy requires linear solid fraction table"
+            << exit(FatalError);
+    const auto& points=table->values();
+    if (points.size()<2 || T<points.first().first() || T>points.last().first())
+        FatalErrorInFunction << "FS-C08 equilibrium energy outside table support"
+            << exit(FatalError);
+    label lo=0,hi=points.size()-1;
+    while (hi-lo>1)
+    {
+        const label mid=lo+(hi-lo)/2;
+        if(T<points[mid].first()) hi=mid;
+        else lo=mid;
+    }
+    const auto slope=[&](label i)
+    {
+        return (points[i+1].second()-points[i].second())
+            /(points[i+1].first()-points[i].first());
+    };
+    const scalar f=solidMassFractionT_->value(T);
+    const scalar ul=liquidInternalEnergy(T),us=solidInternalEnergy(T);
+    const scalar cl=liquidCv(T),cs=solidCv(T);
+    EquilibriumEnergyState<scalar> r{},other{};
+    const bool leftOnly=T==Tmax_K_ && T==points[lo].first() && lo>0;
+    if (!equilibriumEnergyState(f,slope(leftOnly?lo-1:lo),ul,us,cl,cs,r))
+        FatalErrorInFunction << "FS-C08 nonpositive equilibrium energy tangent at T="
+            << T << exit(FatalError);
+    if (T==points[lo].first() && lo>0 && T>Tmin_K_ && !leftOnly)
+    {
+        if (!equilibriumEnergyState(f,slope(lo-1),ul,us,cl,cs,other))
+            FatalErrorInFunction << "FS-C08 invalid left equilibrium energy tangent"
+                << exit(FatalError);
+        if (other.tangent>r.tangent)r=other;
+    }
+    return r;
 }
 
 scalar PhaseMassTransport::liquidCv(const scalar T) const

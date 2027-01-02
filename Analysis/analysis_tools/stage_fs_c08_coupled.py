@@ -168,7 +168,11 @@ def stage(source: Path, material: Path, output: Path,
           energy_donor_mode: str = "legacy",
           pressure_transport_support: str = "trial",
           metal_bulk_modulus_pa: float = 0.0,
-          energy_linear_tolerance: float = 0.0) -> dict:
+          energy_linear_tolerance: float = 0.0, *,
+          energy_phase_storage: str = "frozenPhase") -> dict:
+    require(energy_phase_storage in ("frozenPhase","equilibriumCoupled"),"invalid energy phase storage")
+    require(energy_phase_storage=="frozenPhase" or energy_linear_tolerance>0,
+            "equilibrium energy storage requires strict reference energy control")
     require(math.isfinite(energy_linear_tolerance) and 0<=energy_linear_tolerance<=1,
             "invalid energy linear tolerance")
     require(energy_linear_tolerance==0 or
@@ -370,7 +374,8 @@ def stage(source: Path, material: Path, output: Path,
         f"momentumFluxMode {momentum_flux_mode};\n"
         f"energyDonorMode {energy_donor_mode};\n"
         f"pressureTransportSupport {pressure_transport_support};\n"
-        f"energyLinearTolerance {energy_linear_tolerance:.16g};\n",
+        f"energyLinearTolerance {energy_linear_tolerance:.16g};\n"
+        f"energyPhaseStorage {energy_phase_storage};\n",
         encoding="utf-8")
     staged_material=output/"constant/fluid/fsC08Material"
     shutil.copy2(material,staged_material)
@@ -406,6 +411,7 @@ def stage(source: Path, material: Path, output: Path,
         "pressure_transport_support":pressure_transport_support,
         "metal_bulk_modulus_pa":metal_bulk_modulus_pa,
         "energy_linear_tolerance":energy_linear_tolerance,
+        "energy_phase_storage":energy_phase_storage,
         "staged_material_SHA256":sha(staged_material),
         "caloric_pressure_dependence_validated":False,
         "startup_probe_dt_s":startup_probe_dt,
@@ -442,6 +448,7 @@ def main(argv=None) -> int:
     ap.add_argument("--pressure-transport-support",choices=("trial","oldLiquid","oldGas","oldBoth"),default="trial")
     ap.add_argument("--metal-bulk-modulus-pa",type=float,default=0.0)
     ap.add_argument("--energy-linear-tolerance",type=float,default=0.0)
+    ap.add_argument("--energy-phase-storage",choices=("frozenPhase","equilibriumCoupled"),default="frozenPhase")
     args=ap.parse_args(argv)
     output=args.destination or (
         Path.home()/"OpenFOAM"/"FS_C08_COUPLED_RUNS"/
@@ -450,7 +457,7 @@ def main(argv=None) -> int:
     )
     try:
         report=stage(args.source,args.material,output,args.laminar_reference,
-                     args.startup_probe_dt,args.startup_probe_steps,args.momentum_face_mobility,args.momentum_matrix_coupling,args.phase_pressure_mobility,args.momentum_flux_mode,args.energy_donor_mode,args.pressure_transport_support,args.metal_bulk_modulus_pa,args.energy_linear_tolerance)
+                     args.startup_probe_dt,args.startup_probe_steps,args.momentum_face_mobility,args.momentum_matrix_coupling,args.phase_pressure_mobility,args.momentum_flux_mode,args.energy_donor_mode,args.pressure_transport_support,args.metal_bulk_modulus_pa,args.energy_linear_tolerance,energy_phase_storage=args.energy_phase_storage)
         print(json.dumps(report,indent=2))
         return 0
     except (ValueError,OSError) as e:
