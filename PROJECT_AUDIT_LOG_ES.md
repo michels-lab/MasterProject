@@ -1,3 +1,5 @@
+> **02-01-2027 — D1/v1 Granada acoplamiento activo:** banco sintético C++14 de transporte y reacción simultáneos, referencia por trayectorias D1, cuatro refinamientos, balance de inventario latente y entalpía, control térmico y dos sondas fijas con derivadas. CI exacta pendiente; no ejecución nativa, calibración ni cambio de hitos (D5, 4/8=50%).
+
 ## Entradas históricas de D1 (rama anterior a migración)
 
 > **08-12-2026 — D1/v1, flujo y refinamiento:** 4/8=50% técnico propuesto. Auditoría celda a celda del phi de energía, fixture CHT fluido/molde, nueve variantes sintéticas hasta 64 celdas, seguridad WSL y hashes inicial/reinicio. Regresión estática PASS; no build/run fluido nativo, independencia ni CFD de tesis. [Informe](docs/granada/CASE_D1_FLUX_CHT_REFINEMENT_20261208_ES.md).

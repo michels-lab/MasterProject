@@ -1,3 +1,5 @@
+> **2027-01-02 — D1/v1 active coupling Granada:** synthetic C++14 reaction/advection benchmark, D1 characteristic reference, four refinements, latent/enthalpy inventories, cooling-only control, two fixed probes with derivatives. Exact-head CI pending; no native execution, calibration or milestone change (D5, 4/8=50%).
+
 ## Entradas históricas de D1 (rama anterior a migración)
 
 > **2026-12-08 — D1/v1 flux and refinement:** 4/8=50% proposed technical gates unchanged; energy-assembly mass-flux/cell audit, fluid-module/solid-mold fixture, nine synthetic refinement variants, WSL safety/input hashes; static regression PASS. No new native CFD, physical approval or grid independence. [Report](docs/granada/CASE_D1_FLUX_CHT_REFINEMENT_20261208_ES.md).

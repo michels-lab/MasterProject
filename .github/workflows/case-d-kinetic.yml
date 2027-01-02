@@ -43,6 +43,8 @@ jobs:
           /tmp/case-d-fluid-transport
           g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic test_d5_transport_convergence.cpp -o /tmp/d5-convergence
           /tmp/d5-convergence | tee /tmp/d5-transport-convergence.csv
+          g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic test_d5_active_coupling.cpp -o /tmp/d5-active-coupling
+          /tmp/d5-active-coupling /tmp/d5-active-traces.csv | tee /tmp/d5-active-metrics.csv
           python3 test_fluid_fixture.py
           python3 -m py_compile run_d1_native.py
           python3 test_material_receipt.py
@@ -83,4 +85,6 @@ jobs:
             /tmp/d1-model-review-results/
             /tmp/case-d-thermal-probes/
             /tmp/d5-transport-convergence.csv
+            /tmp/d5-active-traces.csv
+            /tmp/d5-active-metrics.csv
           if-no-files-found: error

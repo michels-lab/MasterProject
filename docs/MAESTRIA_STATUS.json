@@ -940,6 +940,14 @@
       "tests": 6,
       "scope": "all registered worktrees, nested repo path, no overwrite, initial/restart hash snapshots, no native execution"
     },
-    "evidence_path": "docs/granada/CASE_D1_FLUX_CHT_REFINEMENT_20261208_ES.md"
+    "evidence_path": "docs/granada/CASE_D1_FLUX_CHT_REFINEMENT_20261208_ES.md",
+    "active_coupling_20270102": {
+      "scope": "synthetic coupled D5 C++14 periodic graph, stationary D1 characteristic reference, fixed probes and derivatives; not native CFD",
+      "source_base": "96c0fb14711857c48c5bc0301756155a3cc6515b",
+      "source": "Sources/postprimeravance/caso-d/test_d5_active_coupling.cpp",
+      "ci": "pending exact commit",
+      "physical_validation": false,
+      "milestones_changed": false
+    }
   }
 }

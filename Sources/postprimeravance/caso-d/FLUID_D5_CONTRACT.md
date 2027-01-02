@@ -18,3 +18,7 @@ caseDFluidRecalescence.C is an uncompiled candidate against actual F14 fluid/the
 ## Analytic transport convergence control
 
 `test_d5_transport_convergence.cpp` compares a transported sinusoidal phase inventory to the exact semidiscrete periodic-upwind solution at fixed mesh and to continuum advection under coupled mesh/time refinement. Constant-temperature two-population mixtures above equilibrium have no reaction; all steps must preserve phase mass, sensible-minus-latent inventory and temperature. The resulting CSV separates backward Euler time error from upwind spatial diffusion. It is a verification of the transport kernel only, not native CFD, material calibration or mesh independence of QuickCup.
+
+## Active reaction/advection benchmark
+
+`test_d5_active_coupling.cpp` advances both kinetic inventories and sensible-minus-latent enthalpy on a closed periodic graph with external extraction. The moving material reference uses the stationary D1 kernel at two finer time steps and integer-cell characteristic shifts, independently of the graph transport. It records phase and T errors, reaction/enthalpy inventory residuals, fixed-position temperature, backward first/second derivatives (0.5 s sampling), and a cooling-only control. Windows are synthetic, not assignments of TAS or experimental phase events. No production solver changes or native execution. Exact CI is required before acceptance.
