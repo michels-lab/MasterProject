@@ -89,6 +89,17 @@ class FileStewardTests(unittest.TestCase):
         for path, role in samples.items():
             with self.subTest(path=path):
                 self.assertEqual(audit.identify(path,{})[0], role)
+    def test_migrated_and_historical_foam_classification(self):
+        for original,prefix,role in (
+            ("cases_3d/A/system/controlDict","Sources/","simulation_input"),
+            ("cases_buoyancy/A/1/metal/T","Sources/","simulation_output"),
+            ("freesurface/C/logs/CourantMax_0","Sources/","simulation_log"),
+            ("analysis_results/run/output.dat","Analysis/","scientific_analysis"),
+            ("analysis_tools/Allrun","Analysis/","analysis_tool"),
+            ("cleanproy/constant/g","Archive/","simulation_input")):
+            self.assertEqual(audit.identify(original,{})[0],role)
+            self.assertEqual(audit.identify(prefix+original,{})[0],role)
+        self.assertEqual(audit.identify("Sources/unrelated/constant/g",{})[0],"unknown")
     def test_android_backup_rules_not_disposable(self):
         self.assertEqual(audit.identify("android/app/src/main/res/xml/backup_rules.xml", {})[0], "config")
     def test_scientific_repo_fixtures_not_copied_life_application(self):
