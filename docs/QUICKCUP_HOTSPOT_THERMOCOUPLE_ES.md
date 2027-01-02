@@ -80,3 +80,20 @@ La herramienta de perfiles `quickcup_hotspot_campaign.py` usa ahora el mismo mot
 Para animar la banda caliente en ParaView, abrir `hot_region.pvd` (volumen nativo, si `vtk_stride>0`) o `spatial_candidates/sampled_hot_region.pvd` (solo puntos de líneas; `hot_vtk_stride` configurable, predeterminado 10 estados). Cada archivo .vtp conserva el tiempo real en la colección; no representa una superficie continua ni se inventan celdas entre líneas.
 
 Para comparar corridas independientes, `python3 tools/thermal_probe_compare.py --run A=/ruta/A/spatial_candidates/summary.json --run B=/ruta/B/spatial_candidates/summary.json --window full --frame-id MARCO_COMUN_VERIFICADO --out /ruta/nueva/comparacion`. Requiere mismo marco cartesiano declarado y extremos de ventana idénticos. Conserva métricas por corrida, diferencias y dispersión espacial, excluye coincidencias ambiguas/no biyectivas o cobertura incompleta. No suma errores ni decide ubicación física. CI compara A/B fijos 0–200 s; las ventanas de fin de fase distintas se analizan por separado. No comparar fracciones con distinta base física sin una revisión de definición.
+
+## Extractor nativo Foundation 14: contención real
+
+El backend recomendado para análisis de campos completos es `thermalProbeExtract` en `tools/native_thermal_probe`. Lee una malla y sus campos nativos por estado con `meshSearch::New(mesh).findCell(point)`: un punto sin celda o con ocupación metálica insuficiente no se puntúa. El valor sigue siendo constante por celda (no un modelo de unión finita ni interpolación); la interfaz VOF dentro de una celda mixta no se reconstruye para determinar la inmersión exacta. La rama ASCII/centro próximo se mantiene explícitamente como aproximación.
+
+Construir fuera de cualquier worktree activo, con Foundation14 cargado:
+```bash
+BUILD="$(mktemp -d)"
+mkdir -p "$BUILD/bin"
+cp -a tools/native_thermal_probe "$BUILD/src"
+export FOAM_USER_APPBIN="$BUILD/bin"
+wmake "$BUILD/src"
+python3 tools/thermal_probe_native.py --case "$FROZEN_CASE" --config "$CONFIG" \
+  --extractor "$BUILD/bin/thermalProbeExtract" --out "$NEW_RESULTS"
+```
+
+En configuración nativa quitar `max_mapping_distance_m` (no se usa radio) y no se requiere C/V ni `geometry_label`. El reloj se obtiene de los directorios guardados solicitados; recuentos de celdas explícitos opcionales se verifican si se entregan. `mesh_mode=per_state` reconstruye el registro de malla para cada instante, no transporta IDs de una malla a otra. Para `static` rechaza cambios de polyMesh. Usar una copia congelada reconstruida, nunca un caso con solver activo. Se verifican hashes de campos usados, system/constant, mallas por estado y ejecutable antes/después; dependencias externas de includes requieren custodia adicional. No se ejecuta solver ni funciones de postprocesamiento automáticas. La prueba nativa sintética inicial aprobó en CI 53262597169, sin nueva CFD de tesis. No se ha probado aún contra los campos reales de WSL.

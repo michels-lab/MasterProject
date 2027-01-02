@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Per-run native OpenFOAM thermal instrumentation analysis, read-only, no solver.
-Coordinates and mapping are cell-centre approximations, not probe containment.
+Supports actual Foundation14 cell containment or explicitly approximate ASCII centre mapping.
 """
 import argparse
 import csv
@@ -14,6 +14,7 @@ from collections import defaultdict
 
 from thermal_probe_engine import Candidate, Study, require, finite, write_points, export_candidates, write_pvd
 from quickcup_hotspot import native_field, digest, NUM
+from thermal_probe_foundation import FoundationReader
 from quickcup_hotspot_campaign import checked_alpha, roundoff_stats, selected_curve_ids, derived_candidate_rows, csvwrite
 
 D0=(0,0,0,0,0,0,0)
@@ -62,7 +63,7 @@ def weighted(ids,coords,weights):
     return tuple(math.fsum(coords[i][k]*weights[i] for i in ids)/v for k in range(3))
 
 
-def discover_states(case,region,cfg,mode):
+def discover_states(case,region,cfg,mode,native_extractor=False):
     """Explicit schedule against actual numeric directories; never invent saved fields."""
     spec=cfg["discover_states"]
     start,end,step=map(lambda k:Decimal(str(spec[k])),("start_s","end_s","step_s"))
@@ -84,6 +85,7 @@ def discover_states(case,region,cfg,mode):
         m=re.search(r"\binternalField\s+nonuniform\s+List<vector>\s*(\d+)\s*\(",raw)
         require(m and int(m.group(1))>0,"nonuniform native C required to discover cell count")
         return int(m.group(1))
+    if native_extractor:return [dict(time_s=float(t),label=labels[t]) for t in times]
     n=count(cfg["geometry_label"]) if mode=="static" else None
     return [dict(time_s=float(t),label=labels[t],cells=n if n is not None else count(labels[t])) for t in times]
 
@@ -126,7 +128,7 @@ def relative_liquid(raw,occupancy,active,convention,stats,t):
         result[i]=1-ratio if convention=="solid_volume_fraction_of_cell" else ratio
     return result
 
-def native_run(case,out,cfg):
+def native_run(case,out,cfg,extractor=None):
     convention=cfg["phase_convention"]
     require(convention in ("liquid_fraction_in_metal","solid_volume_fraction_of_cell","liquid_volume_fraction_of_cell"),"explicit supported phase convention required")
     basis=cfg.get("phase_basis","volume")
@@ -144,17 +146,23 @@ def native_run(case,out,cfg):
     require(cfg.get("domain_convention") in ("metal_only","mixed_cells"),"explicit domain convention required")
     require((cfg["domain_convention"]=="mixed_cells")==bool(occ),"mixed domain requires explicit occupancy field")
     require(convention=="liquid_fraction_in_metal" or bool(occ),"cell-volume phase convention requires metal occupancy")
-    radius=cfg["max_mapping_distance_m"];require(finite(radius) and radius>0,"invalid mapping distance")
+    radius=cfg.get("max_mapping_distance_m")
+    if not extractor:require(finite(radius) and radius>0,"invalid mapping distance")
+    else:require(radius is None,"native containment does not use nearest-centre radius; remove max_mapping_distance_m")
     band=cfg.get("hot_band_K",.5);require(finite(band) and band>=0,"invalid hot band")
     stride=cfg.get("vtk_stride",0);require(type(stride) is int and stride>=0,"invalid VTK stride")
     require(("states" in cfg)!=("discover_states" in cfg),"provide states or discover_states, not both")
-    states=cfg["states"] if "states" in cfg else discover_states(case,region,cfg,mode)
+    states=cfg["states"] if "states" in cfg else discover_states(case,region,cfg,mode,bool(extractor))
     require(len(states)>=2 and all(finite(s["time_s"]) and s["time_s"]>=0 and
-        type(s["cells"]) is int and s["cells"]>0 and float(s["label"])==s["time_s"] for s in states),"invalid states")
+        (("cells" not in s and extractor is not None) or (type(s.get("cells")) is int and s["cells"]>0))
+        and isinstance(s["label"],str) and re.fullmatch(NUM,s["label"]) and float(s["label"])==s["time_s"] for s in states),"invalid states")
     require(all(a["time_s"]<b["time_s"] for a,b in zip(states,states[1:])),"nonmonotonic states")
     windows=cfg.get("windows",{"full":[states[0]["time_s"],states[-1]["time_s"]]})
-    hashes={};stats=roundoff_stats()
-    if mode=="static":
+    hashes={};stats=roundoff_stats();reader=None
+    if extractor:
+        reader=FoundationReader(extractor,case,region,states,Tname,aname,occ,cfg.get("native_timeout_s",120))
+        hashes=reader.hashes
+    if mode=="static" and not reader:
         require(all(s["cells"]==states[0]["cells"] for s in states),"static cell count changes")
         mesh=case/"constant"/region/"polyMesh" if region else case/"constant/polyMesh"
         for name in ("points","faces","owner","neighbour","boundary"):
@@ -163,7 +171,14 @@ def native_run(case,out,cfg):
             if p.is_dir() and re.fullmatch(NUM,p.name):
                 require(not (p/region/"polyMesh").exists() and not (p/"polyMesh").exists(),"time-dependent mesh in static mode")
         coords,vol=geometry(case,cfg["geometry_label"],region,states[0]["cells"],hashes)
-    if "candidate_support" in cfg:
+    if mode=="static" and reader:
+        # No time-dependent polyMesh is permitted under a static declaration.
+        require(not any(p.is_dir() and re.fullmatch(NUM,p.name) and ((p/region/"polyMesh").exists() or (p/"polyMesh").exists()) for p in case.iterdir()),"time-dependent mesh in static mode")
+    if "candidate_support" in cfg and reader:
+        coords,vol,T,raw,initial_occ,_=reader.read(states[0],[])
+        active=[i for i,v in enumerate(initial_occ) if checked_alpha(v)>=cutoff]
+        candidates=generate_candidates(cfg,coords,active)
+    elif "candidate_support" in cfg:
         if mode=="per_state":
             coords,vol=geometry(case,states[0]["label"],region,states[0]["cells"],hashes)
         if occ:
@@ -176,16 +191,25 @@ def native_run(case,out,cfg):
     else:candidates=generate_candidates(cfg)
     study=Study(candidates,windows,**cfg.get("criteria",{}))
     out.mkdir(parents=True,exist_ok=False)
-    trajectory=[];static_map=None;last_liquid=None;vtk_states=[]
+    trajectory=[];static_map=None;last_liquid=None;vtk_states=[];static_geometry=None
     with (out/"probe_curves.csv").open("x",newline="",encoding="utf-8") as f:
         w=csv.writer(f);w.writerow(["time_s","candidate","requested_x_m","requested_y_m","requested_z_m",
             "cell_id","cell_x_m","cell_y_m","cell_z_m","distance_m","T_K","alphaL","metal_occupancy"])
         for k,s in enumerate(states):
-            n=s["cells"];t=s["time_s"];p=region_path(case,s["label"],region)
-            if mode=="per_state":coords,vol=geometry(case,s["label"],region,n,hashes)
-            T=scalar(p/Tname,n,DT,case,hashes)
-            raw_phase=[checked_alpha(v,stats,f"phase field t={t}") for v in scalar(p/aname,n,D0,case,hashes)]
-            occupancy=([checked_alpha(v,stats,f"occupancy t={t}") for v in scalar(p/occ,n,D0,case,hashes)] if occ else [1.]*n)
+            t=s["time_s"];p=region_path(case,s["label"],region)
+            if reader:
+                coords,vol,T,raw,raw_occ,containing=reader.read(s,candidates);n=len(coords)
+                if mode=="static":
+                    if static_geometry is None:static_geometry=(coords,vol)
+                    else:require(static_geometry==(coords,vol),"native static geometry changed")
+            else:
+                n=s["cells"]
+                if mode=="per_state":coords,vol=geometry(case,s["label"],region,n,hashes)
+                T=scalar(p/Tname,n,DT,case,hashes)
+                raw=scalar(p/aname,n,D0,case,hashes)
+                raw_occ=scalar(p/occ,n,D0,case,hashes) if occ else [1.]*n
+            raw_phase=[checked_alpha(v,stats,f"phase field t={t}") for v in raw]
+            occupancy=[checked_alpha(v,stats,f"occupancy t={t}") for v in raw_occ]
             active=[i for i in range(n) if occupancy[i]>=cutoff]
             require(active and all(T[i]>0 for i in active),"empty/invalid metal support")
             alpha=relative_liquid(raw_phase,occupancy,active,convention,stats,t)
@@ -202,7 +226,10 @@ def native_run(case,out,cfg):
                 exact_max_cells=len(exact),hot_band_cells=len(hot),hot_band_volume_fraction=math.fsum(weights[i] for i in hot)/total,
                 exact_x_m=ec[0],exact_y_m=ec[1],exact_z_m=ec[2],hot_x_m=hc[0],hot_y_m=hc[1],hot_z_m=hc[2],
                 liquid_cells=len(liquid),liquid_x_m=lc[0],liquid_y_m=lc[1],liquid_z_m=lc[2]))
-            if mode=="static" and not occ and static_map is not None:mapping=static_map
+            if reader:
+                mapping=[(i,math.dist(cand.xyz,coords[i])) if i is not None and occupancy[i]>=cutoff else (None,None)
+                         for cand,i in zip(candidates,containing)]
+            elif mode=="static" and not occ and static_map is not None:mapping=static_map
             else:
                 index=RadiusMap(coords,radius,active);mapping=[index.find(c.xyz) for c in candidates]
                 if mode=="static" and not occ:static_map=mapping
@@ -217,14 +244,18 @@ def native_run(case,out,cfg):
                 name=f"hot_{k:06d}.vtp";vtk_states.append((t,name))
                 write_points(out/name,[coords[i] for i in hot],
                     {"T_K":[T[i] for i in hot],"alphaL":[alpha[i] for i in hot],"metal_occupancy":[occupancy[i] for i in hot]})
+    if reader:reader.verify_unchanged()
     if vtk_states:write_pvd(out/"hot_region.pvd",vtk_states)
-    result=study.finish();result.update(scope="VOLUMETRIC_NATIVE_CELL_CENTRES",mesh_mode=mode,domain_convention=cfg["domain_convention"],
+    result=study.finish();result.update(scope="VOLUMETRIC_FOUNDATION14_CONTAINING_CELL" if reader else "VOLUMETRIC_NATIVE_CELL_CENTRES",mesh_mode=mode,domain_convention=cfg["domain_convention"],
         minimum_metal_occupancy=cutoff,max_mapping_distance_m=radius,hot_band_K=band,alpha_roundoff_corrections=stats,
         phase_convention=convention,phase_basis=basis,candidate_count=len(candidates),
         phase_average_interpretation="volume-weighted fraction on retained metal support; mass-basis fraction is not a liquid-volume integral",
         input_sha256=hashes,solver_executed=False,
-        limitations=["Fixed Cartesian coordinates mapped to nearest eligible cell centre within explicit radius; not cell containment or interpolation.",
-          "Per-state geometry requires C/V generated from the same mesh and ordering as T and alpha; provenance must be verified by operator.",
+        mapping_method="foundation14_meshSearch_findCell" if reader else "nearest_cell_centre_radius_approximation",
+        native_extractor_sha256=reader.binary_sha if reader else None,
+        source_unchanged_verified=bool(reader),
+        limitations=[("Fixed Cartesian coordinates use the native containing cell, with piecewise-constant cell value; not a finite sensor model." if reader else "Fixed Cartesian coordinates mapped to nearest eligible cell centre within explicit radius; not cell containment or interpolation."),
+          ("Geometry and thermal fields loaded by one native mesh instance per saved state; no external C/V required." if reader else "Per-state geometry requires C/V generated from the same mesh and ordering as T and alpha; provenance must be verified by operator."),
           "Mixed cells below occupancy cutoff excluded; reported volume and phase statistics describe retained support, not whole domain.",
           "No experimental placement, uncertainty or physical validation inferred."])
     with (out/"hotspot_trajectory.csv").open("x",newline="",encoding="utf-8") as f:
@@ -253,10 +284,11 @@ def native_run(case,out,cfg):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--case",type=Path,required=True)
     p.add_argument("--config",type=Path,required=True);p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--extractor",type=Path,help="Compiled thermalProbeExtract from Foundation14; exact containment")
     a=p.parse_args();case=a.case.resolve();out=a.out.resolve()
     require(case.is_dir() and not out.exists() and not out.is_relative_to(case) and not case.is_relative_to(out),"fresh external output required")
     cfg=json.loads(a.config.read_text());cfg_sha=digest(a.config)
-    result=native_run(case,out,cfg)
+    result=native_run(case,out,cfg,a.extractor)
     # Preserve the input configuration separately from the native field hashes.
     (out/"run_config.json").write_text(json.dumps({"config_sha256":cfg_sha,"config":cfg},indent=2,allow_nan=False)+"\n")
 if __name__=="__main__":main()

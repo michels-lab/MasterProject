@@ -1,0 +1,41 @@
+name: Thermal instrumentation Foundation14 native containment (NO CFD)
+on:
+  push:
+    branches: [research/thermal-native-containment, main]
+    paths: ['tools/native_thermal_probe/**','tools/thermal_probe_*.py','tools/test_thermal_probe_*.py','.github/workflows/thermal-native-containment.yml']
+  pull_request:
+    paths: ['tools/native_thermal_probe/**','tools/thermal_probe_*.py','tools/test_thermal_probe_*.py','.github/workflows/thermal-native-containment.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - run: python3 -B -m unittest discover -s tools -p 'test_thermal_probe_*.py' -v
+      - uses: gerlero/setup-openfoam@v1
+        with:
+          openfoam-version: 14
+      - name: Build native extractor and read disposable two-cell fixture
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test "$WM_PROJECT_VERSION" = 14
+          build="$RUNNER_TEMP/thermal-native-build"
+          mkdir -p "$build/bin"
+          cp -a tools/native_thermal_probe "$build/src"
+          export FOAM_USER_APPBIN="$build/bin"
+          wmake "$build/src" 2>&1 | tee "$build/wmake.log"
+          python3 tools/thermal_probe_foundation_smoke.py --extractor "$build/bin/thermalProbeExtract" --out "$RUNNER_TEMP/thermal-native-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thermal-native-containment-evidence
+          path: |
+            ${{ runner.temp }}/thermal-native-build/wmake.log
+            ${{ runner.temp }}/thermal-native-evidence
+          if-no-files-found: warn
