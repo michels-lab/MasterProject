@@ -178,3 +178,23 @@
 
 **/analysis_results/audit_bundle_stage_*/
 **/analysis_results/quickcup_campaign_audit_*.tar.gz
+
+
+# Canonical simulation configurations
+!/Simulations/
+!/Simulations/**/
+!/Simulations/**/README.md
+!/Simulations/**/case.json
+!/Simulations/catalog.json
+!/Simulations/**/0/**
+!/Simulations/**/constant/**
+!/Simulations/**/system/**
+
+# Generated simulation artifacts
+/Simulations/**/polyMesh/
+/Simulations/**/dynamicCode/
+/Simulations/**/postProcessing/
+/Simulations/**/processor[0-9]*/
+/Simulations/**/log.*
+/Simulations/**/*.so
+/Simulations/**/*.o

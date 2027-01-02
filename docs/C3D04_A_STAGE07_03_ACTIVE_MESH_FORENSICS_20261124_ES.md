@@ -14,7 +14,7 @@ La reparación materializada de la zona funcionó en un caso CI sintético 27+27
 
 ## Nueva herramienta de solo lectura
 
-Archivo: cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_c14_stage07_active_cellzone.py
+Archivo: Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_c14_stage07_active_cellzone.py
 
 La herramienta:
 

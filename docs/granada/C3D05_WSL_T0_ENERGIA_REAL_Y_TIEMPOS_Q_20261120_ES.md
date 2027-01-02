@@ -45,7 +45,7 @@ A partir del código reproducible se localizó el defecto en `scripts/analyze_t0
 ### Próxima y única ejecución local integrada
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_c14_numerical_granada.sh --solve
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_c14_numerical_granada.sh --solve
 ```
 
 La ejecución debe reutilizar los datos guardados y terminar fases 5/6–6/6 (diagnóstico bilateral `q`, manifiesto SHA, `T0_GRANADA_EVIDENCE_SUMMARY.json` y marcador `.foam` ParaView) **solo si pasan verificaciones nuevas**. Si hay un desajuste físico/nativo verdadero de caras, se conserva la evidencia y se muestra el error. No repetir STEP, Gmsh, malla ni solver.

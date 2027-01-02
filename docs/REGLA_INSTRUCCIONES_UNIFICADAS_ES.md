@@ -10,7 +10,7 @@
 
 ### Convención
 
-1. **Un bloque de código por etapa**, con una ruta de trabajo clara. Si hay varios pasos lógicos, **crear un script orquestador en el repositorio** y ofrecer un único comando de ejecución. Ejemplo: `cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/.../scripts/run_full_diagnostics.sh`.
+1. **Un bloque de código por etapa**, con una ruta de trabajo clara. Si hay varios pasos lógicos, **crear un script orquestador en el repositorio** y ofrecer un único comando de ejecución. Ejemplo: `cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/.../scripts/run_full_diagnostics.sh`.
 2. **No dividir artificialmente** `git pull`, test, análisis y reportes en bloques sucesivos. El orquestador debe verificarlos en el orden correcto y detenerse de forma diagnóstica ante fallos relevantes.
 3. El comando combinado debe ser **idempotente o seguro para reintentos**: rechazar sobrescritura de mallas, conservar salidas y logs anteriores, distinguir acciones de solo lectura de acciones que generan nueva evidencia.
 4. **No mezclar objetivos:** para diagnóstico de una malla ya existente, **NO** incluir `blockMesh`, `snappyHexMesh`, `gmsh`, `gmshToFoam`, `checkMesh` adicional ni solver de forma innecesaria; leer los archivos nativos preservados. El diagnóstico no implica una nueva corrida.
@@ -21,12 +21,12 @@
 
 ## Implementación inmediata en C3D-05 (Caso B, 3D CAD STEP)
 
-El primer mallado Gmsh de 525,706 tetraedros **falló únicamente el control de determinante**: 306 padre, 96 metal, 402 arena. Para no dar tres bloques de comandos, se implementó [`scripts/run_full_diagnostics.sh`](../cases_3d/C3D_05_step_gmsh_conformal/scripts/run_full_diagnostics.sh), que integra pruebas, `diagnose_existing_mesh.py`, `audit_underdetermined_topology.py` y `measure_interface_area.py` en una llamada sobre la salida guardada.
+El primer mallado Gmsh de 525,706 tetraedros **falló únicamente el control de determinante**: 306 padre, 96 metal, 402 arena. Para no dar tres bloques de comandos, se implementó [`scripts/run_full_diagnostics.sh`](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_full_diagnostics.sh), que integra pruebas, `diagnose_existing_mesh.py`, `audit_underdetermined_topology.py` y `measure_interface_area.py` en una llamada sobre la salida guardada.
 
 **Invocación canónica — un único comando para pegar en WSL:**
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/scripts/run_full_diagnostics.sh
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_full_diagnostics.sh
 ```
 
 El orquestador no ejecuta Gmsh ni CFD; respeta el JSON de área si ya existe y no borra logs. Si una puerta de área falla, conserva evidencia y lo comunica como advertencia/rechazo, no aprobación. No se modifican los STEP originales, C3D-03 ni C3D-04.

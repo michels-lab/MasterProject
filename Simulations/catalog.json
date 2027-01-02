@@ -1,0 +1,350 @@
+[
+  {
+    "case": "2D/B14/Adaptive-Capped",
+    "serial": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "parallel": {
+      "processor0": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor1": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor2": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor3": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor4": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor5": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor6": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor7": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      }
+    },
+    "processor_count": 8,
+    "omitted_inputs": []
+  },
+  {
+    "case": "2D/B14/Adaptive-Uncapped",
+    "serial": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "parallel": {
+      "processor0": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor1": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor2": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor3": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor4": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor5": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor6": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor7": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      }
+    },
+    "processor_count": 8,
+    "omitted_inputs": []
+  },
+  {
+    "case": "2D/C14/Adaptive-Capped",
+    "serial": {
+      "first": 0.0,
+      "last": 300.0,
+      "count": 301
+    },
+    "parallel": {
+      "processor0": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor1": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor2": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor3": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor4": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor5": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor6": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor7": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      }
+    },
+    "processor_count": 8,
+    "omitted_inputs": []
+  },
+  {
+    "case": "2D/C14/Adaptive-Uncapped",
+    "serial": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "parallel": {},
+    "processor_count": 0,
+    "omitted_inputs": []
+  },
+  {
+    "case": "2D/C14/Fixed",
+    "serial": {
+      "first": 0.0,
+      "last": 0.0,
+      "count": 1
+    },
+    "parallel": {
+      "processor0": {
+        "first": 0.0,
+        "last": 28.0,
+        "count": 29
+      },
+      "processor1": {
+        "first": 0.0,
+        "last": 28.0,
+        "count": 29
+      },
+      "processor2": {
+        "first": 0.0,
+        "last": 28.0,
+        "count": 29
+      },
+      "processor3": {
+        "first": 0.0,
+        "last": 28.0,
+        "count": 29
+      },
+      "processor4": {
+        "first": 0.0,
+        "last": 28.0,
+        "count": 29
+      },
+      "processor5": {
+        "first": 0.0,
+        "last": 28.0,
+        "count": 29
+      },
+      "processor6": {
+        "first": 0.0,
+        "last": 28.0,
+        "count": 29
+      },
+      "processor7": {
+        "first": 0.0,
+        "last": 28.0,
+        "count": 29
+      }
+    },
+    "processor_count": 8,
+    "omitted_inputs": []
+  },
+  {
+    "case": "3D/A/C14/Compact",
+    "serial": {
+      "first": 0.0,
+      "last": 9.0,
+      "count": 10
+    },
+    "parallel": {},
+    "processor_count": 0,
+    "omitted_inputs": []
+  },
+  {
+    "case": "3D/A/C14/Fixed",
+    "serial": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "parallel": {},
+    "processor_count": 0,
+    "omitted_inputs": [
+      "constant/metal/polyMesh",
+      "constant/mold/polyMesh"
+    ]
+  },
+  {
+    "case": "3D/B/C14/Adaptive-Capped",
+    "serial": {
+      "first": 0.0,
+      "last": 300.0,
+      "count": 301
+    },
+    "parallel": {
+      "processor0": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor1": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor2": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor3": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor4": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor5": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor6": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      },
+      "processor7": {
+        "first": 200.0,
+        "last": 300.0,
+        "count": 101
+      }
+    },
+    "processor_count": 8,
+    "omitted_inputs": []
+  },
+  {
+    "case": "3D/B/C14/Adaptive-Uncapped",
+    "serial": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "parallel": {
+      "processor0": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor1": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor2": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor3": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor4": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor5": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor6": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      },
+      "processor7": {
+        "first": 0.0,
+        "last": 200.0,
+        "count": 201
+      }
+    },
+    "processor_count": 8,
+    "omitted_inputs": []
+  }
+]

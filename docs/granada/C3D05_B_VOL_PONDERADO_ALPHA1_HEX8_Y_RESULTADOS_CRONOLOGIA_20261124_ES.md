@@ -33,7 +33,7 @@ El usuario actualizó `MasterProject` y ejecutó la secuencia de 9 pruebas y la 
 ## 2. Desarrollo siguiente publicado: usar volúmenes de la malla real
 
 Archivo implementado:
-`cases_3d/C3D_05_step_gmsh_conformal/c14_physics/volume_weighted_existing_case_b_c14.py`
+`Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/volume_weighted_existing_case_b_c14.py`
 
 Su objetivo NO es producir más gráficas del mismo promedio, sino estimar:
 
@@ -60,7 +60,7 @@ Genera solo una carpeta NUEVA de evidencia:
 ## 3. Orden para el siguiente procesamiento WSL sin CFD
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B -m unittest discover -s cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests -p "test_volume_weighted_existing_case_b_c14.py" -v && python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/volume_weighted_existing_case_b_c14.py
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B -m unittest discover -s Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests -p "test_volume_weighted_existing_case_b_c14.py" -v && python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/volume_weighted_existing_case_b_c14.py
 ```
 
 Este comando solo lee geometría y estados existentes; requiere CPU/memoria para leer las caras y ~9.3 millones de valores de `alpha1` entre 101 salidas, pero **no reinicia foamMultiRun**.

@@ -71,7 +71,7 @@ class Consistency(unittest.TestCase):
         self.state=read("MAESTRIA_STATUS.json")
         self.a=read("C3D04_CASE_A_STATUS.json")
         self.b=read("PROJECT_STAGE_STATUS.json")
-        base="analysis_results/evidence_catalog_20261127/"
+        base="Analysis/analysis_results/evidence_catalog_20261127/"
         self.metrics=read_csv(base+"campaign_200s_manifest_metrics.csv")
         self.registry=read_csv("RUN_CASE_REGISTRY.csv")
         self.general=read_csv(base+"case_evidence_catalog.csv")

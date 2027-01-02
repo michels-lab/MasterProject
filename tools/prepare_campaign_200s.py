@@ -18,8 +18,8 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 HOME=Path.home()/"OpenFOAM"
-A=ROOT/"cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics"
-B=ROOT/"cases_3d/C3D_05_step_gmsh_conformal/c14_physics"
+A=ROOT/"Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics"
+B=ROOT/"Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics"
 sys.path[:0]=[str(A),str(B)]
 import stage_c14_3d_case_a as sa
 import stage_c14_3d_case_b as sb
@@ -54,7 +54,7 @@ def write_json(p,obj):
     tmp.write_text(json.dumps(obj,indent=2)+"\n")
     tmp.replace(p)
 def src(f):
-    return ROOT/"cases_controlled_buoyancy"/(f+"_topFixedFlux_explicitRef")
+    return ROOT/"Sources/cases_controlled_buoyancy"/(f+"_topFixedFlux_explicitRef")
 def source_files(p):
     return {str(x.relative_to(p)):sha(x) for d in ("constant","system") for x in (p/d).rglob("*")
             if x.is_file() and "polyMesh" not in x.parts}
@@ -137,7 +137,7 @@ def map_auxiliary(source,dest,g):
             return runtime.vec((g["cx"]+x-.02,g["lo"][1]+y,g["cz"]+z-.005))
         return re.sub(r"\(\s*(0\.(?:00025|03975|020))\s+(0\.(?:010|020|030|00025|03975))\s+(0\.005)\s*\)",transform,text)
     momentum=(source/"system/momentumPostProcessing").read_text()
-    top=(ROOT/"analysis_tools/topSurfaceFlowPostProcessing").read_text()
+    top=(ROOT/"Analysis/analysis_tools/topSurfaceFlowPostProcessing").read_text()
     mapped_momentum=map_text(momentum);mapped_top=map_text(top)
     need(mapped_momentum!=momentum and mapped_top!=top,"auxiliary 3D mapping missing")
     (dest/"system/momentumPostProcessing").write_text(mapped_momentum)
@@ -154,7 +154,7 @@ def prepare(name,dest,hashes):
             p=dest/"0"/rel;p.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source/"0"/rel,p)
         run_cmd(dest,"log.blockMesh",["blockMesh"])
         run_cmd(dest,"log.splitMeshRegions",["splitMeshRegions","-cellZones","all"])
-        shutil.copy2(ROOT/"analysis_tools/topSurfaceFlowPostProcessing",dest/"system/topSurfaceFlowPostProcessing")
+        shutil.copy2(ROOT/"Analysis/analysis_tools/topSurfaceFlowPostProcessing",dest/"system/topSurfaceFlowPostProcessing")
         mapping={"probe_xyz_m":[.02,.02,.005],"original_profiles":{"line_y10mm":{},"line_y20mm":{},"line_y30mm":{},"line_x20mm":{}},"additional_3D_profiles":{}}
     else:
         stage=sa if g=="3DA" else sb

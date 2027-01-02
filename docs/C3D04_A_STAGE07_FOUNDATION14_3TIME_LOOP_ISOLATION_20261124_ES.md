@@ -25,7 +25,7 @@ El código fuente Foundation14 `foamPostProcess.C` — `https://cpp.openfoam.org
 
 ## Herramienta implementada: cuatro procesos, solamente tres estados auténticos
 
-`cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/probe_c14_native_f14_single_vs_multi_time.py`
+`Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/probe_c14_native_f14_single_vs_multi_time.py`
 
 En una carpeta **nueva, explícita y fuera de repositorios y corridas**, clona físicamente solo `system`, `constant` y **tres** instantáneas guardadas:
 

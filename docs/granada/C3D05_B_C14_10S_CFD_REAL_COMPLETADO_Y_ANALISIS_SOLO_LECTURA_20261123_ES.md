@@ -25,8 +25,8 @@ El usuario incluyó por accidente una segunda línea con `run_case_b_c14_native.
 
 Archivos nuevos:
 
-- `cases_3d/C3D_05_step_gmsh_conformal/c14_physics/analyze_existing_case_b_c14.py`
-- `cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14.py` (nueve pruebas de fuente)
+- `Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/analyze_existing_case_b_c14.py`
+- `Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14.py` (nueve pruebas de fuente)
 
 El analizador reutiliza el lector **real** del Caso A `analyze_existing_c14_3d_results.py`; no inventa datos, otro solver, propiedades, malla o dinámica.
 
@@ -43,7 +43,7 @@ El analizador reutiliza el lector **real** del Caso A `analyze_existing_c14_3d_r
 Para ejecutar **solamente el análisis** en la WSL, con `MasterProject` actualizado:
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/analyze_existing_case_b_c14.py
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/analyze_existing_case_b_c14.py
 ```
 
 **Importante:** este comando **no corre solver**. Destino: `~/OpenFOAM/C3D05_B_C14_FLUID_SOLID_10S_ANALYSIS_01`; se rehúsa a reemplazar resultados o análisis previo. No se ha observado esta orden ejecutada en WSL ni sus valores reales de `alpha1`.

@@ -34,7 +34,7 @@ Se agregó `scripts/review_preserved_t0_run.py`. Si existen el log y el estado d
 **Única orden de continuación autorizada, ejecutable por el investigador en la WSL:**
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_c14_numerical_granada.sh --solve
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_c14_numerical_granada.sh --solve
 ```
 
 Esta orden **reutiliza** la corrida si encuentra ambos artefactos originales. Si cualquiera falta o su SHA difiere, se detiene conservando la evidencia. El shell no ejecuta Gmsh ni rehace la malla aceptada.

@@ -2,7 +2,7 @@
 24-11-2026. 8/10 hitos operativos (80%). El investigador solicita ampliar la comparación después de observar diferencias entre 2D y 3D.
 
 ## Entrega
-Ejecutor `cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/analyze_c14_a_multidirectional.py`, basado en los 101 estados del caso visual verificado. No modifica el CFD ni el caso visual; copia únicamente los campos requeridos y verifica sus SHA y los diccionarios al final. No ejecuta solver.
+Ejecutor `Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/analyze_c14_a_multidirectional.py`, basado en los 101 estados del caso visual verificado. No modifica el CFD ni el caso visual; copia únicamente los campos requeridos y verifica sus SHA y los diccionarios al final. No ejecuta solver.
 
 - 12 diámetros XZ: 0°, 45°, 90°, 135° en alturas físicas de 10, 20, 30 mm. 81 puntos nominales por diámetro, radio máximo 20 mm, paso 0.5 mm. 135° se orienta con X creciente (el signo del eje se invierte respecto a +135°); coordenadas reales documentadas.
 - 5 verticales: centro y desplazamientos de ±10 mm en X y Z, 80 puntos de 0.25 a 39.75 mm de altura desde base.

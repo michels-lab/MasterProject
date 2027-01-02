@@ -351,13 +351,13 @@ emissivity 0.3;</code></pre>
 <p>Es el protocolo completo posterior a una o varias corridas OpenFOAM. El objetivo es que ningún caso quede con resultados nuevos pero documentación vieja.</p>
 <ol>
 <li><b>Confirmar corrida:</b> latestTime, End, fatal errors y return code.</li>
-<li><b>Subir carpetas completas:</b> <code>git add cases_controlled_buoyancy/&lt;CASO&gt;</code>; dejar que <code>.gitignore</code> filtre outputs.</li>
+<li><b>Subir carpetas completas:</b> <code>git add Sources/cases_controlled_buoyancy/&lt;CASO&gt;</code>; dejar que <code>.gitignore</code> filtre outputs.</li>
 <li><b>Preservar local primero:</b> commit → pull --rebase → push; nunca force push para resolver un remoto adelantado.</li>
 <li><b>Verificar GitHub:</b> comprobar que logs/postProcessing sí entraron y que tiempos/mallas pesadas no quedaron trackeados accidentalmente.</li>
 <li><b>Limpiar tracking accidental:</b> si algo ignorado ya estaba trackeado, retirarlo del árbol de Git sin confundirlo con borrar el resultado local.</li>
 <li><b>Auditar científicamente:</b> masa, energía, p_rgh, outer coupling, continuidad, Courant, T, U, rho, αL, balances y diagnósticos específicos.</li>
 <li><b>Separar estados:</b> RUN-VERIFIED ≠ ANALYSIS-VERIFIED ≠ físicamente aceptado.</li>
-<li><b>Actualizar analysis_results/:</b> resumen reproducible y métricas derivadas cuando corresponda.</li>
+<li><b>Actualizar Analysis/analysis_results/:</b> resumen reproducible y métricas derivadas cuando corresponda.</li>
 <li><b>Actualizar bitácora:</b> <code>PROJECT_AUDIT_LOG_ES.md</code>.</li>
 <li><b>Actualizar CADA caso:</b> <code>CASE_NOTES.md</code> y <code>CASE_VARIANT.md</code> deben pasar de “qué pretendemos probar” a “qué ocurrió, qué significa y qué decidimos”.</li>
 <li><b>Actualizar comparación:</b> README, <code>VALIDATION_MATRIX_ES.md</code> y documentación de casos canónicos cuando cambie su estado.</li>
@@ -370,8 +370,8 @@ emissivity 0.3;</code></pre>
 <pre><code>cd ~/OpenFOAM/QuickCup_Solidification
 
 git add \
-cases_controlled_buoyancy/&lt;CASO_1&gt; \
-cases_controlled_buoyancy/&lt;CASO_2&gt;
+Sources/cases_controlled_buoyancy/&lt;CASO_1&gt; \
+Sources/cases_controlled_buoyancy/&lt;CASO_2&gt;
 
 git commit -m "results: add simulation outputs"
 git pull --rebase origin main

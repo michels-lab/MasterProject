@@ -1,7 +1,7 @@
 name: Case A fixed 200s pinned preview analysis
 on:
   push:
-    branches: [postprimeravance/caso-a-blockmesh]
+    branches: [postprimeravance/caso-a-blockmesh, integration/caso-a-layout]
     paths:
       - 'tools/case_a_fixed_200s_preview.py'
       - 'tools/test_case_a_fixed_200s_preview.py'

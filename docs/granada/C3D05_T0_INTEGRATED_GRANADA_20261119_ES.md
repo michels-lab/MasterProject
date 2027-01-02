@@ -15,7 +15,7 @@ El antiguo flujo requería `run_t0_preflight.sh` y luego `run_t0_materialize.sh`
 
 Comando único **solo cuando la matriz de propiedades esté completada con datos documentados**:
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_t0_granada.py
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/run_t0_granada.py
 ```
 Para usar JSON externo a Git: `C3D05_T0_INPUTS=/ruta/segura/parametros.json` en el entorno. Si falta un campo, el mismo comando devuelve lista única de bloqueadores y **no crea nada**. **No pedir al investigador ejecutarlo para verificar solamente el código**: la CI prueba el flujo con mocks sintéticos y sin OpenFOAM.
 

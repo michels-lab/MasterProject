@@ -2,7 +2,7 @@
 24-11-2026. Etapa 09/10; 8/10 hitos operativos (80%). Trabajo exclusivamente OpenFOAM/MasterProject; FoamLens no modificado.
 
 ## Evidencia cuantitativa inicial
-Se inspeccionaron los archivos versionados de `cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/postProcessing/metal`: temperatureProbe/0/T (SHA blob fd158909490dfd7de7a368096cc6017a91f307e9, 10001 valores 0–10 s a dt=0.001), temperatureProbe/0/phaseChangeSource:alpha1 (383995c6ab8153d6f21cf1bb5a0b7ad45e406a9e), metalMeanLiquidFraction/0/volFieldValue.dat (b47a098efabe021aaf8ce556317092f0bc9e4c75), metalSensibleEnthalpy/0/volFieldValue.dat (02cb3d0a03d09bbd67eb99910c273b8d83d9a503), potencias top/contacto y perfiles representativos 0/0.1/5/10 s. La referencia archivada existe aunque no estén los campos volumétricos 2D completos. Resultados A proceden de stdout WSL ya documentado, no de acceso directo a los archivos locales.
+Se inspeccionaron los archivos versionados de `Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/postProcessing/metal`: temperatureProbe/0/T (SHA blob fd158909490dfd7de7a368096cc6017a91f307e9, 10001 valores 0–10 s a dt=0.001), temperatureProbe/0/phaseChangeSource:alpha1 (383995c6ab8153d6f21cf1bb5a0b7ad45e406a9e), metalMeanLiquidFraction/0/volFieldValue.dat (b47a098efabe021aaf8ce556317092f0bc9e4c75), metalSensibleEnthalpy/0/volFieldValue.dat (02cb3d0a03d09bbd67eb99910c273b8d83d9a503), potencias top/contacto y perfiles representativos 0/0.1/5/10 s. La referencia archivada existe aunque no estén los campos volumétricos 2D completos. Resultados A proceden de stdout WSL ya documentado, no de acceso directo a los archivos locales.
 
 | Magnitud a 10s | C14 2D | A |
 |---|---:|---:|

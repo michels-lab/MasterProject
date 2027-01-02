@@ -1,7 +1,7 @@
 name: Adaptive campaign static checks
 on:
   push:
-    branches: [main, postprimeravance/caso-a-blockmesh]
+    branches: [main, postprimeravance/caso-a-blockmesh, integration/caso-a-layout]
     paths:
       - 'tools/run_adaptive_campaign_200s.py'
       - 'tools/run_adaptive_mpi_campaign.py'
@@ -22,10 +22,10 @@ on:
       - 'tools/compact_campaign_200s.py'
       - 'tools/test_compact_campaign_200s.py'
       - 'tools/transfer_campaign_200s.py'
-      - 'analysis_tools/topSurfaceFlowPostProcessing'
-      - 'cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system/**'
-      - 'cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/**'
-      - 'cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system/**'
+      - 'Analysis/analysis_tools/topSurfaceFlowPostProcessing'
+      - 'Sources/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system/**'
+      - 'Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/**'
+      - 'Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system/**'
       - '.github/workflows/adaptive-campaign-static.yml'
   pull_request:
     branches: [main]
@@ -49,10 +49,10 @@ on:
       - 'tools/compact_campaign_200s.py'
       - 'tools/test_compact_campaign_200s.py'
       - 'tools/transfer_campaign_200s.py'
-      - 'analysis_tools/topSurfaceFlowPostProcessing'
-      - 'cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system/**'
-      - 'cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/**'
-      - 'cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system/**'
+      - 'Analysis/analysis_tools/topSurfaceFlowPostProcessing'
+      - 'Sources/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system/**'
+      - 'Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/**'
+      - 'Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system/**'
       - '.github/workflows/adaptive-campaign-static.yml'
   workflow_dispatch:
 permissions:
@@ -66,10 +66,10 @@ jobs:
           sparse-checkout: |
             tools
             docs/MAESTRIA_STATUS.json
-            analysis_tools/topSurfaceFlowPostProcessing
-            cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system
-            cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system
-            cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system
+            Analysis/analysis_tools/topSurfaceFlowPostProcessing
+            Sources/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system
+            Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system
+            Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system
       - run: python3 -B tools/test_adaptive_campaign_200s.py -v
       - run: python3 -B tools/test_adaptive_mpi_sequence.py -v
       - run: python3 -B tools/test_case_a_ranked_failure.py -v

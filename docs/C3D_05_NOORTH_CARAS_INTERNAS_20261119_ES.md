@@ -27,18 +27,18 @@ La ejecución pasó los chequeos estáticos del repo, **2 regresiones de nombres
 
 ## Siguiente diagnóstico diseñado sin remallar: distancia por capas de celdas
 
-Se añadió [`scripts/audit_nonorth_hop_distance.py`](../cases_3d/C3D_05_step_gmsh_conformal/scripts/audit_nonorth_hop_distance.py) que construye, en **memoria CSR**, el grafo de adyacencia `owner/neighbour`. Ejecuta dos BFS independientes por material: desde celdas que tocan **interfaz metal–arena** y desde celdas que tocan la **frontera exterior**. Para cada cara severa, informa el menor número de *saltos entre celdas* desde sus dos celdas incidentes hasta cada clase de frontera; entrega histogramas, mínimos, medianas, p90 y máximos.
+Se añadió [`scripts/audit_nonorth_hop_distance.py`](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/audit_nonorth_hop_distance.py) que construye, en **memoria CSR**, el grafo de adyacencia `owner/neighbour`. Ejecuta dos BFS independientes por material: desde celdas que tocan **interfaz metal–arena** y desde celdas que tocan la **frontera exterior**. Para cada cara severa, informa el menor número de *saltos entre celdas* desde sus dos celdas incidentes hasta cada clase de frontera; entrega histogramas, mínimos, medianas, p90 y máximos.
 
 **Importante:** la métrica está expresada en **capas topológicas (hops)**, NO milímetros ni distancia euclidiana. No se infiere error numérico ni campo térmico. Se verifican los conteos nativos, `Mesh OK` independiente, el informe de cara previa y los parches; nunca se reemplaza la malla ni se fuerza aceptación. Tiene tope de memoria disponible en WSL antes de construir el grafo y prueba sintética de cadenas de celdas, salto 0 (pared), índices incorrectos y estadísticos.
 
-[El orquestador de una sola ejecución](../cases_3d/C3D_05_step_gmsh_conformal/scripts/run_nonorth_hop_distance.sh) preserva todos los archivos anteriores y crea el JSON **solo si todavía no existe**:
+[El orquestador de una sola ejecución](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_nonorth_hop_distance.sh) preserva todos los archivos anteriores y crea el JSON **solo si todavía no existe**:
 
 `~/OpenFOAM/C3D05_STEP_GMSH_HEX_SUBDIV_COARSE_02/NONORTH_CELL_HOP_DISTANCE_20261119.json`
 
 **Comando único, cuando se ejecute en WSL:**
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/scripts/run_nonorth_hop_distance.sh
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_nonorth_hop_distance.sh
 ```
 
 **Estatus al escribir:** herramienta nueva **PREPARADA EN GITHUB, NO EJECUTADA en la malla real**. La distancia por saltos aún no tiene resultados; no inventarlos.
