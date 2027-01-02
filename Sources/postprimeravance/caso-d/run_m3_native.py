@@ -5,7 +5,7 @@ from prepare_m3_native import prepare_m3,NAMES,check_initial
 from smoke_native import prepare,control,native,read_scalar,DT,CP,LOSS
 END=100.
 def high_precision_control(end,restart=False):
-    return control(end,restart).replace('writePrecision 12;','writePrecision 17;').replace('timePrecision 12;','timePrecision 17;')
+    return control(end,restart).replace('writePrecision 12;','writePrecision 17;')
 
 def compare_restart(reference,rows):
     assert len(reference)==len(rows)

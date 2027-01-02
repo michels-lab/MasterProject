@@ -9,5 +9,6 @@ class Restart(unittest.TestCase):
         with self.assertRaises(AssertionError):compare_restart([row],[alt])
     def test_precision(self):
         self.assertIn('writePrecision 17;',high_precision_control(50))
+        self.assertIn('timePrecision 12;',high_precision_control(50))
         self.assertIn('latestTime',high_precision_control(100,True))
 if __name__=='__main__':unittest.main()
