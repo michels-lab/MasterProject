@@ -18,7 +18,7 @@ class caseDFluidRecalescence : public fvModel
     caseDFluid::Parameters params_;
     scalar rhoRef_, dtLimit_, Cu_, epsilon_;
     mutable PtrList<volScalarField> states_;
-    mutable volScalarField alpha_, latentRate_, dragRateUsed_;
+    mutable volScalarField alpha_, latentRate_, gammaLatentRate_, eutecticLatentRate_, dragRateUsed_;
     mutable surfaceScalarField energyPhi_;
     mutable label index_;
     mutable std::vector<caseDFluid::Vec> start_;
@@ -110,11 +110,14 @@ class caseDFluidRecalescence : public fvModel
                 for(int j=0;j<10;j++)states_[j][i]=next.cells[i][j];
                 alpha_[i]=min(scalar(1),max(scalar(0),scalar(1)-states_[8][i]-states_[9][i]));
                 latentRate_[i]=next.heatJkg[i]/dt;
+                gammaLatentRate_[i]=next.phaseHeatJkg[i][0]/dt;
+                eutecticLatentRate_[i]=next.phaseHeatJkg[i][1]/dt;
             }
         }
         catch(const std::exception& e){FatalErrorInFunction<<"D5 conservative transport: "<<e.what()<<exit(FatalError);}
         forAll(states_,j)states_[j].correctBoundaryConditions();
         alpha_.correctBoundaryConditions();latentRate_.correctBoundaryConditions();
+        gammaLatentRate_.correctBoundaryConditions();eutecticLatentRate_.correctBoundaryConditions();
     }
 public:
     TypeName("caseDFluidRecalescence");
@@ -130,6 +133,10 @@ public:
         alpha_(IOobject(name+":alpha1",mesh.time().name(),mesh,IOobject::NO_READ,IOobject::AUTO_WRITE),
             mesh,dimensionedScalar(dimless,1),zeroGradientFvPatchScalarField::typeName),
         latentRate_(IOobject(name+":latentRate",mesh.time().name(),mesh,IOobject::NO_READ,IOobject::AUTO_WRITE),
+            mesh,dimensionedScalar(dimEnergy/dimMass/dimTime,0),zeroGradientFvPatchScalarField::typeName),
+        gammaLatentRate_(IOobject(name+":gammaLatentRate",mesh.time().name(),mesh,IOobject::NO_READ,IOobject::AUTO_WRITE),
+            mesh,dimensionedScalar(dimEnergy/dimMass/dimTime,0),zeroGradientFvPatchScalarField::typeName),
+        eutecticLatentRate_(IOobject(name+":eutecticLatentRate",mesh.time().name(),mesh,IOobject::NO_READ,IOobject::AUTO_WRITE),
             mesh,dimensionedScalar(dimEnergy/dimMass/dimTime,0),zeroGradientFvPatchScalarField::typeName),
         dragRateUsed_(IOobject(name+":dragRateUsed",mesh.time().name(),mesh,IOobject::NO_READ,IOobject::AUTO_WRITE),
             mesh,dimensionedScalar(dimless/dimTime,0),zeroGradientFvPatchScalarField::typeName),

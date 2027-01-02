@@ -26,14 +26,15 @@ def scalar(path,n):
     if len(a)!=n or any(not math.isfinite(x) for x in a):raise ValueError('nonfinite/count '+str(path))
     return a
 
-def check_step(old,new,T,source,mass,faces,dt):
+def check_step(old,new,T,source,mass,faces,dt,phase_source=None):
     """Mass-weighted residual of all ten transported state components.
     old/new: cell vectors [8 moments,2 fractions]. source J/kg/s per cell.
     """
     n=len(mass)
     if not n or any(len(x)!=n for x in (old,new,T,source)) or not math.isfinite(dt) or dt<=0:raise ValueError('invalid clock/shape')
     if any(not math.isfinite(x) or x<=0 for x in mass):raise ValueError('invalid mass')
-    staged=[];err_source=0.;reaction_mass=[0.,0.]
+    staged=[];err_source=0.;reaction_mass=[0.,0.];phase_error=0.
+    if phase_source is not None and (len(phase_source)!=2 or any(len(x)!=n for x in phase_source)):raise ValueError('phase source shape')
     for i in range(n):
         if len(old[i])!=10 or len(new[i])!=10:raise ValueError('invalid state shape')
         if any(not math.isfinite(x) or x<0 for x in old[i]+new[i]):raise ValueError('bad state')
@@ -43,7 +44,16 @@ def check_step(old,new,T,source,mass,faces,dt):
         if not math.isfinite(source[i]) or source[i]<0 or abs(source[i]-expected)>1e-5+1e-7*abs(expected):raise AssertionError('latent source mismatch')
         err_source=max(err_source,abs(source[i]-expected))
         staged.append(list(next.moments)+list(next.fractions))
-        for j in range(2):reaction_mass[j]+=mass[i]*(next.fractions[j]-old[i][8+j])
+        for j in range(2):
+            df=next.fractions[j]-old[i][8+j]
+            reaction_mass[j]+=mass[i]*df
+            if phase_source is not None:
+                actual=phase_source[j][i]; expected_phase=PHASES[j].latent*df/dt
+                if not math.isfinite(actual) or actual<0 or abs(actual-expected_phase)>1e-5+1e-7*abs(expected_phase):
+                    raise AssertionError('phase-specific latent source mismatch')
+                phase_error=max(phase_error,abs(actual-expected_phase))
+        if phase_source is not None and abs(sum(a[i] for a in phase_source)-source[i])>1e-5+1e-7*abs(source[i]):
+            raise AssertionError('phase heat sum mismatch')
     for v in new:
         if any(x>p.capacity+1e-10 for p,x in zip(PHASES,v[8:])):raise AssertionError('phase capacity')
     balance=[0.]*n;out=[0.]*n
@@ -70,7 +80,7 @@ def check_step(old,new,T,source,mass,faces,dt):
             worst=max(worst,residual/max(scale,1e-300))
     max_flux=max((abs(q) for _,_,q in faces),default=0.)
     return {'scaled_cell_residual':worst,'latent_rate_error_J_kg_s':err_source,'continuity_per_step':continuity,'outflow_CFL':cfl,
-            'gamma_reacted_kg':reaction_mass[0],'eutectic_reacted_kg':reaction_mass[1],
+            'phase_latent_rate_error_J_kg_s':phase_error,'gamma_reacted_kg':reaction_mass[0],'eutectic_reacted_kg':reaction_mass[1],
             'concurrent_reaction_flux_kg_s':max_flux if sum(reaction_mass)>0 else 0.,
             'concurrent_two_phase_flux_kg_s':max_flux if min(reaction_mass)>0 else 0.}
 
@@ -99,7 +109,8 @@ def audit(case,dt,end,mass):
         if min(drag)<0:raise AssertionError('negative native drag')
         drag_max=max(drag_max,max(drag))
         result=check_step(state(prev),state(p),scalar(prev/'T',n),
-                          scalar(p/'recalescence:latentRate',n),mass,list(zip(o[:nf],k,phi)),dt)
+                          scalar(p/'recalescence:latentRate',n),mass,list(zip(o[:nf],k,phi)),dt,
+                          [scalar(p/('recalescence:'+x+'LatentRate'),n) for x in ('gamma','eutectic')])
         for key,value in result.items():metrics[key]=max(metrics.get(key,0.),value)
         reaction_total[0]+=result['gamma_reacted_kg'];reaction_total[1]+=result['eutectic_reacted_kg']
         concurrent_steps+=result['concurrent_reaction_flux_kg_s']>1e-9

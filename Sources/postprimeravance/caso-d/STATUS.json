@@ -388,5 +388,15 @@
     "native_cfd": false,
     "physical_validation": false,
     "milestones_changed": false
+  },
+  "phase_heat_endpoint_audit_20270102": {
+    "scope": "phase-resolved latent rate from reaction before transport; native endpoint total-energy diagnostic h+K-p/rho-latent for closed adiabatic fixture",
+    "source_base": "8eef63049a7207a065e3e961a56e378345ff5808",
+    "ci": "pending exact commit",
+    "native_build": false,
+    "native_run": false,
+    "assembly_energy_verified": false,
+    "physical_validation": false,
+    "milestones_changed": false
   }
 }

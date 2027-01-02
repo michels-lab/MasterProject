@@ -1,3 +1,5 @@
+> **02-01-2027 — D1 calor latente por fase y energía fluida:** fuentes gamma/eutéctica antes del transporte, contraste independiente por celda y diagnóstico de inventario de entalpía sensible, energía cinética, presión-volumen y calor latente. La diferencia de presión/U al final respecto del ensamblaje sigue abierta; no es certificado energético nativo. CI pendiente, D5 4/8=50%.
+
 > **02-01-2027 — D1 Granada CHT y cartografía:** banco de anillo con circulación prescrita, molde estacionario, siete variantes, balances por celda y fase, trayectorias de máximos con empates, eventos positivos con atribución energética, intervalos de última fase líquida y sondas fijas. CSV, VTK y perfiles XY; importación FoamLens no verificada. CI pendiente, sin CFD nativo; D5 4/8=50%.
 
 > **02-01-2027 — D1/v1 Granada fixture nativo acoplado:** nuevo escenario `coupled` y su reinicio; prueba simultánea de ambas fases con phi de ensamblaje energético, diez campos persistentes, contraprueba de mezcla/reacción y rechazo de máximos no concurrentes. No ejecución WSL ni certificado de energía fluida total. CI pendiente; D5, 4/8=50%.

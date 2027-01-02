@@ -19,7 +19,7 @@ IDENTITY='runs-postprimeravance/D/D1/v1-recalescencia-cinetica'
 FILES=('kinetics.H','populationKinetics.H','fluidTransport.H','caseDRecalescence.C','caseDPopulationRecalescence.C',
        'caseDFluidRecalescence.C','Make/files','Make/options','smoke_native.py','smoke_population_native.py',
        'smoke_cht_native.py','smoke_spatial_native.py','spatial_cht_reference.py','transport_reference.py',
-       'fluid_native_fixture.py','flux_evidence.py','fluid_cht_fixture.py','run_d1_native.py')
+       'fluid_native_fixture.py','flux_evidence.py','fluid_cht_fixture.py','native_energy_audit.py','run_d1_native.py')
 def sha256(data):return hashlib.sha256(data).hexdigest()
 def git(repo,*args):
     return subprocess.check_output(['git','-C',str(repo),*args],stderr=subprocess.PIPE)
@@ -129,6 +129,7 @@ def main():
         if a.mode in ('fluid-smoke','all-synthetic'):
             from fluid_native_fixture import prepare,audit,control,END,DT,RHO,N
             from flux_evidence import audit as audit_flux, require_coupled
+            from native_energy_audit import audit as audit_energy
             results={}
             for mode in ('mix','reaction','coupled','bad-scheme','missing-phase'):
                 case=runs/mode;prepare(case,mode)
@@ -139,6 +140,7 @@ def main():
                 expect='D5 requires Euler and Gauss upwind' if mode=='bad-scheme' else 'fGamma' if mode=='missing-phase' else None
                 command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun',expect)
                 results[mode]={'expected_rejection':True} if expect else {**audit(case,mode),**audit_flux(case,DT,END,[RHO*.01**3/N]*N)}
+                if not expect:results[mode]['endpoint_energy']=audit_energy(case,DT,END,[RHO*.01**3/N]*N,RHO,case/'endpoint_energy.csv')
                 if mode=='coupled':require_coupled(results[mode])
             # Restart both stationary and actively advecting reaction cases.
             # Compare all ten persistent moments/fractions, not just T/f.
@@ -165,6 +167,7 @@ def main():
                                for x,y in zip(scalar_values(d/field),scalar_values(ref/d.name/field))):
                             raise RuntimeError(f'{label} differs from uninterrupted {field} at {t}')
                 results[label]={**audit(case,mode),**audit_flux(case,DT,END,[RHO*.01**3/N]*N)}
+                results[label]['endpoint_energy']=audit_energy(case,DT,END,[RHO*.01**3/N]*N,RHO,case/'endpoint_energy.csv')
                 if mode=='coupled':require_coupled(results[label])
             manifest['fluid_results']=results
         if a.mode in ('fluid-cht','all-synthetic'):

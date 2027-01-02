@@ -10,7 +10,7 @@ using namespace caseDPopulation;
 using Vec = std::array<double,11>; // eight moments, two fractions, sensible-minus-latent h [J/kg]
 struct Face {std::size_t owner, neighbour; double massFlux;}; // kg/s, signed owner -> neighbour
 struct Graph {std::vector<double> mass; std::vector<Face> faces;};
-struct Result {std::vector<Vec> cells; std::vector<double> heatJkg;};
+struct Result {std::vector<Vec> cells; std::vector<double> heatJkg; std::vector<std::array<double,2>> phaseHeatJkg;};
 inline Moments moments(const Vec& v,int p){return {{v[4*p],v[4*p+1],v[4*p+2],v[4*p+3]}};}
 inline void check(const Parameters& p,const Vec& v){
     if(!std::isfinite(v[10])) throw std::invalid_argument("nonfinite enthalpy");
@@ -84,10 +84,14 @@ inline std::vector<Vec> transport(const Graph& g,const std::vector<Vec>& old,dou
 inline Result step(const Parameters& p,const Graph& g,const std::vector<Vec>& old,const std::vector<double>& T,double dt){
     if(T.size()!=old.size())throw std::invalid_argument("temperature size mismatch");
     auto staged=old;std::vector<double> q(old.size());
-    for(std::size_t i=0;i<old.size();i++)q[i]=react(p,staged[i],T[i],dt);
+    std::vector<std::array<double,2>> phaseHeat(old.size());
+    for(std::size_t i=0;i<old.size();i++){
+        q[i]=react(p,staged[i],T[i],dt);
+        for(int j=0;j<2;j++)phaseHeat[i][j]=p[j].latentJkg*(staged[i][8+j]-old[i][8+j]);
+    }
     auto advected=transport(g,staged,dt);
     for(const auto& v:advected)check(p,v);
-    return {advected,q};
+    return {advected,q,phaseHeat};
 }
 // Darcy/enthalpy-porosity damping; positive rate in s^-1; no buoyancy source.
 inline double drag(double alpha,double cu,double epsilon){

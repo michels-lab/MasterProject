@@ -17,6 +17,7 @@ int main(){
     // Mixing alone must conserve eleven extensive inventories, no latent source.
     auto result=step(p,g,a,{1510,1510,1510,1510},.3);
     for(auto q:result.heatJkg)assert(q==0);
+    for(auto q:result.phaseHeatJkg)assert(q[0]==0&&q[1]==0);
     for(int j=0;j<11;j++)same(total(g,a,j),total(g,result.cells,j));
     for(auto& v:result.cells)same(cp*1510,v[10]+latentInventory(p,v));
     const double naive=fraction(p[0],moments(result.cells[1],0));
@@ -35,9 +36,14 @@ int main(){
     for(std::size_t i=0;i<old.size();i++)same(sh[i][10],z.cells[i][10]+latentInventory(p,z.cells[i]));
     same(total(g,old,10),total(g,z.cells,10));
     assert(z.heatJkg[0]>0&&z.heatJkg[1]>0);
+    for(std::size_t i=0;i<old.size();i++){
+        auto staged=old[i];react(p,staged, std::array<double,4>{{1480,1380,1450,1490}}[i],.1);
+        same(z.phaseHeatJkg[i][0]+z.phaseHeatJkg[i][1],z.heatJkg[i]);
+        for(int j=0;j<2;j++)same(z.phaseHeatJkg[i][j],p[j].latentJkg*(staged[8+j]-old[i][8+j]));
+    }
     // Repeated PIMPLE evaluation must be idempotent for identical old-time state and flux.
     auto repeat=step(p,g,old,{1480,1380,1450,1490},.1);
-    assert(repeat.cells==z.cells&&repeat.heatJkg==z.heatJkg);
+    assert(repeat.cells==z.cells&&repeat.heatJkg==z.heatJkg&&repeat.phaseHeatJkg==z.phaseHeatJkg);
     // Zero-flow homogeneous state reduces to verified D1 kinetics, no phase recovery by mixing.
     Graph one{{1.},{}};Vec v=parcel(1510);State s{};double T=1510;
     double maxError=0;
