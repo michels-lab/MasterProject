@@ -1,0 +1,60 @@
+name: MasterProject delivery contract - static only
+on:
+  push:
+    branches: [main]
+    paths:
+      - "AGENTS.md"
+      - "README.md"
+      - "docs/HISTORIAL.md"
+      - "PROJECT_AUDIT_LOG*.md"
+      - "VALIDATION_MATRIX*.md"
+      - "RUN_MASTER_PROTOCOL.md"
+      - "NEXT_RESEARCH_ROADMAP_ES.md"
+      - "GITHUB_EXECUTION_POLICY.md"
+      - "RUN_CASE_REGISTRY.csv"
+      - "Sources/cases_3d/**"
+      - "docs/**"
+      - "tools/check_project_delivery_contract.py"
+      - "tools/check_lab_manifest_consistency.py"
+      - "tools/recover_published_200s.py"
+      - "tools/test_recover_published_200s.py"
+      - "tools/transfer_campaign_200s.py"
+      - "Analysis/analysis_results/evidence_catalog_20261127/**"
+      - ".github/workflows/project-delivery-contract.yml"
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - "README.md"
+      - "PROJECT_AUDIT_LOG*.md"
+      - "VALIDATION_MATRIX*.md"
+      - "RUN_MASTER_PROTOCOL.md"
+      - "NEXT_RESEARCH_ROADMAP_ES.md"
+      - "GITHUB_EXECUTION_POLICY.md"
+      - "RUN_CASE_REGISTRY.csv"
+      - "Sources/cases_3d/**"
+      - "docs/**"
+      - "tools/check_project_delivery_contract.py"
+      - "tools/check_lab_manifest_consistency.py"
+      - "tools/recover_published_200s.py"
+      - "tools/test_recover_published_200s.py"
+      - "tools/transfer_campaign_200s.py"
+      - "Analysis/analysis_results/evidence_catalog_20261127/**"
+      - ".github/workflows/project-delivery-contract.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  validate-delivery-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate stage, advancement and sync
+        run: python3 tools/check_project_delivery_contract.py --check
+      - name: Check fixed lab manifest and state consistency
+        run: python3 -B tools/check_lab_manifest_consistency.py -v
+      - name: Verify selective archive recovery contracts
+        run: python3 -B tools/test_recover_published_200s.py -v
+      - name: Report current case stage
+        run: python3 tools/check_project_delivery_contract.py --status

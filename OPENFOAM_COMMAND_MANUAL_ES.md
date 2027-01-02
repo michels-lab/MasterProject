@@ -1,8 +1,16 @@
+> **27-11-2026 — Cierre vigente de auditoría documental:** 6/8 combinaciones adaptativas laptop calculadas y publicadas con manifiesto completo; solo A adaptativo con/sin tope fallido. 0 recuperaciones 2D pendientes. A 8/10=80%, B 2/7=29% hitos técnicos; FS-C08 lote 12 75/75 pasos de arranque, no validación física. Laboratorio fijo independiente; A reportado auditado sin manifiesto completo verificado. [Historia científica](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md) · [Estado JSON](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_STATUS.json). Las notas anteriores conservan su valor histórico, no prevalecen como estado vigente.
+
+> **27-11-2026 — Estado vigente:** A etapa 9/10, 8/10=80%; B etapa 3/7, 2/7=29% hitos. Campaña histórica 2D 26/26, V14 aparte. Laptop adaptativa 6/8 calculadas, 5/8 publicadas, B14-2D sin tope pendiente, A fallida en ambas variantes. FS-C08 lote 12 75/75 pasos, 4/4 variantes, no independencia temporal ni validación física. Los estados anteriores son históricos. [Historia](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md) · [Estado](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_STATUS.json) · [Evidencia](https://github.com/michels-lab/MasterProject/blob/main/docs/granada/MAESTRIA_ESTADO_INTEGRADO_20261127_ES.md).
+
+Los comandos históricos no son órdenes vigentes. Usar worktrees aislados, verificar procesos y espacio físico HDD, preservar resultados nativos y manifiestos. No pull/clean/reset sobre checkout activo. Véase RUN_MASTER_PROTOCOL.md.
+
+> **ACTUALIZACIÓN CANÓNICA C3D-02 / 18-11-2026 — IMPORTANTE, esta nota prevalece sobre instrucciones antiguas del mismo manual:** para C3D-02 la vía de malla prioritaria es **Foundation 14 nativo**, coordinada por `Sources/cases_3d/C3D_02_metal_sand_clean/Allmesh`. El antiguo comando `python3 .../build_c3d02.py` y sus `ERROR_ZONES` son una ruta experimental **NO recomendada actualmente**; no ejecutarlo como supuesto comando integral vigente. Las pruebas de STL v2 ya se ejecutaron (metal v2 solo → 1 celda; arena v2 sola → **0 celdas**) y se rechazaron, por lo que **no volver a lanzar `run_stl_v2_ablation.sh` sobre destinos existentes**. Revisar primero los logs locales conservados, sin remallar. [Resultados y rutas locales](docs/C3D_02_ABLACION_STL_V2_20261118_ES.md) · [Caso del doctor: `blockMesh` con zonas existentes desde los bloques](docs/C3D_02_REFERENCIA_DOCTOR_Y_OPCIONES_MALLADO_20261118_ES.md). La alternativa multibloque 3D **todavía es propuesta**, y no hay CFD C3D-02.
+
 ## 17-11-2026 — Diagnóstico automático obligatorio desde el primer paso del comando integral
 
 **Comando completo, único:**
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 cases_3d/C3D_02_metal_sand_clean/scripts/build_c3d02.py
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 Sources/cases_3d/C3D_02_metal_sand_clean/scripts/build_c3d02.py
 ```
 Ya no se requiere una segunda orden de inspección. El builder genera de manera automática `ERROR_ZONES.json` y `ERROR_ZONES.md` en `~/OpenFOAM/C3D02_DELIVERY_01`, empezando desde `PREFLIGHT`. Si OpenFOAM genera un `polyMesh`, llama a `mesh_error_zones.py` para ejecutar `checkMesh -allGeometry -allTopology -writeSurfaces -writeSets` desde **copias** de `global`, `metal` y `mold` (si existen). Reporta conjunto defectuoso, cantidad de celdas o caras del set cuando se conoce, rangos XYZ, bandas Y en mm, rutas a VTK y log, e identifica fallos aunque `checkMesh` devuelva código cero.
 
@@ -19,7 +27,7 @@ Para inspeccionar espacialmente los VTK sin abrir ParaView:
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 python3 scripts/analyze_bad_mesh_vtk.py
 ```
 
@@ -36,7 +44,7 @@ Para generar evidencia de localización, usar la **utilidad `checkMesh` de Found
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/inspect_extracted_mesh_quality.sh
 ```
 
@@ -53,7 +61,7 @@ La medición real `foamPostProcess` confirmó `cellZone moldVolume`: **274,788 c
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/extract_mold_zone_copy.sh
 ```
 
@@ -69,7 +77,7 @@ Este script crea `~/OpenFOAM/C3D02_materials/mold_extracted_l2_01`, duplica solo
 source /opt/openfoam14/etc/bashrc
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/measure_mold_zone_volume.sh
 ```
 
@@ -96,7 +104,7 @@ Esto **solicita** clasificación de celdas dentro del sólido y la conservación
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/test_mold_geometric_zone.sh
 ```
 
@@ -113,7 +121,7 @@ El script genera exclusivamente `mold_zoned_l2_01`, usa el STL y la semilla comp
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/test_mold_level3_castellation.sh
 ```
 
@@ -130,7 +138,7 @@ La instalación local **no anunció las dos opciones** que nuestro script anteri
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/inspect_mold_leak.sh
 ```
 
@@ -148,7 +156,7 @@ Ninguna malla nueva ni solver. Esperar a la salida de `surfaceCheck` antes de de
 source /opt/openfoam14/etc/bashrc
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/inspect_mold_leak.sh
 ```
 
@@ -167,7 +175,7 @@ La utilidad lee logs `mold` y `mold_offface_01`, compara selección de celdas, v
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/try_mold_offface.sh
 ```
 
@@ -193,7 +201,7 @@ castellatedMeshControls
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/resume_material_meshes.sh
 ```
 
@@ -208,7 +216,7 @@ Después de comprobar que `insidePoints` conservó la caja exterior (589,701 cel
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/run_material_meshes.sh
 ```
 
@@ -225,7 +233,7 @@ Comando **de solo lectura** (NO ejecutar de nuevo `run_mesh_only.sh`):
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/diagnose_mesh_readonly.sh
 ```
 
@@ -241,7 +249,7 @@ Un único comando desde el caso nuevo, respaldado en GitHub:
 source /opt/openfoam14/etc/bashrc
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/run_mesh_only.sh
 ```
 
@@ -256,7 +264,7 @@ bash scripts/run_mesh_only.sh
 
 ## Adenda práctica actualizada — 12 de noviembre de 2026 (OpenFOAM Foundation 14)
 
-**Inicio recomendado:** [lecciones detalladas de los ensayos C3D, comandos, opciones y errores reales](docs/OPENFOAM14_LECCIONES_C3D_20261112_ES.md). [Decisión científica y nuevo caso](docs/C3D_REINICIO_20261112_ES.md). Los capítulos siguientes documentan el historial; el nuevo caso fuente es `cases_3d/C3D_02_metal_sand_clean`, que **no se ha ejecutado**.
+**Inicio recomendado:** [lecciones detalladas de los ensayos C3D, comandos, opciones y errores reales](docs/OPENFOAM14_LECCIONES_C3D_20261112_ES.md). [Decisión científica y nuevo caso](docs/C3D_REINICIO_20261112_ES.md). Los capítulos siguientes documentan el historial; el nuevo caso fuente es `Sources/cases_3d/C3D_02_metal_sand_clean`, que **no se ha ejecutado**.
 
 ### Secuencia segura de trabajo
 
@@ -265,7 +273,7 @@ source /opt/openfoam14/etc/bashrc
 cd ~/OpenFOAM/MasterProject
 git status --short
 # Desde el nuevo caso, comprobar que existe el controlDict:
-test -f cases_3d/C3D_02_metal_sand_clean/system/controlDict
+test -f Sources/cases_3d/C3D_02_metal_sand_clean/system/controlDict
 # Ayuda real de los comandos en tu instalación:
 checkMesh -help
 subsetMesh -help
@@ -290,7 +298,7 @@ splitMeshRegions -help
 
 # Manual práctico de comandos OpenFOAM — MasterProject / QuickCup
 
-**Idioma:** 🇪🇸 Español | [🇬🇧 English](./OPENFOAM_COMMAND_MANUAL_EN.md) | [↩ Selector de idioma](./OPENFOAM_COMMAND_MANUAL.md)
+**Idioma:** 🇪🇸 Español | [🇬🇧 English](OPENFOAM_COMMAND_MANUAL_EN.md) | [↩ Selector de idioma](OPENFOAM_COMMAND_MANUAL.md)
 
 > Manual operativo de uso rápido para el proyecto de tesis.
 >
@@ -852,7 +860,7 @@ find . -name "openfoam-solidification.agent.md"
 ### Comando histórico usado
 
 ```bash
-git check-ignore -v cases_buoyancy/B2_test/10
+git check-ignore -v Sources/cases_buoyancy/B2_test/10
 ```
 
 Es especialmente útil cuando un resultado existe en tu computadora pero no aparece para hacer commit.
@@ -915,7 +923,7 @@ git push origin main
 ### Plantilla
 
 ```bash
-git add -f cases_controlled_buoyancy/<CASO>/postProcessing/<RUTA>
+git add -f Sources/cases_controlled_buoyancy/<CASO>/postProcessing/<RUTA>
 ```
 
 Sustituye `<CASO>` y `<RUTA>` por la ruta real.
@@ -1054,10 +1062,10 @@ Comprobar que el bloque existe:
 
 ```bash
 grep -n "solidificationMeltingMomentumDiagnostics" \
-  cases_controlled_buoyancy/B7_outer4/system/researchDiagnostics
+  Sources/cases_controlled_buoyancy/B7_outer4/system/researchDiagnostics
 
 grep -n "solidificationMeltingMomentumDiagnostics" \
-  cases_controlled_buoyancy/C7_outer4/system/researchDiagnostics
+  Sources/cases_controlled_buoyancy/C7_outer4/system/researchDiagnostics
 ```
 
 Durante la corrida, buscar en el log:
@@ -1105,7 +1113,7 @@ Después de sincronizar la corrección, limpiar y relanzar B7:
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull origin main
-cd cases_controlled_buoyancy/B7_outer4
+cd Sources/cases_controlled_buoyancy/B7_outer4
 ./Allclean
 ./Allrun
 ```
@@ -1198,7 +1206,7 @@ Cuando Michel diga **“MAZAPÁN”** o **“haz MAZAPÁN”**, se debe ejecutar
    - registrar el código de retorno cuando exista un runner.
 
 2. **Sincronizar las carpetas completas de los casos**
-   - añadir cada carpeta completa con `git add cases_controlled_buoyancy/<CASO>`;
+   - añadir cada carpeta completa con `git add Sources/cases_controlled_buoyancy/<CASO>`;
    - dejar que `.gitignore` filtre automáticamente tiempos calculados, mallas generadas, archivos ParaView, imágenes, ZIP y demás outputs no versionables;
    - no enumerar manualmente `logs/`, `postProcessing/`, etc.;
    - no usar `git add -f` salvo una excepción explícita.
@@ -1238,7 +1246,7 @@ Cuando Michel diga **“MAZAPÁN”** o **“haz MAZAPÁN”**, se debe ejecutar
    - una corrida que da PASS **no** se declara físicamente válida solo por haber terminado.
 
 8. **Crear o actualizar el registro de análisis**
-   - guardar resumen reproducible en `analysis_results/` cuando el análisis lo amerite;
+   - guardar resumen reproducible en `Analysis/analysis_results/` cuando el análisis lo amerite;
    - guardar métricas/tablas derivadas que permitan reconstruir la conclusión.
 
 9. **Actualizar la bitácora global**
@@ -1273,7 +1281,7 @@ Cuando Michel diga **“MAZAPÁN”** o **“haz MAZAPÁN”**, se debe ejecutar
 15. **Cerrar con verificación de consistencia documental**
     - ninguna guía debe llamar “pendiente” a una corrida ya analizada;
     - ninguna nota debe llamar “baseline” a una variante descartada;
-    - los números de las notas deben coincidir con `analysis_results/`;
+    - los números de las notas deben coincidir con `Analysis/analysis_results/`;
     - Git debe quedar sin outputs generados accidentalmente trackeados.
 
 ### Flujo Git de MAZAPÁN
@@ -1282,8 +1290,8 @@ Cuando Michel diga **“MAZAPÁN”** o **“haz MAZAPÁN”**, se debe ejecutar
 cd ~/OpenFOAM/MasterProject
 
 git add \
-cases_controlled_buoyancy/<CASO_1> \
-cases_controlled_buoyancy/<CASO_2>
+Sources/cases_controlled_buoyancy/<CASO_1> \
+Sources/cases_controlled_buoyancy/<CASO_2>
 
 git commit -m "results: add simulation outputs"
 git pull --rebase origin main
@@ -1308,19 +1316,19 @@ Una vez que los resultados están versionados, el workflow `.github/workflows/qu
 Para revisar manualmente desde la raíz del repositorio, el siguiente comando ejecuta **solo el auditor de resultados existentes**, sin ejecutar OpenFOAM:
 
 ```bash
-python3 analysis_tools/audit_pushed_results.py --all
+python3 Analysis/analysis_tools/audit_pushed_results.py --all
 ```
 
 - `python3`: ejecuta el script Python de auditoría.
 - `--all`: revisa todos los casos controlados presentes, no solamente los cambiados por el último push.
-- Salidas: `analysis_results/agent_checks/post_push/report.md` y `report.json` (archivos locales de análisis; los reportes de Actions se entregan como artefactos, no se suben solos al repositorio).
+- Salidas: `Analysis/analysis_results/agent_checks/post_push/report.md` y `report.json` (archivos locales de análisis; los reportes de Actions se entregan como artefactos, no se suben solos al repositorio).
 
 El auditor identifica presencia de perfiles, termopares, series de foamLog, resultados de flujo y energía en `metalTop`, el último tiempo de sonda disponible y discrepancias con el registro. Que aparezca una carpeta no demuestra que el postproceso haya funcionado; que falte un archivo en Git **no demuestra que la corrida no se hizo** en la laptop. La interpretación de residuos, flujos por cara, balances y cambio de fase se conserva como revisión científica posterior.
 
 La verificación estática de definición y cobertura de los `functionObjects` es:
 
 ```bash
-python3 analysis_tools/audit_postprocessing_config.py --strict
+python3 Analysis/analysis_tools/audit_postprocessing_config.py --strict
 ```
 
 Los cuatro perfiles especializados bajo `.github/agents/` son instrucciones para agentes, no procesos de IA autónomos por sí solos. La automatización real es el workflow y los scripts de verificación, que requieren una ejecución exitosa en GitHub Actions. Si falla, no declararlo activo.

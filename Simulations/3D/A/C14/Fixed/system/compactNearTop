@@ -1,0 +1,37 @@
+nearTopInternalLine
+{
+    executeInterval 100;
+    executeControl timeStep;
+    type            sets;
+    libs            ("libsampling.so");
+    region          metal;
+
+    writeControl    timeStep;
+    writeInterval 100;
+
+    interpolationScheme cellPoint;
+    setFormat       raw;
+
+    fields
+    (
+        U
+        T
+        p_rgh
+        rho
+        phaseChangeSource:alpha1
+    );
+
+    sets
+    {
+        line_y39p75mm
+        {
+            type        lineUniform;
+            axis        x;
+            start       (0.00615 -0.00025 0.0259);
+            end         (0.04565 -0.00025 0.0259);
+            nPoints     80;
+        }
+    }
+}
+
+// ************************************************************************* //

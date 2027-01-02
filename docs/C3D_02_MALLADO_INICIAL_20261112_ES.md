@@ -1,3 +1,5 @@
+> **ACTUALIZACIÓN CANÓNICA C3D-02 / 18-11-2026 — nota de cierre histórico:** los resultados de este primer intento (12-11-2026) se conservan sin reescribir. El 18-11 el investigador ya ejecutó ablaciones STL v2 separadas que fracasaron: hierro nuevo solo → 1 celda metal; molde nuevo solo → 0 celdas mold. [Registro más reciente](C3D_02_ABLACION_STL_V2_20261118_ES.md) y [comparación con el `blockMesh` cuasi-2D del doctor](C3D_02_REFERENCIA_DOCTOR_Y_OPCIONES_MALLADO_20261118_ES.md). La nueva ruta multibloque 3D es propuesta, no resultado; no `foamMultiRun`.
+
 > **RESULTADO LOCAL — 12-11-2026, primera ejecución real (NO APROBADA):** el investigador corrió `bash scripts/run_mesh_only.sh` en Ubuntu. `blockMesh` y `snappyHexMesh -overwrite` terminaron; `checkMesh -allGeometry -allTopology` reportó **589,701 celdas; 2 patches; 1 componente conectado; volumen 0.00024213 m³ = 242.130 cm³; 10 face-tets deficientes; 14,586 celdas cóncavas y 2 checks fallidos**. La suma CAD metal+arena es ~150.8306 cm³: **excedente de 91.2994 cm³ (~60.5%)**. La malla conserva volumen externo/no material y **NO** se admite para CHT ni CFD. La configuración `insidePoints` no consiguió aislar físicamente los dos materiales. **No repetir snappy ni modificar los puntos sin leer `log.snappyHexMesh`.** Nuevo diagnóstico **solo lectura**: `bash scripts/diagnose_mesh_readonly.sh`, reutilizando la malla ya existente. La guía posterior del documento queda como diseño original, no como resultado aprobado.
 
 # C3D-02 — primer mallado hierro + arena (12-11-2026)
@@ -18,7 +20,7 @@
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/run_mesh_only.sh
 ```
 
@@ -48,4 +50,4 @@ sed -n '1,120p' "$CASE/constant/polyMesh/boundary"
 
 Esta configuración se basa en la sintaxis **Foundation 14** para `insidePoints`, que es explícitamente soportada por `snappyHexMeshConfig`. No extrapolar a ella `locationsInMesh` de la distribución OpenCFD. Referencia: https://cpp.openfoam.org/v14/snappyHexMeshConfig_8C.html y https://openfoam.org/release/14/. La configuración exacta en `system/snappyHexMeshDict` es un primer diseño de ingeniería y **solo se certificará al correrla en OpenFOAM de la laptop**.
 
-Historial previo: [C3D-01](C3D_REINICIO_20261112_ES.md) · [Manual de fallos y comandos](OPENFOAM14_LECCIONES_C3D_20261112_ES.md) · [Caso fuente](../cases_3d/C3D_02_metal_sand_clean/README.md).
+Historial previo: [C3D-01](C3D_REINICIO_20261112_ES.md) · [Manual de fallos y comandos](OPENFOAM14_LECCIONES_C3D_20261112_ES.md) · [Caso fuente](../Sources/cases_3d/C3D_02_metal_sand_clean/README.md).

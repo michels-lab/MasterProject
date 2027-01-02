@@ -1,0 +1,2025 @@
+{
+  "schema": "C3D04_CASE_A_PROGRESS_V1",
+  "project": "MasterProject",
+  "scope": "CASE_A_C3D_04_V4_T02_ONLY",
+  "updated_local_date": "2026-11-27",
+  "source_of_truth": "AGENTS.md + Sources/cases_3d/C3D_04_rounded_multiblock_pilot/AGENTS.md",
+  "reference_mesh": "~/OpenFOAM/C3D04_V4_TRANSITION_REPAIR_01/T02",
+  "current_stage": "09_VERIFICATION_AND_GRID",
+  "current_stage_label": "Verificación de conservación y sensibilidad de discretización",
+  "progress_definition": "10 hitos operativos de igual peso; un hito solo cuenta DONE con evidencia observada. No es porcentaje de validación física ni de trabajo restante en horas.",
+  "progress_count_done": 8,
+  "progress_count_total": 10,
+  "progress_percent": 80,
+  "numerical_accuracy_validated": false,
+  "physical_validation": false,
+  "grid_independence": false,
+  "CFD_run": true,
+  "completed_evidence": [
+    "3/3 logs native checkMesh accepted for parent/metal/mold",
+    "metal 8960 cells, mold 12352 cells, total 21312 cells",
+    "mappedWall reciprocal 2496 faces/side; contact 6343.771874 mm2",
+    "STL sampled bidirectional surface max 0.104973015 mm; NOT guaranteed Hausdorff",
+    "native severe nonorth >70deg: parent 572, metal 276, mold 232; maxima 82.920/77.930/82.058 degrees",
+    "64/64 extra parent severe faces individually matched to actual metal-mold interface; 0 outside",
+    "T0 sourced from archived C14: 10 of 10 OpenFOAM Foundation14 dictionaries parsed on actual CI binary (GitHub Actions run 44825262805, artifact 14674730228); 15 of 15 integrated tests passed on run 44825262837",
+    "20-11-2026 original C14 full 10s on ACTUAL V4/T02 WSL: terminal evidence of 101 states t0,t0.1,...t10, native report native_solver_run=true, Time=10s, End, h/e/p_rgh solved; 23-11-2026 investigator terminal upload. See docs/C3D_04_C14_V4_T02_REAL_10S_20261123_ES.md. Original accepted mesh preserved.",
+    "23-11-2026 ACTUAL WSL REAL V4/T02 existing C14 10s 101-state native ASCII postrun: all 8960 metal cells below 1473 K, 1158 below 1423 K, alpha1 mean 0.8367355017427456 min0 max0.992311; all-log max Co 0.0240415 across 10000 steps; energy balance NOT verified. docs/C3D_04_C14_V4_T02_REAL_10S_PHASE_NUMERICAL_RESULTS_20261123_ES.md",
+    "23-11-2026 investigator WSL real 101-state saved-volume kinetic analysis completed with original C14 10s fields unchanged, source volume CSV+JSON found, first saved model alpha1 decrease between 0.2 and 0.3 s, nominal peak latent release 1038.8813 W over 7.2-7.3 s, final volume-mean metal T 1450.70916 K and nominal solid inventory 0.0335828358 kg. Native copy source provenance PASSED, but native commands NOT fully verified; energy closure/QuickCup NOT verified.",
+    "24-11-2026 WSL real grouped recovery: cellZone all only in isolated copy, 7/7 native groups no FATAL, five scalar series 101/101, rho*h equal at 0/0.1/10 to printed precision, three surface powers reconcile (max relative 4.7503433312219475e-7); 7/9 final profiles pass, both vertical 27/80. Source hashes unchanged. No energy/QuickCup validation.",
+    "24-Nov-2026 WSL real grouped continuation: 5/5 regressions, both vertical families 101x80 on native-supported fixed x/z interior chord of 14.699706 mm, not full 2D height. Metal nominal saved-state energy residual 2.02303355 J / 20670.15745 J outward from 0.1 to 10s (0.009787%); mold inventory 19318.54788 J, metal-to-mold integral 19462.8944 J; no bilateral mold flux or discrete solver balance yet.",
+    "2026-11-24: WSL native bilateral q compiled/executed, 808 patch rows, 2496 paired interface faces, nominal combined residual 0.1305158505 J over 0.1–10 s. Stage07 operational completion only; discrete conservation/independence/experiment remain stage09/10.",
+    "Real WSL visualization ready: 101 states, volume-weighted alpha and phase/flow analysis, corrected profiles, 29 common metal fields, 21 postprocessing families, source hashes unchanged. Stage08 operational DONE."
+  ],
+  "nonnegotiable_blockers": [
+    "C14 numeric metal/arena parameters and 2D boundary reference NOW sourced directly in T0; they are constant C14-model inputs, NOT independently measured T-dependent iron/sand functions.",
+    "Metal C14 Cp=827 and heRhoThermo fluid enthalpy is NOT a measured Cv: 3D two-solid T0 explicitly uses Cp_as_effective_Cv approximation and derived k=mu*Cp/Pr; this must not be called physically identical to C14.",
+    "C14 exterior h=10, Ta=300, emissivity and 500 W/(m2 K) contact transferred to T0; therefore theoretical adiabatic two-solid energy equilibrium is COUNTERFACTUAL, not an acceptance condition for this T0.",
+    "Nonorthogonality solver stability has NOT been validated, despite passed V4/T02 native checkMesh and the closed 64-face interface identity investigation.",
+    "STL surface fit distances are sample-only, not rigorous Hausdorff to exact STEP.",
+    "El Caso A de TESIS debe tener metal=fluid heRhoThermo/Cp/enthalpy + solidificationMeltingSource del C14 original; T0 dos sólidos es sólo ensayo auxiliar. El sintético nativo F14 de 27 celdas por región PASÓ pero NO es el CFD V4/T02 y no confirma onset ni conservación.",
+    "Original C14 material values and time controls must remain byte-preserved; NEVER introduce temperature-dependent properties or new numerical settings without researcher's explicit approval.",
+    "Observed real C14 3D phaseChangeSource:alpha1 changes across saved states and final fields (alpha1 min0 avg0.8367 max0.9923 at t10). All-step max Co=0.02404. These DO NOT verify latent heat/energy balance, numerical independence, or experiment; stage07 and stage08 operationally complete; stage09 verification remains open.",
+    "El postprocesamiento completo 3D-A debe igualar todo el C14 original: probes, perfiles x/y, campos térmicos/flujo, phi top, Darcy/buoyancy, gradientes, calor latente, energyFlux/heatFlux, power integrals, momentum y foamLog; mantener distinción entre datos existentes de 0.1s y probes C14 de 0.001s."
+  ],
+  "milestones": [
+    {
+      "id": "01_GEOMETRY_MODEL",
+      "label": "Geometría curvilínea multibloque definida y cotejada con STL mediante distancias muestreadas",
+      "status": "DONE",
+      "evidence": "docs/C3D_04_VALIDACION_SUPERFICIE_T02_20261119_ES.md"
+    },
+    {
+      "id": "02_NATIVE_MESH",
+      "label": "Mesh OK padre/metal/arena con 21312 celdas y determinantes aceptados",
+      "status": "DONE",
+      "evidence": "docs/C3D_04_RESULTADO_PRIMER_MALLADO_20261118_ES.md"
+    },
+    {
+      "id": "03_CONTACT",
+      "label": "Interfaz mappedWall 2496 caras por lado, volumen y área recíproca verificados",
+      "status": "DONE",
+      "evidence": "docs/C3D_04_RESULTADO_PRIMER_MALLADO_20261118_ES.md"
+    },
+    {
+      "id": "04_QUALITY_DIAGNOSIS",
+      "label": "572/276/232 caras >70°; diferencia de 64 demostrada en la interfaz real",
+      "status": "DONE",
+      "evidence": "docs/C3D_04_NO_ORTHO_T02_20261119_ES.md"
+    },
+    {
+      "id": "05_THERMAL_T0_DESIGN",
+      "label": "Diseño del ensayo T0 auxiliar de dos sólidos con parámetros trazados de C14 (NO reproduce física de hierro fluido)",
+      "status": "DONE",
+      "evidence": "reports/case-a-t0/CI_NATIVE_F14_20261120.json"
+    },
+    {
+      "id": "06_THERMAL_T0_PREFLIGHT_NATIVE",
+      "label": "Preflight nativo integral del modelo ORIGINAL C14 fluido-sólido y cellZone metal sobre V4/T02, sin alterar la malla",
+      "status": "DONE",
+      "evidence": "docs/C3D_04_C14_V4_T02_REAL_10S_20261123_ES.md"
+    },
+    {
+      "id": "07_THERMAL_T0_EXECUTION",
+      "label": "Primera corrida C14 fluido-sólido sobre V4/T02 con U/p_rgh/h/e y balances, incluyendo estabilidad numérica; ID histórico retenido",
+      "status": "DONE",
+      "evidence": "docs/C3D04_A_STAGE07_BILATERAL_Q_COMPLETE_20261124_ES.md"
+    },
+    {
+      "id": "08_SOLIDIFICATION_T1",
+      "label": "Demostrar y analizar evolución real de solidificación C14 en 3D (alpha1e, Tsol/Tliq, calor latente, Darcy), no sólo carga del fvModel",
+      "status": "DONE",
+      "evidence": "docs/C3D04_A_STAGE08_SOLIDIFICATION_REAL_20261124_ES.md"
+    },
+    {
+      "id": "09_VERIFICATION_AND_GRID",
+      "label": "Verificación de conservación, sensibilidad a discretización e independencia de malla",
+      "status": "IN_PROGRESS",
+      "evidence": null
+    },
+    {
+      "id": "10_EXPERIMENTAL_VALIDATION",
+      "label": "Comparación cuantitativa con curvas QuickCup y cierre de tesis reproducible",
+      "status": "PENDING",
+      "evidence": null
+    }
+  ],
+  "response_rule": "Every update about this case must explicitly display: Etapa N/10; avance general completed/total (%) using this manifest, physical/CFD status, what changed, what remains; never imply false precision. Recompute on changes.",
+  "execution_rule": "Integrate validations into one cohesive milestone; no one-script-per-subproblem loops, no rerun already closed V4/T02 audits; one user command only at a meaningful end-to-end delivery; preserve case and audit evidence.",
+  "last_integrated_delivery": {
+    "date": "2026-11-27",
+    "stage_completed": "08_SOLIDIFICATION_T1",
+    "current_stage": "09_VERIFICATION_AND_GRID",
+    "operational_completion": "8/10=80%",
+    "status": "NATIVE_ADAPTIVE_THERMAL_FAILURE_REPRODUCED__MESH_OK__STAGE09_OPEN",
+    "evidence_report": "docs/granada/C3D04_A_NATIVE_THERMAL_OBSERVED_20261127_ES.md",
+    "scientific_limits": [
+      "Capped MPI8 failed at 0.68 s; uncapped failed at 0.70 s. No adaptive A completion.",
+      "Native checkMesh Mesh OK in both regions; no local defect or root cause established.",
+      "No discrete conservation, grid/time independence or QuickCup validation."
+    ],
+    "next": "Inspect critical cells in the existing fixed 10 s reference if fields are available; preserve original comparative settings and do not rerun identical CFD."
+  },
+  "historical_last_integrated_delivery_20261124": {
+    "date": "2026-11-24",
+    "stage_completed": "08_SOLIDIFICATION_T1",
+    "current_stage": "09_VERIFICATION_AND_GRID",
+    "operational_completion": "8/10=80%",
+    "status": "GRANADA_CAPPED_MPI_INTEGRATED_EXECUTOR_PUBLISHED_WSL_PENDING",
+    "evidence_report": "docs/C3D04_A_GRANADA_200S_ADAPTIVE_CAPPED_20261125_ES.md",
+    "scientific_limits": [
+      "No capped A pilot or full run observed",
+      "Cap .025 does not exclude observed failing dt .02",
+      "No closure, independence or QuickCup validation"
+    ],
+    "next": "Execute integrated case A only pilot + full run if pilot passes, then native analysis and archive; preserve uncapped failure."
+  },
+  "stage06_preflight_integrity": {
+    "date": "2026-11-20",
+    "status": "CODE_MERGED_AND_CI_STATIC_16_OF_16_AND_FOUNDATION14_NATIVE_10_OF_10_PASS_NO_WSL_RUN",
+    "scope": "One integrated preflight WSL still required to complete stage06",
+    "PR": "https://github.com/michels-lab/MasterProject/pull/54",
+    "merge_commit": "fdae7d256002431f878a265fa637bc43183de750",
+    "evidence": "reports/case-a-t0/CI_STAGE06_VOLUME_FALLBACK_20261120.json",
+    "changes": [
+      "Optional original PILOT_MESH_REPORT.tsv no longer mandatory; if absent derive native volume from region boundary face orientations and neighbour internal-face count",
+      "Retain saved native checkMesh as accepted mesh gate and reject reversed/invalid volumes",
+      "Two synthetic polyMesh cubes of known volume and negative face orientation included in 16 integrated CI tests"
+    ],
+    "observed": [
+      "16/16 Case A regression tests passed in GitHub Actions",
+      "10/10 T0 dictionaries parsed by OpenFOAM Foundation14 native binary in CI",
+      "MasterProject delivery and QuickCup scientific audits passed"
+    ],
+    "not_observed": [
+      "Actual T0 materialization on researcher's WSL V4/T02 polyMesh",
+      "Thermal boundary field instantiation and foamMultiRun on actual mesh",
+      "Thermal energy conservation or numerical stability"
+    ],
+    "milestone06_closed": true,
+    "real_V4_T02_source": "~/OpenFOAM/C3D04_V4_TRANSITION_REPAIR_01/T02",
+    "native_output": "~/OpenFOAM/C3D04_A_C14_FLUID_SOLID_FULL_10S_RUN_01",
+    "real_WSL_evidence": "docs/C3D_04_C14_V4_T02_REAL_10S_20261123_ES.md",
+    "final_status": "DONE__REAL_ORIGINAL_C14_FLUID_SOLID_V4_T02_WSL_10S_EXECUTED",
+    "original_code_notes_historical": true
+  },
+  "stage06_synthetic_f14_runtime_gate": {
+    "date": "2026-11-20",
+    "PR": "https://github.com/michels-lab/MasterProject/pull/57",
+    "current_status": "NATIVE_FOUNDATION14_SYNTHETIC_TWO_SOLID_RUN_PASS_NOT_V4_T02",
+    "stage_06_completed": false,
+    "source_generation": "10 actual C14-derived two-solid Case A dictionaries",
+    "synthetic_geometry": "Two one-cell 3D cubes with reciprocal mappedWall; not V4/T02",
+    "native_actions_planned": [
+      "Foundation14 blockMesh for synthetic metal and mold",
+      "foamDictionary native parse of all 10 files",
+      "foamMultiRun two time steps using generated externalTemperature and coupledTemperature",
+      "Read native region T at 0.001s and 0.002s, preserve logs and SHA-256"
+    ],
+    "native_V4_T02_WSL_executed": false,
+    "T0_case_A_CFD_executed": false,
+    "physical_validation": false,
+    "test_evidence_state": "PR57_ALL_6_OF_6_CHECKS_PASS_WITH_F14_SYNTHETIC_COUPLED_RUNTIME; STILL_NO_NATIVE_V4_T02_WSL",
+    "progress_unchanged": "Etapa 6/10, 5/10=50% (native V4/T02 preflight remains open)",
+    "failure_evidence": "https://github.com/michels-lab/MasterProject/actions/runs/44844797946",
+    "native_failure_observed": "foamMultiRun initialized heSolidThermo and rejected generated metalTop externalTemperature: h constant 10; expected uniform or nonuniform",
+    "production_fix": "Set h uniform 10 on all exterior F14 externalTemperature patch fields; keep Ta constant 300 Function1, emissivities, C14 sources unchanged",
+    "authoritative_F14_source": "https://cpp.openfoam.org/v14/externalTemperatureFvPatchScalarField_8H_source.html",
+    "native_foundation14_synthetic_CFD_ran": true,
+    "native_evidence_run": "https://github.com/michels-lab/MasterProject/actions/runs/44845073894",
+    "native_evidence_source_sha": "e31824045f67e49ae20548ad22324080da8d4358",
+    "native_smoke_artifact": "https://github.com/michels-lab/MasterProject/actions/runs/44845073894/artifacts/14681863740",
+    "native_result": "NATIVE_F14_TWO_SOLID_SYNTHETIC_RUNTIME_PASS_NOT_V4_T02",
+    "native_results_two_one_cell_regions": [
+      {
+        "time_s": 0.001,
+        "metal_T_K": 1499.987047,
+        "mold_T_K": 300.0245561
+      },
+      {
+        "time_s": 0.002,
+        "metal_T_K": 1499.974095,
+        "mold_T_K": 300.0491112
+      }
+    ],
+    "native_runtime_proved": "Both synthetic 3D regions with production C14-derived 10 T0 files initialized externalTemperature h uniform, coupledTemperature and ran 2 foamMultiRun steps; saved T fields SHA",
+    "PR_merged_commit": "86f06876e847032621169a465a4ca14920606239",
+    "PR_state": "MERGED_TO_MAIN",
+    "head_check_workflow_runs": [
+      "https://github.com/michels-lab/MasterProject/actions/runs/44845291366",
+      "https://github.com/michels-lab/MasterProject/actions/runs/44845281280"
+    ]
+  },
+  "required_research_physics_C14_3D": {
+    "decision_date": "2026-11-20",
+    "source": "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
+    "contract": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/C14_3D_PHYSICS_CONTRACT.json",
+    "validator": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_source_fidelity.py",
+    "model": "C14 original metal=fluid (heRhoThermo,hConst,Cp,enthalpy,U,p,p_rgh), mold=solid (heSolidThermo,eConst,Cv), solidificationMeltingSource",
+    "required_phase_parameters": "Tsol,Tliq,L,alpha1e,beta,rhoRef,relax,Cu,q",
+    "source_faithful_files_in_memory": 22,
+    "original_files_verbatim": 14,
+    "original_variable_3D_fields": 8,
+    "T0_two_solids_research_model": false,
+    "metal_Cp_as_Cv_allowed": false,
+    "native_required": [
+      "verified metal pRefPoint on V4/T02",
+      "verified phase-change metal cellZone on V4/T02",
+      "complete native C14 fluid-solid runtime"
+    ],
+    "status": "REAL_V4_T02_WSL_ORIGINAL_C14_FULL_10S_NATIVE_SOLVER_COMPLETED__PHYSICAL_VALIDATION_PENDING",
+    "CFD_run": true,
+    "original_progress_unchanged": "Etapa 6/10, 5/10 hitos, 50% operativa (not physical validation)",
+    "instruction_2026_11_20": "Conservar TODO el caso 2D C14; solo cambia la geometría/dimensionalidad a la malla V4/T02 3D. Prohibido modificar propiedades, coeficientes, ecuaciones, condiciones físicas y parámetros numéricos.",
+    "production_controls_preserved": "endTime 10 s, deltaT 0.001 s, writeInterval 100 (C14 original, byte-identical controlDict)",
+    "only_authorized_3D_differences": [
+      "physical patch maps 2D->3D with identical C14 values",
+      "pRefPoint 2D->region-valid pRefCell, unchanged pRefValue",
+      "cellZone metal covers all actual regional metal cells",
+      "only required equivalent OpenFOAM14 dictionary syntax"
+    ],
+    "native_automatic_enforcement": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/stage_c14_3d_case_a.py: enforce_C14_3D_only_delta",
+    "synthetic_smoke_separate": "Two time steps only in diagnostic output, never research production time or C14 calibration",
+    "actual_V4_T02_C14_fluid_solid_CFD_run": true,
+    "source_fidelity_native_synthetic_smoke_url": "https://github.com/michels-lab/MasterProject/actions/runs/44859479359",
+    "milestone_progress_unchanged": "Stage 7/10 IN_PROGRESS; 6/10 DONE=60% operative; physical/numerical accuracy/grid/experimental pending",
+    "actual_V4_T02_alpha1_changed_from_initial_1": true,
+    "real_V4_T02_phase_model_evolution_observed_by_t10": true,
+    "real_V4_T02_end_Tliquidus_all_cells_below": true,
+    "real_V4_T02_phase_evidence_doc": "docs/C3D_04_C14_V4_T02_REAL_10S_PHASE_NUMERICAL_RESULTS_20261123_ES.md",
+    "energy_balance_verified": false,
+    "physical_validation": false
+  },
+  "original_C14_fluid_solid_native_gate": {
+    "date": "2026-11-20",
+    "PR_status": "MERGED_TO_MAIN",
+    "native_synthetic_run": "https://github.com/michels-lab/MasterProject/actions/runs/44859479359",
+    "artifact_original_fields_and_logs": "https://github.com/michels-lab/MasterProject/actions/runs/44859479359/artifacts/14689152079",
+    "real_OpenFOAM_Foundation14": true,
+    "source_model": "ORIGINAL_C14_2D_FLUID_SOLID_ADAPTED_ONLY_FOR_3D_GEOMETRY",
+    "synthetic_mesh_regions_and_cells": {
+      "metal": 27,
+      "mold": 27
+    },
+    "original_C14_metal_heRhoThermo_sensibleEnthalpy": true,
+    "original_C14_mold_heSolidThermo_sensibleInternalEnergy": true,
+    "native_solidificationMeltingSource_selected": true,
+    "native_metal_h_mold_e_p_rgh_solved": true,
+    "native_U_p_rgh_T_alpha1_fields_written": true,
+    "native_final_time_s": 0.002,
+    "synthetic_final_metal_T_K_range": [
+      1499.92,
+      1499.98
+    ],
+    "synthetic_final_mold_T_K_range": [
+      300,
+      300.238
+    ],
+    "liquid_fraction_alpha1_uniform": 1,
+    "native_solidification_onset_verified": false,
+    "actual_V4_T02_mesh_used": false,
+    "actual_V4_T02_WSL_case_materialized": true,
+    "actual_C14_3D_research_CFD_executed": true,
+    "phase_change_conservation_verified": false,
+    "physical_validation": false,
+    "grid_independence": false,
+    "staged_source": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/stage_c14_3d_case_a.py",
+    "one_shot_WSL_runner": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_native_milestone.sh",
+    "operational_progress_unchanged": "6/10 milestones=60% (stage 07 IN_PROGRESS)",
+    "PR": "https://github.com/michels-lab/MasterProject/pull/59",
+    "merged_commit": "68d984a69316be8d2b0cbc1ccac855bd248962b7",
+    "PR_checks": "6_OF_6_SUCCESS_ON_HEAD_including_actual_F14_C14_fluid_solid_27_PLUS_27_synthetic_native_smoke",
+    "native_current_latest_workflow": "https://github.com/michels-lab/MasterProject/actions/runs/44859764142",
+    "status": "REAL_WSL_V4_T02_10S_EXECUTED__PHYSICAL_VALIDATION_PENDING",
+    "real_WSL_evidence": "docs/C3D_04_C14_V4_T02_REAL_10S_20261123_ES.md"
+  },
+  "original_C14_full_10s_3D_gate": {
+    "source_C14": "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
+    "final_merge_PR": "https://github.com/michels-lab/MasterProject/pull/60",
+    "merged_commit": "d3b1f865076f2527976ae0db481bc6a5aaec5bbd",
+    "CI_native_run_full_staging": "https://github.com/michels-lab/MasterProject/actions/runs/44860515973",
+    "CI_verified": "Original C14 10-second inputs on isolated synthetic two-region 3D mesh native foamDictionary 22/22; separately original C14 two-step fluid-solid phase-change solver PASS",
+    "real_V4_T02_used_in_CI": false,
+    "WSL_accepted_real_mesh_materialized": true,
+    "WSL_native_10_second_CFD_executed": true,
+    "physical_validation": false,
+    "all_C14_scientific_parameters_unchanged": true,
+    "full_10s_controlDict_byte_identical_original": true,
+    "full_run_entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_native_milestone.sh --run-full",
+    "source_mesh_expected": "~/OpenFOAM/C3D04_V4_TRANSITION_REPAIR_01/T02",
+    "isolated_full_output_default": "~/OpenFOAM/C3D04_A_C14_FLUID_SOLID_FULL_10S_RUN_01",
+    "scientific_milestone_unchanged": "Stage 07/10 IN_PROGRESS; 6/10 completed=60% operational; no energy, grid, physical or QuickCup validation",
+    "remaining": [
+      "Analyze native fields T (metal,mold), U, p_rgh, phaseChangeSource:alpha1 across saved 0.1s states WITHOUT REEXECUTING CFD",
+      "Check all-step Courant/continuity/solver residuals; quantify temperature/phase profiles, energy with volume and heat flux when available",
+      "Then assess mesh/time independence and QuickCup comparison"
+    ],
+    "real_V4_T02_completion_evidence": "docs/C3D_04_C14_V4_T02_REAL_10S_20261123_ES.md",
+    "native_report_status": "C3D04_A_C14_ORIGINAL_FULL_10S_NATIVE_EXECUTED_NOT_PHYSICALLY_VALIDATED",
+    "native_report_native_solver_run": true,
+    "solver_time_s": 10,
+    "observed_clock_time_s": 839,
+    "observed_execution_time_s": 838.394,
+    "observed_final_Courant_mean": 0.00157478,
+    "observed_final_Courant_max": 0.00450431,
+    "observed_final_continuity_cumulative": -6.5319e-14,
+    "research_full_10s_status": "REAL_WSL_V4_T02_SOLVER_COMPLETE_NOT_PHYSICALLY_VALIDATED",
+    "real_V4_T02_postrun_analysis_status": "EXISTING_REAL_V4_T02_C14_10S_FIELDS_AND_LOG_AUDITED_NOT_PHYSICALLY_VALIDATED",
+    "real_V4_T02_postrun_source": "Investigator-pasted stdout of script parsing 101 native time states and 28MB native log in WSL; CSV/JSON themselves remain on laptop",
+    "real_V4_T02_postrun_evidence_doc": "docs/C3D_04_C14_V4_T02_REAL_10S_PHASE_NUMERICAL_RESULTS_20261123_ES.md",
+    "native_postrun_time_states": 101,
+    "native_postrun_log_steps": 10000,
+    "native_postrun_allstep_Courant_max": 0.0240415,
+    "native_postrun_last_Courant_max": 0.00450431,
+    "native_postrun_continuity_global_max_abs": 4.21562e-18,
+    "native_postrun_continuity_cumulative_last": -6.5319e-14,
+    "native_postrun_max_FINAL_residual_h": 0.000265533,
+    "native_postrun_max_FINAL_residual_e": 0.0000431133,
+    "native_postrun_max_FINAL_residual_p_rgh": 0.00776125,
+    "native_postrun_last_FINAL_residual_p_rgh": 5.19776e-8,
+    "metal_initial_T_K": 1500,
+    "final_metal_T_min_K": 1401.91,
+    "final_metal_T_cell_mean_K": 1444.7184787946428,
+    "final_metal_T_max_K": 1471.07,
+    "final_mold_T_min_K": 300.006,
+    "final_mold_T_cell_mean_K": 531.3307448186529,
+    "final_mold_T_max_K": 918.764,
+    "original_C14_Tliq_K": 1473,
+    "original_C14_Tsol_K": 1423,
+    "final_metal_cells_below_Tliq": 8960,
+    "final_metal_cells_below_Tsol": 1158,
+    "final_alpha1_min": 0,
+    "final_alpha1_cell_mean": 0.8367355017427456,
+    "final_alpha1_max": 0.992311,
+    "final_alpha1_cells_below_0_999": 8960,
+    "onset_of_phase_change_OBSERVED_BY_10S": true,
+    "exact_onset_time_from_101_states_verified": false,
+    "unweighted_by_cell": true,
+    "energy_balance_verified": false,
+    "mesh_time_independence_verified": false,
+    "phase_timeline_next_script": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/summarize_existing_c14_phase_timeline.py"
+  },
+  "postprocessing_C14_3D_parity": {
+    "request_date": "2026-11-23",
+    "scope": "match ALL original C14 postProcessing/functionObjects/foamLog and extend to authentic 3D",
+    "source_diagnostics": [
+      "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/functions",
+      "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics",
+      "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/lineProfiles",
+      "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/momentumPostProcessing",
+      "Analysis/analysis_tools/topSurfaceFlowPostProcessing"
+    ],
+    "progress_preserved": "STAGE_07_IN_PROGRESS_6_OF_10_60_PERCENT",
+    "volume_weighted_postrun_code_committed": true,
+    "volume_weighted_actual_WSL_execution_verified": false,
+    "complete_C14_functionObjects_parity_verified": false,
+    "energy_balance_verified": false,
+    "requires_native_offline_postprocessing": true,
+    "original_solver_rerun_required": false,
+    "source_resolution_limitation": "101 snapshots 0.1s vs C14 native probes 0.001s; cannot recover 10001 probe samples",
+    "evidence_contract": "docs/C3D_04_C14_3D_POSTPROCESS_PARITY_MATRIX_20261123_ES.md",
+    "analyzer_path": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_3d_postprocess_parity.py",
+    "work_branch": "science/c3d04-a-c14-postprocessing-parity-stage07"
+  },
+  "stage07_existing_artifacts_readonly_recovery": {
+    "date": "2026-11-23",
+    "status": "REAL_WSL_101_STATE_RECOVERY_COMPLETED__NATIVE_SOURCE_VERIFIED_BUT_COMMANDS_NOT_FULLY_VERIFIED",
+    "source": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/recover_existing_c14_3d_stage07.py",
+    "evidence_from_investigator_terminal": {
+      "original_10s_case_directory_exists": true,
+      "volume_101_state_directory_exists": true,
+      "native_postprocess_workcopy_directory_exists": true,
+      "individual_volume_CSV_and_JSON_contents_checked": true,
+      "native_workcopy_function_object_completion_checked": true
+    },
+    "does_not_rerun_solver": true,
+    "does_not_modify_existing_volume_or_native_workcopy": true,
+    "source_worktree_A": "~/OpenFOAM/C3D04_A_WORKTREE",
+    "source_worktree_B_and_FS_untouched": true,
+    "independent_output": "~/OpenFOAM/C3D04_A_C14_STAGE07_RECOVERY_KINETICS_01",
+    "calculate_from_saved_states": [
+      "first saved interval below original C14 Tliq/Tsol, not exact onset",
+      "temperature and model liquid/solid inventories volume-weighted at 101 saved times",
+      "finite-difference cooling, model solidification and nominal latent-power intervals",
+      "original log residual peaks with time; existing native postProcessing report/log SHA inspection"
+    ],
+    "scientific_limits": [
+      "No reliable native energy closure from saved storage estimates alone",
+      "No 0.001s in-run source-function history recovered from 0.1s snapshots",
+      "No QuickCup, JMatPro constitutive update, grid or time-step independence"
+    ],
+    "stage07_complete": false,
+    "progress_count_done_unchanged": 6,
+    "real_WSL_observation": {
+      "date": "2026-11-23",
+      "original_case": "/home/michel/OpenFOAM/C3D04_A_C14_FLUID_SOLID_FULL_10S_RUN_01",
+      "worktree_A_source": "/home/michel/OpenFOAM/C3D04_A_WORKTREE",
+      "source_volume_mode": "EXISTING_VOLUME_CSV_AND_JSON_FOUND",
+      "run_status": "NEW_101_STATE_DIAGNOSTIC_PUBLISHED_NO_CFD",
+      "original_CFD_rerun": false,
+      "model_alpha1_first_saved_decrease_after_s": 0.2,
+      "model_alpha1_first_saved_decrease_on_or_before_s": 0.3,
+      "onset_exact_verified": false,
+      "maximum_nominal_latent_power_W": 1038.881301373963,
+      "max_nominal_latent_power_saved_interval_s": [
+        7.2,
+        7.3
+      ],
+      "final_metal_T_volume_mean_K": 1450.7091627651344,
+      "final_model_solid_inventory_kg": 0.03358283580064463,
+      "native_copy_forensic_status": "NATIVE_REPORT_SOURCE_VERIFIED_NOT_PHYSICAL_VALIDATION",
+      "native_commands_verified": false,
+      "energy_conservation_verified": false,
+      "output_report": "/home/michel/OpenFOAM/C3D04_A_C14_STAGE07_RECOVERY_KINETICS_01/C3D04_A_STAGE07_RECOVERY_REPORT.json",
+      "output_csv": "/home/michel/OpenFOAM/C3D04_A_C14_STAGE07_RECOVERY_KINETICS_01/C3D04_A_STAGE07_KINETICS_101_STATES.csv",
+      "provenance": "Investigator-provided stdout, not raw WSL file contents accessible from GitHub"
+    }
+  },
+  "stage07_native_postprocess_failure_forensics": {
+    "date": "2026-11-23",
+    "code": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_existing_native_c14_stage07.py",
+    "scope": "SHA-bound four native subprocess exit codes, actual C14 object gaps, profile coverage, log failure markers, original ddt offline limitation, and existing native energy tables, read-only",
+    "native_report_hashed_real_WSL_forensic_executed": false,
+    "expected_output": "~/OpenFOAM/C3D04_A_C14_NATIVE_STAGE07_FORENSICS_01",
+    "no_solver_run": true,
+    "no_existing_native_output_overwrite": true,
+    "science_stage07_complete": false
+  },
+  "stage07_real_native_failure": {
+    "date": "2026-11-23",
+    "investigator_WSL_evidence_source": "output of audit_existing_native_c14_stage07.py from ~/OpenFOAM/C3D04_A_WORKTREE",
+    "forensic_report": "~/OpenFOAM/C3D04_A_C14_NATIVE_STAGE07_FORENSICS_01/C3D04_A_C14_NATIVE_STAGE07_FORENSIC_REPORT.json",
+    "prior_copy": "~/OpenFOAM/C3D04_A_C14_FULL_POSTPROCESS_WORKCOPY_01",
+    "original_10s_CFD_untouched": true,
+    "native_commands_verified": false,
+    "native_failed_commands": [
+      "c14_functions"
+    ],
+    "actual_F14_fatal": "FOAM FATAL ERROR: Field rho not found in database",
+    "prior_missing_energy_models": [
+      "energyAdvectiveFlux",
+      "heatFlux",
+      "energyFlux"
+    ],
+    "prior_native_C14_object_families_missing_count": 14,
+    "prior_native_derived_fields_missing_count": 20,
+    "prior_native_profiles_missing_count": 5,
+    "native_energy_balance_verified": false,
+    "apparent_dynamicCode_compile_failure_proven": false,
+    "root_cause_analysis": "foamPostProcess was run WITHOUT -solver fluid so thermo registry rho/h/transport was not constructed; source-supported compatibility fix is -solver fluid for offline model-backed postprocessing; actual V4/T02 retry not yet executed",
+    "f14_documentation": [
+      "https://doc.cfd.direct/openfoam/user-guide-v14/post-processing-cli",
+      "https://cpp.openfoam.org/v14/foamPostProcess_8C_source.html"
+    ],
+    "isolated_recovery": {
+      "program": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_solver_backed_recovery.py",
+      "output": "~/OpenFOAM/C3D04_A_C14_SOLVER_BACKED_POSTPROCESS_02",
+      "groups": [
+        "core",
+        "energy",
+        "phase",
+        "flow",
+        "profiles",
+        "momentum"
+      ],
+      "each_error_isolated": true,
+      "native_F14_synthetic_rho_h_smoke_test": "PASS Foundation14 native, 27 metal + 27 mold cells C14 2-step, solver-backed rho*h integral, three real C14 metal power tables (top/contact/boundary)",
+      "real_WSL_solver_backed_execution_verified": false,
+      "C14_in_run_0_001s_ddt_recovery_possible": false,
+      "C14_physics_changed": false,
+      "old_postprocessing_copy_modified": false,
+      "other_worktrees_modified": false,
+      "synthetic_F14_CI_run": "https://github.com/michels-lab/MasterProject/actions/runs/45263380861",
+      "synthetic_3_native_energy_surface_tables_verified": true,
+      "synthetic_solving_is_not_thesis_validation": true,
+      "solver_backed_02_reported_pass_but_fatal_present": true,
+      "verified_actual_missing_metal_zone_in_existing_copy_02": true,
+      "fresh_copy_metal_zone_fix_source": "stage_c14_3d_case_a.whole_region_zone(n) + audit_existing_zone + region_cells expected 8960",
+      "new_isolated_copy_proposal": "~/OpenFOAM/C3D04_A_C14_SOLVER_BACKED_POSTPROCESS_03",
+      "real_WSL_new_copy_03_executed": false
+    },
+    "status": "REAL_F14_RHO_MISSING_CAUSE_OBSERVED__ISOLATED_SOLVER_BACKED_RECOVERY_CODE_PENDING_REAL_WSL"
+  },
+  "stage07_solver_backed_occupied_copy_02": {
+    "date": "2026-11-23",
+    "source": "Investigator pasted Foundation14 WSL terminal output",
+    "worktree_A_git_update": "Already up to date",
+    "attempted_program": "run_c14_stage07_solver_backed_recovery.py",
+    "attempted_default_destination": "~/OpenFOAM/C3D04_A_C14_SOLVER_BACKED_POSTPROCESS_02",
+    "runtime_error": "C3D04_A_NATIVE_RECOVERY_BLOCKED: new isolated copy output occupied; NEVER overwrite previous CFD or postprocessing",
+    "source_CFD_modified_by_this_invocation": false,
+    "native_postprocess_executed_by_this_invocation": false,
+    "cause": "Workcopy output path exists; prior copy completion/partial/active state remains unobserved",
+    "existing_02_contents_verified": true,
+    "next_tool": "Validated F14 cellZone rescue code integrated via clean PR; real separate _03 WSL execution not yet observed. Inspect _02 with semantic FATAL log checks; never overwrite existing postprocessing.",
+    "stage07_complete": false,
+    "science_progress_unchanged_60_percent": true,
+    "latest_real_WSL_evidence": {
+      "source": "Investigator-provided full output of existing _02 read-only inspector, 2026-11-23",
+      "status": "EXISTING_COMPLETE_NATIVE_POSTPROCESS_REPORT_REUSED_NO_NEW_RUN",
+      "final_report_authentic_SHA_verified": true,
+      "source_controlDict_SHA_matched": true,
+      "source_10s_solver_log_SHA_matched": true,
+      "all_six_subprocess_reports_exist": true,
+      "original_report_claimed_groups_passed": [
+        "core",
+        "energy",
+        "phase",
+        "flow",
+        "profiles",
+        "momentum"
+      ],
+      "scientific_acceptance_of_all_groups": false,
+      "native_F14_FOAM_FATAL_IO_ERROR_in": [
+        "core",
+        "energy",
+        "flow",
+        "momentum"
+      ],
+      "exact_fatal": "Cannot find cellZone metal; Available cellZones: 0()",
+      "metal_fvModel_source": "constant/metal/fvModels!phaseChangeSource/cellZone at line 23",
+      "only_no_fatal_markers_seen": [
+        "phase",
+        "profiles"
+      ],
+      "phase_native_final_liquid_fraction_volAverage": 0.897245,
+      "primitive_profiles_actual_80_point_validation_verified": false,
+      "energy_surface_power_status": "NATIVE_SURFACE_POWER_TABLES_MISSING_OR_INCOMPATIBLE",
+      "energy_reason": "C14_NATIVE_ENERGY_BALANCE_BLOCKED: need 101 native saved time rows",
+      "energy_conservation_verified": false,
+      "all_results_are_postprocessing_of_existing_10s_CFD": true,
+      "original_case_and_02_modified_by_readonly_inspector": false
+    },
+    "native_C14_missing_metal_zone_synthetic_ci": {
+      "date": "2026-11-23",
+      "native_F14_workflow": "https://github.com/michels-lab/MasterProject/actions/runs/45318181439",
+      "status": "SUCCESS",
+      "fixture": "C14 two-step 27 metal + 27 mold, not real V4/T02",
+      "negative_exit_code": 0,
+      "negative_log_markers": [
+        "FOAM FATAL IO ERROR",
+        "Cannot find cellZone metal",
+        "Available cellZones: 0()"
+      ],
+      "new_copy_metal_cellZones_created": true,
+      "source_synthetic_CFD_modified": false,
+      "positive_native_postprocess_exit_zero_no_FOAM_FATAL": true,
+      "positive_metalSensibleEnthalpy_volFieldValue_table_created": true,
+      "real_C3D04_A_WSL_8960_cell_recovery_executed": false,
+      "milestones_incremented": false
+    }
+  },
+  "stage07_solver_backed_occupied_copy_03": {
+    "date": "2026-11-24",
+    "source": "Investigator-provided WSL stdout from run_c14_stage07_solver_backed_recovery.py --out _03",
+    "status": "EXISTING_COMPLETE_NATIVE_POSTPROCESS_REPORT_REUSED_NO_NEW_RUN",
+    "read_only_inspection": true,
+    "source_CFD_modified_by_inspection": false,
+    "native_CFD_rerun": false,
+    "copy_native_log_hashes_verified": true,
+    "native_semantic_passed_groups": [
+      "phase",
+      "profiles"
+    ],
+    "native_semantic_failed_groups": [
+      "core",
+      "energy",
+      "flow",
+      "momentum"
+    ],
+    "each_failed_foam_fatal_occurrence_count": 100,
+    "exact_fatal": "FOAM FATAL IO ERROR: Cannot find cellZone metal; Available cellZones: 0()",
+    "original_report_semantically_rejected": false,
+    "why_original_report_semantically_rejected_false": "This _03 original report already recorded groups as FAILED after semantic log scanning; no false positive claim in this report.",
+    "end_state_native_mean_alpha1_at_10s": 0.897245,
+    "native_profile_80_point_coverage_at_10s": {
+      "horizontalProfiles/line_y10mm": {
+        "status": "PASS",
+        "saved_data_points": 80
+      },
+      "horizontalProfiles/line_y20mm": {
+        "status": "PASS",
+        "saved_data_points": 80
+      },
+      "horizontalProfiles/line_y30mm": {
+        "status": "PASS",
+        "saved_data_points": 80
+      },
+      "verticalProfiles/line_x20mm": {
+        "status": "INCOMPLETE",
+        "saved_data_points": 27
+      }
+    },
+    "native_face_power_rows": {
+      "metalTopEnergyPower": {
+        "rows": 1,
+        "first_time": "0",
+        "last_time": "0"
+      },
+      "metalMoldEnergyPower": {
+        "rows": 1,
+        "first_time": "0",
+        "last_time": "0"
+      },
+      "metalBoundaryEnergyPower": {
+        "rows": 1,
+        "first_time": "0",
+        "last_time": "0"
+      }
+    },
+    "native_metal_energy_closure_verified": false,
+    "confirmed_metal_zone_written_to_constant_mesh": false,
+    "specific_foam_loaded_mesh_instance_verified": false,
+    "source_active_full_zone_file_in_original_cfd_verified": false,
+    "new_next_step": "READ_ONLY inspect original-vs-_03 constant metal cellZones and time-local polyMesh metadata; do not start another bulk copy before narrowing why F14 registry shows 0 zones",
+    "new_tool": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_c14_stage07_active_cellzone.py",
+    "stage07_complete": false,
+    "milestone_progress_unchanged": "6/10 = 60%"
+  },
+  "stage07_F14_multitime_registry_evidence_real_WSL_20261124": {
+    "date": "2026-11-24",
+    "source": "Investigador: terminal WSL real audit_c14_stage07_active_cellzone.py",
+    "original_C14_10s_no_CFD_rerun": true,
+    "original_and_03_valid_8960_metal_zone_SHA": "e0826b5fa0f3dac433d239dceee10896f251b97f1e950dd224406381e8baa89e",
+    "source_copy_mesh_points_faces_owner_neighbour_boundary_identical": true,
+    "original_saved_time_directories": 101,
+    "time_local_mesh_directories_found": 0,
+    "failed_F14_native_multi_time_groups": {
+      "core": 100,
+      "energy": 100,
+      "flow": 100,
+      "momentum": 100
+    },
+    "phase_liquid_fraction_volume_mean_t10": 0.897245,
+    "valid_horizontal_profiles_t10": 3,
+    "requested_horizontal_profiles_t10": 3,
+    "vertical_profile_t10_saved_points": 27,
+    "vertical_profile_t10_target_points": 80,
+    "native_face_power_top_contact_total_row_count_each": 1,
+    "native_face_power_only_time_s": 0,
+    "actual_global_energy_conservation_verified": false,
+    "root_cause_hypothesis": "Real WSL controlled comparison reproduces time-loop-dependent registry symptom. Exact C++ cause (mesh.readUpdate or objectRegistry::clear or another lifecycle issue) not established.",
+    "official_F14_source": "https://cpp.openfoam.org/v14/foamPostProcess_8C_source.html",
+    "new_native_diagnostic": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/probe_c14_native_f14_single_vs_multi_time.py",
+    "next_probe_real_WSL_executed": true,
+    "test_scope": "Real 0,0.1,10 independent vs same 3 combined; creates four NEW minimal physical copies only, not 101-state re-postprocess",
+    "old_CFD_or_postprocess_modified": false,
+    "stage": "7/10",
+    "milestones": "6/10",
+    "percent_operational": 60,
+    "f14_synthetic_first_attempt": {
+      "run": "https://github.com/michels-lab/MasterProject/actions/runs/45350301865",
+      "result": "INVALID_DIAGNOSTIC_ONLY",
+      "reason": "Native runner started in each clone's system/ subdirectory, so OpenFOAM Case became .../system and it searched system/system/controlDict; individual trials never reached C14 model. Cannot claim missing-zone multi-time issue from that result.",
+      "root_case_directory_fixed_on_main": true,
+      "enforced_in_unit_regression": true,
+      "next_native_run": "CI head after trial_case = dictionary.parent.parent fix; scientific claim remains pending native results"
+    },
+    "f14_synthetic_corrected_native_comparison": {
+      "run": "https://github.com/michels-lab/MasterProject/actions/runs/45350869304",
+      "status": "SUCCESS",
+      "dataset": "Original C14 two-step 27-cell metal / 27-cell mold synthetic, NOT real V4/T02",
+      "process_working_directory": "trial CASE root, not system/; corrected and regression-tested",
+      "t0_independent": {
+        "time_s": 0,
+        "FOAM_FATAL": 0,
+        "native_table_rows": 1,
+        "passed": true
+      },
+      "t1_independent": {
+        "time_s": 0.001,
+        "FOAM_FATAL": 0,
+        "native_table_rows": 1,
+        "passed": true
+      },
+      "t2_independent": {
+        "time_s": 0.002,
+        "FOAM_FATAL": 0,
+        "native_table_rows": 1,
+        "passed": true
+      },
+      "combined_three_times": {
+        "times_s": [
+          0,
+          0.001,
+          0.002
+        ],
+        "FOAM_FATAL": 0,
+        "native_table_rows": 3,
+        "passed": true
+      },
+      "native_CI_verdict": "SINGLE_AND_MULTITIME_NATIVE_PASS_NO_REGISTRY_FAILURE_REPRODUCED",
+      "scientific_inference": "An inherent generic F14 three-time loop/zone loss is NOT demonstrated by the synthetic test. Actual real 101-state C14 A still has zone FATAL after t0, cause unresolved; requires user's real three-snapshot isolated comparison.",
+      "real_WSL_V4_T02_three_time_executed": false,
+      "no_original_CFD_recompute": true,
+      "no_energy_global_conservation_claim": true
+    },
+    "real_WSL_V4_T02_three_time_result": {
+      "source": "Investigator pasted WSL stdout, 2026-11-24; local JSON not independently fetched",
+      "report": "~/OpenFOAM/C3D04_A_C14_F14_THREE_TIME_ISOLATION_PROBE_01/C3D04_A_F14_NATIVE_SINGLE_VS_MULTITIME_PROBE_REPORT.json",
+      "verdict": "REPRODUCED_NATIVE_MULTITIME_REGISTRY_FAILURE_IN_SAME_SAVED_C14_FIELDS",
+      "individual_times_s": [
+        0,
+        0.1,
+        10
+      ],
+      "individual_pass": [
+        true,
+        true,
+        true
+      ],
+      "individual_fatal_counts": [
+        0,
+        0,
+        0
+      ],
+      "individual_native_rows": [
+        1,
+        1,
+        1
+      ],
+      "combined_pass": false,
+      "combined_fatal_count": 2,
+      "combined_native_rows": 1,
+      "combined_native_row_times_s": [
+        0
+      ],
+      "error": "Cannot find cellZone metal; Available cellZones: 0()",
+      "original_solver_rerun": false,
+      "original_controlDict_untouched": true,
+      "global_energy_conservation_verified": false
+    },
+    "next_integrated_strategy": {
+      "preferred": "Test native grouped multi-time recovery in isolated postprocessing only; F14 generatedCellZone supports cellZone all, equivalent cell membership only if original zone covers every regional metal cell. Compare authentic saved outputs and verify unchanged source; do not alter original fvModels or claim equivalence until measured.",
+      "fallback": "Per-time native processes with consolidated data if grouped recovery cannot be justified or does not pass.",
+      "source": "https://cpp.openfoam.org/v14/generatedCellZone_8C_source.html",
+      "native_test_executed": true,
+      "code_implemented": true,
+      "delivery_commit": "5017ec57e96f74dcdf2172fa572eb6a2dafd62fd",
+      "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_grouped_native_recovery.py",
+      "regressions_added": 5,
+      "gates": [
+        "Exact full metal membership and source/probe hashes",
+        "Three native rho*h values compared at 0,0.1,10 with relative/absolute tolerances 1e-6",
+        "Seven grouped passes each over all saved times (no individual time loop)",
+        "101 finite scalar rows and exact time axes; 80-point final profiles; face-power reconciliation; source hashes unchanged"
+      ],
+      "limitations": [
+        "Grouped native execution observed on real WSL V4/T02; 7/7 groups log-semantic PASS and five audited scalar series 101/101, not blanket field parity",
+        "Two vertical profiles remain 27/80; spatial coverage unresolved",
+        "No global energy conservation or QuickCup validation; native runtime ddt not recovered"
+      ]
+    },
+    "grouped_recovery_real_WSL": {
+      "date": "2026-11-24",
+      "source": "Investigator-pasted WSL stdout; JSON and full native tables remain on laptop",
+      "source_commit": "d7b99974d",
+      "report": "~/OpenFOAM/C3D04_A_C14_GROUPED_NATIVE_RECOVERY_01/C3D04_A_C14_GROUPED_NATIVE_RECOVERY.json",
+      "regression_tests_passed": 5,
+      "regression_tests_total": 5,
+      "groups_passed": [
+        "core",
+        "energy",
+        "phase",
+        "flow",
+        "profiles",
+        "momentum",
+        "top_surface"
+      ],
+      "all_groups_without_fatal": true,
+      "reference_times_s": [
+        0,
+        0.1,
+        10
+      ],
+      "reference_enthalpy_J": [
+        324845.2,
+        324518.7,
+        311527.6
+      ],
+      "grouped_enthalpy_J": [
+        324845.2,
+        324518.7,
+        311527.6
+      ],
+      "absolute_differences_J": [
+        0,
+        0,
+        0
+      ],
+      "equivalence_scope": "rho*h native integral at three selected times, precision of written table only",
+      "scalar_series_rows": {
+        "metalSensibleEnthalpy": 101,
+        "metalMeanLiquidFraction": 101,
+        "metalTopEnergyPower": 101,
+        "metalMoldEnergyPower": 101,
+        "metalBoundaryEnergyPower": 101
+      },
+      "final_outward_energy_power_W": {
+        "top": 117.2792,
+        "contact": 1524.644,
+        "total": 1641.923
+      },
+      "maximum_relative_surface_power_reconciliation_discrepancy": 4.7503433312219475e-7,
+      "profiles_passed": 7,
+      "profiles_requested": 9,
+      "vertical_primitive_points": 27,
+      "vertical_momentum_points": 27,
+      "vertical_target_points": 80,
+      "source_hashes_unchanged": true,
+      "copy_controlDict_unchanged": true,
+      "original_fvModels_sha256": "a4747af8974998e3fe69e3931b80f6d82f92d3ee4d19f471d5179936fa8e6525",
+      "offline_fvModels_sha256": "d57c67f55a88b9958bced88d82ceaafa31f20c57430896109825872dfff5f976",
+      "source_solver_rerun": false,
+      "global_energy_conservation_verified": false,
+      "quickcup_validated": false,
+      "remaining": "Investigate vertical sampling geometry on native mesh; audit additional outputs; integrate fluxes and metal/mold inventories, bilateral interface flux and discrete phase source before balance; no CFD rerun for existing snapshots."
+    },
+    "next_integrated_continuation": {
+      "code": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/continue_c14_stage07_grouped_evidence.py",
+      "commit": "0fd379152277b1d38d687045a1c4edb1702e641b",
+      "regressions_added": 5,
+      "regressions_observed": true,
+      "WSL_executed": true,
+      "scope": "Integrate native heat/advective/total power, nominal latent inventory, mold sensible inventory, all 101 states; native 401-point scan along fixed x/z, followed by 80-point primitive and momentum sampling of supported interior chord in a single grouped 101-state pass; never equate shortened chord with full original 2D line. Original and grouped evidence SHA protected; no CFD.",
+      "remaining": "Mold exterior and mold-side interface flux, discretized fvModel source, full vertical extent comparison, grid/time independence, QuickCup.",
+      "real_result": {
+        "source": "Investigator-pasted WSL stdout 24-Nov-2026; local JSON/CSV not independently downloaded",
+        "source_commit": "ffeaef5ea",
+        "report": "~/OpenFOAM/C3D04_A_C14_ENERGY_VERTICAL_01/C3D04_A_GROUPED_ENERGY_AND_VERTICAL_REPORT.json",
+        "tests_passed": 5,
+        "source_hashes_unchanged": true,
+        "grouped_input_hashes_unchanged": true,
+        "metal_volume_m3": 0.000047921447006662436,
+        "mold_volume_m3": 0.00010287540036379159,
+        "reference_s": 0.1,
+        "final_s": 10,
+        "alpha1_volume_mean": 0.897245,
+        "metal_native_enthalpy_delta_J": -12991.100000000035,
+        "metal_nominal_liquid_latent_delta_J": -7677.03441644834,
+        "mold_nominal_sensible_delta_J": 19318.54788041526,
+        "top_heat_out_J": 1207.263105,
+        "metal_to_mold_heat_out_J": 19462.894400000012,
+        "total_metal_energy_out_J": 20670.15745,
+        "net_metal_boundary_advective_integral_J": 0,
+        "metal_nominal_residual_J": 2.023033551624394,
+        "metal_nominal_residual_relative_to_outward_energy": 0.00009787218875898762,
+        "metal_to_mold_minus_mold_inventory_J": 144.34651958475297,
+        "vertical": {
+          "x_m": 0.02,
+          "z_m": 0.00829925,
+          "mesh_y_extent_m": [
+            -0.04,
+            0
+          ],
+          "original_requested_y_m": [
+            -0.03725,
+            -0.003888888888888886
+          ],
+          "corrected_y_m": [
+            -0.014750105000000001,
+            -0.00005039899999999763
+          ],
+          "native_scan_valid_points": 149,
+          "native_scan_requested_points": 401,
+          "primitive_complete_101_by_80": true,
+          "momentum_complete_101_by_80": true,
+          "original_2D_coverage_equivalent": false
+        },
+        "global_energy_conservation_verified": false,
+        "quickcup_validated": false
+      }
+    },
+    "next_bilateral_flux": {
+      "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_stage07_bilateral_native_flux.py",
+      "commit": "fb966ba1dba4954dabb4d957f2b1a9e570f0253b",
+      "scope": "101 x 8 native patch heat-flux values, independent metal and mold q(), 2496 interface faces each, five mold exterior patches; compare metal q with prior grouped heatFlux and nominal inventories from 0.1 to 10s; isolated explicit harmonic kappa scheme only if needed.",
+      "native_compile_observed": true,
+      "WSL_execution_observed": true,
+      "regressions_added": 4,
+      "global_energy_conservation_verified": false,
+      "real_WSL_result": {
+        "source": "Investigator terminal stdout 2026-11-24, commit 8d1b635ba; raw local files not independently retrieved",
+        "report": "~/OpenFOAM/C3D04_A_C14_BILATERAL_NATIVE_Q_01/C3D04_A_C14_BILATERAL_NATIVE_Q_REPORT.json",
+        "saved_times": 101,
+        "patch_rows": 808,
+        "interface_faces_each": 2496,
+        "paired_geometry_faces_at_10s": 2496,
+        "matched_face_abs_interface_power_residual_W": 1.7034725937727646,
+        "max_metal_contact_relative_difference_vs_grouped_heatFlux": 4.773058032783712e-7,
+        "max_metal_top_relative_difference_vs_grouped_heatFlux": 0.000004748334299565785,
+        "final_patch_q_out_W": {
+          "metal/metalTop": 117.27868049840006,
+          "metal/metal_to_mold": 1524.6443291594894,
+          "mold/moldBottom": 0.0002873468917828769,
+          "mold/moldExterior": 25.71095410637199,
+          "mold/moldRecessRoof": 0.05857628212831006,
+          "mold/moldRecessWall": 0.00627536944699741,
+          "mold/moldTop": 10.168323345978045,
+          "mold/mold_to_metal": -1524.670518304915
+        },
+        "integrals_since_0p1s_J": {
+          "metal_contact": 19462.897313016172,
+          "mold_contact": -19462.487618875242,
+          "metal_top": 1207.2580929086996,
+          "mold_exterior": 142.45895897494808
+        },
+        "interface_signed_integral_J": 0.40969414092978695,
+        "nominal_mold_inventory_plus_outward_q_J": -1.4807794850352707,
+        "nominal_combined_inventory_plus_exterior_q_J": 0.13051585053227654,
+        "original_source_hashes_unchanged": true,
+        "previous_report_hash_unchanged": true,
+        "source_solver_rerun": false,
+        "isolated_mold_scheme_overlay_applied": true,
+        "global_energy_conservation_verified": false,
+        "native_dt_latent_source_verified": false
+      }
+    },
+    "stage07_completed_operationally": true,
+    "stage08_visualization": {
+      "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_visualization_and_solidification.py",
+      "commit": "33daf35888e98190320a34bce10fc3eaf6c3ccc7",
+      "status": "REAL_WSL_VISUALIZATION_AND_SOLIDIFICATION_READY",
+      "scope": "standalone .foam case from 101 grouped saved states, corrected vertical profiles, original native log, bilateral CSV/face data, 101-state volume-weighted phase and momentum analysis. No new CFD or native replay.",
+      "user_handoff": "single functional execution; no manual unit tests",
+      "source_commit": "d9cddf895",
+      "output": "~/OpenFOAM/C3D04_A_C14_VISUALIZATION_01",
+      "foam_file": "C3D04_A_C14.foam",
+      "source_hashes_unchanged": true,
+      "source_solver_rerun": false,
+      "field_inventory": {
+        "metal_common_all_101": 29,
+        "mold_common_all_101": [
+          "T"
+        ],
+        "metal_phi_and_rho_not_common_all_101": true,
+        "postprocessing_families": 21
+      },
+      "final": {
+        "time_s": 10,
+        "metal_T_min_K": 1401.91,
+        "metal_T_volume_mean_K": 1450.7091627651344,
+        "metal_T_max_K": 1471.07,
+        "mold_T_volume_mean_K": 481.7459413749073,
+        "alpha_liquid": 0.8972449752706615,
+        "alpha_solid": 0.1027550247293385,
+        "solid_mass_kg": 0.03358283580064463,
+        "nominal_latent_J": 7677.036264027362,
+        "volume_below_Tsol": 0.04829521188062701,
+        "volume_between_Tsol_Tliq": 0.9517047881193729,
+        "volume_at_or_above_Tliq": 0,
+        "speed_mean_m_s": 0.0018239872269224997,
+        "speed_max_m_s": 0.006013589646581923,
+        "Darcy_mean_s_inv": 1052742.209637602,
+        "Darcy_max_s_inv": 100000000,
+        "liquidlike_speed_mean_m_s": 0.003206989541665255,
+        "mixed_speed_mean_m_s": 0.0018208106637875765,
+        "solidlike_speed_mean_m_s": 6.102217022810532e-7
+      },
+      "first_observed_solid_increase_s": [
+        0.2,
+        0.3
+      ],
+      "peak_nominal_latent_W": 1038.8813013739582,
+      "peak_nominal_latent_interval_s": [
+        7.2,
+        7.3
+      ],
+      "max_saved_speed_m_s": 0.025338494975605794,
+      "max_saved_speed_time_s": 2.8,
+      "global_discrete_energy_conservation_verified": false,
+      "quickcup_validated": false,
+      "GUI_open_observed": false,
+      "provenance": "User supplied WSL stdout; raw local CSVs and files not independently retrieved"
+    }
+  },
+  "stage09_C14_2D_3D_comparison": {
+    "date": "2026-11-24",
+    "priority": "Direct original C14 2D vs C3D04-A cooling curves and spatial profiles before further CFD/mesh changes",
+    "reference_case": "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
+    "visual_case": "~/OpenFOAM/C3D04_A_C14_VISUALIZATION_01",
+    "status": "REAL_WSL_ARCHIVED_C14_2D_3D_COMPARISON_READY",
+    "reference_probe_m": [
+      0.02,
+      0.02,
+      0.005
+    ],
+    "reference_horizontal_y_m": [
+      0.01,
+      0.02,
+      0.03
+    ],
+    "reference_vertical": {
+      "x_m": 0.02,
+      "z_m": 0.005,
+      "y_m": [
+        0.00025,
+        0.03975
+      ],
+      "points": 80
+    },
+    "case_A_mapping": "2D y 0..0.04 m vs 3D y -0.04..0 m: nominal bottom-relative heights correspond to y=-0.03,-0.02,-0.01 m; native geometry membership and transverse section must be checked; current fallback profiles not assumed physically equivalent",
+    "current_3D_vertical": {
+      "x_m": 0.02,
+      "z_m": 0.00829925,
+      "y_m": [
+        -0.014750105,
+        -0.000050399
+      ],
+      "points": 80,
+      "complete_times": 101,
+      "original_2D_full_height_equivalent": false
+    },
+    "required_outputs": [
+      "Cooling curves T(t) at physically homologous stations with actual coordinates, plus volume-weighted mean T if 2D data available",
+      "T(x), T(y), U components/magnitude and alpha1 profiles at common stored times and common physical coordinates; normalized position supplementary only",
+      "Compare cooling rate and phase evolution with common 0.1s temporal support; preserve native 2D dt=0.001s probe if present",
+      "Report differences and missing coverage; no extrapolation outside metal or fake 2D data"
+    ],
+    "blocker": "Comparison complete. Scientific stage09 remains open: discrete energy closure and same-geometry spatial/temporal sensitivity; QuickCup stage10 pending.",
+    "GUI_open_user_confirmed": true,
+    "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/compare_c14_2d_3d_a.py",
+    "commit": "355d6bc0fc7de667c40a82fa09b25d37d31991ce",
+    "doc": "docs/C3D04_A_STAGE09_C14_2D_3D_COMPARISON_20261124_ES.md",
+    "output": "~/OpenFOAM/C3D04_A_C14_2D_3D_COMPARISON_01",
+    "mapping": "centres X/Z from native mesh bounding boxes, y relative to base, common physical x/y positions; 3D centre not previous off-centre z=8.29925 mm; no extrapolation or geometric equivalence",
+    "deliverables": [
+      "interactive offline HTML",
+      "101 common saved-time curves if available",
+      "three horizontal and one central vertical profiles, temperature/velocity/pressure/alpha/gradT",
+      "coverage and RMSE CSV, volume means, preserved 2D native probe files"
+    ],
+    "archived_comparison": {
+      "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/compare_c14_archived_results.py",
+      "commit": "4ddf49b21cbdc360b4369dd09459829dd1fa7b43",
+      "doc": "docs/C3D04_A_STAGE09_ARCHIVED_C14_COMPARISON_20261124_ES.md",
+      "reference_center_probe_samples": 10001,
+      "reference_volumetric_time_count": 101,
+      "reference_spatial_profiles_sampled_in_git": true,
+      "reference_T_mean_10s_K_reconstructed": 1465.1593311513545,
+      "A_T_mean_10s_K": 1450.7091627651344,
+      "delta_mean_K": -14.450168386220184,
+      "reference_solid_fraction_10s": 0.0379407,
+      "A_solid_fraction_10s": 0.1027550247293385,
+      "solid_ratio": 2.70830598089488,
+      "contact_area_volume_2D_m_inv": 75,
+      "contact_area_volume_A_m_inv": 132.3785542852668,
+      "reference_center_T_final_K": 1464.19,
+      "reference_center_alpha_final": 0.964815,
+      "reference_center_first_below_Tliq_s": 4.72,
+      "reference_CFD_snapshots_required": false,
+      "local_sweep_join_executed": true,
+      "output": "~/OpenFOAM/C3D04_A_C14_VISUALIZATION_01/analysis/C14_2D_3D_ARCHIVED_COMPARISON_01",
+      "real_wsl_head": "d838d5fab",
+      "saved_times": 101,
+      "center_results": [
+        {
+          "height_mm": 10,
+          "T_2D_K": 1456.14,
+          "T_3D_K": 1457.06,
+          "RMSE_K": 4.052680447787755,
+          "bias_K": -1.1907920792079252,
+          "crossing_2D_s": [
+            3.3,
+            3.4
+          ],
+          "crossing_3D_s": [
+            2.7,
+            2.8
+          ]
+        },
+        {
+          "height_mm": 20,
+          "T_2D_K": 1464.19,
+          "T_3D_K": 1466.73,
+          "RMSE_K": 6.554826428285531,
+          "bias_K": -1.5092079207920754,
+          "crossing_2D_s": [
+            4.7,
+            4.8
+          ],
+          "crossing_3D_s": [
+            3.5,
+            3.6
+          ]
+        },
+        {
+          "height_mm": 30,
+          "T_2D_K": 1471.45,
+          "T_3D_K": 1470.34,
+          "RMSE_K": 13.155196353118752,
+          "bias_K": -9.622079207920788,
+          "crossing_2D_s": [
+            9.3,
+            9.4
+          ],
+          "crossing_3D_s": [
+            4.5,
+            4.6
+          ]
+        }
+      ],
+      "final_horizontal_RMSE_K_by_angle_0_45_90_135": {
+        "height10": [
+          18.674859467646964,
+          13.268931334135388,
+          18.676904308408677,
+          13.299736369567611
+        ],
+        "height20": [
+          14.160250600142044,
+          10.63234255115022,
+          14.16044397359812,
+          10.691393705920664
+        ],
+        "height30": [
+          12.140315040628646,
+          9.297980593924688,
+          12.140315040628646,
+          9.265289998159814
+        ]
+      },
+      "final_horizontal_common_points": {
+        "height10": [
+          66,
+          80,
+          66,
+          80
+        ],
+        "height20": [
+          68,
+          80,
+          68,
+          80
+        ],
+        "height30": [
+          70,
+          80,
+          70,
+          80
+        ]
+      },
+      "final_vertical": {
+        "RMSE_K": 3.7499474996324884,
+        "bias_K": -0.8836250000000121,
+        "max_abs_K": 8.44,
+        "common_points": 80
+      },
+      "final_contact_flux_W_m2": {
+        "reference": 231179.25,
+        "A": 240337.19362396878
+      },
+      "final_contact_power_density_W_m3": {
+        "reference": 17338443.75,
+        "A": 31815490.232327934
+      },
+      "source_solver_rerun": false,
+      "native_sampling_rerun": false,
+      "provenance": "Actual WSL stdout supplied by researcher, local CSVs not independently retrieved"
+    }
+  },
+  "stage09_multidirectional_3D": {
+    "status": "EXISTING_SWEEPS_CONFIRMED_USABLE_BY_REAL_ARCHIVED_COMPARISON",
+    "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/analyze_c14_a_multidirectional.py",
+    "commit": "acdf8625bdb9eff327471a31ba298fdfb18b0ad4",
+    "doc": "docs/C3D04_A_STAGE09_MULTIDIRECTIONAL_20261124_ES.md",
+    "source": "~/OpenFOAM/C3D04_A_C14_VISUALIZATION_01",
+    "output": "~/OpenFOAM/C3D04_A_C14_MULTIDIRECTIONAL_01",
+    "saved_times_requested": 101,
+    "diameters": 12,
+    "vertical_lines": 5,
+    "radial_angular_samples": 8,
+    "section_midpoint_grid": [
+      41,
+      41
+    ],
+    "section_area_exact": false,
+    "source_solver_rerun": false,
+    "notes": "Existing 2D comparison still separate and pending actual reference; no CFD or manual tests. Radial velocity projections and coverage recorded; no extrapolation.",
+    "foamlens_export": {
+      "status": "CODE_PUBLISHED_LOCAL_EXPORT_PENDING",
+      "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_foamlens_sweeps.py",
+      "commit": "f726fce3804b0843dc554dc0ef45553d19b980b7",
+      "destination": "~/OpenFOAM/C3D04_A_C14_VISUALIZATION_01/postProcessing/metal/FoamLensSweeps",
+      "profile_files": 2929,
+      "section_series_files": 3,
+      "source_CSV_preserved": true,
+      "source_solver_rerun": false,
+      "native_sampling_rerun": false,
+      "compatibility_basis": "FoamLens frontend index.html profileHeaderTokens, parseSpatialProfileFile, profileTimeFromFile, profileOutputPathFromFile, fastOpenFOAMKind, parseFile; runtime import not observed",
+      "user_preference": "Persist data directly in case for FoamLens; HTML secondary only"
+    }
+  },
+  "stage09_C14_full_runtime_parity": {
+    "date": "2026-11-24",
+    "status": "REAL_WSL_FAITHFUL_C14_RUNTIME_READY",
+    "owner_requirement": "Faithful 3D copy of C14 including runtime functionObjects and sampling cadence; only mesh-dependent coordinates/patches adapted.",
+    "original_controlDict_byte_identical_at_launch": true,
+    "source_full_run": "~/OpenFOAM/C3D04_A_C14_FLUID_SOLID_FULL_10S_RUN_01",
+    "source_stage_generator": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/stage_c14_3d_case_a.py",
+    "source_fileset": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_source_fidelity.py",
+    "omitted_runtime_dictionaries": [
+      "system/functions",
+      "system/researchDiagnostics",
+      "system/lineProfiles"
+    ],
+    "native_2D_probe_dt_s": 0.001,
+    "existing_3D_saved_field_dt_s": 0.1,
+    "required_native_runtime_probe_samples_target": 10001,
+    "planned": "Prepare separate same-V4/T02 3D C14 reproduction from t0 with original functionObjects, only coordinate/patch/syntax changes necessary, preserve 10s/dt=.001/writeInterval=100 and base run; verify native cadence and diagnostic coverage, no claim until actual run. No mesh/time study before baseline diagnostic parity if researcher prioritizes fidelity.",
+    "new_run_executed": true,
+    "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_a_faithful_runtime.py",
+    "commit": "7f528b69e03023b9dd4106817807a07bc44fa6d5",
+    "doc": "docs/C3D04_A_STAGE09_FAITHFUL_C14_RUNTIME_20261124_ES.md",
+    "new_run_output": "~/OpenFOAM/C3D04_A_C14_FAITHFUL_RUNTIME_10S_01",
+    "native_diagnostic_parity_verified": true,
+    "additional_profile_lines": 13,
+    "original_profile_lines": 4,
+    "native_runtime_functionObjects": "original researchDiagnostics unchanged; functions/lineProfiles coordinates mapped; extra separate profiles",
+    "real_wsl_head": "97463be12",
+    "actual_solver_steps": 10000,
+    "actual_final_time_s": 10,
+    "solver_rc": 0,
+    "probe_xyz_m": [
+      0.0259,
+      -0.02,
+      0.0259
+    ],
+    "probe_fields": [
+      "T",
+      "U",
+      "p_rgh",
+      "rho",
+      "phaseChangeSource:alpha1"
+    ],
+    "probe_samples_per_field": 10001,
+    "probe_exact_cadence_s": 0.001,
+    "reductions_count": 12,
+    "reduction_times_each": 101,
+    "derived_fields_audited": 15,
+    "derived_field_times_each": 101,
+    "canonical_profile_files": 1717,
+    "topFlow_native_files": 101,
+    "horizontal_valid_points_by_height_0_45_90_135": {
+      "10": [
+        68,
+        80,
+        68,
+        80
+      ],
+      "20": [
+        70,
+        80,
+        70,
+        80
+      ],
+      "30": [
+        72,
+        80,
+        72,
+        80
+      ]
+    },
+    "vertical_lines_full": 5,
+    "input_hashes_unchanged": true,
+    "base_evidence_unchanged": true,
+    "controlDict_sha256": "c6db4389d758c31259285e18c8b3cef9fe945767ace1ee3fe147a8e286d7a9ec",
+    "researchDiagnostics_sha256": "58cf0db3e07fce65ba7b2cb797ef9cb62949dc233a716ad63d64af491a6d1ff3",
+    "solver_log_sha256": "c1a0028504e04397bc00b7ecdb40eafa3cf5c046a8b0b0d73f6859946843676a",
+    "foamLog_rc": 0,
+    "missing_or_incomplete": [],
+    "preferred_reference_for_future_analysis": true,
+    "provenance": "Actual researcher WSL stdout, not direct retrieval of new run field values.",
+    "git_archive": {
+      "status": "SCIENTIFIC_ARCHIVE_INCLUDED_IN_PUBLICATION_COMMIT",
+      "path": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful",
+      "manifest": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/analysis_results/GIT_PUBLICATION_MANIFEST.json",
+      "files": 3726,
+      "bytes": 176484972,
+      "excluded_calculated_volume_times": true,
+      "excluded_generated_mesh": true
+    },
+    "native_analysis": {
+      "status": "REAL_WSL_EXACT_REPRODUCTION_AND_BILATERAL_SAVED_STATE_DIAGNOSTIC_READY",
+      "doc": "docs/C3D04_A_STAGE09_FAITHFUL_NATIVE_ANALYSIS_20261124_ES.md",
+      "thermal_energy_csv": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/analysis_results/faithful_native_analysis_20261124/thermal_energy_101.csv",
+      "native_probe_temperature_rmse_K": 6.7058704356831935,
+      "probe_T_final_2D_K": 1464.19,
+      "probe_T_final_3D_K": 1466.36,
+      "probe_first_below_liquidus_3D_s": 3.451,
+      "probe_first_below_liquidus_2D_s": 4.72,
+      "volume_mean_T_reconstructed_3D_K": 1450.727322911963,
+      "solid_fraction_final_3D": 0.1027550247293385,
+      "latent_peak_native_W": 1038.793,
+      "latent_peak_time_s": 7.3,
+      "metal_energy_residual_inventory_0p1_to_10_J": 1.5140835516422158,
+      "metal_energy_residual_power_0p1_to_10_J": -2.9287647000164725,
+      "metal_energy_residual_inventory_0_to_10_J": -164.09061644837948,
+      "metal_energy_residual_power_0_to_10_J": -168.53346470003817,
+      "local_audit_entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_faithful_a_fields_and_energy.py",
+      "local_audit_executed": true,
+      "discrete_conservation_verified": false,
+      "all_606_primary_files_identical": true,
+      "all_primary_RMSE_zero": true,
+      "volume_mean_T_direct_3D_K": 1450.7091627651344,
+      "mold_volume_mean_T_K": 481.7459413749073,
+      "maximum_saved_speed_m_s": 0.025338494975605794,
+      "maximum_saved_speed_time_s": 2.8,
+      "combined_nominal_energy_residual_0p1_to_10_J": 0.03051585055555961,
+      "combined_nominal_energy_residual_0_to_10_J": -6.421036614093225,
+      "interface_signed_energy_residual_0p1_to_10_J": 0.4096941409349939,
+      "mold_nominal_residual_0p1_to_10_J": -1.4807794850352707,
+      "q_reused_on_exact_input_field_identity": true,
+      "local_csv_publication_pending": true,
+      "base_and_faithful_unchanged": true
+    }
+  },
+  "planned_200s_campaign": {
+    "date": "2026-11-24",
+    "priority": "C14-3DA first; four authorized cases only",
+    "status": "WSL_ALL_SIX_COMPACT_PREPARED_NO_CFD",
+    "plan": "docs/granada/MAESTRIA_CAMPANA_B14_C14_200S_PLAN_20261124_ES.md",
+    "original_10s_preserved": true,
+    "physical_validation": false,
+    "scope": "C14 2D/3DA/3DB; B14 2D only; FS independent",
+    "proposed_dt_s": 0.001,
+    "proposed_end_s": 200,
+    "proposed_write_interval_steps": 100,
+    "storage_and_runtime_audit_required": true,
+    "preparer": "tools/prepare_campaign_200s.py",
+    "preparer_commit": "988cc07539577a597d589ae3a70bcc07253ba0c2",
+    "prepared_observed": 4,
+    "run_observed": 0,
+    "total_planned": 4,
+    "case_A_priority_status": "GRANADA_CAPPED_MPI_INTEGRATED_EXECUTOR_PUBLISHED_WSL_PENDING",
+    "case_A_priority_doc": "docs/C3D04_A_GRANADA_200S_ADAPTIVE_CAPPED_20261125_ES.md",
+    "case_A_priority_command": "tools/run_case_a_200s_granada.py --ranks 8 --max-dt 0.025 --publish",
+    "case_A_target": "~/OpenFOAM/CAMPAIGN_200S_01/C14-3DA-200s",
+    "case_A_steps": 200000,
+    "case_A_saved_times": 2001,
+    "case_A_probe_samples_per_field": 200001,
+    "case_A_new_run_observed": false,
+    "source_head_reported": "3ffe0b56a",
+    "resource_evidence": {
+      "basis": "investigator supplied WSL stdout, not direct access to laptop",
+      "per_case_projected_bytes": {
+        "C14-2D-200s": 15093610368,
+        "B14-2D-200s": 15093610368,
+        "C14-3DA-200s": 23622314768,
+        "B14-3DA-200s": 23622314768,
+        "C14-3DB-200s": 300142613142,
+        "B14-3DB-200s": 300142613142
+      },
+      "projected_total_bytes": 677717076556,
+      "free_bytes_WSL": 931037851648,
+      "all_six_fit_estimate": true,
+      "windows_host_volume_free_verified": false
+    },
+    "next": "Run corrected four-case transfer runner on lab; no B14 3D.",
+    "compact_storage": {
+      "authorized": true,
+      "script": "tools/compact_campaign_200s.py",
+      "script_commit": "50d3bbd7750756d7d854eaa2a6f8d69157a3341f",
+      "plan": "docs/granada/MAESTRIA_CAMPANA_200S_ALMACENAMIENTO_COMPACTO_20261124_ES.md",
+      "volume_interval_s": 1,
+      "diagnostic_interval_s": 0.1,
+      "probe_interval_s": 0.001,
+      "momentum_volume_interval_s": 1,
+      "volume_states": 201,
+      "profile_states": 2001,
+      "probe_samples": 200001,
+      "dense_prepared_observed": 6,
+      "compact_prepared_observed": 6,
+      "compact_cfd_observed": 0,
+      "static_ci_url": "https://github.com/michels-lab/MasterProject/actions/runs/45516133349",
+      "static_ci_status": "completed/success",
+      "actual_storage_verified": false,
+      "resource_evidence": {
+        "source": "user-supplied WSL stdout; not direct access to laptop",
+        "date": "2026-11-24",
+        "script_commit": "50d3bbd7750756d7d854eaa2a6f8d69157a3341f",
+        "reported_origin_main": "8d8fff3a5",
+        "prepared": 6,
+        "solver_executed": false,
+        "previous_projected_bytes": 677717076556,
+        "compact_projected_bytes": 195999917264,
+        "projected_reduction_percent": 71.0793893138969,
+        "free_bytes_WSL": 930909974528,
+        "all_fit_WSL_estimate": true,
+        "windows_physical_capacity_verified": false,
+        "per_case_projected_bytes": {
+          "C14-2D-200s": 5865541742,
+          "B14-2D-200s": 5865541742,
+          "C14-3DA-200s": 6722248179,
+          "B14-3DA-200s": 6722248179,
+          "C14-3DB-200s": 85412168711,
+          "B14-3DB-200s": 85412168711
+        },
+        "static_ci": {
+          "run_id": 45516133349,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        "native_split_cadence_verified": false
+      },
+      "native_split_cadence_verified": false
+    },
+    "lab_transfer": {
+      "status": "INPUT_TRANSFER_PUBLISHED_MANIFEST_VERIFIED",
+      "branch": "transfer/campaign-200s-compact-inputs-v1",
+      "commit": "ca7db498b0cfd8760c63e28c8b9b1e093268e085",
+      "archive_bytes": 85103418,
+      "archive_sha256": "c7687e03296e7e310512e6a61f8b436052430226dee3c51fb61d27c6fb23ea9d",
+      "parts": 3,
+      "cases": 6,
+      "solver_commit": "50d3bbd7750756d7d854eaa2a6f8d69157a3341f",
+      "transfer_script_commit": "b52c3ee4964e09bad219c5a55eeb3df9337c50ed",
+      "static_ci_run": 45523141937,
+      "static_ci_conclusion": "success",
+      "lab_import_verified": false,
+      "lab_cfd_verified": false,
+      "local_compact_A_status": "RUN_INCOMPLETE_PRESERVED",
+      "local_compact_A_failure_cause": "not yet inspected; request report before assuming lab readiness"
+    },
+    "storage_audit": {
+      "date": "2026-11-24",
+      "source": "investigator du -sh / du -ah stdout, rounded allocated MiB",
+      "reference": "C3D04_A_C14_FAITHFUL_RUNTIME_10S_01",
+      "postprocessing_MiB": 110,
+      "logs_MiB": 12,
+      "solver_log_MiB": 28,
+      "snapshots_MiB": {
+        "5": 5.9,
+        "10": 6.3,
+        "0.1": 5.1
+      },
+      "canonical_profiles_MiB": 53,
+      "raw_profiles_MiB": 53.3,
+      "topFlow_MiB": 3.2,
+      "probe_MiB": 1.6,
+      "known_estimate_bias": "all A postprocessing and logs scaled by B total cell ratio, not appropriate for probes, fixed-count lines, scalar reductions or per-step logs",
+      "next": "inspect B actual snapshot sizes and A compact incomplete error; decide minimal archive and binary/compression compatibility before replacing published inputs",
+      "physical_model_changed": false,
+      "published_transfer_unchanged": true
+    },
+    "storage_decision": {
+      "date": "2026-11-24",
+      "retain_published_compact_inputs": true,
+      "ascii": true,
+      "compression": false,
+      "remove_derived_fields": false,
+      "retain_diagnostics": true,
+      "dt_s": 0.001,
+      "profiles_s": 0.1,
+      "volumes_s": 1,
+      "estimate_not_actual": true
+    },
+    "authorized_cases": [
+      "C14-3DA-200s",
+      "C14-2D-200s",
+      "B14-2D-200s",
+      "C14-3DB-200s"
+    ],
+    "excluded_cases": [
+      "B14-3DA-200s",
+      "B14-3DB-200s"
+    ],
+    "historical_input_archive_cases": 6,
+    "authorized_projected_bytes": 103865500374,
+    "lab_runner_commit": "3deb781c0f1a87cb84244fdb3c748b39dbce3fa4",
+    "lab_openfoam_confirmed": "14-a4867fc914c1",
+    "uncapped_failure_reported": {
+      "time_s": 0.7,
+      "deltaT_s": 0.02,
+      "max_Courant": 0.193601,
+      "thermo_initial_temperature_K": -296.103,
+      "status": "RUN_INCOMPLETE_PRESERVED",
+      "provenance": "investigator console reported in prior conversation; local direct reread pending"
+    },
+    "case_A_experimental": {
+      "maxCo": 0.25,
+      "maxDeltaT_s": 0.025,
+      "mpi_ranks": 8,
+      "initial_dt_s": 0.001,
+      "volume_interval_s": 1,
+      "diagnostic_interval_s": 0.1,
+      "probe_interval": "every actual step",
+      "pilot_s": 3,
+      "run_observed": false
+    }
+  },
+  "stage09_temporal_sensitivity": {
+    "status": "DEFERRED_BY_RESEARCHER_PRIORITY_200S",
+    "doc": "docs/C3D04_A_STAGE09_TEMPORAL_SENSITIVITY_20261124_ES.md",
+    "entrypoint": "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_a_temporal_sensitivity.py",
+    "dt_s": [
+      0.001,
+      0.0005,
+      0.00025
+    ],
+    "write_intervals": [
+      100,
+      200,
+      400
+    ],
+    "same_saved_times": 101,
+    "native_probe_samples": [
+      10001,
+      20001,
+      40001
+    ],
+    "mesh": "V4/T02 unchanged",
+    "new_runs_executed": false,
+    "spatial_plan": "Refine actual T02 blockMeshDict without geometry changes; levels not selected or generated",
+    "independence_verified": false,
+    "discrete_conservation_verified": false
+  },
+  "adaptive_200s_campaign": {
+    "status": "FOUR_PREPARED_C14_2D_RUNNING_A_FAILED_PRESERVED",
+    "authorized_cases": [
+      "C14-3DA-200s",
+      "C14-2D-200s",
+      "B14-2D-200s",
+      "C14-3DB-200s"
+    ],
+    "fixed_lab_campaign_preserved": true,
+    "source_input_branch": "transfer/campaign-200s-compact-inputs-v1",
+    "source_archive_sha256": "c7687e03296e7e310512e6a61f8b436052430226dee3c51fb61d27c6fb23ea9d",
+    "initial_dt_s": 0.001,
+    "max_dt_s": null,
+    "max_co": 0.25,
+    "profile_interval_s": 0.1,
+    "volume_interval_s": 1,
+    "probe_interval": "actual adaptive solver step",
+    "prepared_observed": 4,
+    "completed_observed": 0,
+    "runner_commit": "93e3b899ab264c551582c28e8a95a50a34e5cc3c",
+    "documentation": "docs/granada/MAESTRIA_CAMPANA_ADAPTATIVA_200S_20261124_ES.md",
+    "max_deltaT_policy": "omit explicit maxDeltaT; retain native limits and maxCo",
+    "root": "CAMPAIGN_200S_ADAPTIVE_UNCAPPED_01",
+    "result_prefix": "results/campaign-200s-adaptive-uncapped-v1/",
+    "last_observed_failure": "no .1s controls found in functions; no CFD",
+    "runtime_observation": {
+      "source": "investigator WSL stdout",
+      "date": "2026-11-24",
+      "prepared": 4,
+      "complete_confirmed": 0,
+      "case_A": {
+        "status": "RUN_INCOMPLETE_PRESERVED",
+        "first_step_s": 0.001,
+        "error": "incomplete solver",
+        "root_cause": "unknown; inspect native solver log and exit evidence"
+      },
+      "case_C14_2D": {
+        "status": "RUNNING_LAST_OBSERVED",
+        "last_observed_time_s": 14,
+        "steps": 1728,
+        "dt_s": 0.02,
+        "fixed_equivalent_steps": 14000,
+        "first_second_cadence_gate": "PASS",
+        "physical_validation": false
+      },
+      "other_cases": "not yet observed running",
+      "native_cadence_verified_for": [
+        "C14-2D-200s"
+      ]
+    }
+  },
+  "integrated_sync_20261125": {
+    "document": "docs/granada/MAESTRIA_ESTADO_INTEGRADO_20261125_ES.md",
+    "evidence_scope": "investigator reported console observations recovered from project conversations; no direct remote log or archived field verification in this sync",
+    "operational_milestones_unchanged": true,
+    "physical_validation": false,
+    "fixed_compact_lab": {
+      "status": "SOLVER_COMPLETE_COMPACT_AUDITED_REPORTED",
+      "solver_completed_reported": true,
+      "steps": 200000,
+      "final_time_s": 200,
+      "publication_verified": false,
+      "publication_blocker": "GitHub authentication",
+      "preserve_outputs": true
+    },
+    "adaptive_pc": {
+      "status": "FAILED_PRESERVED_REPORTED",
+      "error": "Negative initial temperature T0: -296.103",
+      "time_s_reported": 0.7,
+      "solver_completed": false
+    },
+    "lab_mpi_launch": {
+      "status": "BLOCKED_BEFORE_NEW_CFD_REPORTED",
+      "error": "RuntimeError: load Foundation14"
+    },
+    "fs_c08_separate": true
+  },
+  "integrated_history": "docs/granada/MAESTRIA_ESTADO_INTEGRADO_20261127_ES.md",
+  "campaign_200s_update_20261127": {
+    "fixed_laptop": {
+      "solver_completed_observed": true,
+      "final_time_s": 200,
+      "volume_times": 201,
+      "audit_and_publication_verified": false
+    },
+    "fixed_lab": {
+      "reported_audited": true,
+      "manifest_verified": true,
+      "manifest_commit": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
+      "manifest_blob_sha": "1631f7f1a205374b34da12a5def805e7677d0338",
+      "final_time_s": 200,
+      "solver_steps": 200000,
+      "execution_mode": "serial",
+      "physical_validation": false,
+      "binary_archive_verified": false
+    },
+    "adaptive_mpi_capped": {
+      "solver_completed": false,
+      "last_time_s": 0.68
+    },
+    "adaptive_mpi_uncapped": {
+      "solver_completed": false,
+      "last_time_s": 0.7
+    },
+    "scientific_gates_changed": false
+  },
+  "native_thermal_diagnostic_observed": {
+    "report": "docs/granada/C3D04_A_NATIVE_THERMAL_OBSERVED_20261127_ES.md",
+    "solver_exit": 1,
+    "foamLog_exit": 0,
+    "completed_steps": 51,
+    "failed_step": 52,
+    "last_completed_s": 0.66,
+    "failed_s": 0.68,
+    "max_dt_s": 0.025,
+    "dt_failure_s": 0.02,
+    "co_before_failure": 0.188631,
+    "negative_T0_K": [
+      -134.195,
+      -139.172
+    ],
+    "physical_validation": false
+  },
+  "native_mesh_check_observed_20261127": {
+    "metal": {
+      "cells": 8960,
+      "max_nonorth_deg": 77.9304,
+      "mean_nonorth_deg": 15.1948,
+      "faces_above_70": 276,
+      "min_volume_m3": 1.16841e-10,
+      "min_edge_m": 0.00018,
+      "max_aspect": 20.1147,
+      "max_skewness": 2.04495,
+      "mesh_ok": true
+    },
+    "mold": {
+      "cells": 12352,
+      "max_nonorth_deg": 82.0581,
+      "mean_nonorth_deg": 22.1571,
+      "faces_above_70": 232,
+      "min_volume_m3": 2.61448e-10,
+      "max_aspect": 22.711,
+      "max_skewness": 2.84161,
+      "mesh_ok": true
+    },
+    "phase": {
+      "Tsol_K": 1423,
+      "Tliq_K": 1473,
+      "L_J_kg": 228600,
+      "Cp_J_kgK": 827,
+      "rho_kg_m3": 6820,
+      "relax": 0.1,
+      "alpha1e": 0.8
+    },
+    "root_cause_proven": false,
+    "mesh_modified": false,
+    "new_solver_run": false
+  },
+  "native_fixed_local_comparison_20261127": {
+    "source": "C3D04_A_C14_FAITHFUL_RUNTIME_10S_01",
+    "postprocess": "criticalCellsFixed_20261127_041041",
+    "mesh_files_cmp_pass": true,
+    "metal_coordinates_m": [
+      [
+        0.03982,
+        -0.0398994,
+        0.01198
+      ],
+      [
+        0.03982,
+        -0.0398994,
+        0.03982
+      ],
+      [
+        0.0406121,
+        -0.0396386,
+        0.0406121
+      ]
+    ],
+    "times_s": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "T_K": [
+      [
+        1486.72,
+        1486.72,
+        1484.91
+      ],
+      [
+        1479.37,
+        1479.37,
+        1476.59
+      ],
+      [
+        1473.52,
+        1473.52,
+        1470.79
+      ],
+      [
+        1469.6,
+        1469.59,
+        1466.74
+      ],
+      [
+        1466.4,
+        1466.39,
+        1463.29
+      ],
+      [
+        1463.55,
+        1463.55,
+        1460.27
+      ],
+      [
+        1460.95,
+        1460.95,
+        1457.53
+      ]
+    ],
+    "alpha1": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0.993262
+      ],
+      [
+        0.987907,
+        0.987898,
+        0.976596
+      ],
+      [
+        0.974919,
+        0.97491,
+        0.962614
+      ],
+      [
+        0.963403,
+        0.963395,
+        0.950372
+      ],
+      [
+        0.952909,
+        0.952903,
+        0.939297
+      ]
+    ],
+    "adaptive_probe0_observed": [
+      [
+        0.5,
+        1344.92
+      ],
+      [
+        0.6,
+        1720.55
+      ],
+      [
+        0.62,
+        2139.02
+      ],
+      [
+        0.64,
+        620.709
+      ],
+      [
+        0.66,
+        744.115
+      ]
+    ],
+    "new_solver_run": false,
+    "root_cause_proven": false,
+    "physical_validation": false
+  },
+  "native_fixed_mpi_control_observed_20261127": {
+    "source": "Investigator WSL pasted output Pasted text(20261127-110906).txt",
+    "case_dir": "~/OpenFOAM/C14_A_FIXED_MPI_CONTROL/run-BVjb4qLT",
+    "source_dir": "~/OpenFOAM/C14_A_THERMAL_DIAGNOSTICS/run-1yPa6StR",
+    "solver": "foamMultiRun",
+    "mpi_ranks_requested": 8,
+    "adjustTimeStep": false,
+    "deltaT_s": 0.001,
+    "endTime_s": 0.7,
+    "solver_exit": 0,
+    "native_end": true,
+    "finalising_parallel_run": true,
+    "completed_steps_expected": 700,
+    "completed_steps_independently_counted": false,
+    "constant_initial_system_except_controlDict_diff_pass": true,
+    "partition_addressing_byte_identity_verified": false,
+    "times_s": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "metal_Tmin_K": [
+      1484.91,
+      1476.29,
+      1470.44,
+      1466.3,
+      1462.72,
+      1459.57,
+      1456.73
+    ],
+    "metal_Tmax_K": [
+      1499.98,
+      1499.98,
+      1499.98,
+      1499.98,
+      1499.98,
+      1499.98,
+      1499.98
+    ],
+    "final_alpha1_min": 0.936123,
+    "final_alpha1_max": 1,
+    "final_mold_Tmin_K": 299.765,
+    "final_mold_Tmax_K": 478.617,
+    "physical_validation": false,
+    "root_cause_exclusive_proven": false,
+    "adaptive_production_resolved": false,
+    "original_campaign_modified": false,
+    "next_decision": "Retain original failures as evidence. No unilateral A-only numerical settings changes. A new uniform adaptive sensitivity pilot for all four cases requires investigator approval; candidate common cap 0.005 s, not established stable."
+  },
+  "A2_mesh_pilot_20261127": {
+    "status": "CODE_PUBLISHED_NATIVE_EXECUTION_PENDING",
+    "original_preserved": true,
+    "scope": "interior vertex sweep only; no CFD; FoamLens diagnostic fields",
+    "runner": "tools/run_a2_mesh_quality_foamlens.py",
+    "protocol": "docs/granada/C3D04_A2_FOAMLENS_PILOT_20261127_ES.md",
+    "progress_unchanged": true
+  },
+  "ab_review_handoff_20261210": {
+    "date": "2026-12-10",
+    "report": "docs/granada/HANDOFF_REVISION_AB_20261210_ES.md",
+    "source_main": "286dbd15b7aed460309f9faeb7384857dd17be38",
+    "case_A_sha": "2742ccdbfa02b4ca83ea09ad24f9c929788fb97d",
+    "case_B_sha": "bc50f19a09e54df06ebe621e59042a4102efb1f5",
+    "scope": "documentary review, existing evidence first",
+    "A_priority": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-05",
+      "A-07",
+      "A-08"
+    ],
+    "B_priority": [
+      "B-02",
+      "B-04",
+      "B-01",
+      "AB-05"
+    ],
+    "conditional": [
+      "B-03"
+    ],
+    "new_CFD_requires_approval": [
+      "A-04",
+      "A-06"
+    ],
+    "B_quadrature_existing": true,
+    "installed_F14_source_verified": false,
+    "root_cause_proven": false,
+    "solver_executed": false,
+    "milestones_changed": false,
+    "physical_validation": false,
+    "claude_log_modified": false
+  },
+  "hotspot_campaign_20270102": {
+    "scope": "17 native sampling lines, not volume, no milestone changes",
+    "source_fixed_200s": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
+    "central_probe_first_zero_s": 120,
+    "volume_mean_first_zero_s": 132,
+    "full_spatial_analysis": "PASSED",
+    "diagnostic_commit": "1660f63cb89af26b81a2a5e3bca0d7049a11f9a4",
+    "diagnostic_run": 53259108446,
+    "report": "docs/QUICKCUP_HOTSPOT_THERMOCOUPLE_ES.md",
+    "solver_executed": false,
+    "physical_validation": false,
+    "milestones_changed": false,
+    "verified_run": 53260827136,
+    "verified_job": 164939498370,
+    "sampled_states": 2001,
+    "samples_per_state": 1300,
+    "eligible_spatial_candidates": 1300,
+    "phase_roundoff_corrections": {
+      "tolerance": 1e-12,
+      "count": 449,
+      "max_abs_correction": 3.36049e-16
+    },
+    "latest_spatial_summary": "reports/quickcup-hotspot/spatial_A_fixed_200s_summary.json",
+    "sampled_last_liquid": [
+      {
+        "threshold": 0.01,
+        "last_sample_above_s": 131.8,
+        "right_censored": false,
+        "sample_count": 5,
+        "height_min_mm": 25.25,
+        "height_max_mm": 27.250000000000004,
+        "distinct_sample_xyz_m": [
+          [
+            0.0259,
+            -0.01475,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.014249999999999999,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.013749999999999998,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.013249999999999998,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.012749999999999997,
+            0.0259
+          ]
+        ]
+      },
+      {
+        "threshold": 0.001,
+        "last_sample_above_s": 131.9,
+        "right_censored": false,
+        "sample_count": 6,
+        "height_min_mm": 24.75,
+        "height_max_mm": 27.250000000000004,
+        "distinct_sample_xyz_m": [
+          [
+            0.0259,
+            -0.01525,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.01475,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.014249999999999999,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.013749999999999998,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.013249999999999998,
+            0.0259
+          ],
+          [
+            0.0259,
+            -0.012749999999999997,
+            0.0259
+          ]
+        ]
+      }
+    ],
+    "installed_position_selected": false,
+    "prior_diagnostic": "pending rerun after strict consumed-field diagnostics"
+  }
+}

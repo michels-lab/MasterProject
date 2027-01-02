@@ -1,3 +1,5 @@
+> **ACTUALIZACIÓN CANÓNICA C3D-02 / 18-11-2026 — adenda posterior:** estos ensayos independientes del 12–15 de noviembre son historia preservada. El 18-11 se ejecutó una ablación distinta de STL v2 sobre una malla de DOS materiales: hierro v2 + arena antigua → **1 metal / 274,788 arena**; hierro antiguo + arena v2 → **85,350 metal / 0 arena**. Ambas rechazadas; los diagnósticos actuales están en [bitácora nueva](C3D_02_ABLACION_STL_V2_20261118_ES.md), junto al [estudio de la malla del doctor](C3D_02_REFERENCIA_DOCTOR_Y_OPCIONES_MALLADO_20261118_ES.md). No confundirlas con las dos mallas independientes históricas de este documento. CFD 3D no ejecutado.
+
 ## 15-11-2026 — Localización de defectos: exportación VTK REAL y análisis geométrico reproducible
 
 El investigador ejecutó `bash scripts/inspect_extracted_mesh_quality.sh` tras descargar la implementación mediante `git pull`. Las opciones **`checkMesh -allGeometry -allTopology -writeSurfaces -writeSets`** fueron aceptadas por Foundation 14. El comando operó exclusivamente sobre **COPIAS** de la malla de hierro y de la arena ya extraída bajo `quality_evidence_01/`.
@@ -14,7 +16,7 @@ Existe además un **archivo `mold/postProcessing/checkMesh/constant/twoInternalF
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 python3 scripts/analyze_bad_mesh_vtk.py
 ```
 
@@ -36,7 +38,7 @@ Este script es solo lectura y **no debe confundirse con mejora de calidad**. El 
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/inspect_extracted_mesh_quality.sh
 ```
 
@@ -55,7 +57,7 @@ bash scripts/inspect_extracted_mesh_quality.sh
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/extract_mold_zone_copy.sh
 ```
 
@@ -85,7 +87,7 @@ bash scripts/extract_mold_zone_copy.sh
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/measure_mold_zone_volume.sh
 ```
 
@@ -108,7 +110,7 @@ Se ejecuta UNA sola vez en `~/OpenFOAM/C3D02_materials/mold_zoned_l2_01`; nunca 
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/test_mold_geometric_zone.sh
 ```
 
@@ -132,7 +134,7 @@ La superficie es geométricamente válida **según las pruebas realizadas por su
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/test_mold_level3_castellation.sh
 ```
 
@@ -149,7 +151,7 @@ El script muestra cuántas celdas se retienen ANTES de snapping, volumen total, 
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/inspect_mold_leak.sh
 ```
 
@@ -168,7 +170,7 @@ bash scripts/inspect_mold_leak.sh
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/try_mold_offface.sh
 ```
 
@@ -177,7 +179,7 @@ bash scripts/try_mold_offface.sh
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/resume_material_meshes.sh
 ```
 
@@ -212,7 +214,7 @@ Cada malla tiene una sola `geometry` de `snappyHexMesh`, una superficie cerrada 
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/run_material_meshes.sh
 ```
 
@@ -226,4 +228,4 @@ El script crea una sola carpeta `~/OpenFOAM/C3D02_materials` con subcarpetas `me
 - **Contactos:** las dos mallas independientes **no poseen aún parches `mappedWall` recíprocos**. Debemos estudiar posición de las superficies, áreas, orientaciones y compatibilidad de mapeo térmico para `metal_to_mold` / `mold_to_metal` en una etapa posterior. El script **no fusiona ni publica un CFD**.
 - **No borrar** `~/OpenFOAM/C3D02_mesh` (primera prueba), las fuentes CAD ni carpetas anteriores antes de consolidar evidencia.
 
-**Referencia:** [bitácora de primer mallado](C3D_02_MALLADO_INICIAL_20261112_ES.md) · [manual OF14](../OPENFOAM_COMMAND_MANUAL_ES.md) · [caso fuente](../cases_3d/C3D_02_metal_sand_clean/README.md). Mantener RUN_CASE_REGISTRY.csv en `PREPARED_NOT_RUN`.
+**Referencia:** [bitácora de primer mallado](C3D_02_MALLADO_INICIAL_20261112_ES.md) · [manual OF14](../OPENFOAM_COMMAND_MANUAL_ES.md) · [caso fuente](../Sources/cases_3d/C3D_02_metal_sand_clean/README.md). Mantener RUN_CASE_REGISTRY.csv en `PREPARED_NOT_RUN`.

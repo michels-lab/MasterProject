@@ -1,4 +1,4 @@
-> **NOTA POSTERIOR, 2026-11-12:** Este documento conserva la evidencia al 10-11 y no debe reescribirse retrospectivamente. Las pruebas posteriores confirmaron `splitMeshRegions -cellZones 'metal'` sobre la malla conectada, creando un par `mappedWall` metal–surrounding de **5,334 caras**, pero con exterior dentro de `surrounding`, defectos de calidad e índices de `faceZones` advertidos; **NO hubo CHT válida**. `topoSet` seleccionó 825,994 celdas arena y 383,783 metal, y un segundo `subsetMesh` falló por conjuntos desfasados. El nuevo caso fuente es [C3D-02](../cases_3d/C3D_02_metal_sand_clean/README.md). [Informe consolidado](C3D_REINICIO_20261112_ES.md).
+> **NOTA POSTERIOR, 2026-11-12:** Este documento conserva la evidencia al 10-11 y no debe reescribirse retrospectivamente. Las pruebas posteriores confirmaron `splitMeshRegions -cellZones 'metal'` sobre la malla conectada, creando un par `mappedWall` metal–surrounding de **5,334 caras**, pero con exterior dentro de `surrounding`, defectos de calidad e índices de `faceZones` advertidos; **NO hubo CHT válida**. `topoSet` seleccionó 825,994 celdas arena y 383,783 metal, y un segundo `subsetMesh` falló por conjuntos desfasados. El nuevo caso fuente es [C3D-02](../Sources/cases_3d/C3D_02_metal_sand_clean/README.md). [Informe consolidado](C3D_REINICIO_20261112_ES.md).
 
 # MasterProject — C3D-01: estado experimental y numérico al 10-11-2026
 
@@ -6,7 +6,7 @@
 
 ## Identidad, material y conservación
 - Repositorio: `michels-lab/MasterProject`; ruta local confirmada: `~/OpenFOAM/MasterProject`; OpenFOAM **Foundation 14**.
-- Línea científica Plan D `case3d-01`; árbol técnico histórico `cases_3d/C3D_01_metal_mold`. Son **el mismo estudio**, no dos casos CFD independientes.
+- Línea científica Plan D `case3d-01`; árbol técnico histórico `Sources/cases_3d/C3D_01_metal_mold`. Son **el mismo estudio**, no dos casos CFD independientes.
 - `constant/geometry/metal.stl`: STL original de SolidWorks con coordenadas numéricas en **mm**, SHA-256 `fc8e6b7f3c229369b856aca7dab936347732028d9cd695499bf0e249363fb810`.
 - `constant/geometry/mold.stl`: original en mm, SHA-256 `2e62e31875dc3c86dd7e6f2efe60d4c173ee4cee5e4f6ff63205c08efee3a638`.
 - `constant/geometry/mold_repaired.stl`: copia derivada de `surfacePointMerge`, SHA-256 `860525e8a9fb2de483cf90f331f2753a339d82c5eee706ecfc1b8186bf49e9fe`. Conserva 3,084 triángulos. No reemplaza al original. Los dos originales fueron publicados en `main` mediante `e391f7591`; el reparado con sus registros se incorporó, tras un rebase, en `06426781f`.
@@ -78,7 +78,7 @@ El investigador ejecutó en **ambos** casos `checkMesh -allGeometry -allTopology
 5. Mantener puertas **J0** (propiedades JMatPro reales) y **G1** (validación experimental) **ABIERTAS**. No cambiar estados históricos B/C ni declarar un 3D `RUN_VERIFIED`.
 
 ## Puente a documentos vivos
-[README](../README.md) · [Manual ES](../OPENFOAM_COMMAND_MANUAL_ES.md) · [Manual EN](../OPENFOAM_COMMAND_MANUAL_EN.md) · [Guía de casos](../CASE_GUIDE_ES.md) · [Índice documental](DOCUMENTATION_INDEX.md) · [Bitácora ES](../PROJECT_AUDIT_LOG_ES.md) · [Bitácora EN](../PROJECT_AUDIT_LOG_EN.md) · [Validación ES](../VALIDATION_MATRIX_ES.md) · [Plan D](../cases_3d/README.md).
+[README](../README.md) · [Manual ES](../OPENFOAM_COMMAND_MANUAL_ES.md) · [Manual EN](../OPENFOAM_COMMAND_MANUAL_EN.md) · [Guía de casos](../CASE_GUIDE_ES.md) · [Índice documental](DOCUMENTATION_INDEX.md) · [Bitácora ES](../PROJECT_AUDIT_LOG_ES.md) · [Bitácora EN](../PROJECT_AUDIT_LOG_EN.md) · [Validación ES](../VALIDATION_MATRIX_ES.md) · [Plan D](../Sources/cases_3d/README.md).
 
 ## Distribución de defectos respecto a la zona etiquetada metal (10-11-2026)
 

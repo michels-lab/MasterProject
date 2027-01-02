@@ -1,10 +1,18 @@
+> **27-11-2026 — Cierre vigente de auditoría documental:** 6/8 combinaciones adaptativas laptop calculadas y publicadas con manifiesto completo; solo A adaptativo con/sin tope fallido. 0 recuperaciones 2D pendientes. A 8/10=80%, B 2/7=29% hitos técnicos; FS-C08 lote 12 75/75 pasos de arranque, no validación física. Laboratorio fijo independiente; A reportado auditado sin manifiesto completo verificado. [Historia científica](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md) · [Estado JSON](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_STATUS.json). Las notas anteriores conservan su valor histórico, no prevalecen como estado vigente.
+
+> **27-11-2026 — Estado vigente:** A etapa 9/10, 8/10=80%; B etapa 3/7, 2/7=29% hitos. Campaña histórica 2D 26/26, V14 aparte. Laptop adaptativa 6/8 calculadas, 5/8 publicadas, B14-2D sin tope pendiente, A fallida en ambas variantes. FS-C08 lote 12 75/75 pasos, 4/4 variantes, no independencia temporal ni validación física. Los estados anteriores son históricos. [Historia](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md) · [Estado](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_STATUS.json) · [Evidencia](https://github.com/michels-lab/MasterProject/blob/main/docs/granada/MAESTRIA_ESTADO_INTEGRADO_20261127_ES.md).
+
+C3D01/02 rechazados no tienen CFD; A/B sí tienen campos C14 10 s y B dos 200 s MPI publicados. Cadencia sonda por paso, perfiles .1 s, volúmenes 1 s en campaña larga. FoamLens primero, ParaView complementario; no inferir importación ni rellenar muestras ausentes.
+
+> **ACTUALIZACIÓN CANÓNICA C3D-02 / 18-11-2026 — limitación de posproceso C3D-02:** los ensayos STL v2 de OpenFOAM14 son **solo mallas rechazadas** (una celda metálica en `v2-metal-only`; cero celdas de arena en `v2-mold-only`), así que cualquier VTK/`checkMesh` de estos ensayos representa **diagnóstico geométrico**, no temperatura, convección, solidificación ni CFD 3D. No comparar estos residuos con perfiles temporales C14 ni reportar enfriamiento 3D. [Evidencia](docs/C3D_02_ABLACION_STL_V2_20261118_ES.md) · [estudio multibloque del doctor](docs/C3D_02_REFERENCIA_DOCTOR_Y_OPCIONES_MALLADO_20261118_ES.md).
+
 # Guía de postprocesamiento y agentes científicos — QuickCup / Foundation v14
 
 > **Estado C3D-01 actualizado al 10-11-2026:** la malla recortada metal+arena produjo **1,209,777 celdas y 151.230 cm³** (15 cóncavas, 8 face-tets deficientes, 17 determinantes pequeños; **3 fallos checkMesh**). `splitMeshRegions -disconnected` separó `region1` (**825,994 celdas, 103.256 cm³, 3 fallos**) y `region2` (**383,783 celdas, 47.9735 cm³, 2 fallos**) pero reportó **`No interfaces to add`**. No existe una interfaz CHT verificada, malla aceptada, solver CFD 3D ni validación experimental. `-cellZones 'metal'` **no se ha ejecutado**. [Bitácora](docs/C3D_01_ESTADO_REAL_20261110_ES.md). Esta guía de campos/sondas sigue aplicándose a 2D C14/B14: todavía NO hay campos CFD 3D que postprocesar.
 
 
 **Actualización:** 2026-10-08 · **Caso inspeccionado:** C14 (y B14 para paridad de configuración)  
-**Tipo de evidencia:** configuración inspeccionada en Git; conclusiones de ejecución física citadas en analysis_results/v14_bc_comparison/summary.md.  
+**Tipo de evidencia:** configuración inspeccionada en Git; conclusiones de ejecución física citadas en Analysis/analysis_results/v14_bc_comparison/summary.md.  
 **IMPORTANTE:** la sola existencia de un functionObject no demuestra que se haya ejecutado. Los resultados numéricos deben contrastarse con los archivos generados y logs de cada corrida.
 
 > **2026-11-10 — límite de aplicación:** la prueba C3D-01 produjo únicamente una malla local no aceptada, **sin campos CFD 3D**. Los `functionObjects`, sondas, diagnósticos de fracción líquida y cierres energéticos descritos aquí corresponden a **C14/B14 2D**, no deben atribuirse a esa malla 3D. Véase [registro C3D](docs/C3D_01_ESTADO_REAL_20261110_ES.md).
@@ -64,13 +72,13 @@ Estos campos se escriben a los tiempos de escritura del caso. No son mediciones 
 
 ## 4. Qué puede vigilarse en vivo y qué no
 
-**Revisión posterior al push**: `analysis_tools/audit_pushed_results.py` inspecciona logs, perfiles y resultados ya almacenados en Git. No supervisa ni controla un proceso local.
+**Revisión posterior al push**: `Analysis/analysis_tools/audit_pushed_results.py` inspecciona logs, perfiles y resultados ya almacenados en Git. No supervisa ni controla un proceso local.
 
-**Auditor de configuración GitHub**: `analysis_tools/audit_postprocessing_config.py` revisa declaraciones y cobertura de V14. GitHub Actions ejecuta comprobaciones solamente cuando el workflow puede correr; no inicia OpenFOAM ni certifica automáticamente la física.
+**Auditor de configuración GitHub**: `Analysis/analysis_tools/audit_postprocessing_config.py` revisa declaraciones y cobertura de V14. GitHub Actions ejecuta comprobaciones solamente cuando el workflow puede correr; no inicia OpenFOAM ni certifica automáticamente la física.
 
 **Postproceso de campos ya efectuado por el usuario**: una simulación puede alcanzar End, pero pueden fallar foamLog o foamPostProcess. Revisar ambos logs, conteo de archivos/tiempos y los diagnósticos faltantes. No hacer afirmación global de estado sin revisar.
 
-**V14 ya analizado:** analysis_results/v14_bc_comparison/summary.md concluye tapa impermeable comprobada cara por cara y continuidad acumulada casi nula en C14; B14 tiene inconsistencia de continuidad del modelo variable-density en volumen fijo. Esto no es una validación experimental.
+**V14 ya analizado:** Analysis/analysis_results/v14_bc_comparison/summary.md concluye tapa impermeable comprobada cara por cara y continuidad acumulada casi nula en C14; B14 tiene inconsistencia de continuidad del modelo variable-density en volumen fijo. Esto no es una validación experimental.
 
 ## 5. Protocolo de alarma científica y manuales
 
@@ -83,14 +91,14 @@ Estos campos se escriben a los tiempos de escritura del caso. No son mediciones 
 
 ## 6. Referencias rastreables dentro del repositorio
 
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/functions
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/controlDict
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/lineProfiles
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/momentumPostProcessing
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/Allrun
-- analysis_results/v14_bc_comparison/summary.md
-- analysis_results/c11_energy2_test/summary.md
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/functions
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/controlDict
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/lineProfiles
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/momentumPostProcessing
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/Allrun
+- Analysis/analysis_results/v14_bc_comparison/summary.md
+- Analysis/analysis_results/c11_energy2_test/summary.md
 
 El detalle de clases internas de Foundation v14 se debe comprobar contra el código fuente antes de aceptar cambios en sintaxis o comportamientos nuevos. No rellenar lagunas de implementación con suposiciones.
 

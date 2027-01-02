@@ -1,0 +1,58 @@
+{
+  "project": "MasterProject_OpenFOAM",
+  "repository": "michels-lab/MasterProject",
+  "sources_version": "2.0",
+  "date": "2026-12-08",
+  "files": [
+    {
+      "name": "00_MASTER_CONTEXT.md",
+      "bytes": 5663,
+      "sha256": "f219f5e3e47da428e474ed3c0fd9234b1d8450998de8d3e6a4790ab5397d6a3d",
+      "git_blob_sha": "2516c2581e332e6bd662fd7e7d23aaa264e90723"
+    },
+    {
+      "name": "01_ARCHITECTURE.md",
+      "bytes": 6532,
+      "sha256": "6fb942910cd9bc06a4e86b60319b25ee89ebc93597dc0d07bf16fd807ccb97df",
+      "git_blob_sha": "8bedcd924c8d52c266d2188988d84e97dc196839"
+    },
+    {
+      "name": "02_OWNER_REQUIREMENTS.md",
+      "bytes": 5843,
+      "sha256": "c60cd14c413777c39e90ec87f41f8714a0e1b7c1d472684bbb98d42662917d9d",
+      "git_blob_sha": "d9515811e35b356c3fefc9a9c2bf547955281ebe"
+    },
+    {
+      "name": "03_GRANADA_PROTOCOL.md",
+      "bytes": 7243,
+      "sha256": "e81e9ca0fcc54ca6a86302eb8036d33ef7aa68f87b4ac881f43e0b832f13df6f",
+      "git_blob_sha": "0c9e58b4c8c5800658c0e8d71348ac0cbec38dfe"
+    },
+    {
+      "name": "04_AGENT_COORDINATION.md",
+      "bytes": 5419,
+      "sha256": "9a79a5724ffa1ea9933103ec63ca1f3ccfbd9340586e805cba9621db5793a9ce",
+      "git_blob_sha": "f20976e62679e103e1889de967afc333eaab3f3b"
+    },
+    {
+      "name": "05_QA_AND_RELEASES.md",
+      "bytes": 5930,
+      "sha256": "de56033b327cdabd1ac3db1fd289c4924ce6a8a48d6215f761ba8ca13bfdc930",
+      "git_blob_sha": "2f7df9dba990608c8cf5217fb44d9ab41ea79083"
+    },
+    {
+      "name": "06_HISTORICAL_LESSONS.md",
+      "bytes": 5288,
+      "sha256": "f99c1750886c1ef12332d4f30ec5689159e4175d811a241572b486853b19c5f9",
+      "git_blob_sha": "6939bd30440664886af05c7e541cf7428dfe5cae"
+    },
+    {
+      "name": "07_GITHUB_NAVIGATION.md",
+      "bytes": 5851,
+      "sha256": "2b870e1b381f8f9e481cf5300b7c41bb3cfe0ad216d0670c938ba8a32f6cd978",
+      "git_blob_sha": "c762f44d03adcc3813f81f643daf681ca79afe3c"
+    }
+  ],
+  "words": 3500,
+  "zip_sha256": "9304711b22d18b3e232e73e864e47df6a4c955f7d58b07fb4747bea445c6dd4f"
+}

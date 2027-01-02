@@ -1,18 +1,56 @@
-## 08-12-2026 — Identidad obligatoria de casos nuevos
+## 09-12-2026 — Requisito permanente del investigador: un solo bloque de comandos
 
-Consultar [nomenclatura oficial](postprimeravance/NOMENCLATURA_CASOS_ES.md) y [registro](postprimeravance/CASE_NAMING.json). Para esta rama: **C1 / v1-contraccion-conservativa**, raíz local `runs-postprimeravance/C/C1/v1-contraccion-conservativa/`. No crear nuevas carpetas fuera de ella, ni mover resultados históricos o worktrees. No equivale a nuevo modelo validado. Mantener las fuentes y SHA existentes.
+Cuando se entreguen instrucciones para ejecutar en terminal (PowerShell, Bash/Ubuntu/WSL u otra), agrupar en **un único bloque copiable por intervención** todos los comandos compatibles de la misma fase, terminal y equipo. Identificar claramente la terminal, equipo, permisos y directorio requeridos. Evitar micropruebas separadas, comandos repetidos, prompts y salidas mezclados con comandos. Usar encabezados de diagnóstico dentro del bloque, comprobaciones previas, dependencias ordenadas y parada ante fallos críticos. No mezclar sintaxis de terminales distintas; si una operación requiere otra terminal, confirmación, revisión de resultados o una barrera de seguridad, detenerse en esa frontera y entregar el siguiente bloque solo cuando corresponda. No convertir diagnósticos de solo lectura en reparaciones automáticas ni agrupar acciones destructivas sin autorización. Esta preferencia se aplica a todas las conversaciones de MasterProject y no cambia las reglas científicas ni de seguridad.
 
-## PRIORIDAD OBLIGATORIA: Proyecto CFD en OpenFOAM, no proyecto Python (20-11-2026)
+## 08-12-2026 — Nomenclatura obligatoria de casos nuevos A/B/C/D
 
-**Decisión expresa del investigador:** MasterProject, y en particular FS-C06 contracción, es un proyecto científico de **OpenFOAM Foundation 14**. Python y GitHub Actions son herramientas auxiliares de preparación, diagnóstico, automatización, auditoría y visualización; **nunca el producto físico principal**, ni un sustituto del solver, ni un criterio de avance de la física. No dedicar sucesivas Operaciones Granada a añadir pantallas de Python mientras las ecuaciones, campos, condiciones de frontera y soluciones nativas siguen pendientes.
+Toda nueva configuración y versión sigue [el contrato](Sources/postprimeravance/NOMENCLATURA_CASOS_ES.md) y [registro](Sources/postprimeravance/CASE_NAMING.json). Mantener worktrees, histórico y evidencia sin cambios; no crear nuevas ejecuciones fuera de la raíz de su caso y versión. El nombre no prueba validación ni autoriza CFD.
 
-En cada Operación Granada de FS-C06 priorizar, en este orden:
-1. **Modelo en OpenFOAM:** revisar compatibilidad Foundation 14 de `compressibleVoF` + región sólida `solid` + `VoFSolidificationMelting`; implementar y versionar los diccionarios y modificaciones necesarias del caso nativo (`0/`, `constant/`, `system/`, `fvModels`, termofísica, regiones, malla, fronteras y control numérico). Si el solver estándar no permite una contracción conservativa con `rho_l(T)`/`rho_s(T,f_s)`, formular explícitamente la extensión C++/fvModel/solver requerida y demostrar conservación antes de afirmar contracción.
-2. **Física relevante:** solidificación/latente, densidad dependiente de estado, masa, cambio de volumen/superficie libre, alimentación, interacción metal–aire–arena y eventual expansión grafítica con propiedades trazables y validación QuickCup. Separar por etapas de evidencia, sin inventar resultados ni coeficientes.
-3. **Ejecución real:** una corrida aislada Foundation 14 en la laptop con un único comando, logs y campos nativos, seguida de evaluación física y energética. GitHub no ejecuta CFD.
-4. **Soporte:** Python solo si es imprescindible para generar el caso, instrumentarlo, interpretar campos OpenFOAM reales o proteger integridad; la CI es complementaria. No declarar progreso científico por más scripts, mocks, estadísticas sintéticas o CI verde.
+## 08-12-2026 — Mandato permanente del investigador: curvas de enfriamiento y derivadas
 
-**Criterio de entrega:** reportar primero qué se cambió en el modelo/caso OpenFOAM y qué ecuación o acoplamiento habilita, luego evidencia de ejecución nativa y estado físico. Si solo se modificó Python o documentación, etiquetar el bloque como *infraestructura auxiliar* y decir explícitamente que el solver no avanzó. No afirmar que FS-C06 ya simula contracción cuando solo reporta `alpha.metal.solid` o hipótesis de densidad.
+Desde este corte, todo estudio térmico o de solidificación de MasterProject (2D, A/BlockMesh, B/Gmsh, C/contracción y D/recalescencia, cuando corresponda) debe incluir análisis explícito de T(t) y dT/dt; añadir d²T/dt² cuando la resolución y el ruido permitan interpretarla. El requisito aplica a datos simulados y experimentales existentes y futuros, no autoriza CFD nuevo ni modifica modelos aprobados. Si no hay serie térmica apta, documentar el bloqueo, nunca fabricar una curva. Consultar [protocolo científico](docs/COOLING_CURVE_ANALYSIS_PROTOCOL_ES.md) antes de interpretar eventos, comparar variantes o cerrar una entrega térmica. Conservar datos crudos, tiempo nativo, método de derivación y sensibilidad al filtrado; no equiparar automáticamente un pico numérico, liquidus prescrito, TAS experimental, meseta y recalescencia.
+
+## 01-12-2026 — PostPrimerAvance y orden histórico
+
+La clasificación vigente es A BlockMesh, B Gmsh, C contracción, D recalentamiento; consultar Sources/postprimeravance/README.md y Sources/postprimeravance/historico/README.md. Para desarrollo nuevo usar las cuatro ramas y worktrees oficiales; las rutas WSL previas descritas abajo pasan a ser históricas y protegidas. No mover ni eliminar worktrees existentes, entradas de solver, resultados o enlaces hasta inventariar dependencias y comprobar inactividad. Usar destinos independientes en runs-postprimeravance/A–D para ejecuciones nuevas. No crear carpetas de ejecución dispersas ni ramas por cambios menores. No alterar la física durante la limpieza. La nueva clasificación no cambia los hitos científicos históricos.
+
+## 27-11-2026 — Auditoría incremental por archivo y versión
+
+Para mantenimiento integral, consultar primero [registro incremental](docs/review/README.md) y su ledger JSONL. Comparar cada ruta y blob SHA en un commit explícito; no repetir una revisión completa vigente del mismo alcance. Inventario, lectura parcial, comprobación de metadatos y validación científica son niveles distintos. Reabrir si cambia el blob o una dependencia relevante; conservar evidencia histórica y resultados nativos. No marcar archivos pendientes como revisados ni ejecutar CFD para una auditoría documental.
+
+## Historical provenance maintenance — 2026-11-27
+
+Use docs/DOCUMENTATION_INDEX.md and docs/HISTORIAL.md as historical entrypoints. Treat each JSON status as authoritative only for its declared scope and date; older snapshots are not automatically current A/B/C/D status. Use docs/MAESTRIA_STATUS.json and frozen history indices under docs/history/ and docs/HISTORICAL_INVENTORY_20261127.json for their documented provenance scopes. Preserve historical source files and branch tips; update current state and run registry with verified manifests in every delivery. Historical index is a dated snapshot, not a reason to rewrite immutable branch history. Never infer experimental validation from manifest or commit count.
+
+## Mandatory history synchronization — 2026-11-27
+
+For every research delivery, update the owning dated log (preserve previous history), owning JSON status and relevant integrated history in the same documentation operation. Update docs/MAESTRIA_STATUS.json only when the delivery falls within its declared scope. Append chronological project-wide entries to [docs/HISTORIAL.md](docs/HISTORIAL.md), never to README.md. README.md is a curated entrypoint: update it only when the A/B/C/D summary, verified status, key navigation or project purpose changes. Include date, actual evidence, configuration, failures/recovery, provenance, scope and next milestone. Distinguish lab fixed, laptop serial/MPI, pilot/full, solver completion, audit, publication and physical validation. Require a complete manifest before claiming publication. No global thesis percentage. Preserve native results, do not publish personal transcripts or credentials. Mark unobserved runs pending. Maintain Spanish/English owning records where present. Verify links and JSON after changes.
+
+## 24-11-2026 — Regla transversal de postprocesamiento para toda la tesis: FoamLens primero
+
+Por instrucción expresa del investigador, todos los casos 2D, 3D-A, 3D-B, contracción y futuros casos de tesis deben conservar sus datos de análisis dentro del caso OpenFOAM, con estructura importable por FoamLens. OpenFOAM genera datos; FoamLens es el entorno principal de análisis científico; ParaView es complementario; CSV y metadatos preservan trazabilidad; HTML independiente es opcional, nunca sustituto de los datos persistentes. Guardar perfiles espaciales `.xy` con encabezados explícitos de coordenada y variables, agrupados en `postProcessing/<region>/<familia>/<tiempo>/`; conservar probes y reducciones temporales con sus unidades, coordenadas, operación y procedencia, distinguiendo puntos de promedios. Para comparaciones homologar coordenadas físicas y tiempos, conservar resolución nativa, no extrapolar ni rellenar zonas fuera del dominio, distinguir perfiles lineales, estadísticas radiales, promedios seccionales y volumétricos. Cuando se añadan análisis, publicar formatos compatibles con el lector real de FoamLens sin repetir CFD ni muestreo ya disponible, preservar los campos originales y verificar la importación antes de afirmar compatibilidad efectiva. No exigir pruebas unitarias manuales al investigador. Referencia de implementación: `Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/publish_c14_a_foamlens_sweeps.py` (importación real pendiente al establecer esta regla).
+
+## MANDATORY — Concurrent WSL CFD source isolation (2026-11-23)
+
+The investigator runs three independent OpenFOAM projects simultaneously: **C3D04 Case A**, **C3D05 Case B**, and **FS contraction**. No agent may issue or silently execute a generic git pull/checkout/merge/reset/clean on ~/OpenFOAM/MasterProject or on a worktree that could be supplying a live solver. **Always use project-specific development worktrees**, and preserve immutable OUT-OF-TREE native solver inputs/results. A git pull on main updates tracked source and tracked postProcessing for ALL cases, not just the named case.
+
+Approved WSL development layout: A=~/OpenFOAM/C3D04_A_WORKTREE (work/c3d04-a-isolated); B=~/OpenFOAM/C3D05_B_WORKTREE (work/c3d05-b-isolated); contraction=~/OpenFOAM/FS_C02_WORKTREE (existing research/fs-c02-metal-air-vof-20261117). The existing FS worktree and FS_C01/05/06/07_RUNS must NEVER be reset, moved, pruned, recreated or merged into A/B. **FS_C02_WORKTREE may legitimately be detached HEAD via git switch --detach FETCH_HEAD**; accept it read-only if ancestry to origin/research/fs-c02-metal-air-vof-20261117 and the committed FS-C06 source marker verify. NEVER reattach or switch it just to satisfy the installer. Source isolation does not authorize re-running CFD or changing C14/material/mesh physics.
+
+The single approved fail-closed one-shot installer is tools/isolate_active_openfoam_cases.py. **It creates only missing A/B worktrees with --no-track and verifies the existing contraction worktree; --plan is strictly read-only.** Safest initial execution is via git fetch plus git show origin/main:... | python3 - (see docs/WSL_CONCURRENT_CASE_WORKTREES_20261123_ES.md) without pulling the live checkout. If the historical FS checkout is missing/mismatched, STOP; never fabricate its state. CI tests cannot attest the actual laptop or an active CFD process. Every future CFD command must specify its case-specific worktree AND an independent native-run destination; never update a branch during a solver that reads it. If status unknown, use fetch+diff (non-checkout) and not pull.
+
+---
+
+## Mandatory project contract — PROJECT_PROGRESS_CONTRACT_20261119
+
+For ALL MasterProject 2D/3D cases, consult `docs/POLITICA_ENTREGA_INTEGRAL_Y_ESTADO_ES.md` and `docs/PROJECT_STAGE_STATUS.json` before any work and report case, stage, progress N/Y with properly bounded %, evidence/blocker and next full integrated milestone in EVERY update. No iterative one-off WSL tests or fake validation; integrate root-cause fixes, internal tests and synchronized ES/EN logs. Preserve accepted mesh/STEP. Only user's laptop runs OpenFOAM. This overrides any older piecemeal flow.
+
+## MANDATORY project reporting and integrated delivery rule (2026-11-19)
+
+**Direct instruction from the project owner, persistent across conversations and agents.** Never omit project **stage and progress** when responding about MasterProject. Always inspect the owning case status first and explicitly say "**Etapa N/Total · Avance D/Total = P% de hitos**", what was concretely done, blockers, and the next integrated milestone. Explain the metric; it is NOT a percent of physical validation or time remaining. For **Caso A C3D-04**, the canonical machine-readable register is [`docs/C3D04_CASE_A_STATUS.json`](docs/C3D04_CASE_A_STATUS.json), and its mandatory scoped instructions live in [`Sources/cases_3d/C3D_04_rounded_multiblock_pilot/AGENTS.md`](Sources/cases_3d/C3D_04_rounded_multiblock_pilot/AGENTS.md). Other cases must use their own truthful register; NEVER borrow Caso A's percentage.
+
+**Do NOT impose serial one-issue/one-new-script/one-WSL-command feedback loops** or rerun completed geometry investigations. Deliver full engineering milestones with integrated internal QA, one optional end-to-end execution only when needed, and a self-diagnostic, preserving all native scientific evidence. A test or code commit is NOT the same as an OpenFOAM run or a validated model. This requirement supersedes older text suggesting a single terminal command *per small check*: the intended unit is a **meaningful integrated phase**, not a micro-test.
+
+This is a release/reporting contract: omitting the stage/progress or reverting to piecemeal testing is a project delivery defect, requiring correction of the process rather than apology alone.
 
 ## Mandatory agent prevention — root-cause and evidence (2026-10-21)
 
@@ -29,18 +67,4 @@ This is a preventive process contract. Existing project-specific agent rules bel
 
 # Local agent entrypoint
 
-Read README.md and the owning project log; keep this repository's scientific/personal scope separate. Agent behavior must be evidenced; no hidden execution or guessed results.
-
-## FS-C05 / Operación Granada — una aceptación nativa por paquete científico (2026-11-19)
-
-Por instrucción expresa del investigador, queda prohibida la entrega fragmentada de scripts de QA por variable y el traslado al usuario del trabajo que puede cubrir GitHub Actions. Antes de pedir cualquier paso en WSL OpenFOAM 14:
-
-1. **Revisar en conjunto** dependencias, sintaxis FoamFoundation14, mallas, mapeos, esquemas, BC, función de análisis y reportes; contrastar con las fuentes oficiales cuando exista incertidumbre.
-2. **Probar automáticamente** con pruebas negativas y de integración *en archivos* el mismo pipeline que usará el investigador. No confundir mocks o CI verde con ejecución CFD nativa.
-3. **Consolidar** toda instrumentación viable en un solo orquestador de una copia desechable; una sola ejecución nativa debe producir logs, campos, diagnósticos y un reporte de aceptación. Evitar repetir dos pasos cada vez que falta una variable de salida.
-4. **Mostrar un único comando de aceptación para todo el bloque**, nunca una lista de `unittest`, `foamPostProcess`, `foamMultiRun` y scripts aislados para que el usuario haga ingeniería de integración. Sólo solicitar acciones adicionales si el log nativo aporta un error imposible de reproducir o inspeccionar desde las fuentes y CI.
-5. **Etiquetas de evidencia estrictas**: `CANDIDATE`, `CI_ONLY`, `NATIVE_RAN`, `FIELDS_MEASURED`, `FLUX_MEASURED`, `MASS_BALANCE_VALIDATED`, `ENERGY_BALANCE_VALIDATED` son hechos distintos. No llamar a un flujo local ni a masa inventariada prueba de balance global; no llamar `alpha.metal` fracción solidificada.
-6. **No incrementar el transitorio a segundos físicos** sin cerrar entradas/salidas del gas, entalpía de hierro y aire, densidades, términos de presión y calor de las paredes; conservar la pila aprobada FS-C04/FS-C05, las propiedades de cribado y el unresolved CAD/support con su etiqueta de pendiente.
-7. **Bitácoras**: actualizar el README del caso/PR y el Main Repo como índice de continuidad, usando IDs exactos de commit y CI. Una corrida pendiente en WSL sigue `NATIVE_PENDING` aunque CI finalice con éxito.
-
-Estos puntos son el contrato de no regresión contra el antipatrón de muchas pruebas manuales observado en el desarrollo FS-C05.
+Read README.md for the current project map, then the owning project log and relevant case status. Use docs/HISTORIAL.md only when chronological context is needed; do not append routine progress entries to README.md. Keep this repository's scientific/personal scope separate. Agent behavior must be evidenced; no hidden execution or guessed results.

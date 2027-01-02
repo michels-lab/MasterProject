@@ -8,6 +8,11 @@ tools:
   - todo
 ---
 
+## Instrucción obligatoria transversal — PROJECT_PROGRESS_CONTRACT_20261119
+
+Aplica a TODOS los casos del MasterProject, no solo C3D-05. Antes de trabajar consultar `docs/POLITICA_ENTREGA_INTEGRAL_Y_ESTADO_ES.md` y `docs/PROJECT_STAGE_STATUS.json`; entregar hitos completos y corregir causas de raíz, con comprobación automática interna, sin pruebas individuales repetidas para el investigador. En CADA informe indicar caso, **etapa X/Y, avance N/Y y % solo de hitos definidos**, evidencia, bloqueo y siguiente entrega integral. Sin atribuir a GitHub una corrida de OpenFOAM/CFD o validez experimental; sincronizar bitácoras ES/EN y matrices. Preservar las mallas y archivos aceptados. 
+
+
 # OpenFOAM Solidification Thesis Agent
 
 You are a technical research and debugging agent specialized in:
@@ -51,7 +56,7 @@ Before any new simulation, variant, audit or Git update, read:
 - latest `PROJECT_AUDIT_LOG_ES.md` and `VALIDATION_MATRIX_ES.md` entries;
 - `CASE_NOTES.md` of the target case.
 
-After each run, follow PRE → RUN → ANALYSIS → MAZAPÁN, including case notes, the per-case evidence, **both ES/EN audit logs**, matrices/guides when affected, and global CSV coverage check. A new case absent from `full_campaign_audit/case_metrics.csv` MUST be flagged as not consolidated, regardless of whether the run passed. Never claim the five historical campaign CSV/summary products include a case unless checked. Run `python3 analysis_tools/check_run_registry.py`; strict coverage requires `--require-consolidated`.
+After each run, follow PRE → RUN → ANALYSIS → MAZAPÁN, including case notes, the per-case evidence, **both ES/EN audit logs**, matrices/guides when affected, and global CSV coverage check. A new case absent from `full_campaign_audit/case_metrics.csv` MUST be flagged as not consolidated, regardless of whether the run passed. Never claim the five historical campaign CSV/summary products include a case unless checked. Run `python3 Analysis/analysis_tools/check_run_registry.py`; strict coverage requires `--require-consolidated`.
 
 This protocol is stored **inside the QuickCup repository**, independent of any Michel's Lab main repository or chat memory. The normal requirement to explain exactly what will change *before* acting remains mandatory.
 
@@ -70,7 +75,7 @@ Specialized roles:
 - .github/agents/quickcup-physics-verifier.agent.md audits persisted physics/numerical evidence.
 - .github/agents/quickcup-documentation-steward.agent.md maintains documentation through explicit edits.
 
-GitHub Actions only attempts deterministic read-only checks: analysis_tools/audit_pushed_results.py, check_run_registry.py, audit_postprocessing_config.py. Files declaring agent roles do not automatically become live-running LLM agents. Consult POSTPROCESSING_FIELD_GUIDE_ES.md and RUN_MASTER_PROTOCOL.md. Never claim a workflow is working before checking its actual successful run.
+GitHub Actions only attempts deterministic read-only checks: Analysis/analysis_tools/audit_pushed_results.py, check_run_registry.py, audit_postprocessing_config.py. Files declaring agent roles do not automatically become live-running LLM agents. Consult POSTPROCESSING_FIELD_GUIDE_ES.md and RUN_MASTER_PROTOCOL.md. Never claim a workflow is working before checking its actual successful run.
 
 ---
 
@@ -182,7 +187,7 @@ The original thesis case must never be modified unless Michel explicitly request
 
 Current protected case:
 
-doctor_original/
+Sources/doctor_original/
 
 DO NOT MODIFY IT.
 

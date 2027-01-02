@@ -1,3 +1,7 @@
+> **19-11-2026 | PROJECT_PROGRESS_CONTRACT_20261119:** La localización de errores de malla debe ejecutarse dentro del hito completo, no como una cadena de tests entregados por separado. Siempre reportar etapa/avance y estado con evidencia; rige para TODOS los casos. [Política](POLITICA_ENTREGA_INTEGRAL_Y_ESTADO_ES.md) · [Estado](PROJECT_STAGE_STATUS.json).
+
+> **ACTUALIZACIÓN CANÓNICA C3D-02 / 18-11-2026 — aclaración de alcance:** este documento describe el contrato del **constructor Python experimental** de C3D-02, no la ruta principal vigente. El flujo prioritario de mallado y diagnóstico del caso activo es Foundation 14 **nativo** mediante `Allmesh`, `checkMesh` y lectura de `log.snappyHexMesh`/`log.splitMeshRegions`. Las ablaciones STL v2 **ya se ejecutaron** y fallaron (1 celda metal en una variante, cero mold en la otra); no pedir nuevas corridas para diagnosticar el formato de un resumen. El análisis de zonas deberá utilizar primero logs existentes y preservar fuentes/casos. [Bitácora](C3D_02_ABLACION_STL_V2_20261118_ES.md) · [alternativa a investigar](C3D_02_REFERENCIA_DOCTOR_Y_OPCIONES_MALLADO_20261118_ES.md). La exigencia de evidencia automática sigue como objetivo de diseño, **no evidencia de que el builder Python haya corrido en WSL**.
+
 # Política permanente: localizar automáticamente errores durante OpenFOAM
 
 **Estado de la regla:** obligatoria para el comando integral de C3D-02 desde el cambio del 17 de noviembre de 2026. Se exige como requisito de diseño para los futuros comandos integrales del proyecto. **No significa que todos los casos históricos hayan sido migrados.**
@@ -5,7 +9,7 @@
 ## Contrato de un solo comando
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 cases_3d/C3D_02_metal_sand_clean/scripts/build_c3d02.py
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 Sources/cases_3d/C3D_02_metal_sand_clean/scripts/build_c3d02.py
 ```
 
 El usuario no debe ejecutar otra cadena de diagnósticos después del fallo del pipeline. El punto de entrada principal llama internamente a `run_error_localization()` y crea automáticamente:
@@ -36,4 +40,4 @@ Los checks de CI verifican la conexión del diagnóstico con `build_c3d02.py`, s
 
 Todo nuevo constructor/runner científico de OpenFOAM dentro de `MasterProject` deberá seguir este contrato antes de considerarse listo para uso. La adopción en otros casos es una tarea de implementación verificable, no una afirmación de que ya se haya aplicado.
 
-**Referencia:** `cases_3d/C3D_02_metal_sand_clean/scripts/mesh_error_zones.py`; guía técnica [Foundation 14 checkMesh](https://cpp.openfoam.org/v14/applications_2utilities_2mesh_2manipulation_2checkMesh_2checkMesh_8C.html).
+**Referencia:** `Sources/cases_3d/C3D_02_metal_sand_clean/scripts/mesh_error_zones.py`; guía técnica [Foundation 14 checkMesh](https://cpp.openfoam.org/v14/applications_2utilities_2mesh_2manipulation_2checkMesh_2checkMesh_8C.html).

@@ -1,0 +1,27 @@
+name: Uva archived diagnostic integrity
+on:
+  push:
+    paths:
+      - 'Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/**.py'
+      - 'Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/**.py'
+      - 'Analysis/analysis_tools/compare_c14_three_models.py'
+      - 'Analysis/analysis_tools/test_compare_c14_three_models.py'
+      - 'Analysis/analysis_tools/audit_recovered_200s_log.py'
+      - 'Analysis/analysis_tools/test_audit_recovered_200s_log.py'
+      - 'Analysis/analysis_tools/audit_pushed_results.py'
+      - 'Analysis/analysis_tools/test_audit_log_markers.py'
+      - '.github/workflows/uva-diagnostic-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Synthetic tests only
+        run: |
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p test_compare_c14_three_models.py -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p test_audit_recovered_200s_log.py -v
+          python3 -B -m unittest discover -s Analysis/analysis_tools -p test_audit_log_markers.py -v
+          python3 -B -m unittest discover -s Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/ -p test_uva_case_b_diagnostic_integrity.py -v

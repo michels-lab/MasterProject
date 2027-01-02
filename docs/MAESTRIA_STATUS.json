@@ -1,0 +1,602 @@
+{
+  "date": "2026-11-27",
+  "source": "docs/granada/MAESTRIA_ESTADO_INTEGRADO_20261127_ES.md",
+  "scope": "observed solver completion vs audited publication, not physical validation",
+  "historical_2d": {
+    "completed": 26,
+    "total": 26
+  },
+  "case_A": {
+    "stage": 9,
+    "total": 10,
+    "done": 8,
+    "percent": 80,
+    "fixed_laptop_200s_observed": true,
+    "fixed_lab_200s_reported_audited": true,
+    "fixed_lab_manifest_verified": true,
+    "adaptive_capped_failure_s": 0.68,
+    "adaptive_uncapped_failure_s": 0.7,
+    "physical_validation": false,
+    "fixed_lab_manifest_commit": "ba0d4d29a434fa0576372bbdd14385b1663498d7"
+  },
+  "case_B": {
+    "stage": 3,
+    "total": 7,
+    "done": 2,
+    "percent": 29,
+    "original_10s_saved_states": 101,
+    "adaptive_200s_publications": 2,
+    "physical_validation": false,
+    "fixed_lab_manifest_verified": true,
+    "fixed_lab_manifest_commit": "6b012725c860c16cbe3a72cfe7c4a57a6824685c"
+  },
+  "adaptive_laptop": {
+    "planned_combinations": 8,
+    "solver_complete": 6,
+    "published": 6,
+    "audit_pending": 0,
+    "failed": 2,
+    "mpi_homogeneous": false,
+    "rows": [
+      [
+        "C14-3DB",
+        "mpi8_cap",
+        15013,
+        200,
+        "published"
+      ],
+      [
+        "C14-3DB",
+        "mpi8_uncapped",
+        15012,
+        200,
+        "published"
+      ],
+      [
+        "C14-2D",
+        "serial_uncapped",
+        11028,
+        200,
+        "published"
+      ],
+      [
+        "C14-2D",
+        "mpi8_cap",
+        11029,
+        200,
+        "published"
+      ],
+      [
+        "B14-2D",
+        "mpi8_cap",
+        14276,
+        200,
+        "published"
+      ],
+      [
+        "B14-2D",
+        "mpi8_uncapped",
+        14275,
+        200,
+        "published"
+      ],
+      [
+        "C14-3DA",
+        "mpi8_cap",
+        null,
+        0.68,
+        "failed"
+      ],
+      [
+        "C14-3DA",
+        "mpi8_uncapped",
+        null,
+        0.7,
+        "failed"
+      ]
+    ],
+    "last_recovery_attempt": "All three formerly blocked 2D MPI publications now have complete remote manifests; 6/8 computed and published; two A failures preserved.",
+    "native_files_modified": false
+  },
+  "fixed_lab": {
+    "authorized_cases": [
+      "C14-3DA",
+      "C14-2D",
+      "B14-2D",
+      "C14-3DB"
+    ],
+    "confirmed_manifest_count": 4,
+    "reported_complete": [
+      "C14-3DA",
+      "C14-3DB",
+      "B14-2D",
+      "C14-2D"
+    ],
+    "solver_complete": 4,
+    "coverage_audit_complete": 4,
+    "steps_per_case": 200000,
+    "total_solver_steps": 800000,
+    "final_time_s": 200,
+    "deltaT_s": 0.001,
+    "execution_modes": {
+      "C14-3DA": "serial",
+      "C14-3DB": "MPI8",
+      "B14-2D": "MPI8",
+      "C14-2D": "MPI8"
+    },
+    "solver_wall_s": {
+      "C14-3DA": null,
+      "C14-3DB": 58392.772611205,
+      "B14-2D": 2937.2692574890098,
+      "C14-2D": 35482.560213681994
+    },
+    "recovery": {
+      "cases": [
+        "B14-2D",
+        "C14-2D"
+      ],
+      "profiles_per_case": 2001,
+      "identical_duplicates_removed_per_case": 2001,
+      "unique_points_per_profile": 80,
+      "errors": [],
+      "interpolation": false,
+      "averaging": false,
+      "original_modified": false,
+      "view_uses_symlinks": true
+    },
+    "publication": "4/4 complete manifests independently read from GitHub; A resumed after DNS resolution failure; compact archive metadata verified, binary parts not independently downloaded",
+    "evidence": "Investigator WSL console 2026-11-27; original report and recovery summary, not direct access to WSL",
+    "physical_validation": false,
+    "published_cases": [
+      "C14-3DA",
+      "C14-3DB",
+      "B14-2D",
+      "C14-2D"
+    ],
+    "publication_prefix": "results/campaign-200s-fixed-lab-v2/",
+    "pending_publication": [],
+    "archive_bytes_total": 2159821556,
+    "archive_part_count": 66,
+    "native_solver_timing_20261127": {
+      "source": "Investigator laboratory WSL console: last ExecutionTime and ClockTime line from each native log.foamMultiRun",
+      "units": "s",
+      "cases": {
+        "C14-3DA": {
+          "execution_time": 7453.94,
+          "clock_time": 7464
+        },
+        "C14-3DB": {
+          "execution_time": 58371.9,
+          "clock_time": 58390
+        },
+        "B14-2D": {
+          "execution_time": 2918.26,
+          "clock_time": 2936
+        },
+        "C14-2D": {
+          "execution_time": 35466.2,
+          "clock_time": 35482
+        }
+      },
+      "sum_clock_time": 104272,
+      "notes": [
+        "Do not substitute native integer ClockTime for external runner elapsed time; A external runner wall time remains unrecorded.",
+        "A serial vs B MPI8, different geometries; no controlled scaling inference.",
+        "C14-2D anomaly remains unresolved; near equality of ExecutionTime and ClockTime is not evidence of aggregate MPI CPU utilization or absence of contention. Inspect TIMING_STEPS.csv, TIMING_MPI_RANKS.csv and logs."
+      ]
+    },
+    "manifest_reconciliation_20261127": {
+      "scope": "Remote manifest metadata and analysis_preview report content; binary chunks not downloaded; no physical validation",
+      "commits": {
+        "C14-3DA-200s": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
+        "C14-3DB-200s": "6b012725c860c16cbe3a72cfe7c4a57a6824685c",
+        "B14-2D-200s": "18262a16a19d96decd0b54b39775dd98f28f9a79",
+        "C14-2D-200s": "f2b4b1901bcde5f22f6625e3554244235b137ea7"
+      },
+      "case_A_recovery_index_pin_restored": true
+    }
+  },
+  "FS_C08": {
+    "branch": "research/fs-c08-conservative-phase-mass-20261123",
+    "batch": 12,
+    "completed_variants": 4,
+    "scheduled_variants": 4,
+    "accepted_steps": 75,
+    "scheduled_steps": 75,
+    "unique_accumulated_accepted_steps": 501,
+    "unique_accumulated_scheduled_steps": 757,
+    "unique_accumulated_complete_variants": 36,
+    "unique_accumulated_scheduled_variants": 48,
+    "target_s": 0.000005,
+    "temporal_independence": false,
+    "global_energy_verified": false,
+    "physical_shrinkage_validated": false
+  },
+  "thesis_total_percent": null,
+  "history_index": "docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md",
+  "manifest_index": "docs/MAESTRIA_RESULT_MANIFEST_INDEX_20261127.json",
+  "historical_inventory": "docs/HISTORICAL_INVENTORY_20261127.json",
+  "commit_history": [
+    "docs/MAESTRIA_COMMIT_HISTORY_20261127.json",
+    "docs/MAESTRIA_COMMIT_HISTORY_20261127_PART2.json"
+  ],
+  "history_audit": {
+    "initial_snapshot": "134ac9bf6f631320630212274fd26cb8c31b5c31",
+    "branches_initial": 95,
+    "branches_delta": 2,
+    "branches_total": 97,
+    "main_commits": 2311,
+    "exclusive_commits_initial": 1500,
+    "delta_commits": 4,
+    "unique_commits": 3815,
+    "all_indexed_branch_parent_chains_complete": true,
+    "document_metadata_count": 273,
+    "all_34_controlled_case_tree_scans_complete": true,
+    "scope": "metadata and provenance index; not line-by-line review or raw CFD binary validation",
+    "branch_history_dir": "docs/history"
+  },
+  "native_thermal_diagnostic_observed": {
+    "report": "docs/granada/C3D04_A_NATIVE_THERMAL_OBSERVED_20261127_ES.md",
+    "solver_exit": 1,
+    "foamLog_exit": 0,
+    "completed_steps": 51,
+    "failed_step": 52,
+    "last_completed_s": 0.66,
+    "failed_s": 0.68,
+    "max_dt_s": 0.025,
+    "dt_failure_s": 0.02,
+    "co_before_failure": 0.188631,
+    "negative_T0_K": [
+      -134.195,
+      -139.172
+    ],
+    "physical_validation": false
+  },
+  "file_review": {
+    "protocol": "docs/review/README.md",
+    "ledger": "docs/review/FILE_REVIEW_LEDGER.jsonl",
+    "queue": "tools/file_review_queue.py",
+    "initial_snapshot": "5ed9f38245647f1270d7fdffbf00f06a79db95cd",
+    "full_documentary_scopes": 2,
+    "partial": 5,
+    "recursive_api_truncated": true,
+    "observed_blobs_lower_bound": 30416,
+    "scientific_validation_added": false,
+    "initial_documentary_scope_counts": true,
+    "current_counts_source": "docs/review/FILE_REVIEW_LEDGER.jsonl",
+    "current_counts_command": "python3 tools/file_review_queue.py --ref origin/main --ledger-ref origin/main --limit 1",
+    "current_counts_note": "Initial full_documentary_scopes and partial counts are historical, not live totals; use ledger_summary. No thesis or repository coverage percentage inferred.",
+    "last_case_b_offline_integrity": {
+      "date": "2026-11-27",
+      "report": "docs/review/UVA_CASE_B_OFFLINE_INTEGRITY_20261127_ES.md",
+      "ledger_commit": "321a9f17c93496851019a5f7f3994420ac4a0613",
+      "synthetic_regressions_added": 10,
+      "ci_verified": false,
+      "scientific_gates_changed": false
+    },
+    "last_c14_diagnostic_integrity": {
+      "date": "2026-11-27",
+      "report": "docs/review/UVA_C14_DIAGNOSTIC_INTEGRITY_20261127_ES.md",
+      "ledger_commit": "63ee6224b9dd9bc119d2e25f51fac2a9515014ff",
+      "synthetic_regressions_added": 7,
+      "ci_verified": false,
+      "scientific_gates_changed": false
+    },
+    "last_foamlens_sweeps_integrity": {
+      "date": "2026-11-30",
+      "report": "docs/review/UVA_FOAMLENS_SWEEPS_INTEGRITY_20261130_ES.md",
+      "ledger_commit": "4fd637da87b96a5d44e2dc8678b9bfae3d9a8c41",
+      "synthetic_regressions_added": 8,
+      "ci_verified": false,
+      "actual_import_verified": false,
+      "scientific_gates_changed": false
+    },
+    "last_compact_200s_content": {
+      "date": "2026-11-30",
+      "report": "docs/review/UVA_COMPACT_200S_CONTENT_20261130_ES.md",
+      "ledger_commit": "98c207d00ad95dba6ff946936a11922521aa76a1",
+      "synthetic_regressions_added": 5,
+      "ci_verified": false,
+      "historical_reaudit": false,
+      "scientific_gates_changed": false
+    }
+  },
+  "native_mesh_check_observed_20261127": {
+    "metal": {
+      "cells": 8960,
+      "max_nonorth_deg": 77.9304,
+      "mean_nonorth_deg": 15.1948,
+      "faces_above_70": 276,
+      "min_volume_m3": 1.16841e-10,
+      "min_edge_m": 0.00018,
+      "max_aspect": 20.1147,
+      "max_skewness": 2.04495,
+      "mesh_ok": true
+    },
+    "mold": {
+      "cells": 12352,
+      "max_nonorth_deg": 82.0581,
+      "mean_nonorth_deg": 22.1571,
+      "faces_above_70": 232,
+      "min_volume_m3": 2.61448e-10,
+      "max_aspect": 22.711,
+      "max_skewness": 2.84161,
+      "mesh_ok": true
+    },
+    "phase": {
+      "Tsol_K": 1423,
+      "Tliq_K": 1473,
+      "L_J_kg": 228600,
+      "Cp_J_kgK": 827,
+      "rho_kg_m3": 6820,
+      "relax": 0.1,
+      "alpha1e": 0.8
+    },
+    "root_cause_proven": false,
+    "mesh_modified": false,
+    "new_solver_run": false
+  },
+  "native_fixed_local_comparison_20261127": {
+    "source": "C3D04_A_C14_FAITHFUL_RUNTIME_10S_01",
+    "postprocess": "criticalCellsFixed_20261127_041041",
+    "mesh_files_cmp_pass": true,
+    "metal_coordinates_m": [
+      [
+        0.03982,
+        -0.0398994,
+        0.01198
+      ],
+      [
+        0.03982,
+        -0.0398994,
+        0.03982
+      ],
+      [
+        0.0406121,
+        -0.0396386,
+        0.0406121
+      ]
+    ],
+    "times_s": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "T_K": [
+      [
+        1486.72,
+        1486.72,
+        1484.91
+      ],
+      [
+        1479.37,
+        1479.37,
+        1476.59
+      ],
+      [
+        1473.52,
+        1473.52,
+        1470.79
+      ],
+      [
+        1469.6,
+        1469.59,
+        1466.74
+      ],
+      [
+        1466.4,
+        1466.39,
+        1463.29
+      ],
+      [
+        1463.55,
+        1463.55,
+        1460.27
+      ],
+      [
+        1460.95,
+        1460.95,
+        1457.53
+      ]
+    ],
+    "alpha1": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0.993262
+      ],
+      [
+        0.987907,
+        0.987898,
+        0.976596
+      ],
+      [
+        0.974919,
+        0.97491,
+        0.962614
+      ],
+      [
+        0.963403,
+        0.963395,
+        0.950372
+      ],
+      [
+        0.952909,
+        0.952903,
+        0.939297
+      ]
+    ],
+    "adaptive_probe0_observed": [
+      [
+        0.5,
+        1344.92
+      ],
+      [
+        0.6,
+        1720.55
+      ],
+      [
+        0.62,
+        2139.02
+      ],
+      [
+        0.64,
+        620.709
+      ],
+      [
+        0.66,
+        744.115
+      ]
+    ],
+    "new_solver_run": false,
+    "root_cause_proven": false,
+    "physical_validation": false
+  },
+  "native_fixed_mpi_control_observed_20261127": {
+    "source": "Investigator WSL pasted output Pasted text(20261127-110906).txt",
+    "case_dir": "~/OpenFOAM/C14_A_FIXED_MPI_CONTROL/run-BVjb4qLT",
+    "source_dir": "~/OpenFOAM/C14_A_THERMAL_DIAGNOSTICS/run-1yPa6StR",
+    "solver": "foamMultiRun",
+    "mpi_ranks_requested": 8,
+    "adjustTimeStep": false,
+    "deltaT_s": 0.001,
+    "endTime_s": 0.7,
+    "solver_exit": 0,
+    "native_end": true,
+    "finalising_parallel_run": true,
+    "completed_steps_expected": 700,
+    "completed_steps_independently_counted": false,
+    "constant_initial_system_except_controlDict_diff_pass": true,
+    "partition_addressing_byte_identity_verified": false,
+    "times_s": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "metal_Tmin_K": [
+      1484.91,
+      1476.29,
+      1470.44,
+      1466.3,
+      1462.72,
+      1459.57,
+      1456.73
+    ],
+    "metal_Tmax_K": [
+      1499.98,
+      1499.98,
+      1499.98,
+      1499.98,
+      1499.98,
+      1499.98,
+      1499.98
+    ],
+    "final_alpha1_min": 0.936123,
+    "final_alpha1_max": 1,
+    "final_mold_Tmin_K": 299.765,
+    "final_mold_Tmax_K": 478.617,
+    "physical_validation": false,
+    "root_cause_exclusive_proven": false,
+    "adaptive_production_resolved": false,
+    "original_campaign_modified": false,
+    "next_decision": "Retain original failures as evidence. No unilateral A-only numerical settings changes. A new uniform adaptive sensitivity pilot for all four cases requires investigator approval; candidate common cap 0.005 s, not established stable."
+  },
+  "thesis_first_progress_document_20261130": {
+    "date": "2026-11-30",
+    "path": "docs/tesis/primer_avance_20261130/README.md",
+    "source": "Primer Avance de Tesis - Michel Duarte.docx",
+    "source_version": 1,
+    "pages_extracted": 22,
+    "reported_end_time_s": 300,
+    "reported_configurations": 4,
+    "scope": "historical document registration only, not independent CFD verification",
+    "text_archived": true,
+    "structured_data_archived": true,
+    "original_docx_archived": false,
+    "original_figures_archived": false,
+    "embedded_equations_fully_archived": false,
+    "native_CFD_modified": false,
+    "scientific_milestones_changed": false
+  },
+  "cross_case_review_handoff_20261209": {
+    "source": "BITACORA_CLAUDE_ES.md#entrada-001",
+    "report": "docs/granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md",
+    "source_main": "7c6d08962c2c7d7a74fc7906e1d2f00b46a6b97c",
+    "case_C_sha": "e103e878908f00a9c5ccbaac2698c29a22f1f22d",
+    "case_D_sha": "06d487faacbdd02a03f9ffa74a1a8cd23fb8c8ca",
+    "priority_case": "C",
+    "C_priority": [
+      "C-01",
+      "C-07"
+    ],
+    "C_conditional": [
+      "C-02"
+    ],
+    "C_deferred": [
+      "C-03",
+      "C-04",
+      "C-05",
+      "C-06"
+    ],
+    "D_scope": "separate D work; no new model authorization",
+    "A_B_scope": "existing model only; cooling curves and derivatives",
+    "milestones_changed": false,
+    "physical_validation": false,
+    "solver_executed": false,
+    "claude_log_modified": false
+  },
+  "ab_review_handoff_20261210": {
+    "date": "2026-12-10",
+    "report": "docs/granada/HANDOFF_REVISION_AB_20261210_ES.md",
+    "source_main": "286dbd15b7aed460309f9faeb7384857dd17be38",
+    "case_A_sha": "2742ccdbfa02b4ca83ea09ad24f9c929788fb97d",
+    "case_B_sha": "bc50f19a09e54df06ebe621e59042a4102efb1f5",
+    "scope": "documentary review, existing evidence first",
+    "A_priority": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-05",
+      "A-07",
+      "A-08"
+    ],
+    "B_priority": [
+      "B-02",
+      "B-04",
+      "B-01",
+      "AB-05"
+    ],
+    "conditional": [
+      "B-03"
+    ],
+    "new_CFD_requires_approval": [
+      "A-04",
+      "A-06"
+    ],
+    "B_quadrature_existing": true,
+    "installed_F14_source_verified": false,
+    "root_cause_proven": false,
+    "solver_executed": false,
+    "milestones_changed": false,
+    "physical_validation": false,
+    "claude_log_modified": false
+  }
+}

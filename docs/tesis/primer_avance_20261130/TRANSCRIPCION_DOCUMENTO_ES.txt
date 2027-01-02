@@ -1,0 +1,754 @@
+REGISTRO DOCUMENTAL — PRIMER AVANCE DE TESIS (30-11-2026)
+Fuente: Primer Avance de Tesis - Michel Duarte.docx, versión 1, 22 páginas.
+Transcripción automática de la capa textual del documento original, conservada sin corregir cifras, orden o redacción. Los gráficos, imágenes, formatos de tablas y algunas ecuaciones de Word no se reproducen íntegramente por extracción textual. No equivale al archivo DOCX original ni verifica independientemente las corridas. Ver README.md para alcance, trazabilidad y limitaciones.
+
+<PARSED TEXT FOR PAGE: 1 / 22>
+                 CENTRO DE INVESTIGACIÓN Y DE ESTUDIOS AVANZADOS
+
+                   DEL INSTITUTO POLITÉCNICO NACIONAL
+
+
+                   UNIDAD SALTILLO
+
+
+
+
+“Efecto del contenido de azufre y del carbono equivalente sobre la temperatura de solidificación
+           de la austenita proeutéctica en hierros grises con manganeso controlado”
+
+
+
+
+                            Primer avance de tesis que presenta:
+
+                              Ing. Michel Armando Duarte Flores
+
+
+
+
+                                  Para obtener el grado de:
+
+                                     Maestro en Ciencias
+
+
+                                    En la especialidad de:
+
+                                    Ingeniería Metalúrgica
+
+
+                                     Directores de Tesis:
+
+                              Dr. Manuel de Jesús Castro Román
+                                Dr. Edgar Iván Castro Cedeño
+
+
+
+
+Ramos Arizpe, Coahuila                                                     Noviembre, 2026
+<PARSED TEXT FOR PAGE: 2 / 22>
+ÍNDICE
+Resumen                                          2
+1. Introducción                                  3
+2. Desarrollo                                    4
+2.1 Diseño experimental y metodología            4
+2.2 Propiedades termofísicas                     5
+2.3 Ecuaciones gobernantes                       6
+2.4 Condiciones iniciales y de frontera          8
+2.5 Geometría y mallado                         10
+2.6 Configuración numérica y sensibilidad       11
+2.7 Resultados preliminares y discusión         12
+  2.7.4 Verificación físico-numérica            17
+3. Conclusiones y prospectiva                   18
+4. Evolución temporal del proyecto              19
+5. Referencias                                  21
+
+
+
+
+                                            1
+<PARSED TEXT FOR PAGE: 3 / 22>
+RESUMEN
+El objetivo de esta investigación es evaluar la influencia del azufre y del carbono equivalente sobre
+la temperatura de solidificación de la austenita proeutéctica en hierros grises con manganeso
+controlado. El avance amplía el análisis térmico convencional mediante el estudio acoplado de la
+transferencia de calor, la convección natural y la solidificación del metal en copas QuickCup.
+
+Se implementó en OpenFOAM 14 el método de entalpía–porosidad con transferencia térmica
+conjugada y resistencia al flujo en la zona pastosa. Se adaptaron las condiciones de frontera y se
+generó una malla tridimensional conforme de 270 788 celdas hexaédricas en Gmsh. Se desarrolló
+una estrategia de posprocesamiento con sondas centrales y barridos horizontales y verticales: 4
+perfiles principales en 2D y 17 en 3D, más una línea próxima a la superficie superior en cada
+modelo. Se registraron temperatura, velocidad, presión, densidad, fracción líquida, gradientes,
+vorticidad, tasas de enfriamiento y solidificación, fuentes de calor latente y diagnósticos de flujo
+y estabilidad numérica. Estos datos permiten estudiar la circulación interna, los gradientes centro–
+pared, el avance de la solidificación y la consistencia de los balances de masa y energía.
+
+Se analizaron cuatro configuraciones durante 300 s de tiempo físico. El paso adaptativo redujo el
+número de pasos en 94.66 % (2D) y 93.33 % (3D), con raíces del error cuadrático medio de
+temperatura central de 0.755 y 0.634 K. Los cuatro modelos alcanzaron fracción líquida media
+nula. La solidificación volumétrica se completó a 275.0 y 275.8 s (2D fijo y adaptativo), y a 129.4
+y 130.0 s (3D). Los inventarios energéticos aproximados difieren del calor extraído en menos de
+0.10 %. La metodología permite estudiar el efecto del flujo y la posición del termopar en Newton
+y Fourier; la validación experimental continúa pendiente.
+
+
+
+
+                                                 2
+<PARSED TEXT FOR PAGE: 4 / 22>
+1. INTRODUCCIÓN
+El análisis térmico permite identificar eventos asociados con la formación de austenita primaria,
+la reacción eutéctica y el enfriamiento posterior de los hierros colados (Stefanescu, 2015). En
+hierros grises hipoeutécticos, la temperatura de solidificación de la austenita proeutéctica, TAS [K],
+es de interés para evaluar la influencia de la composición. El carbono equivalente se estima
+mediante:
+
+                                                  (1)
+donde CE es el carbono equivalente y C, Si y P son los contenidos de carbono, silicio y fósforo,
+respectivamente, en porcentaje en peso. El azufre (S) y el manganeso (Mn) influyen en la
+formación de sulfuros, la nucleación y la morfología del grafito (De Santiago-Méndez et al., 2025;
+Riposan et al., 2013). Se mantendrá Mn constante.
+
+Estrada Guzman (2022) estudió los gradientes térmicos en copas de análisis térmico e incorporó
+el calor latente mediante un pseudocalor específico dependiente de la temperatura. Newton supone
+temperatura casi uniforme; Fourier considera gradientes espaciales. La ley de conducción y su
+aproximación con dos termopares son:
+
+                                                  (2)
+donde qx es el flujo de calor en dirección x [W/m2], k la conductividad [W/(m·K)], T la temperatura
+[K] y x la posición [m]. T1 y T2 son las temperaturas en los termopares x1 y x2; ∂T/∂x es el gradiente
+[K/m]. El signo negativo indica transferencia hacia temperaturas menores. La incorporación del
+método de entalpía–porosidad (Swaminathan & Voller, 1992; Voller & Prakash, 1987) constituye
+un avance respecto al antecedente térmico: al resolver la cantidad de movimiento, permite estudiar
+la convección natural, la advección térmica y el amortiguamiento del flujo durante la
+solidificación. Así se examina su influencia en las curvas y gradientes térmicos, sin presuponer
+recalescencia.
+
+Objetivo general
+
+Evaluar el efecto del contenido de azufre y del carbono equivalente sobre la temperatura de
+solidificación de la austenita proeutéctica en hierros grises con contenido de manganeso
+controlado, mediante simulación termodinámica en JMatPro, modelación numérica en
+OpenFOAM, análisis térmico experimental y caracterización microestructural.
+
+
+
+                                                  3
+<PARSED TEXT FOR PAGE: 5 / 22>
+2. DESARROLLO
+
+2.1 Diseño experimental y metodología
+
+Se estableció un diseño factorial de dos factores a dos niveles, con cuatro condiciones de
+composición y dos fundiciones independientes por condición. El contenido de manganeso se
+determinó mediante cálculos termodinámicos y se mantendrá constante. El nivel bajo de azufre
+representa condiciones asociadas a hornos de inducción; el alto, condiciones de mayor contenido
+de azufre, próximas a las de un cubilote.
+                           Tabla 1. Diseño factorial previsto (ocho fundiciones).
+
+                           Carbono equivalente
+ Condición                                               Azufre, S (% en peso)      Fundiciones
+                           (CE)
+ 1                         3.9                           0.05                       2
+ 2                         3.9                           0.13                       2
+ 3                         4.2                           0.05                       2
+ 4                         4.2                           0.13                       2
+La metodología vincula la composición con las propiedades termofísicas y el campo térmico en
+copas QuickCup. Se compararán curvas de enfriamiento mediante Newton (un termopar) y Fourier
+(dos termopares). Se prevé caracterización por microscopía óptica (MO), microscopía electrónica
+de barrido con espectroscopía de rayos X por dispersión de energía (MEB-EDS) y microscopía
+electrónica de transmisión (MET) en muestras seleccionadas.
+
+En este periodo se desarrolló la base computacional tridimensional y se evaluó su respuesta
+térmica, hidrodinámica y de fase. Los campos de velocidad y temperatura permiten investigar el
+efecto de la convección en los gradientes que intervienen en el análisis por Newton y Fourier. Las
+cuatro composiciones aún no están representadas; los umbrales del modelo no equivalen a
+mediciones de TAS.
+
+
+
+
+       Figura 1. Copa QuickCup empleada como referencia geométrica del sistema de análisis térmico.
+
+                                                     4
+<PARSED TEXT FOR PAGE: 6 / 22>
+2.2 Propiedades termofísicas
+
+Se utilizaron propiedades constantes para el hierro colado y el molde de sílice. Los valores de la
+Tabla 2 corresponden a los parámetros empleados en las cuatro simulaciones; se conservaron para
+aislar las diferencias asociadas a la geometría y al control temporal. Los resultados son de
+elaboración propia y proceden de los registros de ejecución y archivos de posprocesamiento de
+OpenFOAM, conservados para reproducibilidad.
+                      Tabla 2. Propiedades termofísicas utilizadas en las simulaciones.
+
+ Propiedad                          Hierro colado                         Molde de sílice
+ Densidad (kg/m3)                   6820                                  1500
+ Capacidad calorífica (J/kg·K)      cp = 827                              cv = 700
+ Viscosidad (Pa·s)                  0.0055                                No aplica
+ Prandtl                            0.14                                  No aplica
+ Conductividad (W/m·K)              32.49, derivada                       2
+
+
+
+La conductividad térmica del metal se calcula mediante k = μc p/Pr = 32.49 W/(m·K), donde k es
+la conductividad [W/(m·K)], μ la viscosidad dinámica [Pa·s], c p la capacidad calorífica a presión
+constante [J/(kg·K)] y Pr el número de Prandtl (adimensional). Los parámetros de cambio de fase
+y flotación se definen en las ecuaciones (7)–(10).
+
+Para cada composición se obtuvieron mediante JMatPro la capacidad calorífica c p(T) [J/(kg·K)],
+la conductividad térmica k(T) [W/(m·K)] y la densidad ρ(T) [kg/m3], en función de la temperatura
+T [K], así como las temperaturas solidus y liquidus [K], el calor latente de solidificación L [J/kg]
+y las fracciones de fase (adimensionales). Los valores de la Tabla 2 corresponden a las
+simulaciones de este avance; no se presentan como propiedades calibradas experimentalmente por
+composición.
+
+
+
+
+                                                      5
+<PARSED TEXT FOR PAGE: 7 / 22>
+2.3 Ecuaciones gobernantes
+
+La configuración de transferencia de calor conjugada proporcionada por el director constituyó el
+punto de partida. Se utilizaron el ejecutor foamMultiRun y los módulos fluid (metal) y solid
+(molde). Las ecuaciones se discretizaron mediante volúmenes finitos; la energía y la fuente de fase
+se contrastaron con el código de OpenFOAM (OpenFOAM Foundation, 2026a, 2026b, 2026c).
+
+2.3.1 Conservación de masa y momento
+
+                                                   (3)
+donde ρ es la densidad [kg/m3], t el tiempo [s], U la velocidad [m/s] y ∇· la divergencia espacial.
+Los términos representan acumulación y transporte de masa. Para densidad constante, ∇·U = 0; la
+velocidad se determina con la ecuación de momento:
+
+                                                   (4)
+donde p es la presión [Pa], τ el tensor de esfuerzos viscosos [Pa], g la gravedad [m/s2], Su la fuente
+de momento [N/m3] y ⊗ el producto tensorial. ∇p es el gradiente de presión. Se emplea p rgh = p −
+ρgh, con gh el potencial gravitacional [m2/s2]. La flotación y la resistencia de la zona pastosa
+integran Su; la velocidad resultante transporta energía.
+
+2.3.2 Energía del metal y del molde
+
+                         ∂[ρ(h + K)]/∂t + ∇·[ρU(h + K)] − ∂p/∂t
+                              = ∇·(k∇T) + ρU·g + Sh (5)
+donde h es la entalpía sensible [J/kg], K = |U|2/2 la energía cinética específica [J/kg] (|U|, magnitud
+de velocidad), k la conductividad [W/(m·K)], T la temperatura [K], ∇T su gradiente y Sh la fuente
+latente [W/m3]. ρ, U, t, p y g se definieron antes. El flujo de (4) transporta energía por advección;
+la conducción responde a ∇T. En el molde estacionario:
+
+                                                   (6)
+donde ρm es la densidad [kg/m3], cv,m la capacidad calorífica a volumen constante [J/(kg·K)], Tm la
+temperatura [K] y km la conductividad [W/(m·K)]; m identifica al molde. El acoplamiento entre
+(5) y (6) permite extraer calor del metal e impulsar el cambio de fase.
+
+
+
+
+                                                  6
+<PARSED TEXT FOR PAGE: 8 / 22>
+2.3.3 Modelo entalpía–porosidad
+
+El método entalpía–porosidad acopla (4) y (5) mediante la fracción líquida f l (campo
+phaseChangeSource:alpha1); la sólida es fs = 1 − fl. Ambas son adimensionales. En una malla fija,
+H = h + Lfl [J/kg] reúne entalpía sensible y latente, con L = 228 600 J/kg. Al formarse sólido, la
+disminución de fl libera calor, incorporado en (5) mediante:
+
+                                                    (7)
+donde Sh [W/m3] es la potencia latente por unidad de volumen; L, ρ, fl y t se definieron antes. Con
+densidad constante, al disminuir fl, Sh es positiva y atenúa el enfriamiento. El sólido formado
+también dificulta el flujo, efecto incorporado en (4) mediante la resistencia de Darcy:
+
+                                                    (8)
+donde SD es la fuente resistiva [N/m3], Cu = 105 el coeficiente [kg/(m3·s)] y q = 10−3 la
+regularización adimensional; fl y U se definieron antes. Al disminuir f l aumenta el
+amortiguamiento. La flotación emplea ρ ref g β ΔT, con ρref = 6820 kg/m3, β = 1.13 × 10−4 K−1, ΔT
+la diferencia térmica respecto al equilibrio local [K] y g la gravedad (OpenFOAM Foundation,
+2026c). Para relacionar temperatura y fase se emplea:
+
+                                                    (9)
+donde Teq es la temperatura de equilibrio [K], TS = 1423 K el solidus, TL = 1473 K el liquidus y αe =
+0.8 la fracción líquida eutéctica (adimensional). Son parámetros prescritos, no resultados de
+JMatPro ni mediciones. max selecciona el mayor argumento. A partir de Teq se actualiza fl:
+
+                                                   (10)
+donde n y n+1 son los estados previo y actualizado; ω = 0.1 es la relajación adimensional, c p la
+capacidad calorífica [J/(kg·K)], T la temperatura local [K] y L el calor latente [J/kg]. clip limita fl a
+[0,1]. Si T < Teq, disminuye fl, realimentando (7) y (8) y modificando el transporte térmico de (5).
+Para fl ≤ αe, Teq = TS; se idealiza la transformación eutéctica isotérmica, sin cinética de nucleación.
+αe requiere validación por composición.
+
+
+
+
+                                                   7
+<PARSED TEXT FOR PAGE: 9 / 22>
+2.4 Condiciones iniciales y de frontera
+
+2.4.1 Condiciones iniciales
+
+                              Tabla 3. Condiciones iniciales de los modelos.
+
+ Campo                             Metal                                 Molde
+ T (K)                             1500                                  300
+ U (m/s)                           (0, 0, 0)                             No aplica
+ p y prgh (Pa)                     100 000                               No aplica
+ fl (–)                            1                                     No aplica
+                                                        2
+La aceleración gravitacional es g = (0, −9.81, 0) m/s , con dirección vertical y sentido descendente.
+El volumen metálico es fijo. La superficie superior permite deslizamiento tangencial sin
+penetración normal; la interfase metal–molde impone no deslizamiento.
+
+2.4.2 Fronteras térmicas
+
+La extracción de calor que impulsa el cambio de fase descrito en (10) depende de las fronteras
+térmicas. Las superficies expuestas intercambian calor con el ambiente sin imponerles una
+temperatura fija. Se emplea una condición de tercera especie (Cauchy), generalizada con radiación
+no lineal, para una temperatura ambiente T∞ = 300 K:
+
+                                                   (11)
+donde k es la conductividad [W/(m·K)], ∂T/∂n el gradiente en la normal exterior [K/m], T la
+temperatura superficial y T∞ la ambiental [K], hc el coeficiente convectivo [W/(m2·K)], ε la
+emisividad (adimensional) y σ = 5.670374419 × 10−8 W/(m2·K4) la constante de Stefan–
+Boltzmann. Los términos derechos representan convección y radiación hacia el ambiente. El
+intercambio entre metal y molde, en cambio, se representa mediante una resistencia de contacto
+que acopla (5) y (6):
+
+                                                   (12)
+donde qi es el flujo de calor en la interfase [W/m 2], Tmetal y Tmolde las temperaturas del metal y del
+molde en la interfase, respectivamente [K], Ri la resistencia térmica por unidad de área [m2·K/W],
+δ = 2 × 10-4 m el espesor de capa y kc = 0.1 W/(m·K) su conductividad. Resulta Ri = 0.002 m2·K/W,
+equivalente a una conductancia de 500 W/(m2·K). Se conserva el flujo entre regiones sin imponer
+igualdad de temperaturas.
+
+
+
+
+                                                    8
+<PARSED TEXT FOR PAGE: 10 / 22>
+2.4.3 Adaptación y selección de las condiciones de frontera
+
+                   Tabla 4. Condiciones de frontera seleccionadas para el modelo desarrollado.
+
+ Frontera / campo                      Tipo y condición adoptada            Justificación física
+                                                                            Representar las pérdidas por
+                                       Cauchy no lineal; hc = 10
+ Superficie superior: T                                                     convección y radiación sin fijar T
+                                       W/(m2·K); ε = 0.3
+                                                                            superficial.
+                                       Cauchy no lineal; hc = 10            Permitir la disipación de calor de
+ Exterior del molde: T
+                                       W/(m2·K); ε = 0.5                    la copa al ambiente.
+                                                                            Representar el medio circundante;
+ Ambiente                              T∞ = 300 K (dato de Cauchy)
+                                                                            no es una T impuesta a la pared.
+                                       Mixta: slip; velocidad normal        Evitar salida de metal sin impedir
+ Superficie superior: U
+                                       nula                                 movimiento tangencial.
+                                                                            Ajustar el gradiente de presión al
+ Superficie superior: prgh             Neumann: fixedFluxPressure
+                                                                            flujo normal prescrito.
+                                       pRefValue = 100 kPa (referencia      Fijar el nivel de presión en el
+ Referencia de presión
+                                       interna)                             dominio cerrado.
+                                       Dirichlet: noSlip (U = 0);           Representar pared rígida,
+ Interfase: U / prgh
+                                       Neumann: fixedFluxPressure           impermeable y con adherencia.
+                                       Acoplamiento térmico resistivo;      Representar la resistencia de
+ Interfase: T                          coupledTemperature; δ = 0.2 mm;      contacto y conservar el flujo entre
+                                       kc = 0.1 W/(m·K)                     metal y arena.
+                                       empty en 2D; fronteras físicas en    Suprimir variación transversal en
+ Dirección transversal
+                                       3D                                   2D y recuperarla en 3D.
+
+
+
+Se adoptaron coeficientes de intercambio y emisividades nominales para representar el
+enfriamiento al aire; su calibración experimental queda pendiente. La capa térmica equivalente
+representa contacto imperfecto metal–molde, no un hueco calculado dinámicamente. El
+tratamiento de presión y velocidad mantiene el volumen metálico fijo: en el modelo 2D de 10 s se
+verificó flujo normal nulo en las 80 caras superiores.
+
+En 3D se conservaron los parámetros térmicos y se agruparon las superficies exteriores
+equivalentes del molde. Para la ejecución paralela del 2D se situó la referencia de presión dentro
+de una celda, evitando ambigüedad entre subdominios sin alterar propiedades ni fronteras térmicas.
+
+
+
+
+                                                       9
+<PARSED TEXT FOR PAGE: 11 / 22>
+2.5 Geometría y mallado
+
+El dominio 2D representa una sección metálica de 40 × 40 mm, extruida 10 mm en z con una celda
+transversal; el molde tiene paredes de 7 mm y base de 15 mm. Se utilizaron seis bloques de
+blockMesh. En 3D, los sólidos de metal y arena se exportaron desde SolidWorks en formato STEP
+y se fragmentaron en Gmsh mediante OpenCASCADE para compartir una interfase. Se generaron
+hexaedros de ocho nodos (HEX8), exportados en MSH2 y convertidos con gmshToFoam. Las
+regiones se separaron mediante splitMeshRegions.
+                           Tabla 5. Comparación geométrica de los dominios.
+
+ Magnitud                         2D                                  3D
+ Celdas del metal                 6400                                92 200
+ Celdas del molde                 5480                                178 588
+ Total                            11 880                              270 788
+ Volumen metal (cm3)              16.00                               47.98
+ Área contacto (cm2)              12.00                               63.49
+ Área/volumen (m-1)               75.00                               132.34
+Se seleccionó la malla conforme de Gmsh (malla B), con ambos esquemas temporales completos.
+
+Las sondas centrales se ubican en (20, 20, 5) mm en 2D y (25.9, −20, 25.9) mm en 3D, en
+coordenadas (x, y, z), ambas a 20 mm de la base. Los perfiles permiten ampliar el análisis desde
+estas posiciones hacia otras regiones del metal.
+
+
+
+
+                                                   10
+<PARSED TEXT FOR PAGE: 12 / 22>
+Figura 2. Malla tridimensional conforme de metal y molde generada en Gmsh.
+
+
+
+
+                                   11
+<PARSED TEXT FOR PAGE: 13 / 22>
+2.6 Configuración numérica y sensibilidad
+
+Se empleó el esquema temporal Euler, discretización por volúmenes finitos, régimen laminar y el
+algoritmo PIMPLE de acoplamiento presión–velocidad. En el modelo 2D se configuraron tres
+correctores externos y dos internos de presión. El número de correctores de energía declarado no
+garantiza su ejecución efectiva. El Courant local se expresa como:
+
+                                 Co = [Δt / (2V)] Σcara |φv,cara|             (13)
+donde Co es el Courant local (adimensional), Δt el paso temporal [s], V el volumen de celda [m³],
+φv,cara el flujo volumétrico por cara [m³/s] y Σ la suma de magnitudes de flujo en las caras. Si el
+flujo es másico, se convierte mediante ρ. Paso fijo: Δt = 0.001 s; adaptativo: Δt inicial = 0.001 s,
+maxCo = 0.25 y maxDeltaT = 0.025 s. Las cuatro configuraciones abarcan 300 s con ocho procesos
+MPI.
+              Tabla 6. Pasos temporales y Courant local máximo en 3001 registros a intervalos de 0.1 s.
+
+ Configuración                           Pasos                                 Máx. Courant local
+ 2D fijo                                 300 000                               0.065050
+ 2D adaptativo                           16 029                                0.252175
+ 3D fijo                                 300 000                               0.267054
+
+ 3D adaptativo                           20 013                                0.250100
+
+El límite nominal de Courant no garantiza su cumplimiento estricto; en modo fijo no ajusta Δt. En
+dos corridas bidimensionales de 10 s se comparó la relajación de fase ω = 0.10 y 0.25:
+                              Tabla 7. Sensibilidad preliminar a la relajación de fase.
+
+ Magnitud a 10 s                         ω = 0.10                              ω = 0.25
+ Temperatura central (K)                 1464.19                               1464.22
+ fl central                              0.964815                              0.964914
+ Co máximo registrado                    0.0650864                             0.0651054
+La diferencia máxima de temperatura fue 0.05 K y la raíz del error cuadrático medio (RECM) fue
+0.0201 K. Se requiere analizar también fase y campos. Las tolerancias configuradas de 2D son 10-7
+(prgh, presión modificada), 10-8 (U, velocidad), 10-9 (h, entalpía específica) y 10-6 (e, energía interna
+específica del molde [J/kg]); no son residuos observados.
+
+
+
+
+                                                         12
+<PARSED TEXT FOR PAGE: 14 / 22>
+2.7 Resultados preliminares y discusión
+
+2.7.1 Curvas de enfriamiento
+
+Se compararon las cuatro configuraciones en 3001 instantes comunes a intervalos de 0.1 s, desde
+el estado inicial hasta los 300 s de tiempo físico. Las curvas permiten examinar el enfriamiento del
+líquido, la transformación de fase y el enfriamiento del sólido.
+
+
+
+
+Figura 3. Temperatura central de los cuatro modelos entre 0 y 300 s, muestras cada 5 s. Umbrales de liquidus y
+                                   solidus prescritos. Elaboración propia.
+El factor de aceleración observado S = tfijo/tadaptativo (adimensional) es el cociente de tiempos
+de pared acumulados del solver [s], sin preparación ni posprocesamiento. Los equipos y la escritura
+difieren; el tiempo acumulado incluye el trabajo computacional efectivamente ejecutado. Por tanto,
+S no aísla el efecto del paso temporal ni constituye un benchmark controlado. La reducción de
+pasos sí compara la discretización temporal sobre el mismo horizonte físico.
+
+ Tabla 8. Tiempos acumulados de ejecución y factor de aceleración observado para 300 s de tiempo físico, con
+                                           ocho procesos MPI
+                                                                                 Factor de aceleración,
+         Modelo              Tiempo fijo (s)          Tiempo adaptativo (s)
+                                                                                           S
+           2D                   36 758.19                     667.40                      55.08
+           3D                   86 917.18                    9653.78                       9.00
+
+
+
+
+                                                     13
+<PARSED TEXT FOR PAGE: 15 / 22>
+2.7.2 Evolución de fase y sensibilidad temporal
+
+La fracción líquida media llega a cero en ambos modelos bidimensionales a 275.0 s (fijo) y 275.8
+s (adaptativo), respectivamente. En 3D ocurre a 129.4 y 130.0 s. Estos tiempos corresponden al
+primer registro nulo de la media volumétrica, con una resolución de 0.1 s. A 300 s, los cuatro
+dominios metálicos se encuentran solidificados según el modelo.
+                                            Tabla 9. Estado a 300 s.
+
+ Caso                                 Temperatura central (K)                Sólido volumétrico (%)
+ 2D fijo                              1363.60                                100.00
+ 2D adaptativo                        1363.54                                100.00
+ 3D fijo                              1108.64                                100.00
+
+ 3D adaptativo                        1108.71                                100.00
+
+
+
+Para cuantificar las diferencias entre controles temporales se calculó ΔT = Tadaptativo − Tfijo [K]
+en los mismos 3001 instantes. La raíz del error cuadrático medio (RECM) es la raíz del promedio
+de los cuadrados de ΔT [K]; el máximo absoluto es la mayor diferencia en magnitud.
+Análogamente, Δfl y Δf̄ l son diferencias de fracción líquida central y promedio volumétrico
+(adimensionales). Estos indicadores comparan dos soluciones numéricas, no una solución exacta.
+                           Tabla 10. Sensibilidad temporal de las series de 0 a 300 s.
+
+ Magnitud                             2D                                     3D
+ RECM de T (K)                        0.755                                  0.634
+ Máx. |ΔT| (K)                        4.100                                  4.480
+ Máx. |Δfl| central                   0.271191                               0.337844
+ Máx. |Δf̄l| volumétrica              0.003330                               0.005453
+
+
+
+La fracción líquida central llega a cero a 272.8 y 274.8 s en 2D, y a 114.5 y 116.9 s en 3D (fijo y
+adaptativo; registros comunes de 0.1 s). Las diferencias máximas locales de fase son 0.271 y 0.338;
+las volumétricas, inferiores a 0.006. A 300 s, la diferencia térmica central absoluta es 0.06 K en
+2D y 0.07 K en 3D. La similitud térmica final no demuestra independencia temporal.
+
+
+
+
+                                                       14
+<PARSED TEXT FOR PAGE: 16 / 22>
+  Figura 4. Fracción sólida volumétrica de los cuatro modelos entre 0 y 300 s, muestras cada 5 s. Elaboración
+                                                    propia.
+
+
+
+
+Figura 5. Fracción líquida central de los cuatro modelos de 0 a 300 s; muestras cada 5 s, con intervalos de 0.5 s
+                                     entre 95–120 s (3D) y 250–275 s (2D).
+
+
+
+La Figura 5 muestra la evolución local en la sonda central, a diferencia del promedio volumétrico
+de la Figura 4. La fracción líquida permanece próxima a 0.8 antes de descender a cero, en
+concordancia con la transformación eutéctica idealizada. La transición central de 3D ocurre antes
+que la de 2D. El acercamiento de la Figura 6 permite examinar las discrepancias transitorias entre
+los esquemas temporales en 3D.
+
+
+
+
+                                                       15
+<PARSED TEXT FOR PAGE: 17 / 22>
+La magnitud de velocidad se obtuvo de las tres componentes cartesianas. En 3001 registros
+centrales, los máximos fijo/adaptativo fueron 10.41/10.23 mm/s en 2D y 23.07/23.05 mm/s en 3D.
+A 300 s, las magnitudes centrales fueron 0.000377/0.000377 mm/s en 2D y 0.001786/0.001795
+mm/s en 3D. Son valores locales; el movimiento residual no es estrictamente nulo por la resistencia
+finita de Darcy.
+
+
+
+
+    Figura 6. Fracción líquida central de 3D entre 100 y 125 s; 51 muestras por curva a intervalos de 0.5 s.
+
+
+
+Barridos espaciales. Se configuraron perfiles horizontales a 10, 20 y 30 mm desde la base y uno
+vertical central. En 3D se añadieron nueve horizontales a 45°, 90° y 135°, y cuatro verticales
+desplazados 10 mm del centro. Ambos modelos incluyen una línea bajo la superficie superior
+(39.75 mm). Se configuraron 80 puntos por línea; en 3D los barridos horizontales axiales
+retuvieron de 68 a 72 puntos interiores. Su análisis espacial detallado continúa.
+
+
+
+
+                                                      16
+<PARSED TEXT FOR PAGE: 18 / 22>
+2.7.3 Extracción de calor y balance aproximado
+
+Para contrastar la energía sensible de (5) y la latente de (7) con el calor extraído, se integró por
+trapecios la potencia saliente hacia el molde y el ambiente (3001 registros de 0 a 300 s). Con
+densidad constante, m = ρV es la masa metálica [kg] y V el volumen [m³]:
+
+                                                      (14)
+donde Qinv es la energía liberada según el inventario [J], H sens(0) y Hsens(t) las entalpías sensibles
+integradas [J], L el calor latente [J/kg] y f̄ l(t) la fracción líquida media (adimensional, inicialmente
+1). Con el calor saliente integrado Qsal [J], se calcula 100|Qsal − Qinv|/Qsal [%] y el calor por masa
+Qsal/m [kJ/kg, previa conversión].
+                         Tabla 11. Inventario energético aproximado del metal a 300 s.
+                                                                          3D fijo        3D adapt.
+ Magnitud a 300 s                   2D fijo            2D adapt.
+                                                                          183.246        183.242
+ Calor saliente (kJ)                38.275             38.284
+                                                                          108.626        108.605
+ Pérdida sensible (kJ)              13.364             13.370
+                                                                          74.796         74.796
+ Calor latente (kJ)                 24.945             24.945
+                                                                          0.096          0.087
+ Diferencia relativa absoluta (%)   0.091              0.081
+                                                                          560.06         560.04
+ Calor saliente por masa (kJ/kg)    350.76             350.84
+
+
+
+El modelo 3D presenta 76.5 % más área de contacto por volumen y aproximadamente 60 % más
+energía extraída por unidad de masa que el 2D. Esto es consistente con su solidificación más
+rápida, sin atribuir la diferencia exclusivamente a la dimensionalidad. Las masas utilizadas son
+aproximadamente 0.10912 y 0.32719 kg, respectivamente (esta última estimada a partir del
+inventario sensible inicial común por unidad de masa).
+
+A 300 s, la potencia térmica saliente es 86.28/86.26 W en 2D y 294.07/294.09 W en 3D
+(fijo/adaptativo). Los cuatro modelos liberan la totalidad del calor latente prescrito. La relación (9)
+idealiza la meseta eutéctica; su duración debe contrastarse experimentalmente.
+
+Los gradientes térmicos caracterizan la conducción; velocidad, vorticidad (rotación local) y
+topología permiten estudiar la circulación. Presión modificada, densidad y su gradiente apoyan el
+análisis de flotación. Las tasas de enfriamiento y solidificación, potencia latente volumétrica y
+fracción líquida permiten seguir la transformación y contrastar el amortiguamiento del flujo.
+
+
+                                                      17
+<PARSED TEXT FOR PAGE: 19 / 22>
+2.7.4 Verificación físico-numérica mediante posprocesamiento
+
+Las ecuaciones anteriores también orientaron la verificación: se contrastó (3) con los flujos de
+frontera, (12) con el intercambio entre regiones y (14) con la energía extraída. Para ello se
+emplearon los campos y las reducciones del posprocesamiento.
+
+Conservación de masa y superficie impermeable. Se extrajo el flujo másico phi de cada cara de
+metalTop mediante topFlow y se sumaron sus magnitudes, evitando que entradas y salidas se
+cancelaran:
+
+                                  F = Σf |φf| = Σf |ρf Uf · Sf|   (15)
+donde F es la suma de magnitudes del flujo másico [kg/s], f identifica la cara, φ f su flujo másico
+[kg/s], ρf la densidad [kg/m3], Uf la velocidad [m/s] y Sf el vector área normal saliente [m2]. En las
+80 caras superiores de 2D, F = 0 en los registros de 0.1 a 10 s; la velocidad normal fue nula a 0.1,
+5 y 10 s. El indicador acumulado de continuidad del solver fue 4.44 × 10 -13 a 10 s; no equivale a
+masa perdida.
+
+Transferencia térmica en la interfase. Se extrajo el flujo conductivo de cada región mediante el
+modelo de transporte térmico en 101 estados (0–10 s). Se empleó una copia de posprocesamiento
+con interpolación armónica de conductividad, sin repetir el cálculo del flujo y la solidificación. La
+potencia se integró por cara:
+
+                                                   (16)
+donde Pr es la potencia saliente de la región r [W], qf el flujo normal saliente [W/m2], Af el área de
+cara [m2] y Pmetal y Pmolde las potencias salientes del metal y del molde [W], y ΔP el desajuste
+integrado [W]. Se emparejaron 12 636 caras por centros, con áreas iguales y normales opuestas. A
+10 s, Pmetal = 1581.565 W y Pmolde = −1581.538 W; ΔP = 0.0263 W. La suma de desajustes absolutos
+por cara fue 1.870 W.
+
+Consistencia energética. Se sumó la potencia saliente con surfaceFieldValue y se integró por
+trapecios cada 0.1 s hasta 300 s. Con volFieldValue se integró la entalpía sensible ponderada por
+densidad y se calculó la media volumétrica de fl. Aplicando (14), las diferencias relativas absolutas
+son inferiores a 0.10 % en las cuatro configuraciones (Tabla 11). No equivale a un cierre discreto
+de los balances metal–molde.
+
+
+
+
+                                                  18
+<PARSED TEXT FOR PAGE: 20 / 22>
+3. CONCLUSIONES Y PROSPECTIVA
+Se desarrolló una metodología que amplía el antecedente térmico al acoplar la convección natural,
+el transporte de energía y la solidificación mediante entalpía–porosidad. La malla conforme de 270
+788 celdas permite examinar el flujo y la fase. Se verificó la impermeabilidad de la tapa 2D y la
+concordancia de flujos en la interfase 3D en pruebas específicas; los inventarios energéticos
+aproximados de 0 a 300 s difieren del calor extraído en menos de 0.10 %.
+
+Las cuatro configuraciones abarcan 300 s. El paso adaptativo redujo los pasos en 94.66 % (2D) y
+93.33 % (3D); las discrepancias locales de fase de 0.271 y 0.338 impiden declarar independencia
+temporal. La fracción líquida media llega a cero a 275.0/275.8 s en 2D y 129.4/130.0 s en 3D
+(fijo/adaptativo). La extracción específica de calor y la relación área/volumen ayudan a interpretar
+la solidificación más rápida del modelo 3D.
+
+La sensibilidad preliminar a la relajación de fase de 0.10 a 0.25 durante 10 s mostró diferencias
+térmicas centrales reducidas. Se requiere estudiar el frente local, el Courant de todos los pasos y
+la sensibilidad a la malla.
+
+En la siguiente etapa se completarán las comprobaciones numéricas y se realizarán las ocho
+fundiciones. El contraste con las curvas experimentales mediante Newton y Fourier y la
+caracterización microestructural permitirá evaluar el efecto de azufre y carbono equivalente sobre
+TAS. No se establece aún una conclusión metalúrgica definitiva.
+
+Los diagnósticos de Darcy, flotación, deformación y Courant complementan flujo, entalpía, fase,
+tasas y gradientes. Las comparaciones temporales se realizaron en 3001 instantes comunes de 0 a
+300 s. El análisis cuantitativo de perfiles a distintas alturas y posiciones continúa; los centros 2D
+y 3D no son posiciones geométricamente equivalentes.
+
+
+
+
+                                                 19
+<PARSED TEXT FOR PAGE: 21 / 22>
+4. EVOLUCIÓN TEMPORAL DEL PROYECTO
+La Figura 7 conserva el cronograma de la propuesta de tesis (agosto de 2026 a agosto de 2027):
+las actividades registradas como completadas se muestran en verde y las pendientes o
+programadas, en naranja claro.
+
+
+
+
+ Figura 7. Cronograma gráfico de actividades y entregables de la tesis, adaptado de la propuesta original con el
+                                      estado registrado en la Tabla 12.
+
+
+
+
+                                                       20
+<PARSED TEXT FOR PAGE: 22 / 22>
+5. REFERENCIAS
+De Santiago-Méndez, L. F., Castro-Román, M. de J., Herrera-Trejo, M., Mancha-Molinar, H., & Bravo, B. (2025).
+
+         Influence of S and Mn initial concentrations on the graphite branching in gray cast iron as quantified by 2D
+
+         image analysis. Materials, 18(21), Article 4837. https://doi.org/10.3390/ma18214837
+
+Estrada Guzman, E. (2022). Evaluación de la fiabilidad en la estimación de la cantidad de austenita proeutéctica en
+
+         hierros grises mediante diferentes técnicas de análisis térmico [Tesis de maestría]. CINVESTAV Unidad
+
+         Saltillo.
+
+OpenFOAM Foundation. (2026a). fluid/thermophysicalPredictor.C [Código fuente]. OpenFOAM v14 Source Code
+
+         Guide. https://cpp.openfoam.org/v14/fluid_2thermophysicalPredictor_8C_source.html
+
+OpenFOAM Foundation. (2026b). isothermalFluid/momentumPredictor.C [Código fuente]. OpenFOAM v14
+
+         Source Code Guide. https://cpp.openfoam.org/v14/isothermalFluid_2momentumPredictor_8C_source.html
+
+OpenFOAM Foundation. (2026c). solidificationMelting.C [Código fuente]. OpenFOAM v14 Source Code Guide.
+
+         https://cpp.openfoam.org/v14/solidificationMelting_8C_source.html
+
+Riposan, I., Chisamera, M., & Stan, S. (2013). Enhanced quality in electric melt grey cast irons. ISIJ International,
+
+         53(10), 1683–1695. https://doi.org/10.2355/isijinternational.53.1683
+
+Stefanescu, D. M. (2015). Thermal analysis—Theory and applications in metalcasting. International Journal of
+
+         Metalcasting, 9(1), 7–22. https://doi.org/10.1007/BF03355598
+
+Swaminathan, C. R., & Voller, V. R. (1992). A general enthalpy method for modeling solidification processes.
+
+         Metallurgical Transactions B, 23(5), 651–664. https://doi.org/10.1007/BF02649725
+
+Voller, V. R., & Prakash, C. (1987). A fixed grid numerical modelling methodology for convection-diffusion mushy
+
+         region phase-change problems. International Journal of Heat and Mass Transfer, 30(8), 1709–1719.
+
+         https://doi.org/10.1016/0017-9310(87)90317-6
+
+
+
+
+                                                          21

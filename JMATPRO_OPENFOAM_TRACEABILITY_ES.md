@@ -1,3 +1,11 @@
+> **27-11-2026 — Cierre vigente de auditoría documental:** 6/8 combinaciones adaptativas laptop calculadas y publicadas con manifiesto completo; solo A adaptativo con/sin tope fallido. 0 recuperaciones 2D pendientes. A 8/10=80%, B 2/7=29% hitos técnicos; FS-C08 lote 12 75/75 pasos de arranque, no validación física. Laboratorio fijo independiente; A reportado auditado sin manifiesto completo verificado. [Historia científica](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md) · [Estado JSON](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_STATUS.json). Las notas anteriores conservan su valor histórico, no prevalecen como estado vigente.
+
+> **27-11-2026 — Estado vigente:** A etapa 9/10, 8/10=80%; B etapa 3/7, 2/7=29% hitos. Campaña histórica 2D 26/26, V14 aparte. Laptop adaptativa 6/8 calculadas, 5/8 publicadas, B14-2D sin tope pendiente, A fallida en ambas variantes. FS-C08 lote 12 75/75 pasos, 4/4 variantes, no independencia temporal ni validación física. Los estados anteriores son históricos. [Historia](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md) · [Estado](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_STATUS.json) · [Evidencia](https://github.com/michels-lab/MasterProject/blob/main/docs/granada/MAESTRIA_ESTADO_INTEGRADO_20261127_ES.md).
+
+J0 sigue abierto: no exportaciones auténticas de propiedades de fase calibradas verificadas. CFD de A/B y arranque FS-C08 no cierran J0, ni QuickCup, ni validación experimental.
+
+> **ACTUALIZACIÓN CANÓNICA C3D-02 / 18-11-2026 — nota de alcance 3D:** las ablaciones STL v2 de C3D-02 produjeron 1 celda metálica o 0 celdas de arena según la sustitución aislada; son fallos geométricos de mallado y **no justifican cambiar curvas JMatPro, coeficientes termofísicos ni el baseline C14**. El caso cuasi-2D del doctor se estudió solo como alternativa de construcción de malla, no como nueva referencia de propiedades ni CFD validado. [Registro de mallado](docs/C3D_02_ABLACION_STL_V2_20261118_ES.md) · [metodología original](docs/C3D_02_REFERENCIA_DOCTOR_Y_OPCIONES_MALLADO_20261118_ES.md).
+
 > **Anotación 2026-11-12 — Reinicio C3D-02:** se copiaron sin alterar valores los materiales C14 (`castIron`, `silica`, `fvModels`, `g`, `pRef`) al nuevo caso fuente, como baseline de comparación, **no** como valores nuevos de JMatPro. No cerrar J0 por copia de propiedades. Las mallas C3D-01 son pruebas históricas; sin CFD 3D ni interfaz térmica final. [Reinicio](docs/C3D_REINICIO_20261112_ES.md).
 
 # Auditoría JMatPro → OpenFOAM — MasterProject / QuickCup
@@ -31,7 +39,7 @@ Por tanto, adoptar una formulación de volumen fijo con `rhoConst` en C11 no eli
 ## 2. Qué usa realmente C11 hoy
 
 Archivo:
-`cases_controlled_buoyancy/C11_topFixedFlux_airGapOF14/constant/metal/materials/castIron`
+`Sources/cases_controlled_buoyancy/C11_topFixedFlux_airGapOF14/constant/metal/materials/castIron`
 
 ### Termodinámica y transporte
 

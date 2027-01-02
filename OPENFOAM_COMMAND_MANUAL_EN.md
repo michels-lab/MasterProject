@@ -1,3 +1,11 @@
+> **2026-11-27 — Final current documentation-audit cutoff:** 6/8 laptop adaptive combinations computed and published with complete manifests; only both A adaptive variants failed. No pending 2D recovery. A 8/10=80%, B 2/7=29% technical milestones; FS-C08 batch 12 75/75 startup steps, no physical validation. Separate fixed lab campaign: A reported audited, complete manifest unverified. [History](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md) · [Current status](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_STATUS.json). Previous dated notes remain historical, not current status.
+
+> **2026-11-27 — CURRENT STATUS:** historical 2D 26/26, V14 separate; A stage 9/10, 8/10=80%; B stage 3/7, 2/7=29% milestones. Laptop adaptive 6/8 computed, 5/8 published; uncapped B14-2D pending publication, both A variants failed. FS-C08 batch 12 75/75 startup steps, 4/4 variants; no physical validation or temporal independence. Earlier dated statuses are historical. [History](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_HISTORIA_CIENTIFICA_ES.md) · [Status](https://github.com/michels-lab/MasterProject/blob/main/docs/MAESTRIA_STATUS.json).
+
+Historical commands are not live launch instructions. Use isolated worktrees and preserve finished native results; check physical HDD space and complete manifests. Do not pull/clean/reset an active source checkout. See RUN_MASTER_PROTOCOL.md.
+
+> **ACTUALIZACIÓN CANÓNICA C3D-02 / 18-11-2026 — CURRENT C3D-02 ROUTE:** use **native OpenFOAM Foundation 14** `Sources/cases_3d/C3D_02_metal_sand_clean/Allmesh` for mesh diagnostics; the old `python3 .../build_c3d02.py` builder is experimental legacy and has not been demonstrated as a complete local solver run. Single-STL ablation **was executed**: metal v2 alone produced **1 metal cell**; mold v2 alone **0 mold cells**. Both failed. Preserve existing logs and do not rerun the same destination. The doctor's Foundation 13 reference was quasi-2D `blockMesh` with material zones assigned by the blocks (6,400 metal + 5,480 mold cells; 240 interface faces), **not proof of a full 3D/CFD solution**. [Measured WSL results](docs/C3D_02_ABLACION_STL_V2_20261118_ES.md) · [reference study](docs/C3D_02_REFERENCIA_DOCTOR_Y_OPCIONES_MALLADO_20261118_ES.md). No 3D CFD has been run.
+
 ## 2026-11-17 — Always-on spatial error reporting from the single integrated C3D-02 command
 
 `build_c3d02.py` now creates `ERROR_ZONES.json` and `ERROR_ZONES.md` from PREFLIGHT and updates them on exit regardless of success/failure. Whenever the global/iron/sand mesh exists, a new `mesh_error_zones.py` runs Foundation 14 `checkMesh -allGeometry -allTopology -writeSurfaces -writeSets` on an **independent physical copy** for each available mesh. Reports include region, failure counts, actual exported VTK surface vertex XYZ bounds and axial Y distribution, plus references to logs. No mesh -> stage and logs only; never invented coordinates. No extra terminal command is needed. Preserves historical results and keeps strict G1 gate before `foamMultiRun`. The policy is mandatory for new future builders but not retroactively implemented in all historical scripts. [Policy ES](docs/AUTOMATIC_MESH_ERROR_LOCALIZATION_POLICY_ES.md).
@@ -11,7 +19,7 @@ The user completed the Foundation 14 `-writeSurfaces -writeSets` audit on physic
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 python3 scripts/analyze_bad_mesh_vtk.py
 ```
 
@@ -26,7 +34,7 @@ Local Foundation 14 extraction from `moldVolume` completed correctly: 274,788 ce
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/inspect_extracted_mesh_quality.sh
 ```
 
@@ -41,7 +49,7 @@ The new `scripts/extract_mold_zone_copy.sh` creates **only** `~/OpenFOAM/C3D02_m
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/extract_mold_zone_copy.sh
 ```
 
@@ -56,7 +64,7 @@ The successful L2 zoning experiment tagged **274,788 moldVolume cells** and **97
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/measure_mold_zone_volume.sh
 ```
 
@@ -71,7 +79,7 @@ L3 mold castellation without snapping kept 2,334,117/2,334,123 cells, i.e. remov
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/test_mold_geometric_zone.sh
 ```
 
@@ -86,7 +94,7 @@ Native Foundation 14 `surfaceCheck -checkSelfIntersection` confirmed the repaire
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/test_mold_level3_castellation.sh
 ```
 
@@ -101,7 +109,7 @@ Both mold logs show only **one** cell removed at the cropping stage: 568,135 cel
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/inspect_mold_leak.sh
 ```
 
@@ -115,7 +123,7 @@ The off-face mold trial repeated the previous *identical* failed result (568,134
 source /opt/openfoam14/etc/bashrc
 cd ~/OpenFOAM/MasterProject
  git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/inspect_mold_leak.sh
 ```
 
@@ -130,7 +138,7 @@ Local material mesh retry1 produced **iron 85,332 cells, 47.9621 cm³ vs. 47.987
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/try_mold_offface.sh
 ```
 
@@ -145,7 +153,7 @@ Both independent material `snappyHexMesh` attempts aborted before refinement: `k
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/resume_material_meshes.sh
 ```
 
@@ -160,7 +168,7 @@ The failed combined mesh retained exterior (242.130 cm³, 589,701 cells, two exh
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/run_material_meshes.sh
 ```
 
@@ -175,7 +183,7 @@ First real local run generated 589,701 cells and **242.130 cm³**, one connected
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/diagnose_mesh_readonly.sh
 ```
 
@@ -189,7 +197,7 @@ This reads previous `snappyHexMesh` logs, patches and zones in `~/OpenFOAM/C3D02
 source /opt/openfoam14/etc/bashrc
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/run_mesh_only.sh
 ```
 
@@ -199,7 +207,7 @@ The guarded script runs `foamDictionary`, `blockMesh`, `snappyHexMesh -overwrite
 
 ## November 12, 2026 — verified OpenFOAM Foundation 14 lessons (3D reset)
 
-**Current reference:** [Full Spanish command and incident guide](docs/OPENFOAM14_LECCIONES_C3D_20261112_ES.md), [scientific restart record](docs/C3D_REINICIO_20261112_ES.md). The clean source case is `cases_3d/C3D_02_metal_sand_clean` and **has not been run**.
+**Current reference:** [Full Spanish command and incident guide](docs/OPENFOAM14_LECCIONES_C3D_20261112_ES.md), [scientific restart record](docs/C3D_REINICIO_20261112_ES.md). The clean source case is `Sources/cases_3d/C3D_02_metal_sand_clean` and **has not been run**.
 
 | Failed invocation/assumption | Verified correction |
 |---|---|
@@ -218,7 +226,7 @@ In the local tests, `topoSet` worked but printed an OpenFOAM 14 deprecation warn
 
 # OpenFOAM Practical Command Manual — MasterProject / QuickCup
 
-**Language:** [🇪🇸 Español](./OPENFOAM_COMMAND_MANUAL_ES.md) | 🇬🇧 English | [↩ Language selector](./OPENFOAM_COMMAND_MANUAL.md)
+**Language:** [🇪🇸 Español](OPENFOAM_COMMAND_MANUAL_ES.md) | 🇬🇧 English | [↩ Language selector](OPENFOAM_COMMAND_MANUAL.md)
 
 > Quick-use operational manual for the thesis project.
 >
@@ -779,7 +787,7 @@ find . -name "openfoam-solidification.agent.md"
 ### Historical command used
 
 ```bash
-git check-ignore -v cases_buoyancy/B2_test/10
+git check-ignore -v Sources/cases_buoyancy/B2_test/10
 ```
 
 This is useful when a result exists on your computer but does not appear as a file available to commit.
@@ -842,7 +850,7 @@ git push origin main
 ### Template
 
 ```bash
-git add -f cases_controlled_buoyancy/<CASE>/postProcessing/<PATH>
+git add -f Sources/cases_controlled_buoyancy/<CASE>/postProcessing/<PATH>
 ```
 
 Replace `<CASE>` and `<PATH>` with the real path.
@@ -981,10 +989,10 @@ Check that the block is present:
 
 ```bash
 grep -n "solidificationMeltingMomentumDiagnostics" \
-  cases_controlled_buoyancy/B7_outer4/system/researchDiagnostics
+  Sources/cases_controlled_buoyancy/B7_outer4/system/researchDiagnostics
 
 grep -n "solidificationMeltingMomentumDiagnostics" \
-  cases_controlled_buoyancy/C7_outer4/system/researchDiagnostics
+  Sources/cases_controlled_buoyancy/C7_outer4/system/researchDiagnostics
 ```
 
 During the run, inspect:
@@ -1032,7 +1040,7 @@ After synchronizing the fix, clean and rerun B7:
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull origin main
-cd cases_controlled_buoyancy/B7_outer4
+cd Sources/cases_controlled_buoyancy/B7_outer4
 ./Allclean
 ./Allrun
 ```
@@ -1103,17 +1111,17 @@ The `.github/workflows/quickcup-research-audit.yml` workflow attempts to inspect
 To inspect all previously pushed cases manually (read-only; run from repository root):
 
 ```bash
-python3 analysis_tools/audit_pushed_results.py --all
+python3 Analysis/analysis_tools/audit_pushed_results.py --all
 ```
 
 - `python3` runs the Python analysis helper.
 - `--all` includes all controlled cases rather than only those changed in the last git push.
-- Output reports go to `analysis_results/agent_checks/post_push/report.md` and `report.json`, or a GitHub Actions artifact.
+- Output reports go to `Analysis/analysis_results/agent_checks/post_push/report.md` and `report.json`, or a GitHub Actions artifact.
 
 Check functionObject declarations and documentation coverage:
 
 ```bash
-python3 analysis_tools/audit_postprocessing_config.py --strict
+python3 Analysis/analysis_tools/audit_postprocessing_config.py --strict
 ```
 
 A missing Git-tracked result does not prove a local simulation never happened. A present result alone does not prove physical validity, numerical convergence or experimental agreement. Investigate completeness, per-face phi, residuals, conservation and units before claiming scientific conclusions.

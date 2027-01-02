@@ -1,88 +1,37 @@
-> **08-12-2026 — C1 / v1-contraccion-conservativa:** nueva identidad organizativa. [Contrato](postprimeravance/NOMENCLATURA_CASOS_ES.md). Fuentes, datos e hitos históricos intactos; no CFD nueva.
-
-> **17-11-2026 — Resultados reales `Allmesh --diagnose` C3D-02:** la malla metálica tiene **4,834 celdas cóncavas y 3 con determinante bajo** (85,350 celdas; 2 checks fallidos); la arena **14,951 cóncavas, 1 determinante bajo y 1 face-tet defectuoso** (274,788 celdas; 3 checks fallidos). Ambas regiones están conectadas y los volúmenes son cercanos al CAD. **Ninguna malla está aprobada; no CFD.** Se reforzó el diagnóstico nativo para generar VTK del hierro y la arena en **copias independientes** con `checkMesh`, sin Python ni remallado. [Bitácora detallada](docs/C3D_02_NATIVE_CHECKMESH_20261117_ES.md).
-
-> **17-11-2026 — MasterProject C3D-02: prioridad a utilidades NATIVAS de OpenFOAM Foundation 14.** El flujo recomendado para la **etapa de malla** es `bash cases_3d/C3D_02_metal_sand_clean/Allmesh` (después de `git pull --ff-only`). Esta ruta ejecuta `foamDictionary`, `blockMesh`, `snappyHexMesh`, `splitMeshRegions` y `checkMesh` directamente, sin Python ni sustitución de las propiedades C14. `system/snappyHexMeshDict` ahora declara ambas zonas `metal` y `mold`. El constructor Python anterior queda como legado de experimentación, no como comando principal. **La nueva etapa nativa se ha programado, pero no se ha ejecutado ni validado en Ubuntu del investigador; NO hay CFD/CHT confirmado.** [Manual nativo y limitaciones](cases_3d/C3D_02_metal_sand_clean/README.md).
-
-> **17-11-2026 — Localización automática permanente:** el comando integral de C3D-02 **siempre** crea `ERROR_ZONES.json` y `ERROR_ZONES.md` en su carpeta de entrega. Desde `PREFLIGHT`, registra el fallo; cuando existen mallas, ejecuta `checkMesh` con exportación de VTK **en copias**, identifica rangos XYZ y distribución axial de los defectos por material, sin scripts adicionales ni alterar los datos. No equivale a garantía de malla aprobada o CFD exitoso. [Regla para futuros casos](docs/AUTOMATIC_MESH_ERROR_LOCALIZATION_POLICY_ES.md). La coordinación inter-repos se registra en `michels-lab/OpenFOAM---PROJECTS` (no en Life Experience).
-
-> **C3D-02 — Operación Granada 17-11-2026:** a petición del investigador, **no más scripts de prueba separados**. Un único comando intenta crear el CHT metal/arena: `cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 cases_3d/C3D_02_metal_sand_clean/scripts/build_c3d02.py`. Genera un mallado común, regiones conformantes por `splitMeshRegions`, mappedWall recíprocos, verifica G1 y, solo si pasa, prepara C14 e inicia foamMultiRun. Guarda logs y `BUILD_STATUS.json` bajo `~/OpenFOAM/C3D02_DELIVERY_01`, sin sobreescribir resultados. **Ejecución/éxito CFD todavía no comprobados**. [Guía C3D02](cases_3d/C3D_02_metal_sand_clean/README.md).
-
-> **15-11-2026 C3D-02:** `moldVolume` medido realmente por `foamPostProcess` en **103.409 cm³** (CAD 102.843 cm³; +0.550 %). A diferencia del volumen global 242.208 cm³, esta cifra corresponde únicamente a la zona de arena. [Extracción segura de moldVolume en copia](cases_3d/C3D_02_metal_sand_clean/scripts/extract_mold_zone_copy.sh) preparada y no ejecutada; `subsetMesh` no preserva automáticamente tipos de frontera. Todavía falta checkMesh de la zona extraída e interfaz metal-arena. [Bitácora](docs/C3D_02_DOS_MALLAS_20261112_ES.md).
-
-> **13-11-2026 — C3D-02:** se obtuvieron zonas geométricas de molde **`moldVolume` 274,788 celdas / `moldInterface` 97,492 caras** en L2 sin `snap`; el volumen global sigue siendo la caja de **242.208 cm³**, con 49,034 celdas cóncavas y un fallo de `checkMesh`. Preparada la [medición del volumen EXCLUSIVO de la zona](cases_3d/C3D_02_metal_sand_clean/scripts/measure_mold_zone_volume.sh) sin remallar ni CFD. [Registro técnico](docs/C3D_02_DOS_MALLAS_20261112_ES.md).
-
-> **C3D-02, 12-11-2026:** el cambio de `insidePoint` del molde a una posición fuera de cara **no corrigió el exterior retenido**: 568,134 celdas, 242.142 cm³ frente a 102.8431 cm³ CAD, `outerBox=15164`, 2 fallos de calidad. La malla del hierro conserva volumen correcto pero 2,422 celdas cóncavas. [Diagnóstico de fuga sin remallado](cases_3d/C3D_02_metal_sand_clean/scripts/inspect_mold_leak.sh) · [Bitácora](docs/C3D_02_DOS_MALLAS_20261112_ES.md). Sin CFD 3D ni CHT.
-
-> **C3D-02, 12-11-2026:** el mallado independiente real de metal alcanzó **47.9621 cm³** frente a 47.9875 cm³ CAD y no retuvo exterior, pero falló por 2,422 celdas cóncavas. Mold retuvo exterior (**242.142 cm³**, `outerBox=15164`), 13,367 cóncavas y 10 face-tets. Se detectó que `insidePoint` de mold x=3 mm coincidía con una cara de la malla de fondo de 2 mm; [prueba única de arena con punto alejado de la cara](cases_3d/C3D_02_metal_sand_clean/scripts/try_mold_offface.sh), por ejecutar en Ubuntu. Ninguna malla aprobada ni CFD/CHT. [Bitácora detallada](docs/C3D_02_DOS_MALLAS_20261112_ES.md).
-
-> **C3D-02 actualización 12-11-2026 — alternativa de dos mallas independientes preparada, NO ejecutada.** El primer mallado mezclado conservó 242.130 cm³ y exterior; ambos `insidePoints` sí pertenecían a sus STL correctos. Nuevo paso fuente: [mallas individuales metal + mold](docs/C3D_02_DOS_MALLAS_20261112_ES.md), con `run_material_meshes.sh`. No CHT ni solver 3D verificados.
-
-> **12-11-2026: primera ejecución C3D-02 RECHAZADA:** `snappyHexMesh` generó 589,701 celdas con volumen 242.130 cm³ (vs. 150.831 cm³ para hierro+arena), `checkMesh` exhaustivo falló 2 verificaciones (14,586 cóncavas, 10 face-tets). No hubo exclusión del exterior ni acoplamiento CHT. **No relanzar sin diagnóstico**; comando de lectura `bash cases_3d/C3D_02_metal_sand_clean/scripts/diagnose_mesh_readonly.sh`. [Registro](docs/C3D_02_MALLADO_INICIAL_20261112_ES.md).
-
-> **12-11-2026, C3D-02 etapa de malla preparada:** nuevo diccionario Foundation 14 `insidePoints` hierro+arena y script de mallado aislado [run_mesh_only.sh](cases_3d/C3D_02_metal_sand_clean/scripts/run_mesh_only.sh). **Sin ejecución local confirmada; no CHT validado.** [Protocolo y criterios](docs/C3D_02_MALLADO_INICIAL_20261112_ES.md).
-
-> **ACTUALIZACIÓN 2026-11-12 — Reinicio C3D:** la línea 3D de trabajo pasa a [C3D_02_metal_sand_clean](cases_3d/C3D_02_metal_sand_clean/README.md) (caso fuente limpio, **no simulado**). C3D-01 y sus carpetas temporales son **historial no validado, no borrar hasta respaldar**. Se reutiliza **sin cambiar valores** la física C14 (`castIron`, `silica`, `fvModels`, `g`, `pRef`); 3D requiere **dos sólidos, cero región de aire, malla y parches térmicos verificados**. [Decisión y evidencia](docs/C3D_REINICIO_20261112_ES.md) · [Lecciones OpenFOAM14](docs/OPENFOAM14_LECCIONES_C3D_20261112_ES.md). Sin CFD 3D ni validación física.
-
 # MasterProject
 
-> **Estado científico actualizado, 10-11-2026 — C3D-01:** recorte local metal + arena: **1,209,777 celdas; 151.230 cm³; 15 celdas cóncavas, 8 face-tets deficientes, 17 celdas de determinante pequeño; 3 fallos `checkMesh`**. `splitMeshRegions -disconnected` separó `region1` (probable arena, **825,994 celdas; 103.256 cm³; 3 fallos**) y `region2` (probable metal, **383,783 celdas; 47.9735 cm³; 2 fallos**); **`No interfaces to add`**. **Sin interfaz CHT, sin CFD 3D ni malla aprobada.** El ensayo `-cellZones 'metal'` aún **NO** se ejecutó. [Evidencia](docs/C3D_01_ESTADO_REAL_20261110_ES.md) · [Manual](OPENFOAM_COMMAND_MANUAL_ES.md).
+**Investigación y desarrollo de modelos OpenFOAM para los estudios térmicos y de solidificación de la tesis.** El repositorio conserva código, casos, evidencia y trazabilidad; los resultados numéricos no equivalen por sí solos a validación física o experimental.
 
+## Estado de las líneas A/B/C/D
 
-**MasterProject (formerly QuickCup-Solidification): Master's thesis simulation project.** multi-region casting/Quick-Cup solidification, conjugate heat transfer, buoyancy and enthalpy–porosity using **OpenFOAM Foundation v14**.
+<sub>Resumen documental, no telemetría en vivo. El estado de cada línea se limita a la evidencia fechada enlazada; los registros históricos no se presentan como una actualización automática.</sub>
 
-## 2026-10-08 research roadmap
+| Línea | Alcance | Estado documentado | Evidencia / siguiente revisión |
+|---|---|---|---|
+| **A** | BlockMesh · C3D04 | Revisión priorizada de pendientes; el fallo adaptativo permanece como bloqueo documentado. No se declara causa raíz ni validación física. | [Handoff A/B · 10-12-2026](docs/granada/HANDOFF_REVISION_AB_20261210_ES.md) · [Registro de hitos A](docs/C3D04_CASE_A_STATUS.json) (corte 27-11-2026) |
+| **B** | Gmsh · C3D05 | Referencia funcional. El registro técnico disponible marca 2/7 hitos cerrados; T0, conservación, convergencia y validación física siguen abiertos en ese corte. | [Handoff A/B · 10-12-2026](docs/granada/HANDOFF_REVISION_AB_20261210_ES.md) · [Estado B](docs/PROJECT_STAGE_STATUS.json) (corte 27-11-2026) |
+| **C** | Contracción | Prioridad de revisión C-01/C-07; las diferencias de la rama de investigación frente a las auditorías de `main` deben conciliarse antes de declarar estado consolidado. | [Handoff Claude · 09-12-2026](docs/granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md) · [Clasificación oficial](Sources/postprimeravance/README.md) |
+| **D** | Recalentamiento | Punto de partida documentado; física y alcance siguen por definir. No se infiere implementación ni validación. | [Handoff Claude · 09-12-2026](docs/granada/HANDOFF_REVISION_CLAUDE_001_20261209_ES.md) · [Clasificación oficial](Sources/postprimeravance/README.md) |
 
-[**Research plan: C15 adaptive, C16 phase relaxation, C3D and B free-surface/shrinkage**](NEXT_RESEARCH_ROADMAP_ES.md). B15/B16 and C15/C16 are prepared input-only cases, not simulated in GitHub or validated.
+**Regla de lectura:** no hay un porcentaje global de tesis. Los porcentajes de hitos pertenecen a contratos independientes de cada caso y a cortes fechados; no deben compararse ni reutilizarse entre líneas.
 
-**Stage gate:** complete paired B/C studies through V16 first; then fork into C → 3D and B → metal-air free surface plus shrinkage/feeding. No GitHub-based CFD execution.
+## Cómo navegar
 
-## New independent 3D research line — C3D-01
+- **[Simulations](Simulations/README.md):** acceso por geometría y composición (2D, 3D-A, 3D-B; B14/C14).
 
-The first three-dimensional QuickCup mesh experiment lives in [`cases_3d/C3D_01_metal_mold`](cases_3d/C3D_01_metal_mold/README.md). It includes a 2 mm Cartesian `blockMeshDict`, native OpenFOAM Foundation v14 `units [mm]` in the background mesh, byte-identical SolidWorks STL staging for future `snappyHexMesh`, mesh-only shell script, region seeds, and static regression tests. **Prepared, not run in OpenFOAM; no 3D CFD results yet.** User CAD/STL data remain local because this repository is public.
+- **[Índice de documentación](docs/DOCUMENTATION_INDEX.md):** manuales, protocolos, auditorías e informes técnicos.
+- **[Clasificación A/B/C/D y worktrees](Sources/postprimeravance/README.md):** ramas oficiales, límites y reglas de operación.
+- **[Historial cronológico completo](docs/HISTORIAL.md):** entradas históricas preservadas del README anterior.
+- **[Estado técnico B](docs/PROJECT_STAGE_STATUS.json)** y **[estado técnico A](docs/C3D04_CASE_A_STATUS.json):** registros estructurados de sus respectivos alcances; respetar sus fechas y contratos.
+- **[Protocolo de curvas de enfriamiento](docs/COOLING_CURVE_ANALYSIS_PROTOCOL_ES.md):** análisis T(t), dT/dt y, cuando sea resoluble, d²T/dt².
 
-See also the [3D case index](cases_3d/README.md). The existing C14 and B/C numerical research runs remain unchanged.
+## Límites del repositorio
 
-## Scientific agents and postprocessing
+- No ejecutar CFD ni cambiar física como parte de tareas documentales.
+- No confundir compilación, pruebas estáticas, ejecución del solver, publicación de manifiestos y validación física.
+- Preservar resultados nativos, ramas, worktrees y evidencia histórica.
+- Las nuevas entregas deben actualizar su registro propietario y el historial; esta portada cambia solo cuando cambie el resumen, el estado documentado o la navegación.
 
-**Execution ownership:** all CFD runs occur on the user's laptop. The repository runs no CFD and only audits results after git push.
+---
 
-- [Postprocessing field and function-object guide (Spanish)](POSTPROCESSING_FIELD_GUIDE_ES.md)
-- [Initial scientific results from the 2026-10-15 laptop push](analysis_results/v15_v16_postpush_20261015/README.md) — five cases have data to 10 seconds, but are not yet physically/experimentally audited.
-- [V15/V16 controlled-input preflight (read-only)](analysis_tools/preflight_sensitivity_cases.py) — verifies B15/B16/C15/C16 provenance and single-variable changes before laptop runs; [evidence report](analysis_results/v15_v16_preflight/README.md).
-- [Post-push evidence auditor (read-only)](analysis_tools/audit_pushed_results.py) — checks files already pushed from the user's laptop
-- [Static OpenFOAM14 function-object auditor](analysis_tools/audit_postprocessing_config.py)
-- [GitHub post-push/manual/scheduled audit workflow](.github/workflows/quickcup-research-audit.yml) — checks committed evidence only, never launches CFD; verify actual Actions success.
-- [Specialized scientific agent roles](.github/agents/quickcup-postprocess-forensics.agent.md)
-
-## Start here — all future runs and audits
-
-1. [**RUN_MASTER_PROTOCOL.md — required between-run update checklist**](RUN_MASTER_PROTOCOL.md)
-2. [**RUN_CASE_REGISTRY.csv — 30-case status and audit coverage**](RUN_CASE_REGISTRY.csv)
-3. [Project audit log (ES/EN)](PROJECT_AUDIT_LOG.md)
-4. [Validation matrix (ES/EN)](VALIDATION_MATRIX.md)
-5. [Case guide in Spanish](CASE_GUIDE_ES.md)
-6. [JMatPro → OpenFOAM traceability](JMATPRO_OPENFOAM_TRACEABILITY_ES.md)
-
-## Coverage at 2026-10-08
-
-- 34 controlled-case directories: **29 verified** and **5 prepared/not run** (`B11_energy2_test`).
-- [Historical full-campaign audit](analysis_results/full_campaign_audit/README.md) covers **26 cases only**, not all currently verified cases.
-- Additional independently verified results: [V14 B/C comparison](analysis_results/v14_bc_comparison/summary.md) and [C11 two-energy-corrector controlled test](analysis_results/c11_energy2_test/summary.md).
-- Current baseline for future fixed-volume experimental validation: `C14_topFixedFlux_explicitRef`; historical frozen reference: C11; JMatPro provenance gate **J0 open**.
-
-**Do not treat a successful run, old copied output, or `git push` alone as a completed scientific audit.** Follow the protocol and preserve the distinction between numerical verification and experimental validation.
-
-Repository guidance lives here, not in a separate Michel's Lab main repository.
-
-## GRANADA — Regla permanente de continuación del propietario
-
-Cuando el propietario diga **GRANADA**, se aparca con trazabilidad cualquier pendiente inacabado/bloqueado/en QA/propiedad de otra rama, y se aborda **el siguiente bloque grande independiente**. Consultar primero `.michelslab/GRANADA.md` y la norma maestra `standards/GRANADA_CONTINUOUS_BLOCK_PROTOCOL.md`; respetar claims, PRs y colisiones de archivos. Registrar SHA, tests y punto de retorno; no cerrar pendientes falsamente ni publicar releases sin autorización.
-
-## Documentation map and independent OpenFOAM ecosystem
-
-- [Manuals, scientific protocols, results and audit logs](docs/DOCUMENTATION_INDEX.md).
-- [Canonical MasterProject identity and preserved historical case names](docs/MASTERPROJECT_IDENTITY_ES.md).
-- [Optional FoamLens interoperability and independent-project boundaries](docs/OPENFOAM_ECOSYSTEM.md).
-
-All scientific evidence, original manuals and OpenFOAM runs remain owned by this repository. FoamLens and any coordination hub are **optional**, not runtime dependencies.
+**Última reorganización documental:** 29-12-2026. Para la cronología previa, consulta [docs/HISTORIAL.md](docs/HISTORIAL.md).
