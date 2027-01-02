@@ -94,6 +94,7 @@ def summarize(name, coupling, mobility, flux_mode, energy_mode, support_mode, re
     last=ledger.get("last_complete_state") or {}
     coupled=report.get("coupled_mold_volume_ledger") or {}
     joined=coupled.get("records") or []
+    interfaces=coupled.get("interface_budget") or {}
     return {
         "variant": name, "matrix": coupling, "phase_mobility": mobility,
         "momentum_flux_mode": flux_mode,
@@ -129,6 +130,10 @@ def summarize(name, coupling, mobility, flux_mode, energy_mode, support_mode, re
         "coupled_mold_volume_steps": coupled.get("complete_accepted_steps",0),
         "combined_operator_balance_J": coupled.get("sum_discrete_operator_balance_J"),
         "combined_boundary_balance_J": coupled.get("sum_boundary_diagnostic_balance_J"),
+        "interface_budget_status":interfaces.get("status"),
+        "interface_signed_gap_J":interfaces.get("integrated_interface_signed_gap_J"),
+        "interface_L1_gap_J":interfaces.get("integrated_interface_L1_gap_J"),
+        "unmapped_heat_out_J":interfaces.get("integrated_unmapped_heat_out_J"),
         "integrated_volume_transport_m3": math.fsum(x["volume"]["transport_m3"] for x in joined) if joined else None,
         "integrated_volume_conversion_m3": math.fsum(x["volume"]["conversion_m3"] for x in joined) if joined else None,
         "integrated_volume_density_change_m3": math.fsum(x["volume"]["densityChange_m3"] for x in joined) if joined else None,
@@ -357,6 +362,7 @@ def main(argv=None):
               "metal_eos_records","energy_linear_tolerance","final_coupled_energy_audit_count","final_coupled_energy_audit_gate_verified","fixed_state_energy_audit_last3","thermal_residual_first2","thermal_residual_last3","status","completed","saved_steps","complete_ledger_steps",
               "last_saved_time_s","max_accepted_volume_residual","error","ledger_issues",
               "coupled_mold_volume_steps","combined_operator_balance_J","combined_boundary_balance_J",
+              "interface_budget_status","interface_signed_gap_J","interface_L1_gap_J","unmapped_heat_out_J",
               "integrated_volume_transport_m3","integrated_volume_conversion_m3",
               "integrated_volume_density_change_m3","integrated_volume_abs_residual_m3",
               "max_old_geometry_mismatch","max_mold_boundary_operator_gap_W",

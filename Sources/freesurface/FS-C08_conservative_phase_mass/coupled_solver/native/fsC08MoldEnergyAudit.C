@@ -10,6 +10,7 @@
 #include "fvModels.H"
 #include "Pstream.H"
 #include "IOmanip.H"
+#include "FS_C08_CHTPatchMap.H"
 #include <cmath>
 
 namespace Foam { namespace solvers {
@@ -138,6 +139,7 @@ void fsC08MoldEnergyAudit::postSolve()
         if (!std::isfinite(patchW))
             FatalErrorInFunction << "FS-C08 mold patch heat overflow" << exit(FatalError);
         boundaryW+=patchW;
+        fsC08::logCHTPatchMap(mesh_,patchi,runTime.value());
         Info<< "FS_C08_MOLD_PATCH_BUDGET time_s=" << runTime.value()
             << " region=" << mesh_.name()
             << " patch=" << mesh_.boundary()[patchi].name()

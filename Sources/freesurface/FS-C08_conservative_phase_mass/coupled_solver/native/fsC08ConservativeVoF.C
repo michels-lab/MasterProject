@@ -11,6 +11,7 @@
 #include "zeroGradientFvPatchFields.H"
 #include "PstreamReduceOps.H"
 #include "IOmanip.H"
+#include "FS_C08_CHTPatchMap.H"
 #include <cmath>
 
 namespace Foam
@@ -614,6 +615,7 @@ void solvers::fsC08ConservativeVoF::postSolve()
         totalMetalIn_kg_s+=metalInto_kg_s;
         totalMetalOut_kg_s+=metalOut_kg_s;
 
+        fsC08::logCHTPatchMap(mesh,patchi,runTime.value());
         Info<< "FS_C08_REAL_CFD_PATCH_BUDGET"
             << " time_s=" << runTime.value()
             << " patch=" << mesh.boundary()[patchi].name()
