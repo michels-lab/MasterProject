@@ -2007,8 +2007,14 @@
   },
   "thermal_operator_granada_20270102": {
     "scope": "frozen isolated matrix diagnostic with implicit conductance and explicitly supplied correction, analytical synthetic control",
-    "ci": "pending exact commit",
+    "ci": "success",
     "native_operator_extracted": false,
-    "root_cause_verified": false
+    "root_cause_verified": false,
+    "source_sha": "90927a0374f2c4845ca65414ed3ff906def52259",
+    "run_id": 53296064760,
+    "job_id": 165051044040,
+    "synthetic_negative_rows_at_dt_0p1": 2,
+    "synthetic_infinity_norm_at_dt_0p1": 2.5,
+    "synthetic_infinity_norm_without_explicit_correction": 1
   }
 }

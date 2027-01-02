@@ -309,3 +309,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 - Scientific validation: not performed.
 
 > **02-01-2027 — A1 Granada:** diagnóstico de operador térmico linealizado en parche aislado con conductancia implícita/corrección explícita y control de modo constante; fixture analítica. No se infiere corrección a partir del ángulo ni causa A1 sin coeficientes reales. CI pendiente, 8/10 hitos.
+
+> **02-01-2027 — Granada CI:** A1 operador térmico sintético PASS; 8/10 hitos; coeficientes reales de A1 pendientes. [CI](https://github.com/michels-lab/MasterProject/actions/runs/53296064760).
