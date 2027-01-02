@@ -8,6 +8,7 @@
 #include "FS_C08_DonorCapacity.H"
 #include "FS_C08_PressureSupport.H"
 #include <vector>
+#include "DynamicList.H"
 #include <algorithm>
 #include "fvcDiv.H"
 #include "fvmLaplacian.H"
@@ -131,6 +132,7 @@ void solveVolumePressureIncrement
     // nonzero it remains unresolved in the exact nonlinear residual;
     // the existing physical acceptance gate is unchanged.
     boolList physicalSupport(dp.size(),false);
+    PressureComponents components(dp.size());
     const auto& own=mesh.owner();
     const auto& nei=mesh.neighbour();
     forAll(nei,facei)
@@ -138,6 +140,7 @@ void solveVolumePressureIncrement
         {
             physicalSupport[own[facei]]=true;
             physicalSupport[nei[facei]]=true;
+            components.connect(own[facei],nei[facei]);
         }
     forAll(mesh.boundary(),patchi)
         if (dp.boundaryField()[patchi].fixesValue())
@@ -146,12 +149,18 @@ void solveVolumePressureIncrement
             forAll(cells,facei)
                 if (liquidMobility.boundaryField()[patchi][facei]>0
                     || gasMobility.boundaryField()[patchi][facei]>0)
+                {
                     physicalSupport[cells[facei]]=true;
+                    components.anchor(cells[facei]);
+                }
         }
     forAll(dp,i)
         if (gasCompressibility[i]>0
             || (diagnosticMetalStorage && (*diagnosticMetalStorage)[i]>0))
+        {
             physicalSupport[i]=true;
+            components.anchor(i);
+        }
     const scalarField assembledDiagonal(volumeEqn.D()());
     scalar gaugeScale=0;
     forAll(assembledDiagonal,i)
@@ -186,12 +195,59 @@ void solveVolumePressureIncrement
             << " rows=" << gaugeRows
             << " maxUnresolvedVolumeResidual=" << unresolvedVolume
             << " physicalResidualModified=0" << nl;
+    // A liquid pocket may be disconnected from the vent by immobile
+    // solid, yet still have internal pressure gradients. Gauge each such
+    // component once. A single global vent does not anchor every block.
+    // Keep the previous absolute pressure at its reference cell (dp=0).
+    const auto references=components.references();
+    DynamicList<label> connectedReferences;
+    for (const auto cell:references)
+        if (pressureRow(assembledDiagonal[cell],physicalSupport[cell])
+            == PressureRow::active)
+            connectedReferences.append(static_cast<label>(cell));
+    if (connectedReferences.size())
+    {
+        const labelList cells(connectedReferences);
+        const scalarField zero(cells.size(),0);
+        volumeEqn.setValues(cells,zero);
+    }
     volumeEqn.solve();
 
     // Use the exact assembled per-phase matrix flux, not an unrelated
     // interpolation of grad(dp). These are face mass rates, NOT phi.
     deltaLiquidMassFlux=liquidEqn.flux();
     deltaGasMassFlux=gasEqn.flux();
+    // Audit the omitted original equation with unmodified phase
+    // operators, including its row-specific density. No incompatible
+    // closed-pocket residual can be erased by fixing the pressure gauge.
+    if (references.size())
+    {
+        const tmp<volScalarField> liquidDivergence=fvc::div(deltaLiquidMassFlux);
+        const tmp<volScalarField> gasDivergence=fvc::div(deltaGasMassFlux);
+        scalar worst=0;
+        label worstCell=-1;
+        for (const auto cell:references)
+        {
+            const scalar defect=residual[cell]
+                -dt.value()*(liquidDivergence()[cell]/rhoL[cell]
+                    +gasDivergence()[cell]/rhoG[cell])
+                -dt.value()*gasCompressibility[cell]*dp[cell]
+                -(diagnosticMetalStorage
+                    ? dt.value()*(*diagnosticMetalStorage)[cell]*dp[cell] : 0);
+            if (!std::isfinite(defect))
+                FatalErrorInFunction << "FS-C08 nonfinite gauge compatibility defect"
+                    << exit(FatalError);
+            if (mag(defect)>worst){worst=mag(defect);worstCell=cell;}
+        }
+        Info<< "FS_C08_PRESSURE_COMPONENT_GAUGE"
+            << " time_s=" << mesh.time().value()
+            << " floatingComponents=" << references.size()
+            << " isolatedRows=" << gaugeRows
+            << " connectedReferences=" << connectedReferences.size()
+            << " maxOriginalGaugeRowVolumeResidual=" << worst
+            << " worstCell=" << worstCell
+            << " physicalResidualModified=0" << nl;
+    }
 }
 
 void limitPredictorMassFlux

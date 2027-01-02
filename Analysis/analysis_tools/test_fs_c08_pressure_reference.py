@@ -48,8 +48,14 @@ class PressureReferenceTests(unittest.TestCase):
         self.assertLess(abs(m["volume_residual"]),1e-14)
         self.assertEqual(closed_cell_pressure(1.8,0,.05,2,3,1,1e5,0,60000,1e7)["status"],"NO_ROOT_IN_POSITIVE_PRESSURE_BRACKET")
     def test_disconnected_pressure_gauge_not_regularized(self):
-        with self.assertRaisesRegex(ValueError,"unanchored"):
-            pressure_projection([0,1,2,3],1,1,[1]*3,[1]*3,[0]*3,[0]*3,[0,1,0,1],[0]*4)
+        # Closed connected pocket: a compatible source produces a gradient.
+        q=pressure_projection([0,1,2,3],1,1,[1]*3,[1]*3,[0]*3,[.2,-.2,.1],[0,1,0,1],[0]*4)
+        self.assertEqual(q["dp_Pa"],[0,-.2,.1])
+        self.assertEqual(q["floating_reference_cells"],[0])
+        self.assertLess(q["max_linear_volume_residual"],1e-15)
+        # Incompatible total volume remains visible at the gauge equation.
+        q=pressure_projection([0,1,2,3],1,1,[1]*3,[1]*3,[0]*3,[.3,-.2,.1],[0,1,0,1],[0]*4)
+        self.assertAlmostEqual(q["max_original_gauge_row_residual"],.1)
         q=pressure_projection([0,1,2],1,1,[1,1],[1,1],[0,0],[.02,.1],[0,0,1],[0,0,0])
         self.assertEqual(q["dp_Pa"],[0,.1])
         self.assertEqual(q["isolated_gauge_cells"],[0])

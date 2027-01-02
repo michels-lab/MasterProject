@@ -37,20 +37,27 @@ def pressure_projection(faces,area,dt,rho_l,rho_g,storage,residual,conductance_l
         right=dt/volume[i]*(conductance_l[i+1]/rho_l[i]+conductance_g[i+1]/rho_g[i])
         lo.append(-left);hi.append(-right if i+1<n else 0.)
         diag.append(left+right+storage[i])
-    # Isolated zero rows get dp=0, preserving their physical residual.
-    # Nontrivial floating components still require a well-defined pressure
-    # reference; never add fictitious compliance.
+    # One gauge per floating component, including isolated zero rows.
+    # Preserve original row residuals: compatibility is a result, not
+    # a consequence of pinning pressure. No fictitious compliance.
     isolated=[i for i,x in enumerate(diag) if x==0]
-    start=0
+    references=[];start=0
     for i in range(n):
         if i==n-1 or conductance_l[i+1]+conductance_g[i+1]==0:
             anchored=any(x>0 for x in storage[start:i+1]) or (
                 i==n-1 and conductance_l[-1]+conductance_g[-1]>0)
-            need(anchored or (start==i and i in isolated),"unanchored pressure component; pressure not identifiable")
+            if not anchored:references.append(start)
             start=i+1
     b=list(residual);d=list(diag)
     scale=max(diag) or 1.
-    for i in isolated:d[i]=scale;b[i]=0.
+    # Eliminate each gauge row and its column at dp=0. Original face
+    # conductance and closure evaluation below remain unchanged.
+    for i in references:
+        lo[i]=hi[i]=0.
+        if i>0:hi[i-1]=0.
+        if i+1<n:lo[i+1]=0.
+        if d[i]==0:d[i]=scale
+        b[i]=0.
     for i in range(1,n):
         need(finite(d[i-1]) and d[i-1]>0,"singular pressure matrix")
         factor=lo[i]/d[i-1]
@@ -68,7 +75,9 @@ def pressure_projection(faces,area,dt,rho_l,rho_g,storage,residual,conductance_l
     closure=[math.fsum((residual[i],dl[i]/rho_l[i],dg[i]/rho_g[i],-storage[i]*p[i])) for i in range(n)]
     return dict(dp_Pa=p,liquid_flux_kg_s=fl,gas_flux_kg_s=fg,delta_liquid_kg_m3=dl,delta_gas_kg_m3=dg,
         max_linear_volume_residual=max(map(abs,closure)),volume_residual=closure,
-        isolated_gauge_cells=isolated,max_unresolved_isolated_volume=max((abs(residual[i]) for i in isolated),default=0.),
+        isolated_gauge_cells=isolated,floating_reference_cells=references,
+        max_original_gauge_row_residual=max((abs(closure[i]) for i in references),default=0.),
+        max_unresolved_isolated_volume=max((abs(residual[i]) for i in isolated),default=0.),
         liquid_mass_balance_kg=math.fsum(v*x for v,x in zip(volume,dl))+dt*fl[-1],
         gas_mass_balance_kg=math.fsum(v*x for v,x in zip(volume,dg))+dt*fg[-1])
 
