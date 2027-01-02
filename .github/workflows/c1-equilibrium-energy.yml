@@ -1,8 +1,8 @@
 name: C1 equilibrium thermal storage reference (NO CFD)
 on:
   push:
-    branches: [research/c1-equilibrium-energy, postprimeravance/caso-c-contraccion]
-    paths: ['Analysis/analysis_tools/fs_c08_equilibrium_energy.py','Analysis/analysis_tools/test_fs_c08_equilibrium_energy.py','.github/workflows/c1-equilibrium-energy.yml']
+    branches: [research/c1-equilibrium-energy, research/c1-equilibrium-volume, postprimeravance/caso-c-contraccion]
+    paths: ['Analysis/analysis_tools/fs_c08_equilibrium_energy.py','Analysis/analysis_tools/test_fs_c08_equilibrium_energy.py','Analysis/analysis_tools/fs_c08_equilibrium_volume.py','Analysis/analysis_tools/test_fs_c08_equilibrium_volume.py','.github/workflows/c1-equilibrium-energy.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,10 +15,14 @@ jobs:
           sparse-checkout: |
             Analysis/analysis_tools
             Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/materials/B14_reference
-      - run: python3 -B -m unittest discover -s Analysis/analysis_tools -p test_fs_c08_equilibrium_energy.py -v
+      - run: python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_fs_c08_equilibrium_*.py' -v
       - run: |
           python3 Analysis/analysis_tools/fs_c08_equilibrium_energy.py --material Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/materials/B14_reference/fsC08Material --out "$RUNNER_TEMP/c1-equilibrium-energy"
+      - run: |
+          python3 Analysis/analysis_tools/fs_c08_equilibrium_volume.py --material Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/materials/B14_reference/fsC08Material --out "$RUNNER_TEMP/c1-equilibrium-volume"
       - uses: actions/upload-artifact@v4
         with:
           name: c1-equilibrium-energy
-          path: ${{ runner.temp }}/c1-equilibrium-energy
+          path: |
+            ${{ runner.temp }}/c1-equilibrium-energy
+            ${{ runner.temp }}/c1-equilibrium-volume
