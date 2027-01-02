@@ -7,6 +7,11 @@ class CampaignTests(unittest.TestCase):
         raw="# x U_x U_y U_z T phaseChang...\n0 0 0 0 10 1\n.5 0 0 0 20 .5\n1 0 0 0 30 0\n"
         self.assertEqual(xy(raw,d)[1],((.5,2,2.5),20,.5))
         with self.assertRaises(ValueError):xy(raw.replace(".5 0 0 0 20",".4 0 0 0 20"),d)
+    def test_clipped_horizontal_support_not_fabricated(self):
+        d=dict(axis="x",start=[0,2,3],end=[1,2,3],points=5)
+        raw="# x T phaseChang...\n.25 10 1\n.5 20 .5\n.75 30 0\n"
+        self.assertEqual(len(xy(raw,d)),3)
+        with self.assertRaises(ValueError):xy(raw.replace(".5 20 .5\n",""),d)
     def test_physical_clock_quadratic(self):
         t=[0,.1,.4,.7,1.2];v=[x*x+2*x+3 for x in t]
         a,b=diff(t,v)

@@ -46,18 +46,23 @@ def xy(text,d):
     need(len(ai)==1,"missing/ambiguous phase fraction column")
     ti=header.index("T"); ai=ai[0]
     rows=[tuple(map(float,l.split())) for l in lines if l.strip() and not l.lstrip().startswith("#")]
-    need(len(rows)==int(d["points"]) and all(len(r)==len(header) for r in rows),"profile point count/width mismatch")
+    need(2<=len(rows)<=int(d["points"]) and all(len(r)==len(header) for r in rows),"profile point count/width mismatch")
     need(all(a[0]<b[0] for a,b in zip(rows,rows[1:])),"profile axis not increasing")
     start,end=d["start"],d["end"]; k=AXIS[d["axis"]]
     need(end[k]>start[k],"invalid coordinate mapping")
-    vals=[]
-    for i,row in enumerate(rows):
+    vals=[]; indices=[]
+    for row in rows:
         q=row[0]; r=(q-start[k])/(end[k]-start[k])
-        nominal=start[k]+(end[k]-start[k])*i/(len(rows)-1)
+        i=round(r*(int(d["points"])-1))
+        need(0<=i<int(d["points"]),"sample outside requested coordinate grid")
+        indices.append(i)
+        nominal=start[k]+(end[k]-start[k])*i/(int(d["points"])-1)
         need(abs(q-nominal)<=2e-7 and all(map(math.isfinite,row)) and row[ti]>0 and 0<=row[ai]<=1,
              "nonmatching sample coordinate or invalid temperature/phase")
         xyz=tuple(start[j]+r*(end[j]-start[j]) for j in range(3))
         vals.append((xyz,row[ti],row[ai]))
+    need(all(b==a+1 for a,b in zip(indices,indices[1:])),"interior sample gaps; refusing interpolation across holes")
+    if d["axis"]=="y":need(len(rows)==int(d["points"]),"vertical profile coverage incomplete")
     return vals
 
 def assemble(root,tmp,manifest):
@@ -134,13 +139,21 @@ def slope_window(t,v,half):
     # Local least-squares slope on the exact physical time window.
     import bisect
     out=[]
+    # Prefix sums reduce dense 1 ms probe regression from O(N*window) to O(N).
+    # Center global coordinates; windows are local in physical time.
+    xs0=[x-t[0] for x in t]; ys0=[x-v[0] for x in v]
+    from itertools import accumulate
+    sx=[0.0,*accumulate(xs0)];sy=[0.0,*accumulate(ys0)]
+    sxx=[0.0,*accumulate(x*x for x in xs0)];sxy=[0.0,*accumulate(x*y for x,y in zip(xs0,ys0))]
     for i,x in enumerate(t):
         if x-t[0]<half-1e-9 or t[-1]-x<half-1e-9:out.append(None);continue
         lo=bisect.bisect_left(t,x-half-1e-9);hi=bisect.bisect_right(t,x+half+1e-9)
-        xs=t[lo:hi];ys=v[lo:hi]
-        if len(xs)<3:out.append(None);continue
-        mx=math.fsum(xs)/len(xs);my=math.fsum(ys)/len(ys)
-        out.append(math.fsum((a-mx)*(b-my) for a,b in zip(xs,ys))/math.fsum((a-mx)**2 for a in xs))
+        n=hi-lo
+        if n<3:out.append(None);continue
+        xsum=sx[hi]-sx[lo];ysum=sy[hi]-sy[lo]
+        den=sxx[hi]-sxx[lo]-xsum*xsum/n
+        need(den>0,"degenerate physical-time regression window")
+        out.append((sxy[hi]-sxy[lo]-xsum*ysum/n)/den)
     return out
 
 def csvwrite(p,rows):
@@ -167,7 +180,7 @@ def analyze(results,aux,lines,times,heights):
         axial=[(v[0][1],v[1]) for v in axis]; axalpha=[(v[0][1],v[2]) for v in axis]
         mx=max(v[1] for v in pts);ax=max(v for _,v in axial)
         exact=[v[0] for v in pts if v[1]==mx];near=[v[0] for v in pts if mx-v[1]<=.5]
-        row=dict(time_s=ft,Tmax_sampled_K=mx,Tmax_axial_K=ax,off_axis_gap_K=mx-ax,
+        row=dict(time_s=ft,sample_count=len(pts),Tmax_sampled_K=mx,Tmax_axial_K=ax,off_axis_gap_K=mx-ax,
                  exact_sample_count=len(exact),near_hot_sample_count=len(near),
                  max_h_min_mm=(min(v[1] for v in exact)+.04)*1000,
                  max_h_max_mm=(max(v[1] for v in exact)+.04)*1000,
@@ -210,7 +223,10 @@ def analyze(results,aux,lines,times,heights):
           height_max_mm=None if not ps else (max(v[1] for v in ps)+.04)*1000))
     peak=max(curves,key=lambda r:r["off_axis_gap_K"])
     return curves,probe_rows,dict(scope="17_NATIVE_LINES_NOT_VOLUME",sampled_states=len(times),
-        samples_per_state=len(lines)*int(next(iter(lines.values()))["points"]),phase=phase,
+        samples_per_state_min=min(r["sample_count"] for r in curves),
+        samples_per_state_max=max(r["sample_count"] for r in curves),
+        requested_samples_per_state=sum(int(d["points"]) for d in lines.values()),
+        line_coverage={g+"/"+n:{"requested":int(d["points"]),"min":min(len(results[(t,g,n)]) for t in times),"max":max(len(results[(t,g,n)]) for t in times)} for (g,n),d in lines.items()},phase=phase,
         sampled_last_liquid=threshold_results,ranking_full=ranking(floats,errors),
         ranking_to_last_mean_zero=solidrank,max_off_axis_gap=peak["off_axis_gap_K"],
         max_off_axis_gap_time_s=peak["time_s"],probe_samples=len(probe_rows),
