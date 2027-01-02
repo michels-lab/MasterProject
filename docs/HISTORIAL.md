@@ -323,3 +323,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 > **02-01-2027 — F1 Granada:** integración exacta Cp(T), inversión h(T), propiedades positivas y auditoría de flujo másico integrado por cara/celda. CI pendiente. Sin historial nativo de flujos ni CFD; 2/7 hitos.
 
 > **02-01-2027 — F1 candidato Gmsh:** overlay aislado EOS y beta, rango histórico original, resto C14 intacto. Se documenta h=p/rho del EOS y bloqueo de continuidad en volumen cerrado; sin materializar ni ejecutar. CI de termofísica/masa aprobada; overlay CI pendiente. 2/7 hitos.
+
+> **02-01-2027 — F1 compatibilidad EOS:** prueba de presión termodinámica uniforme con módulo volumétrico hipotético, conserva masa solo cuando presión requerida cae en rango admisible. No acepta presión negativa, no es solver ni contracción. Overlay Gmsh CI PASS; nueva referencia CI pendiente. 2/7 hitos.

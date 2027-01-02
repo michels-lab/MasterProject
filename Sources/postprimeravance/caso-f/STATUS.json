@@ -85,8 +85,16 @@
   },
   "gmsh_overlay": {
     "scope": "two-file static EOS/buoyancy overlay on existing C14 Gmsh staging; deliberately blocked for sealed cooling until continuity resolved",
-    "ci": "pending exact commit",
+    "ci": "success",
     "native_materialized": false,
+    "physical_validation": false,
+    "source_sha": "f2cfcfce65f0fd90320a83749aa92c8585001d3b",
+    "run_id": 53296377121,
+    "job_id": 165052048900
+  },
+  "pressure_compatibility": {
+    "scope": "synthetic constant bulk modulus exponential EOS; exact uniform-pressure mass compatibility with positive declared pressure range",
+    "ci": "pending exact commit",
     "physical_validation": false
   }
 }
