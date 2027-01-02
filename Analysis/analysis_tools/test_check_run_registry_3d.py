@@ -23,8 +23,8 @@ class ThreeDimensionalCaseFolders(unittest.TestCase):
             root=Path(temp)
             controlled=root/"Sources/cases_controlled_buoyancy"
             three=root/"Sources/cases_3d"
-            controlled.mkdir()
-            three.mkdir()
+            controlled.mkdir(parents=True)
+            three.mkdir(parents=True)
             (controlled/"B3_reference").mkdir()
             for row in rows:
                 (three/row["case"]).mkdir()

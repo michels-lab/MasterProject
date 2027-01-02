@@ -53,14 +53,16 @@ def get_registry():
 def git_changed(base):
     if not re.fullmatch(r"[0-9a-f]{40}",base or "") or set(base)=={"0"}:
         return None
-    proc=subprocess.run(["git","diff","--name-only",base,"HEAD"], cwd=ROOT,
+    proc=subprocess.run(["git","diff","--name-only","-z",base,"HEAD"], cwd=ROOT,
         text=True,capture_output=True,check=False)
     if proc.returncode:
         return None
     selected=set()
-    for path in proc.stdout.splitlines():
+    for path in proc.stdout.split("\0"):
         bits=Path(path).parts
-        if len(bits)>2 and bits[0]=="cases_controlled_buoyancy":
+        if len(bits)>3 and bits[:2]==("Sources","cases_controlled_buoyancy"):
+            selected.add(bits[2])
+        elif len(bits)>2 and bits[0]=="cases_controlled_buoyancy":
             selected.add(bits[1])
     return selected
 

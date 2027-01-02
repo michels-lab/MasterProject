@@ -4,12 +4,23 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from unittest.mock import patch
+from subprocess import CompletedProcess
 from pathlib import Path
 
-from audit_pushed_results import audit_case, last_row, tail
+from audit_pushed_results import audit_case, git_changed, last_row, tail
 
 
 class OpenFOAMLogMarkersTests(unittest.TestCase):
+    def test_changed_case_paths_in_current_and_legacy_layout(self):
+        paths = ("Sources/cases_controlled_buoyancy/C14/log.foamMultiRun\0"
+                 "cases_controlled_buoyancy/B14/system/controlDict\0"
+                 "Sources/cases_3d/ignored/file\0"
+                 "Sources/cases_controlled_buoyancy/C14/path with spaces\0")
+        with patch("audit_pushed_results.subprocess.run", return_value=CompletedProcess([], 0, paths, "")) as run:
+            self.assertEqual(git_changed("a" * 40), {"C14", "B14"})
+            self.assertIn("-z", run.call_args.args[0])
+
     def test_indented_end_not_missing(self):
         with tempfile.TemporaryDirectory() as td:
             case = Path(td) / "C14_test"
