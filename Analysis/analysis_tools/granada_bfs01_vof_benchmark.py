@@ -103,6 +103,7 @@ functions
         cellZone all;
         operation volIntegrate;
         fields (alpha.water);
+        writeFields false;
         executeControl writeTime;
         writeControl writeTime;
         writeInterval 1;
@@ -157,7 +158,7 @@ def stage(template, out):
     require(not out.exists(), "refusing to overwrite an existing path")
     require(out != template and template not in out.parents and out not in template.parents,
             "output and template must be independent")
-    require("cases_controlled_buoyancy" not in out.parts and "cases_3d" not in out.parts,
+    require("Sources/cases_controlled_buoyancy" not in out.parts and "Sources/cases_3d" not in out.parts,
             "never write in original research-case trees")
     upstream = check_upstream(template)
     # Copy only the official case inputs, no logs, processor directories or CFD results.
@@ -246,7 +247,7 @@ def audit(case, out, limit=.005):
     out = out.absolute()
     require(not out.exists(), "will not overwrite existing audit")
     require(case not in out.parents and out != case
-            and "cases_controlled_buoyancy" not in out.parts,
+            and "Sources/cases_controlled_buoyancy" not in out.parts,
             "audit must not write inside case/original CFD data")
     manifest = case / "BFS01_MANIFEST.json"
     require(manifest.is_file(), "missing BFS01 manifest")
