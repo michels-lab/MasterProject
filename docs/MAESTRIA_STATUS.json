@@ -993,17 +993,28 @@
     "phase_heat_endpoint_audit_20270102": {
       "scope": "phase-resolved latent rate from reaction before transport; native endpoint total-energy diagnostic h+K-p/rho-latent for closed adiabatic fixture",
       "source_base": "8eef63049a7207a065e3e961a56e378345ff5808",
-      "ci": "pending exact commit",
+      "ci": "success",
       "native_build": false,
       "native_run": false,
       "assembly_energy_verified": false,
       "physical_validation": false,
-      "milestones_changed": false
+      "milestones_changed": false,
+      "source_sha": "43fb61740470b0a57c5bda2974e0b97ffc9fa075",
+      "run_id": 53290538338,
+      "job_id": 165033724721
     },
     "matched_cht_sensitivity_20270102": {
       "scope": "three matched fixed physical coordinates, 3 active refinements and control, 13 one-factor kinetic CHT variants with fixed flow and geometry",
       "source_base": "43fb61740470b0a57c5bda2974e0b97ffc9fa075",
       "ci": "pending exact commit",
+      "physical_validation": false,
+      "milestones_changed": false
+    },
+    "native_spatial_adapter_20270102": {
+      "scope": "D1 native static field adapter with actual C/V, mass fraction identity, phase-specific source identity, fixed-probe common engine, irregular clock derivatives and source maxima VTK",
+      "source_base": "ee56f3ca13694f01b86aa25b7a4357926b0938f1",
+      "ci": "pending exact commit",
+      "native_run": false,
       "physical_validation": false,
       "milestones_changed": false
     }

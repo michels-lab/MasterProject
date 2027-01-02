@@ -38,3 +38,7 @@ The ring fixture uses prescribed balanced mass flux and explicit conservative th
 ## Matched-coordinate CHT sensitivity
 
 Three physical positions are interpolated inside cell-centre support only; all variants retain the same 0.5 s clock. The interpolated thermal budget is independently checked, and RMS phase/temperature differences, event magnitudes/times and censored last-liquid brackets are exported. Thirteen synthetic one-factor variants vary nuclei sites, activation barrier and growth independently by factors 0.5/2, for each of the two phases, without changing the geometry, flow, heat capacities or latent heat. This is sensitivity, not an identifiable or calibrated material model.
+
+## Native spatial instrumentation adapter
+
+`d1_native_spatial.py --case CASE --config CONFIG.json --out FRESH_EXTERNAL_DIRECTORY` reuses `tools/thermal_probe_native.py` for static metal-only C/V geometry and fixed probes. The JSON must declare `model_name`, `phase_capacities`, mass basis, derived `model:alpha1`, explicit native states or schedule, mapping radius, and candidate support. All analyzed saved states must contain T, fGamma, fEutectic, alpha1 and three source fields; start at the first complete saved state if the initial directory lacks derived source fields. Actual mesh provenance and C/V ordering remain operator requirements. A sampled source is instantaneous and cannot be integrated through unsaved solver steps; no native event causal certificate is inferred from coincident saved positive rate and source. No CFD or physical placement.

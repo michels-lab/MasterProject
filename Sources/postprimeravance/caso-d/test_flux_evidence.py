@@ -50,6 +50,17 @@ class TestFluxEvidence(unittest.TestCase):
         self.assertLess(r['scaled_cell_residual'],1e-14)
         with self.assertRaisesRegex(AssertionError,'cell transport residual'):
             check_step(old,vectors,[1388.]*2,[q/dt for c,q in staged],[1.,1.],self.faces,dt)
+    def test_wrong_phase_partition_with_same_total_rejected(self):
+        a=from_moments(cohort(1e8,.0001)+cohort(2e8,.0001),1388.)
+        dt=.005;new,q=react(a,dt)
+        old=[list(a.moments+a.fractions)];nxt=[list(new.moments+new.fractions)]
+        from transport_reference import PHASES
+        rates=[p.latent*(y-x)/dt for p,x,y in zip(PHASES,a.fractions,new.fractions)]
+        self.assertGreater(abs(rates[0]-rates[1]),1e-5)
+        r=check_step(old,nxt,[1388.],[q/dt],[1.],[],dt,[[rates[0]],[rates[1]]])
+        self.assertLess(r['phase_latent_rate_error_J_kg_s'],1e-8)
+        with self.assertRaisesRegex(AssertionError,'phase-specific latent source mismatch'):
+            check_step(old,nxt,[1388.],[q/dt],[1.],[],dt,[[rates[1]],[rates[0]]])
     def test_concurrent_gate(self):
         m={'concurrent_two_phase_steps':0,'total_gamma_reacted_kg':1.,'total_eutectic_reacted_kg':1.}
         with self.assertRaisesRegex(AssertionError,'no simultaneous'):

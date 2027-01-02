@@ -1,3 +1,5 @@
+> **2027-01-02 — D1 native instrumentation:** read-only native ASCII adapter with C/V, static mesh, mass fractions, phase source fields, common probe engine, nonuniform time derivatives and VTK maxima. Synthetic file end-to-end test and same-total wrong-partition negative gate. Sparse snapshot rates are not integrated. CI pending, D5 4/8=50%.
+
 > **2027-01-02 — D1 matched CHT sensitivity Granada:** three fixed physical positions, no extrapolation, matched thermal/phase/event metrics across refinements, thirteen one-factor kinetic variants with fixed flow and mold. No calibration, independence or installed probe choice. CI pending; D5 4/8=50%.
 
 > **2027-01-02 — D1 phase-specific latent heat and fluid energy:** reaction-only phase fields, independent cell audit, endpoint sensible/kinetic/pressure-volume/latent inventory. Assembly chronology unresolved; no native energy certificate. CI pending, D5 4/8=50%.

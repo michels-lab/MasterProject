@@ -48,6 +48,7 @@ jobs:
           g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic d5_cht_flow_reference.cpp -o /tmp/d5-cht-flow
           /tmp/d5-cht-flow /tmp/d5-cht-flow-cells.csv | tee /tmp/d5-cht-flow-metrics.csv
           python3 test_d1_spatial_events.py
+          python3 test_d1_native_spatial.py
           python3 d1_spatial_events.py /tmp/d5-cht-flow-cells.csv --out /tmp/d5-spatial-events
           /tmp/d5-cht-flow /tmp/d5-cht-sensitivity-cells.csv sensitivity | tee /tmp/d5-cht-sensitivity-metrics.csv
           python3 test_d1_matched_sensitivity.py
