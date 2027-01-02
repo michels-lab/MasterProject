@@ -19,6 +19,10 @@ jobs:
           cd Sources/postprimeravance/caso-d
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic metallurgy/test_models.cpp -o /tmp/metallurgy-core
           /tmp/metallurgy-core
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic metallurgy/compare_models.cpp -o /tmp/metallurgy-compare
+          mkdir /tmp/metallurgy-results
+          /tmp/metallurgy-compare /tmp/metallurgy-results/traces.csv /tmp/metallurgy-results/events.csv | tee /tmp/metallurgy-results/metrics.csv
+          python3 metallurgy/audit_comparison.py /tmp/metallurgy-results/traces.csv /tmp/metallurgy-results/metrics.csv /tmp/metallurgy-results/events.csv --out /tmp/metallurgy-results/audit.json
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic test_kinetics.cpp -o /tmp/test_case_d
           /tmp/test_case_d
           python3 smoke_native.py --reference-only
@@ -97,6 +101,7 @@ jobs:
           name: d1-review-synthetic-reference
           path: |
             /tmp/d1-model-review-results/
+            /tmp/metallurgy-results/
             /tmp/case-d-thermal-probes/
             /tmp/d5-transport-convergence.csv
             /tmp/d5-active-traces.csv
