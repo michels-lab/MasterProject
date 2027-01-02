@@ -20,14 +20,14 @@
 
 ## Problema de origen
 
-Un git pull en MasterProject actualiza **todos** los archivos rastreados de la rama extraída, no solamente el caso cuyo nombre se menciona en el mensaje. Esto incluye los directorios cases_3d/C3D_04_..., cases_3d/C3D_05_..., freesurface y los postProcessing/logs que estén versionados. Si un solver, compilación o diagnóstico está LEYENDO configuraciones desde esa misma ruta, un pull podría alterar los archivos fuente durante su ejecución, incluso si los resultados finales están en otro directorio. Por otra parte, un pull no borra automáticamente carpetas no rastreadas externas a MasterProject.
+Un git pull en MasterProject actualiza **todos** los archivos rastreados de la rama extraída, no solamente el caso cuyo nombre se menciona en el mensaje. Esto incluye los directorios Sources/cases_3d/C3D_04_..., Sources/cases_3d/C3D_05_..., freesurface y los postProcessing/logs que estén versionados. Si un solver, compilación o diagnóstico está LEYENDO configuraciones desde esa misma ruta, un pull podría alterar los archivos fuente durante su ejecución, incluso si los resultados finales están en otro directorio. Por otra parte, un pull no borra automáticamente carpetas no rastreadas externas a MasterProject.
 
 **La separación de las carpetas de resultados y la separación de los árboles Git son DOS controles diferentes y obligatorios.** Git worktree por sí solo no congela una corrida si se le cambia el diccionario a mitad de ejecución; para cada CFD conservar una COPIA DE EJECUCIÓN INDEPENDIENTE de la versión de sus entradas.
 
 ## Estructura protegida y comprobable
 
-- Desarrollo Caso A, nueva rama local sin upstream: ~/OpenFOAM/C3D04_A_WORKTREE, branch work/c3d04-a-isolated; fuente cases_3d/C3D_04_rounded_multiblock_pilot.
-- Desarrollo Caso B, nueva rama local sin upstream: ~/OpenFOAM/C3D05_B_WORKTREE, branch work/c3d05-b-isolated; fuente cases_3d/C3D_05_step_gmsh_conformal.
+- Desarrollo Caso A, nueva rama local sin upstream: ~/OpenFOAM/C3D04_A_WORKTREE, branch work/c3d04-a-isolated; fuente Sources/cases_3d/C3D_04_rounded_multiblock_pilot.
+- Desarrollo Caso B, nueva rama local sin upstream: ~/OpenFOAM/C3D05_B_WORKTREE, branch work/c3d05-b-isolated; fuente Sources/cases_3d/C3D_05_step_gmsh_conformal.
 - **Contracción:** ~/OpenFOAM/FS_C02_WORKTREE. Su código procede de research/fs-c02-metal-air-vof-20261117, pero en el equipo real se usó `git switch --detach FETCH_HEAD`; por tanto, el checkout puede estar legítimamente en **detached HEAD**, no sobre la rama local. El instalador comprueba que Git lo registre en la ruta prevista, que comparta repositorio, que su HEAD tenga el archivo FS-C06 versionado y que el commit detached sea antecesor de la rama remota de investigación. **No conecta, reescribe, cambia ni actualiza HEAD**. La referencia remota puede avanzar mientras la copia de ejecución queda fija.
 - Checkout central compartido: ~/OpenFOAM/MasterProject, permanece SIN checkout, merge ni pull automático.
 - Ejecución 3D-A preservada: ~/OpenFOAM/C3D04_A_C14_FLUID_SOLID_FULL_10S_RUN_01.

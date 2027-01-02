@@ -12,14 +12,14 @@ on:
       - "NEXT_RESEARCH_ROADMAP_ES.md"
       - "GITHUB_EXECUTION_POLICY.md"
       - "RUN_CASE_REGISTRY.csv"
-      - "cases_3d/**"
+      - "Sources/cases_3d/**"
       - "docs/**"
       - "tools/check_project_delivery_contract.py"
       - "tools/check_lab_manifest_consistency.py"
       - "tools/recover_published_200s.py"
       - "tools/test_recover_published_200s.py"
       - "tools/transfer_campaign_200s.py"
-      - "analysis_results/evidence_catalog_20261127/**"
+      - "Analysis/analysis_results/evidence_catalog_20261127/**"
       - ".github/workflows/project-delivery-contract.yml"
   pull_request:
     paths:
@@ -31,14 +31,14 @@ on:
       - "NEXT_RESEARCH_ROADMAP_ES.md"
       - "GITHUB_EXECUTION_POLICY.md"
       - "RUN_CASE_REGISTRY.csv"
-      - "cases_3d/**"
+      - "Sources/cases_3d/**"
       - "docs/**"
       - "tools/check_project_delivery_contract.py"
       - "tools/check_lab_manifest_consistency.py"
       - "tools/recover_published_200s.py"
       - "tools/test_recover_published_200s.py"
       - "tools/transfer_campaign_200s.py"
-      - "analysis_results/evidence_catalog_20261127/**"
+      - "Analysis/analysis_results/evidence_catalog_20261127/**"
       - ".github/workflows/project-delivery-contract.yml"
   workflow_dispatch:
 

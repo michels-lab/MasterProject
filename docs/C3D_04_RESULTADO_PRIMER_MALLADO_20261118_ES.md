@@ -44,13 +44,13 @@ En la malla padre: **21,312 celdas**, bounding box `(0,-0.0655,0)` a `(0.0518,0,
 
 `CONTACT_AREA_REPORT.json` no apareció en la salida de terminal. El ejecutor original abortó en `CHECK_REGION_QUALITY` antes de entrar en `CHECK_CONTACT_AREA`; por tanto **no hay área nativa verificada de C3D-04**. Las 2,496 caras prueban el conteo y reciprocidad declarada, no el área.
 
-Se añadió el diagnóstico de solo lectura `cases_3d/C3D_04_rounded_multiblock_pilot/scripts/diagnose_existing_defects.py`. Revisa logs previos y busca exportaciones VTK ya disponibles, informando rangos XYZ e histogramas de vértices por intervalos Y. También intenta calcular **solo en memoria y sin escribir ningún archivo** el área `metal_to_mold`, `mold_to_metal` y `metalTop` desde `polyMesh` existente, incluso cuando la calidad está rechazada. Un área preliminar favorable no autoriza CFD. **Vértices VTK ≠ número de celdas defectuosas.** No ejecuta `checkMesh`, `blockMesh`, CFD ni cambia evidencia. Si no hay VTK previo, lo comunica sin fabricar coordenadas.
+Se añadió el diagnóstico de solo lectura `Sources/cases_3d/C3D_04_rounded_multiblock_pilot/scripts/diagnose_existing_defects.py`. Revisa logs previos y busca exportaciones VTK ya disponibles, informando rangos XYZ e histogramas de vértices por intervalos Y. También intenta calcular **solo en memoria y sin escribir ningún archivo** el área `metal_to_mold`, `mold_to_metal` y `metalTop` desde `polyMesh` existente, incluso cuando la calidad está rechazada. Un área preliminar favorable no autoriza CFD. **Vértices VTK ≠ número de celdas defectuosas.** No ejecuta `checkMesh`, `blockMesh`, CFD ni cambia evidencia. Si no hay VTK previo, lo comunica sin fabricar coordenadas.
 
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-python3 cases_3d/C3D_04_rounded_multiblock_pilot/scripts/diagnose_existing_defects.py --self-test
-python3 cases_3d/C3D_04_rounded_multiblock_pilot/scripts/diagnose_existing_defects.py
+python3 Sources/cases_3d/C3D_04_rounded_multiblock_pilot/scripts/diagnose_existing_defects.py --self-test
+python3 Sources/cases_3d/C3D_04_rounded_multiblock_pilot/scripts/diagnose_existing_defects.py
 ```
 
 **Puerta para un nuevo candidato curvilíneo:** identificar espacialmente las celdas de determinante bajo y caras sesgadas, modificar únicamente variables geométricas/discretización que expliquen el defecto, ejecutar en `C3D04_OUT` nuevo y comparar con el ensayo preservado. Mantener las 2 regiones, la abertura inferior y las condiciones científicas; **no reducir umbrales de `checkMesh` ni lanzar `foamMultiRun` con la malla rechazada**. No tocar las rutas del Caso B.
@@ -84,14 +84,14 @@ El analizador recuperó directamente del `polyMesh` preservado, SIN ejecutar `ch
 
 ## Variante controlada Caso A — C3D-04 V2, preparada, sin corrida
 
-[**C3D04_V2_BASAL_QUALITY**](../cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V2_BASAL_QUALITY/README.md) deja el contorno curvilíneo y las 2,496 caras compartidas sin cambios. Contiene dos intervenciones diferenciadas: redistribuir con `smoothstep` 12 vértices interiores del núcleo de hierro en tres estaciones basales; cambiar a `simpleGrading (1.5 1 1)` los 108 bloques anulares de arena de forma continua entre capas. Los 180 bloques, 144 arcos, total de celdas y contornos CAD aproximados se conservan. La comparación textual auditada confirma **12 líneas de vértices + 108 de grading y ninguna otra**, pero no existe resultado `blockMesh`/`checkMesh` de V2 todavía.
+[**C3D04_V2_BASAL_QUALITY**](../Sources/cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V2_BASAL_QUALITY/README.md) deja el contorno curvilíneo y las 2,496 caras compartidas sin cambios. Contiene dos intervenciones diferenciadas: redistribuir con `smoothstep` 12 vértices interiores del núcleo de hierro en tres estaciones basales; cambiar a `simpleGrading (1.5 1 1)` los 108 bloques anulares de arena de forma continua entre capas. Los 180 bloques, 144 arcos, total de celdas y contornos CAD aproximados se conservan. La comparación textual auditada confirma **12 líneas de vértices + 108 de grading y ninguna otra**, pero no existe resultado `blockMesh`/`checkMesh` de V2 todavía.
 
 La hipótesis es reducir la deformación axial del núcleo del hierro y concentrar celdas de arena en la interfaz. **No afirmar mejora hasta la corrida nativa.** El runner V2 mantiene sin excepciones `Mesh OK` del padre y ambas regiones, cero checks fallidos, contacto y área; no CFD.
 
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-bash cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V2_BASAL_QUALITY/Allmesh
+bash Sources/cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V2_BASAL_QUALITY/Allmesh
 ```
 
 ## Resultado nativo V2 y preparación V3 — 18-11-2026
@@ -113,11 +113,11 @@ Los VTK del segundo ensayo limitan `metal/underdeterminedCells.vtk` a `Y=-40..-3
 REJECTED / stage=CHECK_REGION_QUALITY / At least one native checkMesh, CAD volume or expected region cell count rejected / NO_CFD
 ```
 
-La carpeta `~/OpenFOAM/C3D04_V2_BASAL_QUALITY_01` está preservada. Se publica ahora [**C3D04 V3: ensayo acotado**](../cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V3_BASAL_SWEEP/README.md) con un solo comando que analiza seis pares de parámetros de geometría **interior** del hierro y grading radial en arena, conserva contorno, arco, contacto, volumes, los archivos anteriores y exige todas las puertas nativas. **V3 sigue `PREPARED_NOT_RUN`; no afirmar que pase el mallado ni ejecutar CFD.**
+La carpeta `~/OpenFOAM/C3D04_V2_BASAL_QUALITY_01` está preservada. Se publica ahora [**C3D04 V3: ensayo acotado**](../Sources/cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V3_BASAL_SWEEP/README.md) con un solo comando que analiza seis pares de parámetros de geometría **interior** del hierro y grading radial en arena, conserva contorno, arco, contacto, volumes, los archivos anteriores y exige todas las puertas nativas. **V3 sigue `PREPARED_NOT_RUN`; no afirmar que pase el mallado ni ejecutar CFD.**
 
 ```bash
 cd ~/OpenFOAM/MasterProject && git pull --ff-only && \
-bash cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V3_BASAL_SWEEP/run_v3_sweep.sh
+bash Sources/cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V3_BASAL_SWEEP/run_v3_sweep.sh
 ```
 
 ## V3: seis ensayos nativos completados — evidencia WSL recibida
@@ -141,7 +141,7 @@ El siguiente candidato debe modificar otra dimensión de la deformación (Y inte
 
 ## V4 preparada — nueva dimensión de corrección, NO resultado
 
-Tras comprobar que los seis cambios XZ del núcleo metálico V3 no redujeron las 4 celdas de determinante bajo, se implementó [`C3D04_V4_TRANSITION_REPAIR`](../cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V4_TRANSITION_REPAIR/README.md). Los tres primeros ensayos desplazan **solo 4 vértices interiores en Y**, sin modificar la interfaz. Los cuatro restantes, si persiste el fallo, prueban interpolaciones suaves del contorno exterior metálico en la única estación **Y=−39.8 mm**, incluyendo los 8 puntos de `arc` pertinentes. Todos toman como punto de partida la corrida real **V3/T06** y validan su procedencia contra V2, además de imponer `Mesh OK` de padre, metal y arena, área CAD, `mappedWall` recíproco y 2,496 caras de contacto.
+Tras comprobar que los seis cambios XZ del núcleo metálico V3 no redujeron las 4 celdas de determinante bajo, se implementó [`C3D04_V4_TRANSITION_REPAIR`](../Sources/cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V4_TRANSITION_REPAIR/README.md). Los tres primeros ensayos desplazan **solo 4 vértices interiores en Y**, sin modificar la interfaz. Los cuatro restantes, si persiste el fallo, prueban interpolaciones suaves del contorno exterior metálico en la única estación **Y=−39.8 mm**, incluyendo los 8 puntos de `arc` pertinentes. Todos toman como punto de partida la corrida real **V3/T06** y validan su procedencia contra V2, además de imponer `Mesh OK` de padre, metal y arena, área CAD, `mappedWall` recíproco y 2,496 caras de contacto.
 
 Las variantes de perfil quedan limitadas a alpha **0.95, 0.90, 0.84 y 0.78** porque una extrapolación mayor del perfil deformaría excesivamente el corte horizontal del CAD. Como salvaguarda cuantitativa, el generador rechaza todo candidato con **error analítico del área de sección redondeada a Y=−39.8 mm mayor al 3 %** frente a **909.900 mm²** del STL. Este guard adicional no sustituye el ajuste tridimensional de toda la superficie CAD, que aún debe comprobarse. El resumen V4 incluirá los **mínimos reales de determinante de OpenFOAM** y el error de área del corte; el script no falsea aceptaciones ni cambia los umbrales.
 
@@ -149,7 +149,7 @@ Las variantes de perfil quedan limitadas a alpha **0.95, 0.90, 0.84 y 0.78** por
 
 ```bash
 cd ~/OpenFOAM/MasterProject && git pull --ff-only && \
-bash cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V4_TRANSITION_REPAIR/run_v4_sweep.sh
+bash Sources/cases_3d/C3D_04_rounded_multiblock_pilot/candidates/C3D04_V4_TRANSITION_REPAIR/run_v4_sweep.sh
 ```
 
 ## V4/T02: primera aceptación nativa de C3D-04 curvilíneo — 19-11-2026
@@ -219,7 +219,7 @@ El total de caras de ambas regiones excede al padre en **2,496**, exactamente el
 
 Los VTK existentes de `nonOrthoFaces` presentan ocurrencias de vértices entre Y −40 y −39 mm (padre y metal), y alrededor de −40..−39.8 mm (molde). **Esos histogramas son de vértices, no caras ni centroides.** JSON original: `~/OpenFOAM/C3D04_V4_T02_NONORTH_AUDIT_01/C3D04_V4_T02_NONORTH_REPORT.json`.
 
-Se publicó el **nuevo lector de geometría facial real** [`audit_v4_t02_vtk_faces.py`](../cases_3d/C3D_04_rounded_multiblock_pilot/scripts/audit_v4_t02_vtk_faces.py), con pruebas sintéticas ASCII/BINARY para VTK PolyData/Unstructured Grid y puertas nativas read-only, que calculará centroides de polígonos por sección Y y comprobará su conteo frente al log nativo. **El nuevo lector todavía no ha sido ejecutado en WSL; no se afirma coincidencia de conteos VTK ni estabilidad numérica.** [Protocolo y siguiente ejecución](C3D_04_NO_ORTHO_T02_20261119_ES.md).
+Se publicó el **nuevo lector de geometría facial real** [`audit_v4_t02_vtk_faces.py`](../Sources/cases_3d/C3D_04_rounded_multiblock_pilot/scripts/audit_v4_t02_vtk_faces.py), con pruebas sintéticas ASCII/BINARY para VTK PolyData/Unstructured Grid y puertas nativas read-only, que calculará centroides de polígonos por sección Y y comprobará su conteo frente al log nativo. **El nuevo lector todavía no ha sido ejecutado en WSL; no se afirma coincidencia de conteos VTK ni estabilidad numérica.** [Protocolo y siguiente ejecución](C3D_04_NO_ORTHO_T02_20261119_ES.md).
 
 **Estado científico: V4/T02 acepta preliminarmente calidad nativa y contacto; muestreo superficial STL favorable pero no Hausdorff riguroso; no ortogonalidad severa localizada en transiciones basales; no independencia de malla; NO CFD.**
 

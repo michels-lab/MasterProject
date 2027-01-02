@@ -53,7 +53,7 @@ Solo cuatro casos autorizados: C14-3DA, C14-2D, B14-2D, C14-3DB. B14 3D excluido
 - Operación Granada: una compilación, 2 casos independientes simultáneos por defecto, reportes CSV/JSON, comando con tee y clip.exe para pegar resultados sin ratón (también fallos). No micropruebas individuales.
 
 ## Registros principales
-- [C14 2D](../../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/CASE_NOTES.md), [B14 2D](../../cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/CASE_NOTES.md).
-- [Caso A](../../cases_3d/C3D_04_rounded_multiblock_pilot/README.md), [estado A](../C3D04_CASE_A_STATUS.json).
-- [Caso B](../../cases_3d/C3D_05_step_gmsh_conformal/README.md), [estado B](../PROJECT_STAGE_STATUS.json).
+- [C14 2D](../../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/CASE_NOTES.md), [B14 2D](../../Sources/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/CASE_NOTES.md).
+- [Caso A](../../Sources/cases_3d/C3D_04_rounded_multiblock_pilot/README.md), [estado A](../C3D04_CASE_A_STATUS.json).
+- [Caso B](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/README.md), [estado B](../PROJECT_STAGE_STATUS.json).
 - [Comparación C14 2D/A/B](C14_COMPARATIVO_2D_3DA_3DB_SONDAS_20261124_ES.md): 10.76/22.41/23.07 mm/s máximos centrales en 10 s; no confundir con máximos locales FS-C08. C3D01/02/03, B14 y C14 históricos preservados.

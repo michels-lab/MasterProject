@@ -3,18 +3,18 @@ on:
   push:
     branches: [main]
     paths:
-      - "cases_3d/C3D_05_step_gmsh_conformal/c14_physics/**"
+      - "Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/**"
       - ".github/workflows/c3d05-b-c14-3d-phase-source.yml"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_source_fidelity.py"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/C14_3D_PHYSICS_CONTRACT.json"
-      - "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/**"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_source_fidelity.py"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/C14_3D_PHYSICS_CONTRACT.json"
+      - "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/**"
   pull_request:
     paths:
-      - "cases_3d/C3D_05_step_gmsh_conformal/c14_physics/**"
+      - "Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/**"
       - ".github/workflows/c3d05-b-c14-3d-phase-source.yml"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_source_fidelity.py"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/C14_3D_PHYSICS_CONTRACT.json"
-      - "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/**"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_source_fidelity.py"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/C14_3D_PHYSICS_CONTRACT.json"
+      - "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/**"
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,19 +30,19 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          code=Path("cases_3d/C3D_05_step_gmsh_conformal/c14_physics")
+          code=Path("Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics")
           for file in sorted(code.rglob("*.py")):
               compile(file.read_bytes(),str(file),"exec")
               print("COMPILE_OK",file)
           PY
       - name: Ensure native entrypoint safely sources Foundation14 bashrc with ZSH_NAME unset
         run: |
-          bash -n cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_case_b_c14_native.sh
+          bash -n Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_case_b_c14_native.sh
           python3 - <<'PY'
           from pathlib import Path
           import subprocess
           import tempfile
-          p=Path("cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_case_b_c14_native.sh")
+          p=Path("Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_case_b_c14_native.sh")
           s=p.read_text(encoding="utf-8")
           disable=s.index("set +u\n")
           source=s.index("source /opt/openfoam14/etc/bashrc\n")
@@ -59,7 +59,7 @@ jobs:
       - name: Source-faithful 3D full-C14 input regressions (NO CFD)
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover \
-            -s cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
+            -s Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
             -p "test_*.py" -v
       - name: Assert canonical original C14 model and no false stage promotion
         run: |

@@ -11,7 +11,7 @@ El investigador ejecutó:
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-bash cases_3d/C3D_05_step_gmsh_conformal/Allmesh
+bash Sources/cases_3d/C3D_05_step_gmsh_conformal/Allmesh
 ```
 
 El repositorio se sincronizó hasta `main=79056bbce` y `Allmesh` avanzó por lectura y mallado STEP con Gmsh, conversión `gmshToFoam`, `splitMeshRegions` y análisis de malla con `checkMesh`. La etapa final fue **`REJECTED / stage=CHECK_REGION_QUALITY`**. Por el script de ejecución, el resultado confirma que se produjo malla y se separó en dos regiones; no confirma que los parches térmicos sean aún aceptables, pues la etapa de auditoría de interfaz no se alcanzó.
@@ -47,8 +47,8 @@ La ejecución pasó la etapa `run_stage checkMesh.parent` sin que el comando ter
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-python3 -m unittest discover -s cases_3d/C3D_05_step_gmsh_conformal/tests -p 'test_diagnose_existing_mesh.py' -v
-python3 cases_3d/C3D_05_step_gmsh_conformal/scripts/diagnose_existing_mesh.py \
+python3 -m unittest discover -s Sources/cases_3d/C3D_05_step_gmsh_conformal/tests -p 'test_diagnose_existing_mesh.py' -v
+python3 Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/diagnose_existing_mesh.py \
   ~/OpenFOAM/C3D05_STEP_GMSH_PILOT_01
 ```
 
@@ -58,4 +58,4 @@ El script reporta separadamente los predicados exactos del `Allmesh` original: c
 
 La ruta alternativa C3D-05 **es viable para generar y separar dos materiales desde los STEP auténticos**; queda **RECHAZADA POR LA PUERTA NATIVA DE CALIDAD/CONEXIÓN PENDIENTE DE DIAGNÓSTICO ESPECÍFICO**. Se mantiene como ruta de mejora controlada, sin realizar ajustes de Gmsh a ciegas. En paralelo, C3D-03 conserva su aceptación preliminar de calidad, C3D-04 requiere la ejecución local de su piloto curvilíneo, y **NO hay CFD 3D ejecutado**.
 
-Fuentes: [código C3D-05](../cases_3d/C3D_05_step_gmsh_conformal/Allmesh), [diagnóstico no destructivo](../cases_3d/C3D_05_step_gmsh_conformal/scripts/diagnose_existing_mesh.py), [fuentes STEP B-Rep autenticadas](C3D_05_STEP_SOURCE_AUDIT_20261118_ES.md), [avances de mallado](C3D_MESH_PROGRESS_20261118.csv).
+Fuentes: [código C3D-05](../Sources/cases_3d/C3D_05_step_gmsh_conformal/Allmesh), [diagnóstico no destructivo](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/diagnose_existing_mesh.py), [fuentes STEP B-Rep autenticadas](C3D_05_STEP_SOURCE_AUDIT_20261118_ES.md), [avances de mallado](C3D_MESH_PROGRESS_20261118.csv).

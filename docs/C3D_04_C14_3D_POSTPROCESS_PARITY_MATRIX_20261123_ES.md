@@ -10,14 +10,14 @@ El Caso A debe calcular y guardar como mínimo las mismas familias de magnitudes
 
 ## Referencia completa de C14
 
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/functions
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/lineProfiles
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/momentumPostProcessing
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/Allrun
-- analysis_tools/topSurfaceFlowPostProcessing
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/logs/
-- cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/postProcessing/metal/
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/functions
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/lineProfiles
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/momentumPostProcessing
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/Allrun
+- Analysis/analysis_tools/topSurfaceFlowPostProcessing
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/logs/
+- Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/postProcessing/metal/
 
 ## Cobertura obligatoria
 
@@ -43,7 +43,7 @@ El Caso A debe calcular y guardar como mínimo las mismas familias de magnitudes
 
 ## Primer bloque desarrollado
 
-La herramienta cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_3d_postprocess_parity.py lee el JSON/CSV nativos auditados y las mallas originales de ambas regiones. Calcula el volumen de CADA celda por geometría de caras owner/neighbour y lo comprueba contra el volumen geométrico de frontera. Para 101 estados, estima temperatura media volumétrica metal/arena, fracción líquida/sólida volumétrica, porcentajes de volumen bajo Tliq/Tsol, velocidad media/RMS/máxima, presión media volumétrica y variaciones almacenadas de energía sensible y de inventario latente. Se emplean exclusivamente rho, Cp, Cv, L y temperaturas iniciales del contrato científico original. No se declara cierre de energía. Examina el instante guardado correspondiente al mayor residuo final de h, e y p_rgh.
+La herramienta Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_3d_postprocess_parity.py lee el JSON/CSV nativos auditados y las mallas originales de ambas regiones. Calcula el volumen de CADA celda por geometría de caras owner/neighbour y lo comprueba contra el volumen geométrico de frontera. Para 101 estados, estima temperatura media volumétrica metal/arena, fracción líquida/sólida volumétrica, porcentajes de volumen bajo Tliq/Tsol, velocidad media/RMS/máxima, presión media volumétrica y variaciones almacenadas de energía sensible y de inventario latente. Se emplean exclusivamente rho, Cp, Cv, L y temperaturas iniciales del contrato científico original. No se declara cierre de energía. Examina el instante guardado correspondiente al mayor residuo final de h, e y p_rgh.
 
 Salida en carpeta NUEVA:
 - C3D04_A_C14_3D_VOLUMETRIC_101_STATES.csv
@@ -51,7 +51,7 @@ Salida en carpeta NUEVA:
 
 Una única orden WSL posterior desde MasterProject con los cambios integrados, sin nueva CFD:
 
-    python3 cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_3d_postprocess_parity.py
+    python3 Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/c14_3d_postprocess_parity.py
 
 El analizador no invoca foamMultiRun, foamPostProcess, blockMesh o checkMesh. Ante inconsistencia bloquea el cálculo sin alterar insumos ni inventar números.
 
@@ -81,7 +81,7 @@ Advertencias de aceptación: los puntos elegidos por centroides garantizan base 
 
 Cuando la rama esté integrada y CI aprobado, la **única orden** para intentar el análisis íntegro en el entorno real es:
 
-    python3 cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_3d_complete_postprocess.py
+    python3 Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/run_c14_3d_complete_postprocess.py
 
 El runner llama internamente al cálculo volumétrico, genera copia aislada, intenta todos los postprocesos y guarda logs individuales. Si algún native postprocess falla, NO borra ni sobrescribe el CFD de investigación y reporta el bloque incompleto. El avance sigue 6/10=60 % hasta obtener evidencia de ejecución y revisar los flujos/energía y estabilidad.
 

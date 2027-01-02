@@ -4,8 +4,8 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'analysis_tools/v9_flow_causality_analysis.py'
-      - 'analysis_tools/v9_flow_causality_trigger.txt'
+      - 'Analysis/analysis_tools/v9_flow_causality_analysis.py'
+      - 'Analysis/analysis_tools/v9_flow_causality_trigger.txt'
       - '.github/workflows/v9-flow-causality.yml'
 
 permissions:
@@ -17,4 +17,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Analyze V9 flow reversals
-        run: python3 analysis_tools/v9_flow_causality_analysis.py
+        run: python3 Analysis/analysis_tools/v9_flow_causality_analysis.py

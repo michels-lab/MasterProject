@@ -43,7 +43,7 @@
       "conclusion": "success"
     }
   ],
-  "supplied_material_source": "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
+  "supplied_material_source": "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
   "supplied_T0_model": "3D two-solid constant-property conduction SURROGATE with explicit Cp-as-Cv approximation for metal, not C14 original fluid/phase-change solver",
   "generated_dictionary_paths": [
     "0/metal/T",

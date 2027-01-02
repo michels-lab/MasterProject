@@ -6,20 +6,20 @@ on:
       - "docs/C3D04_CASE_A_STATUS.json"
       - "docs/C3D_04_C14_V4_T02_REAL_10S_20261123_ES.md"
       - "docs/C3D_04_C14_V4_T02_REAL_10S_PHASE_NUMERICAL_RESULTS_20261123_ES.md"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/analyze_existing_c14_3d_results.py"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_3d_results.py"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/summarize_existing_c14_phase_timeline.py"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_phase_timeline.py"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/analyze_existing_c14_3d_results.py"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_3d_results.py"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/summarize_existing_c14_phase_timeline.py"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_phase_timeline.py"
       - ".github/workflows/c3d04-a-c14-real-10s-postrun-readonly.yml"
   pull_request:
     paths:
       - "docs/C3D04_CASE_A_STATUS.json"
       - "docs/C3D_04_C14_V4_T02_REAL_10S_20261123_ES.md"
       - "docs/C3D_04_C14_V4_T02_REAL_10S_PHASE_NUMERICAL_RESULTS_20261123_ES.md"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/analyze_existing_c14_3d_results.py"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_3d_results.py"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/summarize_existing_c14_phase_timeline.py"
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_phase_timeline.py"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/analyze_existing_c14_3d_results.py"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_3d_results.py"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/summarize_existing_c14_phase_timeline.py"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests/test_existing_c14_phase_timeline.py"
       - ".github/workflows/c3d04-a-c14-real-10s-postrun-readonly.yml"
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          base=Path("cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics")
+          base=Path("Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics")
           for p in (base/"analyze_existing_c14_3d_results.py",
                     base/"tests/test_existing_c14_3d_results.py",
                     base/"summarize_existing_c14_phase_timeline.py",
@@ -47,29 +47,34 @@ jobs:
       - name: Existing-run analytics and immutable input negative regressions
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover \
-            -s cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests \
+            -s Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests \
             -p test_existing_c14_3d_results.py -v
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover \
-            -s cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests \
+            -s Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests \
             -p test_existing_c14_phase_timeline.py -v
-      - name: Canonical C3D04-A exactly 6/10 stage07 with actual WSL evidence
+      - name: Canonical C3D04-A current contract and historical 10s WSL evidence
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 -B \
-            cases_3d/C3D_04_rounded_multiblock_pilot/scripts/report_case_a_progress.py
+            Sources/cases_3d/C3D_04_rounded_multiblock_pilot/scripts/report_case_a_progress.py
           python3 - <<'PY'
           import json
           from pathlib import Path
           p=Path("docs/C3D04_CASE_A_STATUS.json")
           d=json.loads(p.read_text())
-          assert d["current_stage"]=="07_THERMAL_T0_EXECUTION"
-          assert d["progress_count_done"]==6 and d["progress_percent"]==60
+          # The current ledger can advance beyond the historical stage07 checkpoint.
+          assert d["progress_count_done"] >= 6
+          assert d["milestones"][5]["id"] == "06_THERMAL_T0_PREFLIGHT_NATIVE"
           assert d["CFD_run"] is True
           for key in ("physical_validation","grid_independence",
                       "numerical_accuracy_validated"):
               assert d[key] is False,key
           assert d["milestones"][5]["status"]=="DONE"
           assert Path(d["milestones"][5]["evidence"]).is_file()
-          assert d["milestones"][6]["status"]=="IN_PROGRESS"
+          assert d["milestones"][6]["status"] in ("IN_PROGRESS", "DONE")
+          gate = d["original_C14_full_10s_3D_gate"]
+          assert Path(gate["real_V4_T02_completion_evidence"]).is_file()
+          assert gate["solver_time_s"] == 10
+          assert gate["physical_validation"] is False
           assert d["original_C14_full_10s_3D_gate"]["WSL_native_10_second_CFD_executed"] is True
           print("REAL_WSL_C14_10S_RESEARCH_STAGE_EVIDENCE_CONTRACT_OK")
           PY

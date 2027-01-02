@@ -52,11 +52,11 @@ El desglose de `ΔE_referencia+∫q_conductivo` comparado con los archivos reale
 
 Se implementó el analizador:
 
-`cases_3d/C3D_05_step_gmsh_conformal/c14_physics/analyze_existing_case_b_c14_metal_mass_phi.py`
+`Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/analyze_existing_case_b_c14_metal_mass_phi.py`
 
 Y **11 pruebas nuevas de fuente**:
 
-`cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_metal_mass_phi.py`
+`Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_metal_mass_phi.py`
 
 El módulo no necesita recompilar ni ejecutar CFD y nunca escribe en las carpetas originales. Se limita a analizar:
 
@@ -73,9 +73,9 @@ Desde `~/OpenFOAM/MasterProject`:
 ```bash
 git pull --ff-only && \
 python3 -B -m unittest discover \
-  -s cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
+  -s Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
   -p "test_existing_case_b_c14_metal_mass_phi.py" -v && \
-python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/analyze_existing_case_b_c14_metal_mass_phi.py
+python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/analyze_existing_case_b_c14_metal_mass_phi.py
 ```
 
 El destino nuevo será:

@@ -10,9 +10,9 @@ CORE = [
 "AGENTS.md","docs/HISTORIAL.md","PROJECT_AUDIT_LOG.md","PROJECT_AUDIT_LOG_ES.md",
 "PROJECT_AUDIT_LOG_EN.md","RUN_MASTER_PROTOCOL.md","NEXT_RESEARCH_ROADMAP_ES.md",
 "VALIDATION_MATRIX.md","VALIDATION_MATRIX_ES.md","VALIDATION_MATRIX_EN.md",
-"GITHUB_EXECUTION_POLICY.md","cases_3d/README.md",
-"cases_3d/C3D_05_step_gmsh_conformal/README.md",
-"cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/README.md",
+"GITHUB_EXECUTION_POLICY.md","Sources/cases_3d/README.md",
+"Sources/cases_3d/C3D_05_step_gmsh_conformal/README.md",
+"Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/README.md",
 "docs/DOCUMENTATION_INDEX.md","docs/REGLA_INSTRUCCIONES_UNIFICADAS_ES.md",
 "docs/POLITICA_ENTREGA_INTEGRAL_Y_ESTADO_ES.md"
 ]
@@ -42,9 +42,9 @@ def check_case_a_status():
            for e in entries if e.get("status") == "DONE"):
         errors.append("Caso A: DONE milestone with missing cited file")
     for p in (
-        "cases_3d/C3D_04_rounded_multiblock_pilot/AGENTS.md",
-        "cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/README.md",
-        "cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/T0_INPUTS.json",
+        "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/AGENTS.md",
+        "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/README.md",
+        "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/T0_INPUTS.json",
         ".github/workflows/case-a-t0-stage-contract.yml",
     ):
         if not (ROOT/p).is_file():

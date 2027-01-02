@@ -12,13 +12,13 @@ La fracción líquida ponderada por volumen a 10 s fue **0.8917029860767621**. q
 
 Se publicaron en `main` dos archivos nuevos:
 
-- `cases_3d/C3D_05_step_gmsh_conformal/c14_physics/ABRIR_CASO_B.sh`
-- `cases_3d/C3D_05_step_gmsh_conformal/c14_physics/open_case_b_review.py`
+- `Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/ABRIR_CASO_B.sh`
+- `Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/open_case_b_review.py`
 
 **Una sola orden desde Ubuntu WSL, dentro de `~/OpenFOAM/MasterProject`:**
 
 ```bash
-git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/c14_physics/ABRIR_CASO_B.sh
+git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/ABRIR_CASO_B.sh
 ```
 
 El script crea de forma aislada (solo si no existe) el workspace:
@@ -40,7 +40,7 @@ El script crea de forma aislada (solo si no existe) el workspace:
 Para preparar el workspace **sin abrir ventana**:
 
 ```bash
-bash cases_3d/C3D_05_step_gmsh_conformal/c14_physics/ABRIR_CASO_B.sh --prepare-only
+bash Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/ABRIR_CASO_B.sh --prepare-only
 ```
 
 Apertura manual después de la preparación:

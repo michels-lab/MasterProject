@@ -10,12 +10,12 @@
 
 | Línea | Rama | Fuente/restricción |
 |---|---|---|
-| A | `postprimeravance/caso-a-blockmesh` | `cases_3d/C3D_04_rounded_multiblock_pilot`, C14 3D-A; recuperación adaptativa pendiente |
-| B | `postprimeravance/caso-b-gmsh` | `cases_3d/C3D_05_step_gmsh_conformal`, C14 3D-B; referencia funcional, 270788 HEX8 en histórico |
-| C | `postprimeravance/caso-c-contraccion` | base `research/fs-c08-conservative-phase-mass-20261123`; FS-C08, validar ramas/diferencias |
-| D | `postprimeravance/caso-d-recalentamiento` | base main, física aún por definir |
+| A | `Sources/postprimeravance/caso-a-blockmesh` | `Sources/cases_3d/C3D_04_rounded_multiblock_pilot`, C14 3D-A; recuperación adaptativa pendiente |
+| B | `Sources/postprimeravance/caso-b-gmsh` | `Sources/cases_3d/C3D_05_step_gmsh_conformal`, C14 3D-B; referencia funcional, 270788 HEX8 en histórico |
+| C | `Sources/postprimeravance/caso-c-contraccion` | base `research/fs-c08-conservative-phase-mass-20261123`; FS-C08, validar ramas/diferencias |
+| D | `Sources/postprimeravance/caso-d-recalentamiento` | base main, física aún por definir |
 
-`cases_controlled_buoyancy/` conserva familias históricas B/C V3–V16 y B14/C14; `cases_buoyancy/`, `cleanproy`, `doctor_original`, `cases_3d/` previas, `freesurface/`, `thermodynamics/jmatpro/`, `analysis_tools/`, `analysis_results/`, `tools/`, `reports/`, `docs/history/`, `docs/tesis/`. Consultar inventario por subárbol; la lista es mapa lógico, no auditoría de todos los archivos. No mover rutas por estética. Las ramas de casos contienen repo completo, seleccionar caso por tabla y contrato, no nombre de rama solamente.
+`Sources/cases_controlled_buoyancy/` conserva familias históricas B/C V3–V16 y B14/C14; `Sources/cases_buoyancy/`, `cleanproy`, `doctor_original`, `Sources/cases_3d/` previas, `Sources/freesurface/`, `Sources/thermodynamics/jmatpro/`, `Analysis/analysis_tools/`, `Analysis/analysis_results/`, `tools/`, `reports/`, `docs/history/`, `docs/tesis/`. Consultar inventario por subárbol; la lista es mapa lógico, no auditoría de todos los archivos. No mover rutas por estética. Las ramas de casos contienen repo completo, seleccionar caso por tabla y contrato, no nombre de rama solamente.
 
 ## Modelo y unidades
 
@@ -29,8 +29,8 @@ Fuentes y resultados nativos inmutables fuera del árbol activo. Guardar perfile
 
 ## Referencias verificables
 
-- [postprimeravance/README.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/postprimeravance/README.md) · [postprimeravance/README.md](https://github.com/michels-lab/MasterProject/blob/main/postprimeravance/README.md) (consulta viva)
-- [postprimeravance/historico/README.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/postprimeravance/historico/README.md) · [postprimeravance/historico/README.md](https://github.com/michels-lab/MasterProject/blob/main/postprimeravance/historico/README.md) (consulta viva)
+- [Sources/postprimeravance/README.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/postprimeravance/README.md) · [Sources/postprimeravance/README.md](https://github.com/michels-lab/MasterProject/blob/main/postprimeravance/README.md) (consulta viva)
+- [Sources/postprimeravance/historico/README.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/postprimeravance/historico/README.md) · [Sources/postprimeravance/historico/README.md](https://github.com/michels-lab/MasterProject/blob/main/postprimeravance/historico/README.md) (consulta viva)
 - [RUN_MASTER_PROTOCOL.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/RUN_MASTER_PROTOCOL.md) · [RUN_MASTER_PROTOCOL.md](https://github.com/michels-lab/MasterProject/blob/main/RUN_MASTER_PROTOCOL.md) (consulta viva)
 - [JMATPRO_OPENFOAM_TRACEABILITY_ES.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/JMATPRO_OPENFOAM_TRACEABILITY_ES.md) · [JMATPRO_OPENFOAM_TRACEABILITY_ES.md](https://github.com/michels-lab/MasterProject/blob/main/JMATPRO_OPENFOAM_TRACEABILITY_ES.md) (consulta viva)
 - [POSTPROCESSING_FIELD_GUIDE_ES.md](https://github.com/michels-lab/MasterProject/blob/a8f64030046e634e7bf82c60a2d70aa3de07c014/POSTPROCESSING_FIELD_GUIDE_ES.md) · [POSTPROCESSING_FIELD_GUIDE_ES.md](https://github.com/michels-lab/MasterProject/blob/main/POSTPROCESSING_FIELD_GUIDE_ES.md) (consulta viva)

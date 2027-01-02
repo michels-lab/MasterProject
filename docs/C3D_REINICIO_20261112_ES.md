@@ -2,11 +2,11 @@
 
 # C3D — Reinicio controlado del caso 3D (12 de noviembre de 2026)
 
-**Decisión del investigador:** abandonar como base de ejecución las múltiples pruebas temporales de C3D-01, conservar sus resultados y bitácoras como evidencia histórica, y construir un **caso fuente nuevo e independiente**, `cases_3d/C3D_02_metal_sand_clean/`, con dos materiales: `metal` (hierro hipoeutéctico) y `mold` (arena sílica). **No modelar aire como una tercera región.**
+**Decisión del investigador:** abandonar como base de ejecución las múltiples pruebas temporales de C3D-01, conservar sus resultados y bitácoras como evidencia histórica, y construir un **caso fuente nuevo e independiente**, `Sources/cases_3d/C3D_02_metal_sand_clean/`, con dos materiales: `metal` (hierro hipoeutéctico) y `mold` (arena sílica). **No modelar aire como una tercera región.**
 
 ## Estado verificado, no confundir con simulación
 
-- **C14 2D** sigue siendo la referencia física para el reinicio, sin modificación: `cases_controlled_buoyancy/C14_topFixedFlux_explicitRef`.
+- **C14 2D** sigue siendo la referencia física para el reinicio, sin modificación: `Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef`.
 - Propiedades heredadas (documentadas en C14, no atribuir a JMatPro sin export): **hierro**: rho=6820 kg/m³, Cp=827 J/(kg K), mu=5.5e-3 Pa s, Pr=0.14; **sílica**: rho=1500 kg/m³, Cv=700 J/(kg K), kappa=2 W/(m K).
 - El origen C14 también conserva `constant/metal/fvModels` (solidificationMeltingSource, Tsol=1423 K, Tliq=1473 K, L=2.286e5 J/kg, alpha1e=0.8, Cu=1e5, q=1e-3, relax=0.1), `g` y `pRef`. Copiar **no equivale a validar** en malla 3D. `fvModels` selecciona `cellZone metal`, lo que requiere revisión después de separar regiones.
 - La geometría CAD original contiene `metal.stl`, `mold.stl` y `mold_repaired.stl`. `mold_repaired.stl` fue cerrado mediante reparación geométrica; preservar los originales, las huellas, las unidades y la procedencia.

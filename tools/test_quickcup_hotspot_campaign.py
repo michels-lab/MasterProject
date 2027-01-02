@@ -1,0 +1,23 @@
+import unittest
+from quickcup_hotspot_campaign import xy, diff, slope_window, clock, read_series
+
+class CampaignTests(unittest.TestCase):
+    def test_diagonal_mapping_and_phase(self):
+        d=dict(axis="x",start=[0,2,3],end=[1,2,2],points=3)
+        raw="# x U_x U_y U_z T phaseChang...\n0 0 0 0 10 1\n.5 0 0 0 20 .5\n1 0 0 0 30 0\n"
+        self.assertEqual(xy(raw,d)[1],((.5,2,2.5),20,.5))
+        with self.assertRaises(ValueError):xy(raw.replace(".5 0 0 0 20",".4 0 0 0 20"),d)
+    def test_physical_clock_quadratic(self):
+        t=[0,.1,.4,.7,1.2];v=[x*x+2*x+3 for x in t]
+        a,b=diff(t,v)
+        for i in range(1,4):
+            self.assertAlmostEqual(a[i],2*t[i]+2)
+            self.assertAlmostEqual(b[i],2)
+        self.assertIsNone(a[0])
+        w=slope_window(t,[3*x+7 for x in t],.4)
+        self.assertAlmostEqual(w[2],3)
+    def test_clock_and_series_fail_closed(self):
+        self.assertEqual(len(clock("0","200",".1")),2001)
+        with self.assertRaises(ValueError):read_series("0 1\n0 2")
+        with self.assertRaises(ValueError):read_series("0 1\n1 nan")
+if __name__=="__main__": unittest.main()

@@ -73,18 +73,18 @@ class FileStewardTests(unittest.TestCase):
 
     def test_extensionless_openfoam_fields_and_timesteps(self):
         samples = {
-            "cases_controlled_buoyancy/B14/0/metal/T": "simulation_input",
-            "cases_buoyancy/B1/0/metal/T": "simulation_input",
-            "cases_buoyancy/B1/10/metal/T": "simulation_output",
-            "cleanproy/0/metal/T": "simulation_input",
-            "cleanproy/system/controlDict": "simulation_input",
-            "doctor_original/bcFourier/0/T": "simulation_input",
-            "freesurface/FS-C01/constant/g": "simulation_input",
-            "cases_controlled_buoyancy/B14/system/controlDict": "simulation_input",
-            "cases_controlled_buoyancy/B14/10/metal/T": "simulation_output",
-            "cases_controlled_buoyancy/B14/postProcessing/metal/T": "simulation_output",
-            "cases_controlled_buoyancy/B14/logs/CourantMax_0": "simulation_log",
-            "analysis_results/v15_v16_postpush_20261015/output.dat": "scientific_analysis",
+            "Sources/cases_controlled_buoyancy/B14/0/metal/T": "simulation_input",
+            "Sources/cases_buoyancy/B1/0/metal/T": "simulation_input",
+            "Sources/cases_buoyancy/B1/10/metal/T": "simulation_output",
+            "Archive/cleanproy/0/metal/T": "simulation_input",
+            "Archive/cleanproy/system/controlDict": "simulation_input",
+            "Sources/doctor_original/bcFourier/0/T": "simulation_input",
+            "Sources/freesurface/FS-C01/constant/g": "simulation_input",
+            "Sources/cases_controlled_buoyancy/B14/system/controlDict": "simulation_input",
+            "Sources/cases_controlled_buoyancy/B14/10/metal/T": "simulation_output",
+            "Sources/cases_controlled_buoyancy/B14/postProcessing/metal/T": "simulation_output",
+            "Sources/cases_controlled_buoyancy/B14/logs/CourantMax_0": "simulation_log",
+            "Analysis/analysis_results/v15_v16_postpush_20261015/output.dat": "scientific_analysis",
         }
         for path, role in samples.items():
             with self.subTest(path=path):
@@ -93,8 +93,8 @@ class FileStewardTests(unittest.TestCase):
         self.assertEqual(audit.identify("android/app/src/main/res/xml/backup_rules.xml", {})[0], "config")
     def test_scientific_repo_fixtures_not_copied_life_application(self):
         cases={
-            "analysis_results/granada_case/README.md":"index",
-            "analysis_tools/compute_fields.py":"source",
+            "Analysis/analysis_results/granada_case/README.md":"index",
+            "Analysis/analysis_tools/compute_fields.py":"source",
             "tools/repository_file_auditor.py":"source",
             ".github/workflows/file-governance-audit.yml":"workflow",
             "reports/file-governance/SUMMARY.json":"config",
