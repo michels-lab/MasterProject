@@ -47,3 +47,10 @@ jobs:
           name: c1-feeding-manufactured
           path: ${{ runner.temp }}/c1-feeding-manufactured
           if-no-files-found: error
+      - name: Verify closed existing gas pocket energy and volume reference (no CFD)
+        run: python3 Analysis/analysis_tools/fs_c08_closed_pocket.py --material Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/materials/B14_reference/fsC08Material --out "$RUNNER_TEMP/c1-closed-pocket"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c1-closed-pocket
+          path: ${{ runner.temp }}/c1-closed-pocket
+          if-no-files-found: error

@@ -64,7 +64,8 @@ def components(active,faces):
     return [root(i) if a else -1 for i,a in enumerate(active)]
 
 def analyze(cells,faces,dt,threshold):
-    n=len(cells);require(0<=threshold<1,"invalid reporting threshold")
+    n=len(cells);require(n>0 and math.isfinite(dt) and dt>0 and 0<=threshold<1,"invalid cells/time/reporting threshold")
+    require([c["cell_id"] for c in cells]==list(range(n)),"invalid cell identity")
     for i,c in enumerate(cells):
         require(all(math.isfinite(c[k]) for k in CELL if k!="cell_id") and c["volume_m3"]>0 and c["T_K"]>0,"invalid native cell")
         require(all(c[k]>=0 for k in ("old_liquid_kg_m3","old_solid_kg_m3","liquid_kg_m3","solid_kg_m3")),"negative conserved phase mass")

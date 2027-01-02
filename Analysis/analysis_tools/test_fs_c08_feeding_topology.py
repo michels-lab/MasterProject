@@ -32,6 +32,21 @@ class TopologyTests(unittest.TestCase):
         r=analyze([cell(0,.1,.1,1,1)],[face(0,0,-1,0,"wall")],1,.2)
         self.assertEqual(r["liquid_components"],0)
         self.assertAlmostEqual(r["components"][0]["liquid_mass_kg"],.1)
+    def test_inflow_compensates_intrinsic_contraction(self):
+        r=analyze([cell(0,1,.5,0,1,1)],[face(0,0,-1,-.5,"inlet")],1,0)
+        a=r["components"][0]
+        self.assertEqual(a["intrinsic_material_contraction_m3"],.25)
+        self.assertEqual(a["volume_transport_m3"],.25)
+        self.assertEqual(a["net_observed_metal_volume_reduction_m3"],0)
+        self.assertIsNone(a["hydraulic_deficit_m3"])
+        self.assertIsNone(a["cavity_volume_m3"])
+        self.assertEqual(r["global_volume_ledger_residual_m3"],0)
+    def test_outflow_not_intrinsic_contraction(self):
+        r=analyze([cell(0,1,.5)],[face(0,0,-1,.5,"outlet")],1,0)
+        a=r["components"][0]
+        self.assertEqual(a["intrinsic_material_contraction_m3"],0)
+        self.assertEqual(a["net_observed_metal_volume_reduction_m3"],.25)
+        self.assertIsNone(a["cavity_volume_m3"])
     def test_invalid_face(self):
         with self.assertRaises(ValueError):analyze([cell(0,1,1)],[face(0,0,3)],1,0)
 if __name__=="__main__":unittest.main()
