@@ -307,3 +307,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 - Original tracked files preserved before path edits.
 - Canonical migration map: REPOSITORY_LAYOUT_MAP.json.
 - Scientific validation: not performed.
+
+> **02-01-2027 — B1 Granada:** lector de términos energéticos integrados por intervalo, metal/molde, presión, energía cinética y latente explícitos; detección de cancelación local/global y cobertura temporal. No reemplaza términos nativos ausentes con muestras; CI pendiente, 2/7 hitos.

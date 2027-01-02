@@ -1,0 +1,12 @@
+name: B1 step-integrated energy ledger (NO CFD)
+on:
+  push:
+    branches: [postprimeravance/caso-b-gmsh]
+    paths: ['Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/interval_energy_ledger.py','Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/test_interval_energy_ledger.py','.github/workflows/b1-energy-ledger.yml']
+  workflow_dispatch:
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/test_interval_energy_ledger.py

@@ -1001,5 +1001,11 @@
     "milestones_changed": false,
     "physical_validation": false,
     "claude_log_modified": false
+  },
+  "interval_energy_granada_20270102": {
+    "scope": "explicit step-integrated metal/mold sensible, kinetic, pressure, latent, boundary and paired interface ledger; tests for cancellation and missing terms",
+    "ci": "pending exact commit",
+    "native_terms_available": false,
+    "discrete_energy_conservation_verified": false
   }
 }
