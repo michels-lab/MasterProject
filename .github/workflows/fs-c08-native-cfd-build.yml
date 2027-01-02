@@ -7,6 +7,7 @@ on:
       - postprimeravance/caso-c-contraccion
       - integration/caso-c-layout
       - research/c1-equilibrium-energy
+      - research/c1-feeding-network # Temporary owner-authorized C1 compilation, 2027-01-02
     paths:
       - 'Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/native/**'
       - 'Analysis/analysis_tools/stage_fs_c08_coupled.py'

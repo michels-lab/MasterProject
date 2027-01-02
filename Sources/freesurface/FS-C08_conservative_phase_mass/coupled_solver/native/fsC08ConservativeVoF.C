@@ -925,7 +925,12 @@ void solvers::fsC08ConservativeVoF::postSolve()
         );
         if (numerics.found("feedingTopologyDiagnostics")
             && numerics.lookup<word>("feedingTopologyDiagnostics")=="on")
+            {
+            if (Pstream::parRun())
+                FatalErrorInFunction << "FS-C08 feeding snapshot currently requires serial mesh indexing"
+                    << exit(FatalError);
             fsC08::writeFeedingSnapshot(mesh,*phaseMass_,mixture_.T(),p,dt);
+        }
     }
 }
 

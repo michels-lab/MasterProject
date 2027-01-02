@@ -134,7 +134,10 @@ def analyze(cells,faces,dt,threshold):
                 aggregates[b]["cross_support_liquid_out_kg"]+=max(0.,-q)
     for a in aggregates.values():
         a["signed_material_volume_change_m3"]=a["volume_conversion_m3"]+a["volume_density_m3"]
-        a["observed_uncompensated_metal_volume_reduction_m3"]=max(0.,-a["signed_metal_volume_change_m3"])
+        a["intrinsic_material_contraction_m3"]=max(0.,-a["signed_material_volume_change_m3"])
+        a["net_observed_metal_volume_reduction_m3"]=max(0.,-a["signed_metal_volume_change_m3"])
+        a["hydraulic_deficit_m3"]=None
+        a["cavity_volume_m3"]=None
         a["reservoir_identified"]=False
     previous_ids=set(previous)-{-1};current_ids=set(current)-{-1}
     return dict(scope="NATIVE_GEOMETRIC_LIQUID_SUPPORT_AND_SIGNED_VOLUME_LEDGER",threshold=threshold,rows=rows,
