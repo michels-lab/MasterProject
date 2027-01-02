@@ -5,7 +5,7 @@ No file is auto-deleted or declared unused.
 
 ## Coverage
 
-Tracked: 43597; classified: 43592; readable documents: 292; above read cap: 1; findings: 549.
+Tracked: 43601; classified: 43596; readable documents: 292; above read cap: 1; findings: 549.
 
 ## File roles
 
@@ -23,17 +23,17 @@ Tracked: 43597; classified: 43592; readable documents: 292; above read cap: 1; f
 | simulation_input | 2683 |
 | simulation_log | 3264 |
 | simulation_output | 36203 |
-| source | 197 |
-| test | 93 |
+| source | 199 |
+| test | 94 |
 | text_metadata | 1 |
 | unknown | 547 |
 | web_ui | 1 |
-| workflow | 47 |
+| workflow | 48 |
 
 ## Findings (human review required)
 
-- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 77 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 066db73c5d7d573d)
-- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 77 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 65292c95691a0bf3)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 81 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 7d29b221e4483f7d)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 81 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 4529c882e409c0ad)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/cellToRegion: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 64db550b4d83bc45)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/metal/CoCell: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 7da9adcf03eaab44)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/metal/T: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 3c210205152f7997)

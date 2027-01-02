@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 43597,
-  "classified_files_total": 43592,
+  "tracked_files_total": 43601,
+  "classified_files_total": 43596,
   "docs_content_inspected": 292,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
@@ -19,20 +19,20 @@
     "simulation_input": 2683,
     "simulation_log": 3264,
     "simulation_output": 36203,
-    "source": 197,
-    "test": 93,
+    "source": 199,
+    "test": 94,
     "text_metadata": 1,
     "unknown": 547,
     "web_ui": 1,
-    "workflow": 47
+    "workflow": 48
   },
   "finding_counts": {
     "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 547
   },
   "finding_total": 549,
-  "inventory_fingerprint": "d2ba30e26ac6e34ea6753fba920a6507da215fd48b4eb459828c2cdddb659556",
-  "evidence_fingerprint": "3f902aa2d13e172498814f61f4c0d33e8e90296401092c408085247826fa5f29",
+  "inventory_fingerprint": "1df561688b660f95c9ded56814c3397d5aec894c6dd407b518cb43d059fa3b5a",
+  "evidence_fingerprint": "1221e4ad6bd0ef8c291735696e7508ea8d6a9252f956bb19637cfdc8a77730ba",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -306,6 +306,13 @@
       "purpose": "GitHub Actions automation",
       "certainty": "rule",
       "blob": "5982be8814385d54c6f13cf500426e4acbb5c69d"
+    },
+    {
+      "path": ".github/workflows/thermal-curve-sensor.yml",
+      "role": "workflow",
+      "purpose": "GitHub Actions automation",
+      "certainty": "rule",
+      "blob": "d6b6dfef7181d24d2c1a15d0000d354565284607"
     },
     {
       "path": ".github/workflows/thermal-native-containment.yml",
@@ -1446,7 +1453,7 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "ecc278a428f5a27838d5c27d8b732d86d1f20363"
+      "blob": "0ea34ced9a24141c844ef554aad70a67351ff0da"
     },
     {
       "path": "RUN_CASE_REGISTRY.csv",
@@ -303867,7 +303874,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "7f7d4f2b98cfbb86d3ce9b256ce5f4f90598f711"
+      "blob": "221408b60ad9f2ee144abe1ee2c734b5034e6cb1"
     },
     {
       "path": "docs/HISTORICAL_INVENTORY_20261127.json",
@@ -303965,7 +303972,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "92534a98d43229bb303ca8c9192e69d16409725c"
+      "blob": "11310a55f3d42a36aadd4867b205cdd34897ab77"
     },
     {
       "path": "docs/REGLA_INSTRUCCIONES_UNIFICADAS_ES.md",
@@ -304864,6 +304871,13 @@
       "blob": "709312ca2eae5cded24651f50063cbeeaee1b8ae"
     },
     {
+      "path": "tools/compare_saved_energy_campaigns.py",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "9fd83e4365b3dfb00f5b983d01aaf4a50c93d216"
+    },
+    {
       "path": "tools/file_governance_audit_proof.py",
       "role": "source",
       "purpose": "code/test implementation",
@@ -305102,6 +305116,13 @@
       "blob": "0b2e8337509344e78eb6a0498491162dd4031b20"
     },
     {
+      "path": "tools/test_thermal_curve_sensor.py",
+      "role": "test",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "d0b31740e4c16a80c40233931b84648d2a2f1e8e"
+    },
+    {
       "path": "tools/test_thermal_probe_compare.py",
       "role": "test",
       "purpose": "code/test implementation",
@@ -305135,6 +305156,13 @@
       "purpose": "code/test implementation",
       "certainty": "rule",
       "blob": "c681a109852e8ccc27c1f9fe135b0edfc512c3ba"
+    },
+    {
+      "path": "tools/thermal_curve_sensor.py",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "a03ccea42c0fe57a6c8b20fe0f277991595ac0d2"
     },
     {
       "path": "tools/thermal_probe_compare.py",
@@ -305181,20 +305209,20 @@
   ],
   "findings": [
     {
-      "id": "066db73c5d7d573d",
+      "id": "7d29b221e4483f7d",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "77 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
+      "observation": "81 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "65292c95691a0bf3",
+      "id": "4529c882e409c0ad",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "77 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
+      "observation": "81 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
