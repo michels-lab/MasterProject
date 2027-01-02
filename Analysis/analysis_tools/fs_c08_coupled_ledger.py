@@ -6,7 +6,7 @@ The native solid q() is distinguished from the freshly assembled divq(e).
 from __future__ import annotations
 import math
 import re
-from fs_c08_interface_budget import audit_interfaces
+from fs_c08_native_interface_budget import audit_interfaces
 
 FIELDS = {
     "FS_C08_ACCEPTED_STATE_LEDGER": ("dt_s","deltaMetalVolume_m3"),
@@ -119,6 +119,7 @@ def audit(log, final_time):
         "complete_accepted_steps":len(steps),
         "sum_discrete_operator_balance_J":math.fsum(x["combined_discrete_operator_balance_J"] for x in steps),
         "sum_boundary_diagnostic_balance_J":math.fsum(x["combined_boundary_diagnostic_balance_J"] for x in steps),
-        "global_CHT_energy_verified":False,"interface_pairing_verified":interfaces["interface_pairing_verified"],
+        "global_CHT_energy_verified":False,"interface_pairing_verified":False,
+        "reciprocal_native_patch_metadata_verified":interfaces["interface_pairing_verified"],
         "physical_shrinkage_validated":False,
         "scope":"All fluid + mold energy ledgers; mold q() is not cached divq matrix flux; mapped interface pairing and physical acceptance pending."}

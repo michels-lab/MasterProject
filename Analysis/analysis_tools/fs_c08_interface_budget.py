@@ -1,80 +1,130 @@
-"""Reciprocal native patch identity and aggregate heat accounting, not face-wise closure.
-Missing optional evidence never prevents existing coupled-ledger analysis."""
+"""C1 fluid/mold interface diagnostic; never equate native q() to matrix flux."""
+from __future__ import annotations
+import gzip
+import hashlib
 import math
 import re
-MAP="FS_C08_CHT_PATCH_MAP"
-FLUID="FS_C08_REAL_CFD_PATCH_BUDGET"
-MOLD="FS_C08_MOLD_PATCH_BUDGET"
+from fs_c08_native_interface_budget import audit_interfaces as audit_native_interfaces
+from pathlib import Path
 
-def number(v):
-    n=float(v)
-    if not math.isfinite(n):raise ValueError("nonfinite patch quantity")
-    return n
+TOKEN=re.compile(r'"[^"\n]*"|[{}();]|[^\s{}();]+')
+def boundary_inventory(path):
+    """Read explicit OpenFOAM polyMesh/boundary patch metadata, not guessed names."""
+    if not path.is_file():
+        path=path.with_name(path.name+".gz")
+    raw=path.read_bytes()
+    data=gzip.decompress(raw) if path.suffix==".gz" else raw
+    clean=re.sub(r"/\*.*?\*/|//[^\n]*","",data.decode("utf-8"),flags=re.S)
+    tokens=TOKEN.findall(clean)
+    # boundary files contain FoamFile dictionary then count and patch list.
+    if not tokens or tokens[0]!="FoamFile" or tokens[1]!="{":
+        raise ValueError("missing FoamFile header")
+    def group(i,left,right):
+        if tokens[i]!=left: raise ValueError("invalid boundary delimiter")
+        depth=1
+        j=i+1
+        while j<len(tokens):
+            if tokens[j]==left: depth+=1
+            elif tokens[j]==right:
+                depth-=1
+                if depth==0: return j
+            j+=1
+        raise ValueError("unterminated boundary group")
+    i=group(1,"{","}")+1
+    count=int(tokens[i]); i+=1
+    if tokens[i]!="(": raise ValueError("missing patch list")
+    i+=1
+    patches={}
+    for _ in range(count):
+        name=tokens[i].strip('"'); i+=1
+        if name in patches or not name: raise ValueError("duplicate patch")
+        end=group(i,"{","}")
+        # Only first-level explicit values, never nested group guesses.
+        j=i+1; fields={}
+        while j<end:
+            key=tokens[j]; j+=1
+            value=[]
+            while j<end and tokens[j]!=";":
+                if tokens[j]=="{":
+                    j=group(j,"{","}")+1; break
+                if tokens[j]=="(":
+                    k=group(j,"(",")")
+                    value+=tokens[j:k+1]; j=k+1
+                else:
+                    value.append(tokens[j]); j+=1
+            if j<end and tokens[j]==";": j+=1
+            if len(value)==1:
+                if key in fields: raise ValueError("duplicate patch field")
+                fields[key]=value[0].strip('"')
+        if "type" not in fields: raise ValueError("missing patch type")
+        patches[name]=fields
+        i=end+1
+    if i>=len(tokens) or tokens[i]!=")": raise ValueError("patch count mismatch")
+    return patches,hashlib.sha256(raw).hexdigest()
 
-def audit_interfaces(log,accepted_times):
-    records={};issues=[];steps=[]
-    for lineno,line in enumerate(log.splitlines(),1):
-        marker=next((m for m in (MAP,FLUID,MOLD) if m in line),None)
-        if not marker:continue
-        try:
-            pairs=re.findall(r"\b([A-Za-z][A-Za-z0-9_]*)=([^\s]+)",line)
-            f=dict(pairs)
-            if len(pairs)!=len(f):raise ValueError("duplicate patch key")
-            t=number(f["time_s"]);region=f["region"] if marker!=FLUID else "fluid"
-            key=(region,f["patch"])
-            r=records.setdefault(t,{"maps":{},"fluxes":{}})
-            target=r["maps"] if marker==MAP else r["fluxes"]
-            if key in target:raise ValueError("duplicate patch record")
-            if marker==MAP:
-                if f["mapped"] not in ("0","1"):raise ValueError("invalid mapper flag")
-                target[key]=(f["neighbourRegion"],f["neighbourPatch"]) if f["mapped"]=="1" else None
-            elif marker==FLUID:
-                target[key]={"heat_W":number(f["signedCHTHeatOut_W"]),
-                    "advected_W":number(f["energySolverAdvectedOut_W"])}
-            else:target[key]={"heat_W":number(f["signedNativeHeatOut_W"]),"advected_W":None}
-        except (KeyError,ValueError) as e:issues.append(f"line {lineno}: {e}")
-    if not any(r["maps"] for r in records.values()):
-        return dict(status="UNAVAILABLE_LEGACY_NO_NATIVE_MAPS",records=[],issues=issues,
-                    interface_pairing_verified=False,global_CHT_energy_verified=False)
-    previous=0.;expected=None
-    for time in accepted_times:
-        dt=time-previous;previous=time
-        try:
-            if not math.isfinite(dt) or dt<=0:raise ValueError("invalid accepted time")
-            r=records[time];maps=r["maps"];flux=r["fluxes"]
-            if not maps or set(maps)!=set(flux):raise ValueError("incomplete native patch metadata/flux")
-            if expected is None:expected=dict(maps)
-            elif maps!=expected:raise ValueError("patch mapping changed across accepted states")
-            pairs=[];outside=[];other=[];seen=set()
-            for key,peer in sorted(maps.items()):
-                if peer is None:outside.append(key);continue
-                if key in seen:continue
-                if peer not in maps or maps[peer]!=key:raise ValueError("nonreciprocal mapped patch: "+str(key))
-                seen.update((key,peer))
-                if {key[0],peer[0]}!={"fluid","mold"}:
-                    other.extend((key,peer));continue
-                f,m=(key,peer) if key[0]=="fluid" else (peer,key)
-                qf,qm=flux[f]["heat_W"],flux[m]["heat_W"]
-                pairs.append(dict(fluid_patch=f[1],mold_patch=m[1],
-                    fluid_cached_heat_out_W=qf,mold_native_heat_out_W=qm,
-                    signed_interface_gap_W=qf+qm,
-                    fluid_interface_advected_out_W=flux[f]["advected_W"]))
-            if not pairs:raise ValueError("no reciprocal fluid-mold pair")
-            steps.append(dict(time_s=time,dt_s=dt,pairs=pairs,
-                unmapped_heat_out_W=math.fsum(flux[k]["heat_W"] for k in outside),
-                other_mapped_heat_out_W=math.fsum(flux[k]["heat_W"] for k in other),
-                all_patch_heat_out_W=math.fsum(v["heat_W"] for v in flux.values()),
-                interface_signed_gap_W=math.fsum(p["signed_interface_gap_W"] for p in pairs),
-                interface_L1_gap_W=math.fsum(abs(p["signed_interface_gap_W"]) for p in pairs),
-                fluid_interface_advected_out_W=math.fsum(p["fluid_interface_advected_out_W"] for p in pairs)))
-        except (KeyError,ValueError,OverflowError) as e:issues.append(f"time {time:g}: {e}")
-    complete=bool(steps) and len(steps)==len(accepted_times) and not issues
-    def integral(key):return math.fsum(r["dt_s"]*r[key] for r in steps) if complete else None
-    return dict(status="COMPLETE_RECIPROCAL_NATIVE_PATCH_METADATA" if complete else "PARTIAL_NATIVE_PATCH_DIAGNOSTIC",
-        records=steps,issues=issues,accepted_steps=len(accepted_times),covered_steps=len(steps),
-        interface_pairing_verified=complete,global_CHT_energy_verified=False,
-        integrated_unmapped_heat_out_J=integral("unmapped_heat_out_W"),
-        integrated_interface_signed_gap_J=integral("interface_signed_gap_W"),
-        integrated_interface_L1_gap_J=integral("interface_L1_gap_W"),
-        integrated_fluid_interface_advected_out_J=integral("fluid_interface_advected_out_W"),
-        scope="Fluid cached energy-assembly heat versus mold native q(); not a common discrete operator or exact face pairing.")
+def neighbour(fields):
+    candidates=[]
+    for r,p in (("neighbourRegion","neighbourPatch"),("sampleRegion","samplePatch")):
+        if r in fields or p in fields:
+            if r not in fields or p not in fields: raise ValueError("partial mapped metadata")
+            candidates.append((fields[r],fields[p]))
+    if not candidates or len(set(candidates))!=1:
+        raise ValueError("no unambiguous explicit mapped neighbour")
+    return candidates[0]
+
+def pair_interfaces(fluid,mold):
+    pairs=[]
+    used=set()
+    for f,fields in fluid.items():
+        if not fields["type"].startswith("mapped"): continue
+        r,m=neighbour(fields)
+        if r!="mold": raise ValueError("unexpected mapped fluid region "+r)
+        if m not in mold or not mold[m]["type"].startswith("mapped"):
+            raise ValueError("missing mapped mold patch "+m)
+        if neighbour(mold[m])!=("fluid",f) or m in used:
+            raise ValueError("nonreciprocal or duplicate mapped pair")
+        pairs.append((f,m)); used.add(m)
+    if not pairs or used!={m for m,v in mold.items() if v["type"].startswith("mapped")}:
+        raise ValueError("incomplete mapped interface inventory")
+    return pairs
+
+def audit(log,case,joined_records):
+    fluid,fsha=boundary_inventory(case/"constant/fluid/polyMesh/boundary")
+    mold,msha=boundary_inventory(case/"constant/mold/polyMesh/boundary")
+    pairs=pair_interfaces(fluid,mold)
+    bytime={}
+    for line in log.splitlines():
+        if "FS_C08_REAL_CFD_PATCH_BUDGET" not in line: continue
+        items=re.findall(r"\b([A-Za-z][A-Za-z0-9_]*)=([^\s]+)",line)
+        fields=dict(items)
+        if len(items)!=len(fields): raise ValueError("duplicate fluid patch budget field")
+        t=float(fields["time_s"]); q=float(fields["signedCHTHeatOut_W"]); name=fields["patch"]
+        if not math.isfinite(t) or t<=0 or not math.isfinite(q): raise ValueError("invalid fluid patch budget")
+        row=bytime.setdefault(t,{})
+        if name in row: raise ValueError("duplicate fluid patch budget")
+        row[name]=q
+    rows=[]
+    for row in joined_records:
+        t=row["time_s"]; dt=row["dt_s"]
+        f=bytime.get(t,{}); m=row["mold_patch_heat_out_W"]
+        # Mesh inventory (including external patches) must match both actual logs.
+        if set(f)!=set(fluid) or set(m)!=set(mold):
+            raise ValueError("incomplete fluid/mold patch inventory at "+str(t))
+        for a,b in pairs:
+            imbalance=f[a]+m[b]
+            if not math.isfinite(imbalance): raise ValueError("nonfinite interface imbalance")
+            rows.append({"time_s":t,"dt_s":dt,"fluid_patch":a,"mold_patch":b,
+                "fluid_matrix_heat_out_W":f[a],"mold_native_q_out_W":m[b],
+                "outward_sum_W":imbalance,"outward_sum_J":dt*imbalance})
+    if not rows: raise ValueError("no complete accepted interface records")
+    native=audit_native_interfaces(log,[row["time_s"] for row in joined_records])
+    actual={(p["fluid_patch"],p["mold_patch"]) for row in native["records"] for p in row["pairs"]}
+    native_agrees=(actual==set(pairs)) if native["interface_pairing_verified"] else None
+    return {"status":"RECIPROCAL_METADATA_AND_FLUX_DIAGNOSTICS_AVAILABLE",
+        "native_runtime_patch_identity":native,"native_and_dictionary_pairs_agree":native_agrees,
+        "boundary_sha256":{"fluid":fsha,"mold":msha},"pairs":pairs,
+        "rows":rows,"sum_signed_interface_difference_J":math.fsum(x["outward_sum_J"] for x in rows),
+        "sum_absolute_interface_difference_J":math.fsum(abs(x["outward_sum_J"]) for x in rows),
+        "reciprocal_patch_metadata_verified":True,
+        "interface_pairing_verified":False,"global_CHT_energy_verified":False,
+        "scope":"Reciprocal dictionary names only, not face-map/area verification. Fluid cached matrix heat flux versus mold native q; no equation-equivalence or physical acceptance."}
