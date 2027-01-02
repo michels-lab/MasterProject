@@ -323,3 +323,6 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 
 
 > **02-01-2027 — D1 calor latente por fase y energía fluida:** fuentes gamma/eutéctica antes del transporte, contraste independiente por celda y diagnóstico de inventario de entalpía sensible, energía cinética, presión-volumen y calor latente. La diferencia de presión/U al final respecto del ensamblaje sigue abierta; no es certificado energético nativo. CI pendiente, D5 4/8=50%.
+
+
+> **02-01-2027 — D1 Granada sensibilidad CHT homologada:** tres posiciones físicas fijas, interpolación solo dentro de soporte, comparación térmica/fase y eventos entre refinamientos, trece variantes cinéticas de un factor con flujo y molde constantes. Sin calibración, independencia ni ubicación instalada. CI pendiente, D5 4/8=50%.

@@ -971,10 +971,24 @@
     "cht_flow_spatial_20270102": {
       "scope": "synthetic ring with prescribed circulation, closed CHT and per-cell thermal ledger; fixed probes and spatial event analysis",
       "source_base": "4e41da6df6ab71de9f04ddafd02b942ba2fedb70",
-      "ci": "pending exact commit",
+      "ci": "success",
       "native_cfd": false,
       "physical_validation": false,
-      "milestones_changed": false
+      "milestones_changed": false,
+      "source_sha": "8eef63049a7207a065e3e961a56e378345ff5808",
+      "run_id": 53290416840,
+      "job_id": 165033334501,
+      "variants": 7,
+      "cell_time_rows": 25728,
+      "positive_events": 158,
+      "control_events": 0,
+      "max_global_residual_J": 6.66299460050368e-10,
+      "finest_distinct_Tmax_sets": 25,
+      "max_rise_K": [
+        16.751320328073007,
+        16.462062584963633,
+        14.61067581602606
+      ]
     },
     "phase_heat_endpoint_audit_20270102": {
       "scope": "phase-resolved latent rate from reaction before transport; native endpoint total-energy diagnostic h+K-p/rho-latent for closed adiabatic fixture",
@@ -983,6 +997,13 @@
       "native_build": false,
       "native_run": false,
       "assembly_energy_verified": false,
+      "physical_validation": false,
+      "milestones_changed": false
+    },
+    "matched_cht_sensitivity_20270102": {
+      "scope": "three matched fixed physical coordinates, 3 active refinements and control, 13 one-factor kinetic CHT variants with fixed flow and geometry",
+      "source_base": "43fb61740470b0a57c5bda2974e0b97ffc9fa075",
+      "ci": "pending exact commit",
       "physical_validation": false,
       "milestones_changed": false
     }

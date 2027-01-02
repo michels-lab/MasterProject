@@ -34,3 +34,7 @@ The ring fixture uses prescribed balanced mass flux and explicit conservative th
 ## Phase-specific latent and mechanical energy diagnostic
 
 `gammaLatentRate` and `eutecticLatentRate` are derived from reaction increments before transport, not from mixed phase differences. Both are audited against the independent reference and their sum against latentRate. `native_energy_audit.py` records endpoint sensible enthalpy, kinetic energy, minus pressure-volume, and negative latent inventories for the closed adiabatic rhoConst fixture. Foundation14 fluid thermophysicalPredictor (blob c71e3e95000317f0a08468ca33020a415a9d63de) includes explicit kinetic and pressure terms; final saved U/p may differ from the assembly values. This is a diagnostic, not a full discrete assembly closure or native acceptance. No new CFD authorized.
+
+## Matched-coordinate CHT sensitivity
+
+Three physical positions are interpolated inside cell-centre support only; all variants retain the same 0.5 s clock. The interpolated thermal budget is independently checked, and RMS phase/temperature differences, event magnitudes/times and censored last-liquid brackets are exported. Thirteen synthetic one-factor variants vary nuclei sites, activation barrier and growth independently by factors 0.5/2, for each of the two phases, without changing the geometry, flow, heat capacities or latent heat. This is sensitivity, not an identifiable or calibrated material model.
