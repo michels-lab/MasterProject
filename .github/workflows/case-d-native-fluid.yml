@@ -1,0 +1,38 @@
+name: D1 independent native fluid and CHT fixtures
+on:
+  push:
+    branches: [postprimeravance/caso-d-recalentamiento]
+    paths:
+      - 'Sources/postprimeravance/caso-d/run_m2_native.py'
+      - '.github/workflows/case-d-native-fluid.yml'
+  workflow_dispatch:
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [mix, reaction, coupled, cht]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gerlero/setup-openfoam@v1
+        with:
+          openfoam-version: 14
+      - name: Build and execute isolated fixture
+        run: |
+          set -euo pipefail
+          test "$WM_PROJECT_VERSION" = 14
+          mkdir -p "$RUNNER_TEMP/d1-lib"
+          export FOAM_USER_LIBBIN="$RUNNER_TEMP/d1-lib"
+          (cd Sources/postprimeravance/caso-d && wmake libso)
+          export LD_LIBRARY_PATH="$FOAM_USER_LIBBIN:$LD_LIBRARY_PATH"
+          python3 Sources/postprimeravance/caso-d/run_m2_native.py --mode ${{ matrix.mode }} --out "$RUNNER_TEMP/m2"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m2-${{ matrix.mode }}
+          path: |
+            ${{ runner.temp }}/m2/summary.json
+            ${{ runner.temp }}/m2/case/endpoint_energy.csv
+          if-no-files-found: warn
