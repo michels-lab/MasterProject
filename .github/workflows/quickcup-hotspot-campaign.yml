@@ -2,7 +2,7 @@ name: QuickCup extended hotspot, cooling and phase (NO CFD)
 on:
   push:
     branches: [research/hotspot-thermocouple]
-    paths: ['tools/quickcup_hotspot_campaign.py','tools/test_quickcup_hotspot_campaign.py','.github/workflows/quickcup-hotspot-campaign.yml']
+    paths: ['tools/quickcup_hotspot_campaign.py','tools/test_quickcup_hotspot_campaign.py','tools/thermal_probe_engine.py','.github/workflows/quickcup-hotspot-campaign.yml']
   workflow_dispatch:
 permissions:
   contents: read

@@ -91,7 +91,7 @@ def native_run(case,out,cfg):
                 require(not (p/region/"polyMesh").exists() and not (p/"polyMesh").exists(),"time-dependent mesh in static mode")
         coords,vol=geometry(case,cfg["geometry_label"],region,states[0]["cells"],hashes)
     out.mkdir(parents=True,exist_ok=False)
-    trajectory=[];static_map=None
+    trajectory=[];static_map=None;last_liquid=None
     with (out/"probe_curves.csv").open("x",newline="",encoding="utf-8") as f:
         w=csv.writer(f);w.writerow(["time_s","candidate","requested_x_m","requested_y_m","requested_z_m",
             "cell_id","cell_x_m","cell_y_m","cell_z_m","distance_m","T_K","alphaL","metal_occupancy"])
@@ -110,6 +110,7 @@ def native_run(case,out,cfg):
             liquid=[i for i in active if alpha[i]>study.threshold]
             hc=weighted(hot,coords,weights);ec=weighted(exact,coords,weights)
             lc=weighted(liquid,coords,weights) if liquid else (None,None,None)
+            if liquid:last_liquid=(t,[coords[i] for i in liquid],[alpha[i] for i in liquid],[T[i] for i in liquid])
             trajectory.append(dict(time_s=t,Tmax_K=mx,alphaL_max=ma,active_metal_cells=len(active),
                 metal_support_volume_m3=total,alphaL_mean_on_support=math.fsum(weights[i]*alpha[i] for i in active)/total,
                 exact_max_cells=len(exact),hot_band_cells=len(hot),hot_band_volume_fraction=math.fsum(weights[i] for i in hot)/total,
@@ -140,6 +141,11 @@ def native_run(case,out,cfg):
         w=csv.DictWriter(f,fieldnames=list(trajectory[0]));w.writeheader();w.writerows(trajectory)
     write_points(out/"hotspot_trajectory.vtp",[(r["hot_x_m"],r["hot_y_m"],r["hot_z_m"]) for r in trajectory],
                  {"time_s":[r["time_s"] for r in trajectory],"Tmax_K":[r["Tmax_K"] for r in trajectory]})
+    if last_liquid is not None:
+        stamp,points,phase_values,temperatures=last_liquid
+        write_points(out/"last_sampled_liquid.vtp",points,{"alphaL":phase_values,"T_K":temperatures})
+        result["last_liquid_snapshot"]={"time_s":stamp,"cells":len(points),"right_censored":stamp==states[-1]["time_s"]}
+    else:result["last_liquid_snapshot"]=None
     export_candidates(out,result)
     (out/"summary.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     return result

@@ -12,6 +12,7 @@ import tarfile
 import tempfile
 
 from quickcup_hotspot import HEIGHTS, need, interp, ranking, digest
+from thermal_probe_engine import Candidate, Study, export_candidates, write_points
 
 AXIS={"x":0,"y":1,"z":2}
 THRESHOLDS=(.01,.001)
@@ -202,6 +203,11 @@ def analyze(results,aux,lines,times,heights,stats=None):
         exact=[v[0] for v in pts if v[1]==mx];near=[v[0] for v in pts if mx-v[1]<=.5]
         row=dict(time_s=ft,sample_count=len(pts),Tmax_sampled_K=mx,Tmax_axial_K=ax,off_axis_gap_K=mx-ax,
                  exact_sample_count=len(exact),near_hot_sample_count=len(near),
+                 exact_x_min_m=min(v[0] for v in exact),exact_x_max_m=max(v[0] for v in exact),
+                 exact_z_min_m=min(v[2] for v in exact),exact_z_max_m=max(v[2] for v in exact),
+                 hot_sample_centroid_x_m=math.fsum(v[0] for v in near)/len(near),
+                 hot_sample_centroid_y_m=math.fsum(v[1] for v in near)/len(near),
+                 hot_sample_centroid_z_m=math.fsum(v[2] for v in near)/len(near),
                  max_h_min_mm=(min(v[1] for v in exact)+.04)*1000,
                  max_h_max_mm=(max(v[1] for v in exact)+.04)*1000,
                  hot_band_x_min_m=min(v[0] for v in near),hot_band_x_max_m=max(v[0] for v in near),
@@ -240,7 +246,8 @@ def analyze(results,aux,lines,times,heights,stats=None):
         threshold_results.append(dict(threshold=q,last_sample_above_s=stamp,
           right_censored=stamp==floats[-1],sample_count=len(ps),
           height_min_mm=None if not ps else (min(v[1] for v in ps)+.04)*1000,
-          height_max_mm=None if not ps else (max(v[1] for v in ps)+.04)*1000))
+          height_max_mm=None if not ps else (max(v[1] for v in ps)+.04)*1000,
+          distinct_sample_xyz_m=sorted(set(ps))))
     peak=max(curves,key=lambda r:r["off_axis_gap_K"])
     return curves,probe_rows,dict(scope="17_NATIVE_LINES_NOT_VOLUME",sampled_states=len(times),
         samples_per_state_min=min(r["sample_count"] for r in curves),
@@ -255,12 +262,61 @@ def analyze(results,aux,lines,times,heights,stats=None):
         derivatives="3-point physical-time Lagrange; least-squares slopes 0.4 and 1 s; endpoints unsupported; raw curvature sensitive to rounding",
         physical_validation=False,solver_executed=False)
 
+
+def sampled_probe_study(results,lines,times,curves,phase,config=None):
+    """Rank fixed 3D coordinates on actual initial line support, not a volume."""
+    config=config or {}
+    stride=config.get("sample_stride",1)
+    need(type(stride) is int and stride>=1,"invalid sample stride")
+    start,end=map(float,(times[0],times[-1]))
+    windows={"full":[start,end]}
+    if start<=0 and end>=10:windows["first_10s"]=[0.,10.]
+    zero=phase["first_saved_zero_after_last_positive_s"]
+    if zero is not None and zero>start:windows["through_mean_zero"]=[start,zero]
+    if "windows" in config:windows=config["windows"]
+    keys=[];candidates=[]
+    for g,n in lines:
+        pts=results[(times[0],g,n)]
+        for j,(xyz,_,_) in enumerate(pts):
+            if j%stride and j!=len(pts)-1:continue
+            key=(g,n,tuple(round(x,9) for x in xyz))
+            keys.append(key);candidates.append(Candidate(f"{g}/{n}/{j}",xyz,f"{g}/{n}"))
+    need(len(set(keys))==len(keys),"duplicate coordinates within a line")
+    study=Study(candidates,windows,**config.get("criteria",{}))
+    for t,curve in zip(times,curves):
+        lookup={(g,n,tuple(round(x,9) for x in xyz)):(T,a)
+                for g,n in lines for xyz,T,a in results[(t,g,n)]}
+        study.observe(float(t),curve["Tmax_sampled_K"],curve["alphaL_sampled_max"],[lookup.get(k) for k in keys])
+    r=study.finish()
+    r.update(scope="FIXED_COORDINATES_ON_NATIVE_SAMPLED_LINES_NOT_VOLUME",
+             candidate_support="initial saved line samples; line-specific duplicate coordinates retained; missing coordinates ineligible",
+             coordinate_match_decimals_m=9,sample_stride=stride,solver_executed=False)
+    return r
+
+def export_sampled_study(out,study,curves):
+    p=out/"spatial_candidates";p.mkdir()
+    export_candidates(p,study)
+    (p/"summary.json").write_text(json.dumps(study,indent=2,allow_nan=False)+"\n")
+    write_points(p/"sampled_hot_trajectory.vtp",
+        [(r["hot_sample_centroid_x_m"],r["hot_sample_centroid_y_m"],r["hot_sample_centroid_z_m"]) for r in curves],
+        {"time_s":[r["time_s"] for r in curves],"Tmax_sampled_K":[r["Tmax_sampled_K"] for r in curves]})
+    compact={}
+    for k,w in study["windows"].items():
+        rows={r["candidate"]:r for r in w["candidates"]}
+        compact[k]={"eligible_count":w["eligible_count"],"reference_phase":w["reference_phase"],
+            "best_rms":[rows[x] for x in w["rank_rms"][:3]],
+            "best_worst":[rows[x] for x in w["rank_worst"][:3]],
+            "best_last_liquid":[rows[x] for x in w["rank_last_liquid"][:3]],
+            "pareto_count":len(w["pareto_phase_thermal"])}
+    return compact
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive-root",type=Path);p.add_argument("--case",type=Path)
     p.add_argument("--report",type=Path,required=True);p.add_argument("--case-name")
     p.add_argument("--start",required=True);p.add_argument("--end",required=True);p.add_argument("--step",default=".1")
     p.add_argument("--source-sha",required=True);p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--probe-config",type=Path,help="Optional JSON windows, criteria and sample_stride")
     a=p.parse_args()
     need(bool(a.archive_root)!=bool(a.case),"choose archive or tree")
     root=(a.archive_root or a.case).resolve();out=a.out.resolve()
@@ -274,7 +330,10 @@ def main():
     curves,probe,summary=analyze(results,aux,lines,times,HEIGHTS,stats)
     summary.update(alpha_roundoff_corrections=stats,source_sha=a.source_sha,source_manifest=manifest,profile_metadata_sha256=digest(a.report),
                    input_sha256=hashes,time_start_s=float(times[0]),time_end_s=float(times[-1]))
+    config=json.loads(a.probe_config.read_text()) if a.probe_config else None
+    study=sampled_probe_study(results,lines,times,curves,summary["phase"],config)
     out.mkdir(parents=True,exist_ok=False)
+    summary["spatial_probe_study"]=export_sampled_study(out,study,curves)
     csvwrite(out/"trajectory_and_cooling.csv",curves);csvwrite(out/"native_probe_cooling.csv",probe)
     (out/"summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n")
     print(json.dumps({k:v for k,v in summary.items() if k not in ("source_manifest","input_sha256")},indent=2,allow_nan=False))

@@ -1,5 +1,5 @@
 import unittest
-from quickcup_hotspot_campaign import xy, diff, slope_window, clock, read_series, checked_alpha, roundoff_stats
+from quickcup_hotspot_campaign import xy, diff, slope_window, clock, read_series, checked_alpha, roundoff_stats, sampled_probe_study
 
 class CampaignTests(unittest.TestCase):
     def test_diagonal_mapping_and_phase(self):
@@ -26,6 +26,19 @@ class CampaignTests(unittest.TestCase):
         self.assertGreater(stats["max_abs_correction"],0)
         with self.assertRaises(ValueError):checked_alpha(-1e-8,stats)
         with self.assertRaises(ValueError):checked_alpha(float("nan"),stats)
+    def test_sampled_3d_support_and_missing_candidate(self):
+        from decimal import Decimal
+        times=[Decimal(0),Decimal(1),Decimal(2)]
+        lines={("g","a"):{}}
+        results={(times[0],"g","a"):[((0,0,0),100,1),((1,0,0),98,1)],
+                 (times[1],"g","a"):[((1,0,0),99,.5)],
+                 (times[2],"g","a"):[((1,0,0),95,0)]}
+        curves=[dict(Tmax_sampled_K=T,alphaL_sampled_max=a) for T,a in [(100,1),(99,.5),(95,0)]]
+        r=sampled_probe_study(results,lines,times,curves,{"first_saved_zero_after_last_positive_s":2})
+        w=r["windows"]["full"]
+        self.assertEqual(w["eligible_count"],1)
+        self.assertEqual(w["rank_last_liquid"],["g/a/1"])
+        self.assertFalse(w["candidates"][0]["eligible"])
     def test_physical_clock_quadratic(self):
         t=[0,.1,.4,.7,1.2];v=[x*x+2*x+3 for x in t]
         a,b=diff(t,v)
