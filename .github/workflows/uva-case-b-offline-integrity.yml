@@ -2,13 +2,13 @@ name: Case B offline integrity
 on:
   push:
     paths:
-      - 'cases_3d/C3D_05_step_gmsh_conformal/c14_physics/POSTPROCESAR_CASO_B_C14_EXISTENTE.py'
-      - 'cases_3d/C3D_05_step_gmsh_conformal/c14_physics/EJECUTAR_CASO_B_C14_COMPLETO.sh'
-      - 'cases_3d/C3D_05_step_gmsh_conformal/c14_physics/test_uva_case_b_offline_integrity.py'
+      - 'Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/POSTPROCESAR_CASO_B_C14_EXISTENTE.py'
+      - 'Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/EJECUTAR_CASO_B_C14_COMPLETO.sh'
+      - 'Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/test_uva_case_b_offline_integrity.py'
       - '.github/workflows/uva-case-b-offline-integrity.yml'
   pull_request:
     paths:
-      - 'cases_3d/C3D_05_step_gmsh_conformal/c14_physics/**'
+      - 'Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/**'
       - '.github/workflows/uva-case-b-offline-integrity.yml'
   workflow_dispatch:
 permissions:
@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Static syntax and synthetic isolation only
-        working-directory: cases_3d/C3D_05_step_gmsh_conformal/c14_physics
+        working-directory: Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics
         run: |
           python -m py_compile POSTPROCESAR_CASO_B_C14_EXISTENTE.py
           python -m unittest -v test_uva_case_b_offline_integrity

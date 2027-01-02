@@ -1,0 +1,49 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0/metal";
+    object      T;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 1500;
+
+boundaryField
+{
+    metalTop
+    {
+        type            externalWallHeatFluxTemperature;
+        h               uniform 10;
+        Ta              constant 300;
+        emissivity      0.3;
+        value           uniform 1500;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+    metal_to_mold
+    {
+        type            coupledTemperature;
+        h
+        {
+            type            wallLayersHeatTransferCoefficient;
+            thicknessLayers ( 0.0002 );
+            kappaLayers     ( 0.1 );
+        }
+        value           uniform 1500;
+    }
+}
+
+
+// ************************************************************************* //

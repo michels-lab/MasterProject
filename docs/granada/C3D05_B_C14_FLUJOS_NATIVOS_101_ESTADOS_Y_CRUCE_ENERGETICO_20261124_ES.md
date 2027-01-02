@@ -55,13 +55,13 @@ La fuente `solidificationMeltingSource` del solver no está integrada en tiempo,
 Script de unión con SHA y tiempo real:
 
 ```text
-cases_3d/C3D_05_step_gmsh_conformal/c14_physics/compare_existing_case_b_c14_native_q_and_storage.py
+Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/compare_existing_case_b_c14_native_q_and_storage.py
 ```
 
 12 pruebas de integridad, temporalidad, signos, procedencia y no sobrescritura en:
 
 ```text
-cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_q_storage_join.py
+Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_q_storage_join.py
 ```
 
 Lee exclusivamente **los dos directorios de resultados anteriores**: q Foundation14 nativa (101 tiempos) e inventario metal/molde C14 (101 tiempos). Se exige coincidencia de SHA del reporte original y log CFD para demostrar **la misma simulación C14**; verifica SHA de ambos CSV e informes. Se integran con trapecios de los **101 tiempos guardados** los cuatro q_out, la suma de ambas caras de interfaz y la suma de los exteriores. Se guarda CSV por tiempo y JSON con la comparación de almacenamiento de referencia e integrales de q, con una columna final etiquetada **`NOT_ENERGY_RESIDUAL`**.
@@ -71,9 +71,9 @@ Lee exclusivamente **los dos directorios de resultados anteriores**: q Foundatio
 ```bash
 cd ~/OpenFOAM/MasterProject && git pull --ff-only && \
 python3 -B -m unittest discover \
-  -s cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
+  -s Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
   -p "test_existing_case_b_c14_q_storage_join.py" -v && \
-python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/compare_existing_case_b_c14_native_q_and_storage.py
+python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/compare_existing_case_b_c14_native_q_and_storage.py
 ```
 
 Salida nueva aislada esperada:

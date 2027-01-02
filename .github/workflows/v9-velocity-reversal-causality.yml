@@ -4,8 +4,8 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'analysis_tools/v9_velocity_reversal_causality.py'
-      - 'analysis_tools/v9_velocity_reversal_trigger.txt'
+      - 'Analysis/analysis_tools/v9_velocity_reversal_causality.py'
+      - 'Analysis/analysis_tools/v9_velocity_reversal_trigger.txt'
       - '.github/workflows/v9-velocity-reversal-causality.yml'
 
 permissions:
@@ -17,4 +17,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Analyze velocity reversals
-        run: python3 analysis_tools/v9_velocity_reversal_causality.py
+        run: python3 Analysis/analysis_tools/v9_velocity_reversal_causality.py

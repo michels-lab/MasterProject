@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/native_flux/**'
+      - 'Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/native_flux/**'
       - '.github/workflows/c3d05-foundation14-native-build.yml'
   pull_request:
     paths:
-      - 'cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/native_flux/**'
+      - 'Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/native_flux/**'
       - '.github/workflows/c3d05-foundation14-native-build.yml'
 permissions:
   contents: read
@@ -33,7 +33,7 @@ jobs:
           command -v wmake
           BUILD="$(mktemp -d -t c3d05-wmake-XXXXXXXX)"
           mkdir -p "$BUILD/user-appbin"
-          cp -a cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/native_flux "$BUILD/src"
+          cp -a Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/native_flux "$BUILD/src"
           export FOAM_USER_APPBIN="$BUILD/user-appbin"
           wmake "$BUILD/src" 2>&1 | tee "$BUILD/wmake.log"
           test -x "$FOAM_USER_APPBIN/c3d05PatchFlux"

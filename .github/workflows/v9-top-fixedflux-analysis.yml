@@ -4,8 +4,8 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'analysis_tools/v9_top_fixedflux_analysis.py'
-      - 'analysis_tools/v9_top_fixedflux_trigger.txt'
+      - 'Analysis/analysis_tools/v9_top_fixedflux_analysis.py'
+      - 'Analysis/analysis_tools/v9_top_fixedflux_trigger.txt'
       - '.github/workflows/v9-top-fixedflux-analysis.yml'
   workflow_dispatch:
 
@@ -18,4 +18,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run V9 analysis
-        run: python3 analysis_tools/v9_top_fixedflux_analysis.py
+        run: python3 Analysis/analysis_tools/v9_top_fixedflux_analysis.py

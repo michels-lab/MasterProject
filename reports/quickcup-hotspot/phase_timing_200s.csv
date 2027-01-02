@@ -1,0 +1,5 @@
+case,source_sha,samples,probe_last_positive_s,probe_first_zero_s,volume_last_positive_s,volume_first_zero_s,volume_zero_minus_probe_zero_s,T_probe_200_K
+A_fixed,ba0d4d29a434fa0576372bbdd14385b1663498d7,2001,119.9,120,131.9,132,12,1243.46
+B_fixed,6b012725c860c16cbe3a72cfe7c4a57a6824685c,2001,114.4,114.5,129.3,129.4,14.9,1237.46
+B_adaptive_capped,e763cdd5debb16177071be4016b66049266bdc79,2001,116.8,116.9,129.9,130,13.1,1237.55
+B_adaptive_uncapped,d416a79f30ca3fa66db00bfc215af59e4855e2f8,2001,116.8,116.9,129.9,130,13.1,1237.55

@@ -12,8 +12,8 @@ Se cotejaron las cuatro versiones de `CASE_VARIANT.md` y los `system/fvSolution`
 
 | Familia | Carpeta con valor explícito | Carpeta pareada sin ese valor | Tipo de evidencia |
 | --- | --- | --- | --- |
-| B11 | `cases_controlled_buoyancy/B11_energy2_test`: `nEnergyCorrectors 2` | `B11_topFixedFlux_airGapOF14` | Texto de `fvSolution` y árbol de archivos de GitHub |
-| C11 | `cases_controlled_buoyancy/C11_energy2_test`: `nEnergyCorrectors 2` | `C11_topFixedFlux_airGapOF14` | Texto de `fvSolution` y árbol de archivos de GitHub |
+| B11 | `Sources/cases_controlled_buoyancy/B11_energy2_test`: `nEnergyCorrectors 2` | `B11_topFixedFlux_airGapOF14` | Texto de `fvSolution` y árbol de archivos de GitHub |
+| C11 | `Sources/cases_controlled_buoyancy/C11_energy2_test`: `nEnergyCorrectors 2` | `C11_topFixedFlux_airGapOF14` | Texto de `fvSolution` y árbol de archivos de GitHub |
 
 ## Problema documental
 

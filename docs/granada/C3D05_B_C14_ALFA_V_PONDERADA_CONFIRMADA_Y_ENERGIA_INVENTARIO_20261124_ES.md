@@ -43,11 +43,11 @@ El error relativo en el **volumen total** respecto a `checkMesh` es **1.6145×10
 
 Nuevo módulo:
 
-`cases_3d/C3D_05_step_gmsh_conformal/c14_physics/quantify_existing_case_b_c14_energy_inventory.py`
+`Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/quantify_existing_case_b_c14_energy_inventory.py`
 
 Con **9 pruebas de regresión** en:
 
-`cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_energy_inventory.py`.
+`Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_energy_inventory.py`.
 
 Este script nuevo **no ha sido ejecutado aún en la WSL** y, por tanto, **no hay resultado de almacenamiento de energía nativo observado todavía**.
 
@@ -66,7 +66,7 @@ Q_latente_equiv_C14(t) = rho*L * sum_i (V_i*[alpha_i(0)-alpha_i(t)])     [J]
 **Comando integrado para WSL, PENDIENTE de confirmación:**
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B -m unittest discover -s cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests -p "test_existing_case_b_c14_energy_inventory.py" -v && python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/quantify_existing_case_b_c14_energy_inventory.py
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B -m unittest discover -s Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests -p "test_existing_case_b_c14_energy_inventory.py" -v && python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/quantify_existing_case_b_c14_energy_inventory.py
 ```
 
 El resultado, solo si pasa, se depositará en una carpeta NUEVA:

@@ -8,14 +8,14 @@ import compact_campaign_200s as c
 ROOT=Path(__file__).resolve().parents[1]
 class TestCompact(unittest.TestCase):
     def fixture(self,root,family,three=False):
-        original=ROOT/"cases_controlled_buoyancy"/(family+"_topFixedFlux_explicitRef")
-        source=ROOT/"cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful" if three else original
+        original=ROOT/"Sources/cases_controlled_buoyancy"/(family+"_topFixedFlux_explicitRef")
+        source=ROOT/"Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful" if three else original
         (root/"system").mkdir()
         for n in ("controlDict","functions","researchDiagnostics","lineProfiles"):
             shutil.copy2(source/"system"/n,root/"system"/n)
         if three:shutil.copy2(source/"system/additional3DProfiles",root/"system/additional3DProfiles")
         p=root/"system/controlDict";p.write_text(c.exact_replace(p.read_text(),r"^(endTime[ \t]+)10([ \t]*;)",r"\g<1>200\2"))
-        shutil.copy2(ROOT/"analysis_tools/topSurfaceFlowPostProcessing",root/"system/topSurfaceFlowPostProcessing")
+        shutil.copy2(ROOT/"Analysis/analysis_tools/topSurfaceFlowPostProcessing",root/"system/topSurfaceFlowPostProcessing")
     def check(self,family,three):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);self.fixture(root,family,three)

@@ -7,7 +7,7 @@
 Invocación desde `MasterProject/main` (sin omitir el `git pull`):
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/scripts/run_frontal_pilot.sh
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_frontal_pilot.sh
 ```
 
 Sincronización confirmada al commit `2fbe20aff`; pruebas estáticas y unitarias **correctas** (4 + 2 tests de los diagnósticos). Gmsh importó el STEP y trianguló las superficies CAD: mensajes `Meshing surface ...` y `Done meshing 2D`. Justo al iniciar `Meshing 3D`, abortó:
@@ -37,12 +37,12 @@ La ruta HXT es un **experimento falsable**, no una garantía de corregir el dete
 
 **Control de una variable:** iguales STEP (SHA256 verificados), mismo `occ.fragment`, `Mesh.MeshSizeMax=1.8 mm`, `Mesh.MeshSizeMin=0.9 mm`, mismo mallado superficial por configuración de Gmsh, MSH2 ASCII convertido a metros una sola vez, mismos patches `mappedWall` y criterios de aceptación; variar solo `Mesh.Algorithm3D` de 1 a 10.
 
-**Preflight seguro**: [`preflight_hxt.py`](../cases_3d/C3D_05_step_gmsh_conformal/scripts/preflight_hxt.py) verifica en memoria que los bindings de Gmsh puedan generar elementos 3D usando HXT sobre un pequeño cubo OCC **sin cargar el QuickCup, generar archivos o ejecutar CFD**. Si falla, el orquestador aborta antes de crear salida candidata.
+**Preflight seguro**: [`preflight_hxt.py`](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/preflight_hxt.py) verifica en memoria que los bindings de Gmsh puedan generar elementos 3D usando HXT sobre un pequeño cubo OCC **sin cargar el QuickCup, generar archivos o ejecutar CFD**. Si falla, el orquestador aborta antes de crear salida candidata.
 
-**Un solo comando** conforme al protocolo del investigador: [`run_hxt_pilot.sh`](../cases_3d/C3D_05_step_gmsh_conformal/scripts/run_hxt_pilot.sh) ejecuta verificaciones estáticas/pytest-like unittest, preflight, producción en **carpeta nueva** `~/OpenFOAM/C3D05_STEP_GMSH_HXT_01`, calidad nativa padre/metal/arena, postmortem y área de contacto. Evita sobrescribir original y Frontal. Si HXT no pasa las pruebas nativas, registra los logs y **NO ejecuta CFD**.
+**Un solo comando** conforme al protocolo del investigador: [`run_hxt_pilot.sh`](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_hxt_pilot.sh) ejecuta verificaciones estáticas/pytest-like unittest, preflight, producción en **carpeta nueva** `~/OpenFOAM/C3D05_STEP_GMSH_HXT_01`, calidad nativa padre/metal/arena, postmortem y área de contacto. Evita sobrescribir original y Frontal. Si HXT no pasa las pruebas nativas, registra los logs y **NO ejecuta CFD**.
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/scripts/run_hxt_pilot.sh
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_hxt_pilot.sh
 ```
 
 **Estado al escribir este documento:** código HXT y preflight **preparados en GitHub, NO ejecutados en WSL**. No reportar celdas, área ni calidad HXT hasta recibir salida real. La alternativa del Caso A `C3D-04` se desarrolla en otro chat y no se modifica aquí.

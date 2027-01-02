@@ -1,6 +1,6 @@
 > **18-11-2026 — AVANCE METODOLÓGICO:** la alternativa A del documento **ya es `C3D-04`**: `blockMesh` curvilíneo 3D con aristas `arc`, 180 bloques, fidelidad de secciones de la base mejorada (**fuente, no corrida**). La opción B **ya se implementó como fuente independiente `C3D-05`**: dos STEP auténticos + Gmsh/OpenCASCADE fragmentación de volúmenes, etiquetas físicas y conversión a OF14, aún bloqueada por falta de STEP y sin mallado verificado. Ver [comparación vigente](C3D_04_C3D_05_MALLADO_PARALELO_20261118_ES.md). Ambas conservan C3D-03 y no ejecutan CFD.
 
-> **ACTUALIZACIÓN 18-11-2026 — La alternativa A ya tiene un PILOTO PREPARADO:** se implementó [C3D-03](../cases_3d/C3D_03_doctor_multiblock_pilot/README.md), ensayo separado con `blockMeshDict` real, 24 bloques/48 vértices, moldes + metal en un solo polyMesh y apertura inferior rectangular según el STL. Sus volúmenes **calculados** metal 48,011.916 mm³ (+0.0505 %) y arena 103,169.142 mm³ (+0.3168 %); se esperan 10,048 celdas y 1,248 caras interregionales por región. **Aún no se ejecutó `blockMesh` / `checkMesh` de este piloto en Ubuntu; no presentar esos números como salida nativa.** La aproximación cuadriculada es solo el primer ensayo de topología, no fidelidad superficial CAD certificada. Los textos originales de este plan describen la etapa previa; esta adenda prevalece.
+> **ACTUALIZACIÓN 18-11-2026 — La alternativa A ya tiene un PILOTO PREPARADO:** se implementó [C3D-03](../Sources/cases_3d/C3D_03_doctor_multiblock_pilot/README.md), ensayo separado con `blockMeshDict` real, 24 bloques/48 vértices, moldes + metal en un solo polyMesh y apertura inferior rectangular según el STL. Sus volúmenes **calculados** metal 48,011.916 mm³ (+0.0505 %) y arena 103,169.142 mm³ (+0.3168 %); se esperan 10,048 celdas y 1,248 caras interregionales por región. **Aún no se ejecutó `blockMesh` / `checkMesh` de este piloto en Ubuntu; no presentar esos números como salida nativa.** La aproximación cuadriculada es solo el primer ensayo de topología, no fidelidad superficial CAD certificada. Los textos originales de este plan describen la etapa previa; esta adenda prevalece.
 
 # C3D-02 — Estrategia de continuación 3D con referencia al caso original del doctor
 
@@ -8,7 +8,7 @@
 
 ## La lección del caso del doctor que SÍ podemos trasladar
 
-Fuente primaria: `doctor_original/cht/system/blockMeshDict`, `Allrun`, `log.blockMesh` y `log.splitMeshRegions`. El modelo original Foundation 13 era cuasi-2D: 6 bloques, uno de metal y 5 de molde, una celda de espesor con `frontAndBack empty`. `blockMesh` creó directamente `cellZones metal/mold` (11,880 celdas), `splitMeshRegions` separó 6,400 metal / 5,480 molde e interfaz de 240 caras. `createZones` figura en `Allrun`, pero las dos zonas ya aparecen en el log previo de `blockMesh`; la función exacta de las cajas solapadas de `createZonesDict` no debe extrapolarse a QuickCup. `log.foamMultiRun` conservado está vacío: NO prueba solver completado.
+Fuente primaria: `Sources/doctor_original/cht/system/blockMeshDict`, `Allrun`, `log.blockMesh` y `log.splitMeshRegions`. El modelo original Foundation 13 era cuasi-2D: 6 bloques, uno de metal y 5 de molde, una celda de espesor con `frontAndBack empty`. `blockMesh` creó directamente `cellZones metal/mold` (11,880 celdas), `splitMeshRegions` separó 6,400 metal / 5,480 molde e interfaz de 240 caras. `createZones` figura en `Allrun`, pero las dos zonas ya aparecen en el log previo de `blockMesh`; la función exacta de las cajas solapadas de `createZonesDict` no debe extrapolarse a QuickCup. `log.foamMultiRun` conservado está vacío: NO prueba solver completado.
 
 **Principio transferible:** definir desde el inicio volúmenes no solapados `metal` y `mold` que compartan **la misma malla de caras** antes de separar regiones. No copiar la geometría del doctor ni las condiciones de `empty` de 2D a 3D.
 
@@ -43,7 +43,7 @@ Fuente primaria: `doctor_original/cht/system/blockMeshDict`, `Allrun`, `log.bloc
 
 ## Diseño del primer ensayo nuevo (todavía NO corrido)
 
-- Crear un **caso de prueba separado**, no reescribir `C3D_02_metal_sand_clean` ni `doctor_original/cht`. Malla 3D **gruesa solo para prueba de topología**, con resolución nominal a definir después de caracterizar contornos; no copiar sin evidencia las subdivisiones 2D `(80 80 1)`.
+- Crear un **caso de prueba separado**, no reescribir `C3D_02_metal_sand_clean` ni `Sources/doctor_original/cht`. Malla 3D **gruesa solo para prueba de topología**, con resolución nominal a definir después de caracterizar contornos; no copiar sin evidencia las subdivisiones 2D `(80 80 1)`.
 - Conservar **solo** zonas de volumen metal y arena, cobertura completa y exclusiva, con interfaz única compartida, sin volúmenes solapados ni huecos artificiales.
 - Generar `polyMesh` con el método seleccionado y comprobar **antes de separar** número de celdas por zona, volumen por zona, conectividad, ausencia de `unassigned` y existencia/topología de frontera común.
 - Separar con **sintaxis verificada en `splitMeshRegions -help` de Foundation 14** (v14 reescribió opciones), comprobar `metal_to_mold` y `mold_to_metal` recíprocos `mappedWall`, cuentas iguales de caras, **área total compatible con CAD**, normales y orientación. No usar contacto artificial de 3 caras.
@@ -61,9 +61,9 @@ Fuente primaria: `doctor_original/cht/system/blockMeshDict`, `Allrun`, `log.bloc
 
 ## Referencias
 
-- [Caso original doctor, `blockMeshDict`](../doctor_original/cht/system/blockMeshDict), [Allrun](../doctor_original/cht/Allrun), [log de regiones](../doctor_original/cht/log.splitMeshRegions).
+- [Caso original doctor, `blockMeshDict`](../Sources/doctor_original/cht/system/blockMeshDict), [Allrun](../Sources/doctor_original/cht/Allrun), [log de regiones](../Sources/doctor_original/cht/log.splitMeshRegions).
 - [Resultados reales C3D-02](C3D_02_ABLACION_STL_V2_20261118_ES.md).
-- [Fuentes STL definitivas y dimensiones](../cases_3d/C3D_02_metal_sand_clean/constant/geometry/STL_V2_APPROVED_SOURCES.md).
+- [Fuentes STL definitivas y dimensiones](../Sources/cases_3d/C3D_02_metal_sand_clean/constant/geometry/STL_V2_APPROVED_SOURCES.md).
 - [Manual OF14 oficial: `blockMesh`](https://doc.cfd.direct/openfoam/user-guide-v14/blockmesh).
 - [Manual OF14 oficial: zonas de malla](https://doc.cfd.direct/openfoam/user-guide-v14/mesh-zones).
 - [Notas de versión oficial OpenFOAM 14](https://openfoam.org/release/14/).

@@ -72,11 +72,11 @@ La diferencia entre ambas sumas (~−0.115283 J) es precisamente la integral fir
 
 Nuevo módulo:
 
-`cases_3d/C3D_05_step_gmsh_conformal/c14_physics/audit_existing_case_b_c14_energy_closure_readiness.py`
+`Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/audit_existing_case_b_c14_energy_closure_readiness.py`
 
 Con **9 pruebas nuevas de código**:
 
-`cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_energy_closure_readiness.py`
+`Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_energy_closure_readiness.py`
 
 **Aún no ejecutados en WSL**, por lo que no afirmar aprobación de estas nueve pruebas ni conocimiento actual de los archivos `h,e,rho,phi` guardados.
 
@@ -93,9 +93,9 @@ Su tarea:
 ```bash
 git pull --ff-only && \
 python3 -B -m unittest discover \
-  -s cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
+  -s Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
   -p "test_existing_case_b_c14_energy_closure_readiness.py" -v && \
-python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/audit_existing_case_b_c14_energy_closure_readiness.py
+python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/audit_existing_case_b_c14_energy_closure_readiness.py
 ```
 
 Destino previsto:

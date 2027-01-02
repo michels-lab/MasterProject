@@ -1,9 +1,9 @@
 name: Case D static and synthetic reference regressions
 on:
   push:
-    branches: [postprimeravance/caso-d-recalentamiento]
+    branches: [postprimeravance/caso-d-recalentamiento, integration/caso-d-layout]
     paths:
-      - 'postprimeravance/caso-d/**'
+      - 'Sources/postprimeravance/caso-d/**'
       - '.github/workflows/case-d-kinetic.yml'
   workflow_dispatch:
 permissions:
@@ -16,7 +16,7 @@ jobs:
       - name: Independent synthetic C++ regression
         run: |
           set -Eeuo pipefail
-          cd postprimeravance/caso-d
+          cd Sources/postprimeravance/caso-d
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic test_kinetics.cpp -o /tmp/test_case_d
           /tmp/test_case_d
           python3 smoke_native.py --reference-only

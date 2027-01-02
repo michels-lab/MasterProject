@@ -1,0 +1,11 @@
+{
+  "case": "2D/C14/Adaptive-Uncapped",
+  "serial": {
+    "first": 0.0,
+    "last": 200.0,
+    "count": 201
+  },
+  "parallel": {},
+  "processor_count": 0,
+  "omitted_inputs": []
+}

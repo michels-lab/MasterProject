@@ -40,9 +40,9 @@ Lectura directa de 29 archivos XY en GitHub. Todas las columnas de las filas le�
 En los tiempos examinados, ambos 3D tienen temperatura media de línea cercana y menor que 2D para t>0 a 20mm. A 10s el complemento de alpha medio de línea a 20mm es 1.3443% (2D), 5.5985% (A), 5.4572% (B). No equivale a fracción sólida de todo el metal. A 10s, 0° y altura 20mm no tienen puntos descendentes en A/B, pero 45° tiene 56/80 en cada uno. Esto demuestra dependencia direccional de las muestras; no demuestra una inversión global de circulación. A 30mm A conserva 12 puntos descendentes y B ninguno bajo el umbral a 10s. No atribuir diferencias exclusivamente a malla, geometría, BC ni transferencia térmica sin diseño controlado.
 
 ## Procedencia SHA Git por perfil
-A: cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/C14CanonicalProfiles/
-B: rama results/c3d05-b-c14-corrected-20261124-162048, commit 8f8135876275434363f8cd37a32f73190417f578, prefijo analysis_results/C3D05_B_C14/corrected-20261124-162048/postProcessing/metal/
-2D: commit 03c543cad38bbc033a44d7d6c62b788f943116ed, cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/postProcessing/metal/
+A: Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/postProcessing/metal/C14CanonicalProfiles/
+B: rama results/c3d05-b-c14-corrected-20261124-162048, commit 8f8135876275434363f8cd37a32f73190417f578, prefijo Analysis/analysis_results/C3D05_B_C14/corrected-20261124-162048/postProcessing/metal/
+2D: commit 03c543cad38bbc033a44d7d6c62b788f943116ed, Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/postProcessing/metal/
 
 | perfil / tiempo | A blob | B blob | 2D blob |
 |---|---|---|---|

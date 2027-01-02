@@ -9,7 +9,7 @@
 ## Contrato de un solo comando
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 cases_3d/C3D_02_metal_sand_clean/scripts/build_c3d02.py
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 Sources/cases_3d/C3D_02_metal_sand_clean/scripts/build_c3d02.py
 ```
 
 El usuario no debe ejecutar otra cadena de diagnósticos después del fallo del pipeline. El punto de entrada principal llama internamente a `run_error_localization()` y crea automáticamente:
@@ -40,4 +40,4 @@ Los checks de CI verifican la conexión del diagnóstico con `build_c3d02.py`, s
 
 Todo nuevo constructor/runner científico de OpenFOAM dentro de `MasterProject` deberá seguir este contrato antes de considerarse listo para uso. La adopción en otros casos es una tarea de implementación verificable, no una afirmación de que ya se haya aplicado.
 
-**Referencia:** `cases_3d/C3D_02_metal_sand_clean/scripts/mesh_error_zones.py`; guía técnica [Foundation 14 checkMesh](https://cpp.openfoam.org/v14/applications_2utilities_2mesh_2manipulation_2checkMesh_2checkMesh_8C.html).
+**Referencia:** `Sources/cases_3d/C3D_02_metal_sand_clean/scripts/mesh_error_zones.py`; guía técnica [Foundation 14 checkMesh](https://cpp.openfoam.org/v14/applications_2utilities_2mesh_2manipulation_2checkMesh_2checkMesh_8C.html).

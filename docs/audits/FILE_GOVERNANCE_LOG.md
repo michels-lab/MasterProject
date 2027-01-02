@@ -38,8 +38,8 @@ Automatic evidence deltas, pending human triage. No deletion authority.
 - Finding changes: 0 NEW; 4 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 3 new paths, 0 removed paths, 0 reclassified paths.
 - NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 2d0f730d0d7c1885).
 - NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 40be4049dd89fea4).
-- NO_LONGER_DETECTED — DUPLICATE_DOC_CONTENT at `cases_controlled_buoyancy/B11_energy2_test/CASE_VARIANT.md` (ID 4790b4f6be1b7e0f).
-- NO_LONGER_DETECTED — DUPLICATE_DOC_CONTENT at `cases_controlled_buoyancy/C11_energy2_test/CASE_VARIANT.md` (ID c4728d9d269368a5).
+- NO_LONGER_DETECTED — DUPLICATE_DOC_CONTENT at `Sources/cases_controlled_buoyancy/B11_energy2_test/CASE_VARIANT.md` (ID 4790b4f6be1b7e0f).
+- NO_LONGER_DETECTED — DUPLICATE_DOC_CONTENT at `Sources/cases_controlled_buoyancy/C11_energy2_test/CASE_VARIANT.md` (ID c4728d9d269368a5).
 
 ## 2026-10-21 17:56 UTC
 
@@ -3316,3 +3316,240 @@ Automatic evidence deltas, pending human triage. No deletion authority.
 
 - All tracked 42961; findings 10; inventory fae232ee9060; evidence 751675ac8bc9. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
 - Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-01 23:47 UTC
+
+- All tracked 42962; findings 10; inventory c9565359b43e; evidence 751675ac8bc9. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-01 23:50 UTC
+
+- All tracked 42964; findings 10; inventory a489e769b893; evidence 124f92f767dd. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 2 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 2 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 00125a938d59566a).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID a0f274be010f794a).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 4ba2487eb4452006).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID b760ba0fc4d084e9).
+
+## 2026-12-01 23:58 UTC
+
+- All tracked 42965; findings 10; inventory a6277927a4dc; evidence aa88444a0cd1. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 2 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 8653b328907d1f8a).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID da77d97820ce99ef).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 00125a938d59566a).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID a0f274be010f794a).
+
+## 2026-12-02 01:31 UTC
+
+- All tracked 42966; findings 10; inventory ca46952b69b9; evidence 3e5e60d93478. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 2 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 32b1825ebb837d1c).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID bee139db0ac152ff).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 8653b328907d1f8a).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID da77d97820ce99ef).
+
+## 2026-12-02 06:54 UTC
+
+- All tracked 42966; findings 8; inventory b5d972a28e72; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 32b1825ebb837d1c).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID bee139db0ac152ff).
+
+## 2026-12-08 23:01 UTC
+
+- All tracked 42976; findings 10; inventory 78175d849312; evidence 9fa237a97cb2. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 2 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 10 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 1a762bc2d800c554).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 5fb66c27bff60dff).
+
+## 2026-12-08 23:21 UTC
+
+- All tracked 42976; findings 10; inventory df8aad2ef9b4; evidence 9fa237a97cb2. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-08 23:25 UTC
+
+- All tracked 42976; findings 8; inventory 3c549c9cb96d; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 1a762bc2d800c554).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 5fb66c27bff60dff).
+
+## 2026-12-08 23:28 UTC
+
+- All tracked 42976; findings 8; inventory a6b857772bc8; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-08 23:36 UTC
+
+- All tracked 42977; findings 10; inventory 65e419199717; evidence f2c8e1d2acac. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 2 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 22a29e3935f3af8c).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID ae6bfaceead0960c).
+
+## 2026-12-08 23:51 UTC
+
+- All tracked 42978; findings 10; inventory f2d9cc0ca244; evidence 8807a27a47ef. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 2 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 3c8d453415dc5cb4).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID eaf09ba96763f2ba).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 22a29e3935f3af8c).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID ae6bfaceead0960c).
+
+## 2026-12-08 23:54 UTC
+
+- All tracked 42978; findings 8; inventory 38c3a8da3742; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 3c8d453415dc5cb4).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID eaf09ba96763f2ba).
+
+## 2026-12-09 00:03 UTC
+
+- All tracked 42978; findings 8; inventory 0c4f1fc02e30; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-09 00:06 UTC
+
+- All tracked 42979; findings 8; inventory 121a0268adca; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-09 00:52 UTC
+
+- All tracked 42980; findings 8; inventory b529488db56e; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-09 01:05 UTC
+
+- All tracked 42982; findings 10; inventory 60c13633d0fd; evidence 46b5c76726f6. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 2 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 2 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 2ba4372e52ce8d41).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 626963c38523182c).
+
+## 2026-12-09 01:24 UTC
+
+- All tracked 42982; findings 10; inventory 7cff171e372e; evidence 46b5c76726f6. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-09 11:42 UTC
+
+- All tracked 42983; findings 10; inventory ce0e638b3396; evidence 46b5c76726f6. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-09 14:10 UTC
+
+- All tracked 42984; findings 8; inventory 008b7f4398e6; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 2ba4372e52ce8d41).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 626963c38523182c).
+
+## 2026-12-09 14:27 UTC
+
+- All tracked 42985; findings 8; inventory db5472aa1da2; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-10 14:02 UTC
+
+- All tracked 42986; findings 8; inventory 65e3bc8985ae; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-15 18:14 UTC
+
+- All tracked 42986; findings 8; inventory ec075617b8c6; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-16 04:20 UTC
+
+- All tracked 42986; findings 8; inventory 87f945f5d9d2; evidence e7b9f0156261. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 0 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-29 14:18 UTC
+
+- All tracked 42987; findings 10; inventory 086e1e118823; evidence ff2d12968b8a. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 2 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 1 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 10d93b9a035c8054).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 9df3274837dd2b10).
+
+## 2026-12-30 00:03 UTC
+
+- All tracked 42994; findings 10; inventory 564d07034947; evidence ff2d12968b8a. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 0 NEW; 0 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 7 new paths, 0 removed paths, 0 reclassified paths.
+
+## 2026-12-30 07:30 UTC
+
+- All tracked 42995; findings 30; inventory 031bd4e987fc; evidence 6e5990d61282. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 22 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 5 new paths, 4 removed paths, 0 reclassified paths.
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 0558b3d764e56483).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 0c3c536f3ab77962).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 0ee43973a520b9a3).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 14afd861bdbe8375).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 1dbd69f25693873d).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 1f25bcc98faeeb57).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 1f296916f7741e0c).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/A/B14/README.md` (ID 1f6d0bfd34f199f7).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/A/B14/README.md` (ID 21daeddfac2117ed).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 2f7a6b7b99f45b6f).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 5744e5cdb1773cc4).
+- NEW — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 73aa2e153dc266fa).
+- NEW additional items: 10 (full before/after evidence remains in Git history).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 10d93b9a035c8054).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 9df3274837dd2b10).
+
+## 2026-12-30 09:17 UTC
+
+- All tracked 43490; findings 517; inventory d9f4714fd66f; evidence 9a6e4b4741e8. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 489 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 495 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/C14/Adaptive-Uncapped/0/metal/p_rgh` (ID 00bdfffbbd548991).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/B/C14/Adaptive-Capped/system/metal/fvSolution` (ID 01309c0a33f5bffe).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/B/C14/Adaptive-Uncapped/0/metal/coolingRate` (ID 01665f37aec9d35d).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeDragToBuoyancy` (ID 027243affe039089).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Uncapped/constant/metal/materials/castIron` (ID 0469152151414113).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/B/C14/Adaptive-Uncapped/0/metal/magSqrDevGradU` (ID 049e33edf692cac3).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Capped/0/metal/phaseChangeDarcyAcceleration` (ID 051a7d77141c658d).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeBuoyancySu` (ID 06958fced71eef43).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/B/C14/Adaptive-Capped/0/metal/phaseChangeDarcyCoeff` (ID 07407b9f968bb3d0).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeDragToPressure` (ID 082679507e443379).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Compact/0/metal/magPhaseChangeDarcyAcceleration` (ID 0881cbfc35a7ebb9).
+- NEW — UNKNOWN_PURPOSE at `Simulations/2D/B14/Adaptive-Capped/0/metal/U` (ID 0894a4e8b5b6faba).
+- NEW additional items: 477 (full before/after evidence remains in Git history).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID a911d1e2fae3754d).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID f29bac543e13e8b7).
+
+## 2026-12-30 14:53 UTC
+
+- All tracked 43548; findings 574; inventory 8b0ca111a212; evidence de894a1671f7. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 59 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 58 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/constant/mold/physicalProperties` (ID 02e73bb6b7330595).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/0/metal/phaseChangeBuoyancyAcceleration` (ID 095fee5db93769ae).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/constant/mold/materials/silica` (ID 0af7a52a609a6963).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/system/topSurfaceFlowPostProcessing` (ID 0c586a0591f3fa7e).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/system/compactNearTop` (ID 20ec0bd80f3c51bb).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/constant/metal/materials/castIron` (ID 21d4262ee35e3133).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/0/metal/flowType` (ID 2400cd6b1cf6a4a9).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/0/metal/latentHeat` (ID 28a7ba02286dec09).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/0/metal/energyAdvectiveFlux` (ID 30299864413188ff).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/0/metal/p` (ID 32e5b90f27398d34).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/system/controlDict` (ID 38c9b8ae845f062c).
+- NEW — UNKNOWN_PURPOSE at `Simulations/3D/A/C14/Fixed/system/momentumPostProcessing` (ID 39614f9f304d56e2).
+- NEW additional items: 47 (full before/after evidence remains in Git history).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 844d8ad0a736b767).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID a74d9e56db1cc1ba).
+
+## 2027-01-02 06:36 UTC
+
+- All tracked 43552; findings 547; inventory 1c70235aa6f7; evidence b2a54f120fef. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 2 NEW; 24 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 42713 new paths, 42709 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 2899ede82878ecdb).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID e7c8536eaf96a1bd).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 0558b3d764e56483).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 0c3c536f3ab77962).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 0ee43973a520b9a3).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 14afd861bdbe8375).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 1dbd69f25693873d).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 1f25bcc98faeeb57).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 1f296916f7741e0c).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/A/B14/README.md` (ID 1f6d0bfd34f199f7).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/A/B14/README.md` (ID 21daeddfac2117ed).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 2f7a6b7b99f45b6f).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md` (ID 2fa56a22be90f045).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 5744e5cdb1773cc4).
+- NO_LONGER_DETECTED additional items: 12 (full before/after evidence remains in Git history).

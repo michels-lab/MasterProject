@@ -6,8 +6,8 @@
 
 Se publicó un nuevo ejecutor en `main`:
 
-- `cases_3d/C3D_05_step_gmsh_conformal/c14_physics/POSTPROCESAR_CASO_B_C14_EXISTENTE.sh`
-- `cases_3d/C3D_05_step_gmsh_conformal/c14_physics/POSTPROCESAR_CASO_B_C14_EXISTENTE.py`
+- `Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/POSTPROCESAR_CASO_B_C14_EXISTENTE.sh`
+- `Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/POSTPROCESAR_CASO_B_C14_EXISTENTE.py`
 
 Usa la **corrida original ya finalizada** `~/OpenFOAM/C3D05_B_C14_FLUID_SOLID_FULL_10S_01` de hierro fluido + arena sólida con 101 estados (0, 0.1, …, 10 s). Lee y conserva los diccionarios y objetos de función del **C14 original** como procedencia. Crea una copia física aislada de malla, `0/`, los otros **100 directorios de tiempos guardados**, `constant/` y `system/`. **No usa enlaces de escritura al CFD original.**
 
@@ -38,7 +38,7 @@ Cada comando tiene un log propio, el estado real `COMPLETE`, `NATIVE_OPENFOAM_ER
 ## Única instrucción de uso (desde la terminal del proyecto)
 
 ```bash
-git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/c14_physics/POSTPROCESAR_CASO_B_C14_EXISTENTE.sh
+git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/POSTPROCESAR_CASO_B_C14_EXISTENTE.sh
 ```
 
 Al terminar se intentará abrir ParaView sobre la **copia de posprocesamiento**, no sobre la corrida ya validada anteriormente. Para calcular sin abrir ventana, pasar `--no-open`.

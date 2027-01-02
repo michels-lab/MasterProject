@@ -8,7 +8,7 @@ La malla `C3D04_V4_TRANSITION_REPAIR_01/T02` del QuickCup **pasó nativamente** 
 
 ## Nuevo instrumento de auditoría
 
-`cases_3d/C3D_04_rounded_multiblock_pilot/scripts/audit_accepted_surface_fit.py`
+`Sources/cases_3d/C3D_04_rounded_multiblock_pilot/scripts/audit_accepted_surface_fit.py`
 
 - Lee exclusivamente la malla **preservada** en `constant/metal/polyMesh` y `constant/mold/polyMesh`, y las superficies originales verificadas por SHA256 `metal_v2.stl` / `mold_v2.stl` del proyecto.
 - Requiere previamente estado de **malla y área aceptadas** en `NATIVE_BUILD_STATUS.txt`, para no confundir el caso V4/T02 con ensayos rechazados.
@@ -24,8 +24,8 @@ La malla `C3D04_V4_TRANSITION_REPAIR_01/T02` del QuickCup **pasó nativamente** 
 
 ```bash
 cd ~/OpenFOAM/MasterProject && git pull --ff-only && \
-python3 cases_3d/C3D_04_rounded_multiblock_pilot/scripts/audit_accepted_surface_fit.py --self-test && \
-python3 cases_3d/C3D_04_rounded_multiblock_pilot/scripts/audit_accepted_surface_fit.py
+python3 Sources/cases_3d/C3D_04_rounded_multiblock_pilot/scripts/audit_accepted_surface_fit.py --self-test && \
+python3 Sources/cases_3d/C3D_04_rounded_multiblock_pilot/scripts/audit_accepted_surface_fit.py
 ```
 
 La salida preservada será `~/OpenFOAM/C3D04_V4_T02_CAD_SURFACE_AUDIT_01/SAMPLED_CAD_SURFACE_REPORT.json`. El script informa **rechazo/errores de lectura o de SHA** en vez de generar una conclusión numérica ficticia.

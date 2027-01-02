@@ -54,7 +54,7 @@
     "experimental cooling-curve agreement"
   ],
   "reference_geometry_untouched": "~/OpenFOAM/C3D04_V4_TRANSITION_REPAIR_01/T02",
-  "reference_thermophysical_sources_untouched": "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
+  "reference_thermophysical_sources_untouched": "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef",
   "reference_case_a_status": "docs/C3D04_CASE_A_STATUS.json",
   "notes": "GitHub Actions CI is static only. The provenance includes actual CI job logs and source-linked PR; no user terminal action required."
 }

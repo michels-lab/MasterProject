@@ -12,7 +12,7 @@ La malla conserva **1,826 caras con no ortogonalidad >70°** (595 metal, 1,231 a
 
 ## Nueva etapa útil sin remallar ni resolver
 
-El nuevo programa `cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/analyze_existing_t0_spatial.py` aprovecha los datos locales YA guardados bajo:
+El nuevo programa `Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/analyze_existing_t0_spatial.py` aprovecha los datos locales YA guardados bajo:
 
 ```text
 ~/OpenFOAM/C3D05_T0_C14_SHK_01/
@@ -44,7 +44,7 @@ Los datos se escriben solo tras comprobar que la suma de las bandas reproduce lo
 Solo después de actualizar el checkout local:
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/analyze_existing_t0_spatial.py
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/scripts/analyze_existing_t0_spatial.py
 ```
 
 **Este comando ejecuta exclusivamente Python sobre artefactos existentes.** No ejecuta OpenFOAM, no recompila C++, no altera resultados numéricos. Puede detenerse si falta una fuente o cambió algún SHA; el fallo no debe obviarse.

@@ -31,10 +31,10 @@ file: .../C3D05_B_C14_FLUID_SOLID_FULL_10S_01/system/mold/fvSchemes!interpolatio
 ```bash
 git pull --ff-only && \
 python3 -B -m unittest discover \
-  -s cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
+  -s Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
   -p "test_existing_case_b_c14_native_flux.py" -v && \
-python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_existing_case_b_c14_native_flux.py --preflight && \
-bash -lc 'source /opt/openfoam14/etc/bashrc && python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_existing_case_b_c14_native_flux.py --extract'
+python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_existing_case_b_c14_native_flux.py --preflight && \
+bash -lc 'source /opt/openfoam14/etc/bashrc && python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_existing_case_b_c14_native_flux.py --extract'
 ```
 
 Aun si se extraen flujos, será `q()` conductivo calculado con una **regla armónica explícita añadida solo para el posprocesamiento** (su intención coincide con el diccionario original), no una historia de flujos integrada por los pasos nativos de `foamMultiRun`. El reporte guardará esta distinción. **La suma referencial -1352.944 J NO es un error de energía ni fuga medida**. Mantener G3-G7 abiertos, etapa 3/7 y 2/7 hitos técnicos aceptados.
@@ -58,7 +58,7 @@ Aun si se extraen flujos, será `q()` conductivo calculado con una **regla armó
 **Siguiente comando único. No ejecutar extractor nuevo, wmake ni foamMultiRun hasta leer la causa:**
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_existing_case_b_c14_native_flux.py --diagnose-attempt "$HOME/OpenFOAM/.C3D05_B_C14_NATIVE_FLUID_SOLID_PATCH_Q_01.ATTEMPT_1lg4hihv"
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_existing_case_b_c14_native_flux.py --diagnose-attempt "$HOME/OpenFOAM/.C3D05_B_C14_NATIVE_FLUID_SOLID_PATCH_Q_01.ATTEMPT_1lg4hihv"
 ```
 
 Alternativa sin `git pull` ni cambios de código, para mostrar **inmediatamente** el error desde la bitácora original:
@@ -86,7 +86,7 @@ No hay `q(t)` autenticado, no hay informe térmico de las cuatro fronteras, no s
 
 A diferencia del extractor previo `t0_conduction/native_flux/c3d05PatchFlux.C` (dos sólidos), este avance **no fuerza al hierro a ser un sólido**.
 
-- C++: `cases_3d/C3D_05_step_gmsh_conformal/c14_physics/native_flux/c3d05C14FluidSolidFlux.C`.
+- C++: `Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/native_flux/c3d05C14FluidSolidFlux.C`.
 - `wmake`: `.../c14_physics/native_flux/Make/{files,options}`.
 - Ejecutor aislado y protección de evidencia: `.../c14_physics/run_existing_case_b_c14_native_flux.py`, modos `--preflight` y `--extract`.
 - Auditoría CSV/SHA y pares de caras: `.../c14_physics/analyze_existing_case_b_c14_native_flux.py`.
@@ -115,10 +115,10 @@ Incluye `C3D05_B_C14_NATIVE_Q_101X4_PATCHES.csv`, `C3D05_B_C14_NATIVE_Q_T10_ALL_
 cd ~/OpenFOAM/MasterProject && \
 git pull --ff-only && \
 python3 -B -m unittest discover \
-  -s cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
+  -s Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests \
   -p "test_existing_case_b_c14_native_flux.py" -v && \
-python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_existing_case_b_c14_native_flux.py --preflight && \
-bash -lc 'source /opt/openfoam14/etc/bashrc && python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_existing_case_b_c14_native_flux.py --extract'
+python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_existing_case_b_c14_native_flux.py --preflight && \
+bash -lc 'source /opt/openfoam14/etc/bashrc && python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_existing_case_b_c14_native_flux.py --extract'
 ```
 
 **Nunca ejecutar `run_case_b_c14_native.sh --run-full` de nuevo.** Es normal que el primer intento de compilar este código nuevo encuentre incompatibilidades de API F14: el CI y la WSL deben confirmar `wmake` y los cuatro parches. No reportar q ni progreso físico hasta ver la salida nativa real. Los registros del intento se preservan para corrección específica.

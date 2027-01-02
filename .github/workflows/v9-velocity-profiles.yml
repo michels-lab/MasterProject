@@ -4,8 +4,8 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'analysis_tools/v9_velocity_profiles.py'
-      - 'analysis_tools/v9_velocity_profiles_trigger.txt'
+      - 'Analysis/analysis_tools/v9_velocity_profiles.py'
+      - 'Analysis/analysis_tools/v9_velocity_profiles_trigger.txt'
       - '.github/workflows/v9-velocity-profiles.yml'
 
 permissions:
@@ -17,4 +17,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Analyze V9 velocity profiles
-        run: python3 analysis_tools/v9_velocity_profiles.py
+        run: python3 Analysis/analysis_tools/v9_velocity_profiles.py

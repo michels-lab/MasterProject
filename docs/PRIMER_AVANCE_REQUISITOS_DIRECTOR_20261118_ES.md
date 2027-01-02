@@ -31,7 +31,7 @@ Las expresiones siguientes son un **esquema físico de las ecuaciones gobernante
 
 ## 3. Datos comprobados directamente del caso CFD de referencia C14
 
-**Fuente:** `cases_controlled_buoyancy/C14_topFixedFlux_explicitRef`, inspección de sus diccionarios versionados en GitHub; las cifras aquí no son resultados nuevos de corrida.
+**Fuente:** `Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef`, inspección de sus diccionarios versionados en GitHub; las cifras aquí no son resultados nuevos de corrida.
 
 ### Control temporal y acoplamiento
 
@@ -78,7 +78,7 @@ Las expresiones siguientes son un **esquema físico de las ecuaciones gobernante
 
 **Error que no debe aparecer en el primer avance:** poner `Co_max=0.25` como máximo alcanzado. El diccionario fija `maxCo 0.25`, pero con `adjustTimeStep no` la simulación usa `deltaT=0.001 s` y ese 0.25 **no certifica** el número de Courant observado.
 
-**Evidencia a extraer de los registros REALES** de cada caso CFD verificado: mensajes `Courant Number mean: ... max: ...` (o formato real), máximo global de todos los pasos con tiempo de aparición, promedio relevante, evolución en el tiempo; número de correctores, residuos iniciales/finales `p_rgh`, `U`, `h/e`, continuidad, costo CPU/clock y `deltaT` real. **Uva 27-11:** la serie completa `logs/CourantMax_0` de C14 en `25e7cf8cb4a30fb0fe5ece5bd9a2e451815ab232` contiene 10,000 registros, máximo **0.0650864**, etiqueta temporal **2.963 s**, último registro 9.999 s. Es el máximo de la serie publicada, no una comprobación del log nativo íntegro; promedio, evolución gráfica y otras métricas pendientes. [Recálculo](../analysis_results/v15_v16_postpush_20261015/README.md).
+**Evidencia a extraer de los registros REALES** de cada caso CFD verificado: mensajes `Courant Number mean: ... max: ...` (o formato real), máximo global de todos los pasos con tiempo de aparición, promedio relevante, evolución en el tiempo; número de correctores, residuos iniciales/finales `p_rgh`, `U`, `h/e`, continuidad, costo CPU/clock y `deltaT` real. **Uva 27-11:** la serie completa `logs/CourantMax_0` de C14 en `25e7cf8cb4a30fb0fe5ece5bd9a2e451815ab232` contiene 10,000 registros, máximo **0.0650864**, etiqueta temporal **2.963 s**, último registro 9.999 s. Es el máximo de la serie publicada, no una comprobación del log nativo íntegro; promedio, evolución gráfica y otras métricas pendientes. [Recálculo](../Analysis/analysis_results/v15_v16_postpush_20261015/README.md).
 
 En C14: tolerancias configuradas `p_rgh 1e-7`, `U 1e-8`, `h 1e-9` y `e` en molde `1e-6`, con `relTol` regionales variables (metal presión 0.01, velocidad/energía 0.05; arena energía 0.05). No presentar estas tolerancias como residuos efectivamente alcanzados.
 
@@ -91,7 +91,7 @@ En C14: tolerancias configuradas `p_rgh 1e-7`, `U 1e-8`, `h 1e-9` y `e` en molde
 | `C14_topFixedFlux_explicitRef` | **0.10** | `RUN_VERIFIED` y `ANALYSIS_VERIFIED` históricos | Referencia |
 | `C16_phaseRelax025_fromC14` | **0.25** | `EVIDENCE_PUSHED_PRELIMINARY_COMPARISON`; evidencia a 10 s, auditoría completa pendiente | Diseñado para cambiar **únicamente** `constant/metal/fvModels`, conservando Δt fijo y BC de C14 |
 
-**Experimento mínimo — recuperar y auditar primero:** C16 tiene evidencia publicada el 15-10-2026 hasta 10 s; se comprobaron directamente el último registro `logs/Time_0` y la sonda T=1464.22 K en el commit `25e7cf8cb4a30fb0fe5ece5bd9a2e451815ab232`. El [cribado preliminar](../analysis_results/v15_v16_postpush_20261015/README.md) reporta 10,000 pasos, Co máximo 0.0651054, ΔT final +0.03 K, RMSE 0.0201 K y máximo |ΔT| 0.050 K frente a C14. Auditar log final, entradas y campos existentes antes de considerar otra corrida; no repetir CFD automáticamente. Documentar versiones de OpenFOAM y checksums/diffs de todas las entradas para asegurar cambio de una sola variable. **No presentar el cribado preliminar como sensibilidad integral validada.**
+**Experimento mínimo — recuperar y auditar primero:** C16 tiene evidencia publicada el 15-10-2026 hasta 10 s; se comprobaron directamente el último registro `logs/Time_0` y la sonda T=1464.22 K en el commit `25e7cf8cb4a30fb0fe5ece5bd9a2e451815ab232`. El [cribado preliminar](../Analysis/analysis_results/v15_v16_postpush_20261015/README.md) reporta 10,000 pasos, Co máximo 0.0651054, ΔT final +0.03 K, RMSE 0.0201 K y máximo |ΔT| 0.050 K frente a C14. Auditar log final, entradas y campos existentes antes de considerar otra corrida; no repetir CFD automáticamente. Documentar versiones de OpenFOAM y checksums/diffs de todas las entradas para asegurar cambio de una sola variable. **No presentar el cribado preliminar como sensibilidad integral validada.**
 
 **Mayor solidez experimental (opcional, aún sin casos fuente creados):** evaluar al menos un valor menor, por ejemplo 0.05, y uno mayor, por ejemplo 0.50, si el objetivo es mostrar tendencia y no solo una diferencia entre dos casos. Estos **son valores propuestos, no experimentos realizados ni instrucciones de alterar C14/C16 sin control**.
 
@@ -133,18 +133,18 @@ En C14: tolerancias configuradas `p_rgh 1e-7`, `U 1e-8`, `h 1e-9` y `e` en molde
 
 ## Fuentes primarias del repositorio
 
-- [C14 / CASE_NOTES](../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/CASE_NOTES.md)
-- [C14 / system/controlDict](../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/controlDict)
-- [C14 / system/fvSolution raíz](../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/fvSolution)
-- [C14 / system/metal/fvSolution](../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/metal/fvSolution)
-- [C14 / 0/metal/T](../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/0/metal/T)
-- [C14 / 0/mold/T](../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/0/mold/T)
-- [C14 / 0/metal/U](../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/0/metal/U)
-- [C14 / 0/metal/p_rgh](../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/0/metal/p_rgh)
-- [C14 / constant/metal/fvModels](../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/metal/fvModels)
-- [C14 / materiales metal](../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/metal/materials/castIron)
-- [C14 / materiales arena](../cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/mold/materials/silica)
-- [C16 / CASE_NOTES](../cases_controlled_buoyancy/C16_phaseRelax025_fromC14/CASE_NOTES.md)
-- [C16 / phaseChangeSource.relax=0.25](../cases_controlled_buoyancy/C16_phaseRelax025_fromC14/constant/metal/fvModels)
+- [C14 / CASE_NOTES](../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/CASE_NOTES.md)
+- [C14 / system/controlDict](../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/controlDict)
+- [C14 / system/fvSolution raíz](../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/fvSolution)
+- [C14 / system/metal/fvSolution](../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/metal/fvSolution)
+- [C14 / 0/metal/T](../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/0/metal/T)
+- [C14 / 0/mold/T](../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/0/mold/T)
+- [C14 / 0/metal/U](../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/0/metal/U)
+- [C14 / 0/metal/p_rgh](../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/0/metal/p_rgh)
+- [C14 / constant/metal/fvModels](../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/metal/fvModels)
+- [C14 / materiales metal](../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/metal/materials/castIron)
+- [C14 / materiales arena](../Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/mold/materials/silica)
+- [C16 / CASE_NOTES](../Sources/cases_controlled_buoyancy/C16_phaseRelax025_fromC14/CASE_NOTES.md)
+- [C16 / phaseChangeSource.relax=0.25](../Sources/cases_controlled_buoyancy/C16_phaseRelax025_fromC14/constant/metal/fvModels)
 - [3D / resultado de ablación](C3D_02_ABLACION_STL_V2_20261118_ES.md)
 - [3D / referencia del doctor](C3D_02_REFERENCIA_DOCTOR_Y_OPCIONES_MALLADO_20261118_ES.md)

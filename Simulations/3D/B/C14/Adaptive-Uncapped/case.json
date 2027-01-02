@@ -1,0 +1,52 @@
+{
+  "case": "3D/B/C14/Adaptive-Uncapped",
+  "serial": {
+    "first": 0.0,
+    "last": 200.0,
+    "count": 201
+  },
+  "parallel": {
+    "processor0": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "processor1": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "processor2": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "processor3": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "processor4": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "processor5": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "processor6": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    },
+    "processor7": {
+      "first": 0.0,
+      "last": 200.0,
+      "count": 201
+    }
+  },
+  "processor_count": 8,
+  "omitted_inputs": []
+}

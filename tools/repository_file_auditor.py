@@ -76,6 +76,14 @@ def identify(path, custom):
     # OpenFOAM is extensionless by design: classify *structure*, not unknown files.
     # This is an inferred functional group, NEVER a solver verification.
     parts=p.split("/")
+    # Recognize only canonical migrated roots, while retaining historical branches.
+    migrated={
+        "sources":{"cases_3d","cases_buoyancy","cases_controlled_buoyancy","doctor_original","freesurface","thermodynamics","postprimeravance"},
+        "analysis":{"analysis_results","analysis_tools"},
+        "archive":{"cleanproy","backups"},
+    }
+    if len(parts)>1 and parts[1] in migrated.get(parts[0],set()):
+        parts=parts[1:]
     if (parts[0] in {"cases","case","cleanproy","doctor_original","freesurface"} or parts[0].startswith("cases_")) and len(parts)>=2:
         below=parts[1:] if parts[0]=="cleanproy" else parts[2:]
         if not below:
