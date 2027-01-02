@@ -1,0 +1,65 @@
+{
+  "schema": "f1-b14-reference-v1",
+  "classification": "historical_model_input_not_measured",
+  "source_commit": "0ea9cc42b672ac7ceca79200911bbed290781c52",
+  "source_path": "Sources/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/constant/metal/materials/castIron",
+  "source_blob": "f02c654407c54fe70377795893f4fc15bd4dc9b1",
+  "fvModels_blob": "b6e09758dfa0b27253c3a568128ed98091a3b1fe",
+  "rho_table": [
+    [
+      293.15,
+      7200
+    ],
+    [
+      873.15,
+      7050
+    ],
+    [
+      1273.15,
+      6930
+    ],
+    [
+      1423.15,
+      6900
+    ],
+    [
+      1473.15,
+      6820
+    ],
+    [
+      1573.15,
+      6740
+    ],
+    [
+      1773.15,
+      6580
+    ],
+    [
+      1873.15,
+      6500
+    ],
+    [
+      1973.15,
+      6420
+    ],
+    [
+      2073.15,
+      6340
+    ],
+    [
+      2173.15,
+      6260
+    ],
+    [
+      2273.15,
+      6180
+    ]
+  ],
+  "original_table_max_K": 1773.15,
+  "Cp_JkgK": 827,
+  "mu_Pas": 0.0055,
+  "Pr": 0.14,
+  "explicit_buoyancy_beta": 0,
+  "latent_Jkg": 228600,
+  "latent_in_sensible_enthalpy": false
+}

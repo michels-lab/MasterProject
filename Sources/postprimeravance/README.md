@@ -30,3 +30,6 @@ PC laboratorio: 4 worktrees oficiales, 4 duplicados retirados, 19/19 carpetas se
 ## Nomenclatura obligatoria desde 08-12-2026
 
 Consultar [A1/B1/C1/D1 y versiones](NOMENCLATURA_CASOS_ES.md) y [registro JSON](CASE_NAMING.json). Aplicar únicamente a casos nuevos; no mover ni renombrar resultados históricos.
+
+## F1 — 02-01-2027
+Nueva rama oficial `postprimeravance/caso-f-densidad-variable`, [fuente y estado](caso-f/README.md). B14 histórico es referencia, no B1. Instalación local F1 pendiente; el instalador histórico de cuatro casos no se ejecuta ni se modifica en esta entrega.

@@ -34,6 +34,14 @@
       "branch": "postprimeravance/caso-d-recalentamiento",
       "relative_run_root": "runs-postprimeravance/D/D1/v1-recalescencia-cinetica",
       "legacy_source": "Sources/postprimeravance/caso-d"
+    },
+    "F": {
+      "case_id": "F1",
+      "version": "v1",
+      "name": "v1-densidad-variable",
+      "branch": "postprimeravance/caso-f-densidad-variable",
+      "relative_run_root": "runs-postprimeravance/F/F1/v1-densidad-variable",
+      "legacy_source": "Sources/postprimeravance/caso-f"
     }
   }
 }

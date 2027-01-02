@@ -1,3 +1,6 @@
+## 02-01-2027 — F1 aprobado
+F1 desarrolla propiedades variables y continuidad independientemente de A1/B1/C1/D1. Usar su rama y raíz del registro CASE_NAMING; no abrir E1 ni modificar contracción por F1. B14 histórico se conserva. No autoriza CFD ni doble flotación o calor latente.
+
 ## 02-01-2027 — Decisión del investigador: C1 y D1 independientes, integración futura E1
 
 Aplicar el [contrato C–D/E1](docs/CASE_CD_INTEGRATION_CONTRACT_ES.md) y su [registro de decisión](docs/CASE_CD_INTEGRATION_STATUS.json) en todo desarrollo de contracción y recalescencia. Mantener ramas/worktrees C1 y D1 independientes; diseñar interfaz de fases másicas, carbono, tasas y energía común; en futuro modo acoplado D1 es autoridad de fase y C1 de volumen/masa/presión, sin duplicar fuente latente ni cambio de volumen. E1 es reserva conceptual, sin rama ni ejecución aprobadas. No fusionar, cambiar física ni cerrar hitos por esta decisión.

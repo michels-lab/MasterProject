@@ -1,0 +1,64 @@
+{
+  "schema": "f1-status-v1",
+  "date": "2027-01-02",
+  "case": "F1",
+  "stage": 2,
+  "completed": 1,
+  "total": 7,
+  "percent": 14.2857142857,
+  "metric": "proposed operational milestones, not thesis or validation",
+  "gates": [
+    [
+      "F1",
+      "historical B14 reference and provenance",
+      "verified_remote_source_and_manifests"
+    ],
+    [
+      "F2",
+      "property and mass compatibility reference",
+      "candidate_ci_pending"
+    ],
+    [
+      "F3",
+      "isolated native F14 comparison of EOS and mass balance",
+      "pending"
+    ],
+    [
+      "F4",
+      "3D Gmsh controlled pilot",
+      "pending"
+    ],
+    [
+      "F5",
+      "temperature-dependent Cp/k/mu and enthalpy",
+      "pending"
+    ],
+    [
+      "F6",
+      "discretization and energy validation",
+      "pending"
+    ],
+    [
+      "F7",
+      "authentic material and independent QuickCup validation",
+      "pending"
+    ]
+  ],
+  "native_run": false,
+  "physical_validation": false,
+  "reference_runs": [
+    {
+      "sha": "18262a16a19d96decd0b54b39775dd98f28f9a79",
+      "mode": "fixed"
+    },
+    {
+      "sha": "b02ef4a97670ba8b43e05447dcc55b7342edd767",
+      "mode": "adaptive capped"
+    },
+    {
+      "sha": "e066adf90a62988f7b8bd416115055af8d586811",
+      "mode": "adaptive uncapped"
+    }
+  ],
+  "next": "verify CI, then audit actual native continuity and stage controlled 3D Gmsh pilot, not shrinkage"
+}
