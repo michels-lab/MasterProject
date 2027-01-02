@@ -1,0 +1,39 @@
+name: Pinned archived 2D and 3D probe and top flux comparison (NO CFD)
+on:
+  push:
+    branches: [main]
+    paths: ['tools/archived_probe_campaign.py','tools/archived_probe_manifest.json','.github/workflows/archived-probe-campaign.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archived:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: Retrieve only pinned text blobs, not binary archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json,os,subprocess,base64
+          from pathlib import Path
+          root=Path('/tmp/archived-probes')
+          m=json.loads(Path('tools/archived_probe_manifest.json').read_text())
+          for name,c in m['cases'].items():
+              d=root/name;d.mkdir(parents=True)
+              for key,meta in c['files'].items():
+                  endpoint='repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/'+meta['path']
+                  raw=subprocess.check_output(['gh','api','--method','GET',endpoint,'-f','ref='+c['sha']])
+                  obj=json.loads(raw)
+                  assert obj['sha']==meta['blob_sha'] and obj['encoding']=='base64'
+                  (d/key).write_bytes(base64.b64decode(obj['content']))
+          PY
+      - run: python3 tools/archived_probe_campaign.py --manifest tools/archived_probe_manifest.json --source /tmp/archived-probes --out /tmp/archived-probe-analysis
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archived-probe-analysis
+          path: /tmp/archived-probe-analysis
+          if-no-files-found: error

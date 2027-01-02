@@ -1,0 +1,225 @@
+{
+  "scope": "pinned saved preview, 0.1s, not native solver clock; central nominal 20 mm height across geometry",
+  "cases": {
+    "A-fixed": {
+      "sha": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
+      "geometry": "3D",
+      "files": {
+        "T": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/T",
+          "blob_sha": "4e33300418b9eb884a37f0076ee6f20aef5b3b23"
+        },
+        "rho": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/rho",
+          "blob_sha": "b8efcd7e961a4406069cd19199a5b88c84b9dfb6"
+        },
+        "alphaL": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/phaseChangeSource:alpha1",
+          "blob_sha": "c5ef46bc6ceb8ecfadaf4edfb425d92565635919"
+        },
+        "phi": {
+          "path": "analysis_preview/postProcessing/metal/metalTopPhiSum/0/surfaceFieldValue.dat",
+          "blob_sha": "65324fb1983dd752b53aa64c46ca117341bc22f0"
+        }
+      }
+    },
+    "B-fixed": {
+      "sha": "6b012725c860c16cbe3a72cfe7c4a57a6824685c",
+      "geometry": "3D",
+      "files": {
+        "T": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/T",
+          "blob_sha": "75557f41cba695bb103f985f5c2e2be3db9ad735"
+        },
+        "rho": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/rho",
+          "blob_sha": "b8efcd7e961a4406069cd19199a5b88c84b9dfb6"
+        },
+        "alphaL": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/phaseChangeSource:alpha1",
+          "blob_sha": "82cfc15056dfc06fdeb0055d3ad2fde9335cfcda"
+        },
+        "phi": {
+          "path": "analysis_preview/postProcessing/metal/metalTopPhiSum/0/surfaceFieldValue.dat",
+          "blob_sha": "0b1d753992723c91f77e0e5ca950e694351aa85c"
+        }
+      }
+    },
+    "B-adaptive-capped": {
+      "sha": "e763cdd5debb16177071be4016b66049266bdc79",
+      "geometry": "3D",
+      "files": {
+        "T": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/T",
+          "blob_sha": "6a38e3b9d6799ce660cfb299e257758d41f675ad"
+        },
+        "rho": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/rho",
+          "blob_sha": "b8efcd7e961a4406069cd19199a5b88c84b9dfb6"
+        },
+        "alphaL": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/phaseChangeSource:alpha1",
+          "blob_sha": "221ed3a0909045a8707e99ca8c9648cbba910130"
+        },
+        "phi": {
+          "path": "analysis_preview/postProcessing/metal/metalTopPhiSum/0/surfaceFieldValue.dat",
+          "blob_sha": "0b1d753992723c91f77e0e5ca950e694351aa85c"
+        }
+      }
+    },
+    "B-adaptive-uncapped": {
+      "sha": "d416a79f30ca3fa66db00bfc215af59e4855e2f8",
+      "geometry": "3D",
+      "files": {
+        "T": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/T",
+          "blob_sha": "cbb757ad96239919de47d259dc827bc3d7fcbb2e"
+        },
+        "rho": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/rho",
+          "blob_sha": "b8efcd7e961a4406069cd19199a5b88c84b9dfb6"
+        },
+        "alphaL": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/phaseChangeSource:alpha1",
+          "blob_sha": "0bf4e56c48a5a3ffbd782a318c16ee25f249cb32"
+        },
+        "phi": {
+          "path": "analysis_preview/postProcessing/metal/metalTopPhiSum/0/surfaceFieldValue.dat",
+          "blob_sha": "0b1d753992723c91f77e0e5ca950e694351aa85c"
+        }
+      }
+    },
+    "C14-2D-fixed": {
+      "sha": "f2b4b1901bcde5f22f6625e3554244235b137ea7",
+      "geometry": "2D",
+      "files": {
+        "T": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/T",
+          "blob_sha": "9ebd9c440a213f0335320afbf023a7b66c0720bb"
+        },
+        "rho": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/rho",
+          "blob_sha": "38e602789bf9281c94ca65ec2f9043f9d6cceb02"
+        },
+        "alphaL": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/phaseChangeSource:alpha1",
+          "blob_sha": "0a76799e549ef19467d18beb755d0aba512242cc"
+        },
+        "phi": {
+          "path": "analysis_preview/postProcessing/metal/metalTopPhiSum/0/surfaceFieldValue.dat",
+          "blob_sha": "92ac3337f999b2d10fccdd65493b7bd38c44e0ff"
+        }
+      }
+    },
+    "B14-2D-fixed": {
+      "sha": "18262a16a19d96decd0b54b39775dd98f28f9a79",
+      "geometry": "2D",
+      "files": {
+        "T": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/T",
+          "blob_sha": "358acbe4dc1972332018927613f1636f46d1e406"
+        },
+        "rho": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/rho",
+          "blob_sha": "56f63ffa89cfbfda4ab0261b398044adcbad1d99"
+        },
+        "alphaL": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/phaseChangeSource:alpha1",
+          "blob_sha": "968e25cb0af2dca00db5ae30fceaa0dd25a6acbc"
+        },
+        "phi": {
+          "path": "analysis_preview/postProcessing/metal/metalTopPhiSum/0/surfaceFieldValue.dat",
+          "blob_sha": "e6283ff4647cbf320ff7a340d23a16953a751dfe"
+        }
+      }
+    },
+    "C14-2D-adaptive-MPI": {
+      "sha": "3dbcbee41095d42b38b7b4c3dab46ea7bfee3da6",
+      "geometry": "2D",
+      "files": {
+        "T": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/T",
+          "blob_sha": "10a7d66bada8fdd3ce02d9b1893d64e288b51ce6"
+        },
+        "rho": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/rho",
+          "blob_sha": "38e602789bf9281c94ca65ec2f9043f9d6cceb02"
+        },
+        "alphaL": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/phaseChangeSource:alpha1",
+          "blob_sha": "653066fd027a2480a0790fd2fe5a3c6c937df85b"
+        },
+        "phi": {
+          "path": "analysis_preview/postProcessing/metal/metalTopPhiSum/0/surfaceFieldValue.dat",
+          "blob_sha": "92ac3337f999b2d10fccdd65493b7bd38c44e0ff"
+        }
+      }
+    },
+    "C14-2D-adaptive-serial": {
+      "sha": "936e890789d0037b199cb13eda9b9222ca425b1e",
+      "geometry": "2D",
+      "files": {
+        "T": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/T",
+          "blob_sha": "298e611e002f93ab2f97fa19920e63c5cc9d8ba1"
+        },
+        "rho": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/rho",
+          "blob_sha": "38e602789bf9281c94ca65ec2f9043f9d6cceb02"
+        },
+        "alphaL": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/phaseChangeSource:alpha1",
+          "blob_sha": "0bf2c85c25f2cba4a5a15793004c39310790787b"
+        },
+        "phi": {
+          "path": "analysis_preview/postProcessing/metal/metalTopPhiSum/0/surfaceFieldValue.dat",
+          "blob_sha": "92ac3337f999b2d10fccdd65493b7bd38c44e0ff"
+        }
+      }
+    },
+    "B14-2D-adaptive-capped": {
+      "sha": "b02ef4a97670ba8b43e05447dcc55b7342edd767",
+      "geometry": "2D",
+      "files": {
+        "T": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/T",
+          "blob_sha": "686afbae5228bf07ca95ae7f77f6afa210aba4e8"
+        },
+        "rho": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/rho",
+          "blob_sha": "4231008023a98821d5cf33512297c284a0e843d5"
+        },
+        "alphaL": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/phaseChangeSource:alpha1",
+          "blob_sha": "cfbd6173e7893535e7ca1b0be3f4962ca07a1d78"
+        },
+        "phi": {
+          "path": "analysis_preview/postProcessing/metal/metalTopPhiSum/0/surfaceFieldValue.dat",
+          "blob_sha": "ff7799496419979f2ce33e8dd142108202cb00bf"
+        }
+      }
+    },
+    "B14-2D-adaptive-uncapped": {
+      "sha": "e066adf90a62988f7b8bd416115055af8d586811",
+      "geometry": "2D",
+      "files": {
+        "T": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/T",
+          "blob_sha": "94df2edff6a6eb292847d0ce2d2d78f7dbf20701"
+        },
+        "rho": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/rho",
+          "blob_sha": "bed71a304d802b07dbc2527f7e2f4a0d7cf9d781"
+        },
+        "alphaL": {
+          "path": "analysis_preview/postProcessing/metal/temperatureProbe/0/phaseChangeSource:alpha1",
+          "blob_sha": "14c179f2c9b302aee9d92d2b15a31bedee9a428a"
+        },
+        "phi": {
+          "path": "analysis_preview/postProcessing/metal/metalTopPhiSum/0/surfaceFieldValue.dat",
+          "blob_sha": "f255a9cf3c5296d36accadcc5c08a9e8a1116811"
+        }
+      }
+    }
+  }
+}
