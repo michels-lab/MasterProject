@@ -53,6 +53,8 @@ jobs:
           /tmp/d5-cht-flow /tmp/d5-cht-sensitivity-cells.csv sensitivity | tee /tmp/d5-cht-sensitivity-metrics.csv
           python3 test_d1_matched_sensitivity.py
           python3 d1_matched_sensitivity.py /tmp/d5-cht-flow-cells.csv /tmp/d5-cht-sensitivity-cells.csv --out /tmp/d5-matched-sensitivity
+          /tmp/d5-cht-flow /tmp/d5-cht-refine-cells.csv refine | tee /tmp/d5-cht-refine-metrics.csv
+          python3 d1_separate_refinement.py /tmp/d5-cht-refine-cells.csv --out /tmp/d5-separated-refinement
           python3 test_fluid_fixture.py
           python3 -m py_compile run_d1_native.py
           python3 test_material_receipt.py
@@ -102,4 +104,7 @@ jobs:
             /tmp/d5-cht-sensitivity-cells.csv
             /tmp/d5-cht-sensitivity-metrics.csv
             /tmp/d5-matched-sensitivity/
+            /tmp/d5-cht-refine-cells.csv
+            /tmp/d5-cht-refine-metrics.csv
+            /tmp/d5-separated-refinement/
           if-no-files-found: error

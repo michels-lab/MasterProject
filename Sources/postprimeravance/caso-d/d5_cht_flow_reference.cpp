@@ -98,6 +98,12 @@ int main(int argc,char** argv){
     if(argc==2){
         for(int n:{8,16,32}){const double dt=.2/n;solve(n,dt,true,true,out);solve(n,dt,false,true,out);}
         solve(16,.0125,true,false,out);
+    }else if(std::string(argv[2])=="refine"){
+        // Separate spatial and temporal effects at the same physical coordinates.
+        for(int n:{8,16,32,64})solve(n,.003125,true,true,out,base,"space_"+std::to_string(n));
+        solve(16,.0125,true,true,out,base,"time_coarse");
+        solve(16,.00625,true,true,out,base,"time_mid");
+        solve(16,.0015625,true,true,out,base,"time_fine");
     }else{
         need(std::string(argv[2])=="sensitivity","unknown campaign mode");
         solve(16,.0125,true,true,out,base,"baseline");

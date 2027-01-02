@@ -42,3 +42,7 @@ Three physical positions are interpolated inside cell-centre support only; all v
 ## Native spatial instrumentation adapter
 
 `d1_native_spatial.py --case CASE --config CONFIG.json --out FRESH_EXTERNAL_DIRECTORY` reuses `tools/thermal_probe_native.py` for static metal-only C/V geometry and fixed probes. The JSON must declare `model_name`, `phase_capacities`, mass basis, derived `model:alpha1`, explicit native states or schedule, mapping radius, and candidate support. All analyzed saved states must contain T, fGamma, fEutectic, alpha1 and three source fields; start at the first complete saved state if the initial directory lacks derived source fields. Actual mesh provenance and C/V ordering remain operator requirements. A sampled source is instantaneous and cannot be integrated through unsaved solver steps; no native event causal certificate is inferred from coincident saved positive rate and source. No CFD or physical placement.
+
+## Separated refinement after sensitivity finding
+
+The `refine` mode holds dt=.003125 s for 8/16/32/64 cells and holds 16 cells for dt=.0125/.00625/.003125/.0015625 s. The common 16-cell .003125 case is reused. All three physical probes are compared against the finest discrete comparator separately, including event amplitudes and phase timing. No threshold-based closure or claim of asymptotic convergence is made. The preceding measured mesh/time differences exceed the explored parameter effects; do not calibrate them away.

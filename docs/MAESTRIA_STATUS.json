@@ -1006,15 +1006,30 @@
     "matched_cht_sensitivity_20270102": {
       "scope": "three matched fixed physical coordinates, 3 active refinements and control, 13 one-factor kinetic CHT variants with fixed flow and geometry",
       "source_base": "43fb61740470b0a57c5bda2974e0b97ffc9fa075",
-      "ci": "pending exact commit",
+      "ci": "success",
       "physical_validation": false,
-      "milestones_changed": false
+      "milestones_changed": false,
+      "source_sha": "ee56f3ca13694f01b86aa25b7a4357926b0938f1",
+      "run_id": 53290687725,
+      "job_id": 165034190211,
+      "coarse_rmse_K": 38.12923644727727,
+      "medium_rmse_K": 15.830402071748674,
+      "sensitivity_max_rmse_K": 1.4770802072179152,
+      "sensitivity_max_rise_change_K": 1.385249630610133
     },
     "native_spatial_adapter_20270102": {
       "scope": "D1 native static field adapter with actual C/V, mass fraction identity, phase-specific source identity, fixed-probe common engine, irregular clock derivatives and source maxima VTK",
       "source_base": "ee56f3ca13694f01b86aa25b7a4357926b0938f1",
       "ci": "pending exact commit",
       "native_run": false,
+      "physical_validation": false,
+      "milestones_changed": false
+    },
+    "separated_refinement_20270102": {
+      "scope": "four meshes at dt=.003125 s and four time steps on 16 cells, seven unique variants, same three physical probes and sampled event metrics",
+      "source_base": "80c4e6c8c3867a40e161da88bcb36090d6d701de",
+      "ci": "pending exact commit",
+      "mesh_independence": false,
       "physical_validation": false,
       "milestones_changed": false
     }

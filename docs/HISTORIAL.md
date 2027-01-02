@@ -329,3 +329,6 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 
 
 > **02-01-2027 — D1 instrumentación nativa:** adaptador de campos ASCII reales con C/V, malla fija, fracciones másicas y fuentes gamma/eutéctica explícitas. Reutiliza motor común, valida identidades, deriva con reloj no uniforme y exporta máximos y mapas VTK. Prueba integral con archivos sintéticos y contraprueba de partición de calor con suma idéntica. No integra fuente puntual sobre intervalos de salida dispersos. CI pendiente; D5 4/8=50%.
+
+
+> **02-01-2027 — D1 refinamiento separado:** sensibilidad previa PASS; diferencias discretas 38.13 K / 15.83 K superan sensibilidad cinética 1.48 K en las sondas. Nueva campaña separa cuatro mallas a dt fijo y cuatro dt en 16 celdas (siete variantes únicas), con comparación homologada. CI pendiente; sin independencia ni calibración, D5 4/8=50%.
