@@ -14,3 +14,7 @@ C++14 (same language generation as F14 wmake): g++ -std=c++14 -O2 -Wall -Wextra 
 
 ## Native candidate contract
 caseDFluidRecalescence.C is an uncompiled candidate against actual F14 fluid/thermophysicalPredictor, fvmDdt/fvmDiv and fvModel interfaces. Ten MUST_READ/AUTO_WRITE fields named model:gammaM0..3, eutecticM0..3, fGamma, fEutectic; alpha1 and latentRate are derived. Require fixed density, stationary serial closed domain, no coupled mass patches, no dynamic mesh, no second latent source, sensible thermodynamic properties, Euler and Gauss upwind, documented Cu and epsilon. No physical default parameters. Repeat outer corrections from previous-time snapshot, actual rho/phi; do not use until native compile, isolated fluid benchmark, pressure-flux timing, momentum/energy conservation, restart and negative gates pass. A/B/C and existing D0/D1 sources unchanged.
+
+## Analytic transport convergence control
+
+`test_d5_transport_convergence.cpp` compares a transported sinusoidal phase inventory to the exact semidiscrete periodic-upwind solution at fixed mesh and to continuum advection under coupled mesh/time refinement. Constant-temperature two-population mixtures above equilibrium have no reaction; all steps must preserve phase mass, sensible-minus-latent inventory and temperature. The resulting CSV separates backward Euler time error from upwind spatial diffusion. It is a verification of the transport kernel only, not native CFD, material calibration or mesh independence of QuickCup.

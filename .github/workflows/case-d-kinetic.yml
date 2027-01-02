@@ -41,6 +41,8 @@ jobs:
           python3 thermal_probe_reference.py /tmp/case-d-spatial-reference --out /tmp/case-d-thermal-probes
           g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic test_fluidTransport.cpp -o /tmp/case-d-fluid-transport
           /tmp/case-d-fluid-transport
+          g++ -std=c++14 -O2 -Wall -Wextra -Werror -pedantic test_d5_transport_convergence.cpp -o /tmp/d5-convergence
+          /tmp/d5-convergence | tee /tmp/d5-transport-convergence.csv
           python3 test_fluid_fixture.py
           python3 -m py_compile run_d1_native.py
           python3 test_material_receipt.py
@@ -80,4 +82,5 @@ jobs:
           path: |
             /tmp/d1-model-review-results/
             /tmp/case-d-thermal-probes/
+            /tmp/d5-transport-convergence.csv
           if-no-files-found: error
