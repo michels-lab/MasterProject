@@ -5,7 +5,7 @@ No file is auto-deleted or declared unused.
 
 ## Coverage
 
-Tracked: 43548; classified: 43543; readable documents: 289; above read cap: 1; findings: 574.
+Tracked: 43552; classified: 43547; readable documents: 289; above read cap: 1; findings: 547.
 
 ## File roles
 
@@ -14,7 +14,7 @@ Tracked: 43548; classified: 43543; readable documents: 289; above read cap: 1; f
 | agent | 9 |
 | analysis_tool | 1 |
 | bitacora | 7 |
-| config | 46 |
+| config | 47 |
 | data | 43 |
 | document | 235 |
 | index | 48 |
@@ -23,44 +23,17 @@ Tracked: 43548; classified: 43543; readable documents: 289; above read cap: 1; f
 | simulation_input | 2683 |
 | simulation_log | 3264 |
 | simulation_output | 36203 |
-| source | 187 |
-| test | 87 |
+| source | 188 |
+| test | 88 |
 | text_metadata | 1 |
 | unknown | 545 |
 | web_ui | 1 |
-| workflow | 41 |
+| workflow | 42 |
 
 ## Findings (human review required)
 
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/A/B14/README.md: Missing: Simulations/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef. Next: Fix link or restore target (ID f57369f4378c9968)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/A/B14/README.md: Missing: Simulations/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics. Next: Fix link or restore target (ID 1f6d0bfd34f199f7)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/A/B14/README.md: Missing: Simulations/tools/prepare_campaign_200s.py. Next: Fix link or restore target (ID 7fd45adb56744238)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/A/B14/README.md: Missing: Simulations/tools/run_adaptive_mpi_campaign.py. Next: Fix link or restore target (ID 21daeddfac2117ed)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/A/B14/README.md: Missing: Simulations/tools/run_lab_fixed_mpi8.py. Next: Fix link or restore target (ID f90c11c1a61db7b9)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/A/C14/README.md: Missing: Simulations/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef. Next: Fix link or restore target (ID c5ca5a760904acce)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/A/C14/README.md: Missing: Simulations/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics. Next: Fix link or restore target (ID 1f25bcc98faeeb57)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/A/C14/README.md: Missing: Simulations/tools/prepare_campaign_200s.py. Next: Fix link or restore target (ID 14afd861bdbe8375)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/A/C14/README.md: Missing: Simulations/tools/run_adaptive_mpi_campaign.py. Next: Fix link or restore target (ID 1f296916f7741e0c)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/A/C14/README.md: Missing: Simulations/tools/run_lab_fixed_mpi8.py. Next: Fix link or restore target (ID d426f83c5d4a7644)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/B/B14/README.md: Missing: Simulations/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef. Next: Fix link or restore target (ID 73aa2e153dc266fa)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/B/B14/README.md: Missing: Simulations/cases_3d/C3D_05_step_gmsh_conformal/c14_physics. Next: Fix link or restore target (ID 0ee43973a520b9a3)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/B/B14/README.md: Missing: Simulations/tools/prepare_campaign_200s.py. Next: Fix link or restore target (ID 8b46bd083c8d668c)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/B/B14/README.md: Missing: Simulations/tools/run_adaptive_mpi_campaign.py. Next: Fix link or restore target (ID 2f7a6b7b99f45b6f)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/B/B14/README.md: Missing: Simulations/tools/run_lab_fixed_mpi8.py. Next: Fix link or restore target (ID 5744e5cdb1773cc4)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/B/C14/README.md: Missing: Simulations/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef. Next: Fix link or restore target (ID 82122d5d30febff4)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/B/C14/README.md: Missing: Simulations/cases_3d/C3D_05_step_gmsh_conformal/c14_physics. Next: Fix link or restore target (ID 0c3c536f3ab77962)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/B/C14/README.md: Missing: Simulations/tools/prepare_campaign_200s.py. Next: Fix link or restore target (ID 1dbd69f25693873d)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/B/C14/README.md: Missing: Simulations/tools/run_adaptive_mpi_campaign.py. Next: Fix link or restore target (ID c64bacf8b74e8b5b)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** Simulations/3D/B/C14/README.md: Missing: Simulations/tools/run_lab_fixed_mpi8.py. Next: Fix link or restore target (ID 0558b3d764e56483)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: docs/granada/scripts/run_t0_granada.py. Next: Fix link or restore target (ID 7d85a3c81dba8e2e)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
-- **CONFIRMED / BROKEN_RELATIVE_LINK** docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md: Missing: outside-repo. Next: Fix link or restore target (ID 2fa56a22be90f045)
-- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 13 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .gitignore, Simulations/2D/B14/Adaptive-Capped/case.json, Simulations/2D/B14/Adaptive-Uncapped/case.json, Simulations/2D/C14/Adaptive-Capped/case.json, Simulations/2D/C14/Adaptive-Uncapped/case.json. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID eba79cd7eb0fdf1e)
-- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 13 implementation/config paths changed since this log's last commit; examples: .github/workflows/project-delivery-contract.yml, .gitignore, Simulations/2D/B14/Adaptive-Capped/case.json, Simulations/2D/B14/Adaptive-Uncapped/case.json, Simulations/2D/C14/Adaptive-Capped/case.json, Simulations/2D/C14/Adaptive-Uncapped/case.json. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID b17ce5df8cb06b66)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_EN.md: 38 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID e7c8536eaf96a1bd)
+- **REVIEW / POTENTIAL_UNLOGGED_CHANGES** PROJECT_AUDIT_LOG_ES.md: 38 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml. Next: Inspect diffs and reconcile only meaningful decisions/results in the canonical log (ID 2899ede82878ecdb)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/cellToRegion: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 64db550b4d83bc45)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/metal/CoCell: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 7da9adcf03eaab44)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Capped/0/metal/T: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 3c210205152f7997)
@@ -152,7 +125,34 @@ Tracked: 43548; classified: 43543; readable documents: 289; above read cap: 1; f
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/magGradT: No reliable purpose category from path. Next: Declare role after reviewing usage (ID eb2dc7a8f30ffa67)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/magPRghAcceleration: No reliable purpose category from path. Next: Declare role after reviewing usage (ID a8daaef0518265c6)
 - **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/magPhaseChangeBuoyancyAcceleration: No reliable purpose category from path. Next: Declare role after reviewing usage (ID ded59350d8bc5c18)
-Remaining 454 in complete JSON.
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/magPhaseChangeDarcyAcceleration: No reliable purpose category from path. Next: Declare role after reviewing usage (ID c4e2faf7238c5181)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/magSqrDevGradU: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 39c09f98544ec61e)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/nut: No reliable purpose category from path. Next: Declare role after reviewing usage (ID d82fc9b20003a4cc)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/omega: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 4f3d1b968841b7c0)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/p: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 87754cba3d24ca99)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/pRghAcceleration: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 08cda5e91c2718c0)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/p_rgh: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 283f4fef840603e3)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeBuoyancyAcceleration: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 54f18b36be3b6229)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeBuoyancySu: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 06958fced71eef43)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeDarcyAcceleration: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 637c216f36cfacf0)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeDarcyCoeff: No reliable purpose category from path. Next: Declare role after reviewing usage (ID fdfa418426ea5603)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeDarcySp: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 84862854b6446347)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeDragToBuoyancy: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 027243affe039089)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeDragToPressure: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 082679507e443379)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeModelDeltaT: No reliable purpose category from path. Next: Declare role after reviewing usage (ID cf443fc11a0bd8b9)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeSolidFraction: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 4e14ebe4e8d9c886)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/phaseChangeSource:alpha1: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 2a65bdd684d812c4)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/solidificationRate: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 73fdb9c0567e13e5)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/metal/vorticity: No reliable purpose category from path. Next: Declare role after reviewing usage (ID c4d38df4825fc2f5)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/0/mold/T: No reliable purpose category from path. Next: Declare role after reviewing usage (ID ed322822fe7fcb98)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/constant/cellToRegion: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 72de127aab88e628)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/constant/metal/fvModels: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 8ca98cab60cba75d)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/constant/metal/g: No reliable purpose category from path. Next: Declare role after reviewing usage (ID efd9ef21d55cd7f1)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/constant/metal/materials/castIron: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 0469152151414113)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/constant/metal/momentumTransport: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 2d749fea1d3c8a16)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/constant/metal/pRef: No reliable purpose category from path. Next: Declare role after reviewing usage (ID 614f7c1d6751bdab)
+- **REVIEW / UNKNOWN_PURPOSE** Simulations/2D/B14/Adaptive-Uncapped/constant/metal/physicalProperties: No reliable purpose category from path. Next: Declare role after reviewing usage (ID e86824cb7bc0839e)
+Remaining 427 in complete JSON.
 
 Complete path → purpose/role/certainty list lives in FILE_GOVERNANCE.json. SUMMARY.json has counts only for master polling.
 A dated file, duplicate, or suspicious name is an **investigation candidate**, not unwanted material.

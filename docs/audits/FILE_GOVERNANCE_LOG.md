@@ -3533,3 +3533,23 @@ Automatic evidence deltas, pending human triage. No deletion authority.
 - NEW additional items: 47 (full before/after evidence remains in Git history).
 - NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID 844d8ad0a736b767).
 - NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID a74d9e56db1cc1ba).
+
+## 2027-01-02 06:36 UTC
+
+- All tracked 43552; findings 547; inventory 1c70235aa6f7; evidence b2a54f120fef. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 2 NEW; 24 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 42713 new paths, 42709 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 2899ede82878ecdb).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID e7c8536eaf96a1bd).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 0558b3d764e56483).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 0c3c536f3ab77962).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 0ee43973a520b9a3).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 14afd861bdbe8375).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/C14/README.md` (ID 1dbd69f25693873d).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 1f25bcc98faeeb57).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/A/C14/README.md` (ID 1f296916f7741e0c).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/A/B14/README.md` (ID 1f6d0bfd34f199f7).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/A/B14/README.md` (ID 21daeddfac2117ed).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 2f7a6b7b99f45b6f).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md` (ID 2fa56a22be90f045).
+- NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 5744e5cdb1773cc4).
+- NO_LONGER_DETECTED additional items: 12 (full before/after evidence remains in Git history).
