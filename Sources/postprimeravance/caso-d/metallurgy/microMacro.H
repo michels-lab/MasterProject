@@ -102,7 +102,9 @@ inline Reaction reactAtLiquidus(const Material& p,const MicroState& old,double T
 }
 inline Reaction react(const Material& p,const MicroState& old,double T,double dt){
     const double cl=old.liquid>1e-14?liquidCarbon(old):p.carbonEutectic;
-    return reactAtLiquidus(p,old,T,dt,p.eutecticK+p.liquidusSlope*(p.carbonEutectic-cl));
+    // check() in reactAtLiquidus still rejects compositions outside its domain.
+    // At the eutectic endpoint, suppress only the roundoff-induced negative slope term.
+    return reactAtLiquidus(p,old,T,dt,p.eutecticK+p.liquidusSlope*std::max(0.,p.carbonEutectic-cl));
 }
 }
 #endif

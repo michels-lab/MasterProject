@@ -6,6 +6,15 @@ int main(){
     auto p=synthetic();
     PhaseDiagram linear(0.02,1400.,{{.035,1500.,.5,.5},{.039,1450.,.5,.5},{.043,1400.,.5,.5}},"synthetic linear hypothesis");
     PhaseDiagram curved(0.02,1400.,{{.035,1500.,.4,.55},{.039,1465.,.45,.5},{.043,1400.,.5,.45}},"synthetic perturbation");
+    // Admissible roundoff slightly above the eutectic composition must not
+    // trigger a false liquidus failure; a real domain violation still fails.
+    auto edge=initial(p);edge.liquid=p.carbon0/(p.carbonEutectic+1e-14);
+    edge.primary=1-edge.liquid;
+    auto endpoint=react(p,edge,1390.,.005);
+    close(carbon(endpoint.state),p.carbon0,2e-11,"endpoint roundoff");
+    auto invalid=edge;invalid.liquid=p.carbon0/(p.carbonEutectic+1e-6);invalid.primary=1-invalid.liquid;
+    bool domainRejected=false;try{react(p,invalid,1390.,.005);}catch(const std::invalid_argument&){domainRejected=true;}
+    require(domainRejected,"real eutectic domain violation rejected");
     auto a=initial(p),b=a,c=a;double Ta=1510.,Tb=Ta,Tc=Ta,maxDiff=0;
     for(int i=0;i<20000;i++){
         auto x=react(p,a,Ta,.005),y=reactV2(p,linear,.02,b,Tb,.005),z=reactV2(p,curved,.02,c,Tc,.005);

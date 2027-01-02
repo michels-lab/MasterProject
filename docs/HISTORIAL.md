@@ -342,3 +342,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 > **02-01-2027 — D1 Granada:** candidato fvModel M3 sólido estacionario con 15 estados persistentes y fuente por fase; caché de evaluación gruesa en subdivisión izquierda, regresión de equivalencia exacta. Sin compilación nativa ni CFD. 4/8 hitos.
 
 > **02-01-2027 — D1 M3 segunda generación:** diagrama hipoeutéctico tabulado por corte nominal Si, coeficientes de partición dependientes de C líquido, no extrapolación, intercambio conservativo de dos celdas y fixture sólido de 15 estados. CI anterior PASS: M3 87150→73125 evaluaciones, identidad exacta. Nuevo banco sintético pendiente; sin JMatPro, Si transportado ni CFD. 4/8 hitos.
+
+> **02-01-2027 — D1 regresión:** CI 53296488874 rechazó redondeo en extremo eutéctico introducido por refactor; se limita el término lineal en el extremo manteniendo validación de composición y se prueba rechazo de violación real. CI nueva pendiente; no CFD.
