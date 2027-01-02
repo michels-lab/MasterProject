@@ -40,7 +40,7 @@ def source_snapshot(case,region,states,fields):
     names={}
     def add(p):
         require(not p.is_symlink() and p.is_file(),"missing or redirected native source "+str(p))
-        require(p.resolve().is_relative_to(case),"native source escapes case")
+        require(p.resolve().is_relative_to(case) and all(not q.is_symlink() for q in p.parents if q!=case and q.is_relative_to(case)),"native source escapes case or uses symlink ancestor")
         names[str(p.relative_to(case))]=digest(p)
     def actual(p):
         found=[q for q in (p,p.with_name(p.name+".gz")) if q.exists() or q.is_symlink()]
@@ -53,6 +53,12 @@ def source_snapshot(case,region,states,fields):
             require(not p.is_symlink(),"redirected mesh source")
             if p.is_file():add(p)
     add(case/"system/controlDict")
+    # Hash dictionaries/materials and constant geometry, not only selected mesh arrays.
+    for folder in (case/"system",case/"constant"):
+        require(folder.is_dir() and not folder.is_symlink(),"missing or redirected native dictionary root")
+        for p in sorted(folder.rglob("*")):
+            require(not p.is_symlink(),"redirected native dictionary input")
+            if p.is_file():add(p)
     root=case/"constant"/region/"polyMesh" if region else case/"constant/polyMesh"
     require(root.is_dir(),"missing constant mesh")
     mesh(root)
