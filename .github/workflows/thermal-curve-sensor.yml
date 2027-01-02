@@ -1,0 +1,19 @@
+name: Cross-case thermal curves and sensor response (NO CFD)
+on:
+  push:
+    branches: [main]
+    paths: ['tools/thermal_curve_sensor.py','tools/test_thermal_curve_sensor.py','tools/compare_saved_energy_campaigns.py','reports/c14-energy/**','.github/workflows/thermal-curve-sensor.yml']
+  workflow_dispatch:
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 tools/test_thermal_curve_sensor.py
+          python3 tools/compare_saved_energy_campaigns.py reports/c14-energy --out /tmp/energy-campaigns
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparative-energy
+          path: /tmp/energy-campaigns
+          if-no-files-found: error

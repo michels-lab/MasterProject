@@ -317,3 +317,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 
 
 > **02-01-2027 — F1 densidad variable:** investigador aprueba rama independiente; referencia B14 2D, tabla histórica y límites de procedencia, diagnóstico conservativo 0D candidato. Sin nuevo CFD, propiedades medidas ni modificación de A/B/C/D. Etapa 2/7, 1/7 hitos operativos de referencia; CI pendiente.
+
+> **02-01-2027 — Granada transversal A/B/D/F:** comparador de curvas en coordenadas y ventana comunes, respuesta de sensor de primer orden y exportación XY, contraste de diez diagnósticos energéticos publicados sin llamarlos cierre discreto. CI pendiente; sin CFD ni selección física.
