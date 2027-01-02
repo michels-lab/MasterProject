@@ -338,5 +338,20 @@
     "ci": "success",
     "tests": 6,
     "scope": "all registered worktrees, nested repo path, no overwrite, initial/restart hash snapshots, no native execution"
+  },
+  "transport_analytic_convergence_20270102": {
+    "scope": "standalone C++14 fixed-density closed graph; no native CFD",
+    "source_sha": "be81744672e44af7d34782364dd2ab5aaf7c38de",
+    "run_id": 53284624773,
+    "job_id": 165015020523,
+    "temporal_order_finest": 0.985240233183289,
+    "space_time_order_finest": 0.917130064801068,
+    "max_phase_mass_error_kg": 1.16215630868721e-15,
+    "max_enthalpy_inventory_error_J": 1.31549313664436e-8,
+    "max_temperature_error_K": 1.75077730091289e-11,
+    "synthetic_latent_release_J": 0,
+    "physical_validation": false,
+    "milestones_changed": false,
+    "report": "Sources/postprimeravance/caso-d/d5_transport_convergence.csv"
   }
 }
