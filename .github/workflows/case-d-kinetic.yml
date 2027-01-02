@@ -17,6 +17,8 @@ jobs:
         run: |
           set -Eeuo pipefail
           cd Sources/postprimeravance/caso-d
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic metallurgy/test_models.cpp -o /tmp/metallurgy-core
+          /tmp/metallurgy-core
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic test_kinetics.cpp -o /tmp/test_case_d
           /tmp/test_case_d
           python3 smoke_native.py --reference-only

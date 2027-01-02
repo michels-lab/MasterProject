@@ -456,5 +456,13 @@
     "direct_interface_flux_verified": false,
     "physical_validation": false,
     "milestones_changed": false
+  },
+  "metallurgy_comparison_20270102": {
+    "scope": "independent comparative metallurgy 0D laboratory, M0 local Foundation14 update, M1 synthetic enthalpy, M2 preserved D1, M3 reduced carbon-conservative hypothesis",
+    "source_base": "75cd161ed2459ec057725b5bbb41947c17ffeb93",
+    "ci": "pending exact commit",
+    "native_cfd": false,
+    "physical_validation": false,
+    "milestones_changed": false
   }
 }

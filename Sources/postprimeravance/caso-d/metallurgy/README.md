@@ -1,0 +1,10 @@
+# Comparative metallurgy laboratory (provisional M0–M3)
+Preserved D1/v1 and official gates D1–D8. No changes to existing solver or material parameters.
+- M0: independent 0D reproduction of the local Foundation14 solidificationMelting alpha update with pre-step temperature and explicit relaxation; not a native solver result.
+- M1: monotone enthalpy inversion with synthetic knots and no extrapolation. No second latent source; no claim of JMatPro provenance.
+- M2: existing D1 independent-fraction population reaction from fluidTransport.H.
+- M3: reduced hypoeutectic stable Fe-C hypothesis, explicit liquid/primary austenite/eutectic austenite/graphite and conserved carbon inventories. Primary enrichment uses exact constant-partition Scheil increment; cap at declared eutectic composition. Eutectic consumes parent composition as austenite and pure graphite. A finite activation band permits competition for liquid; primary-first frozen-T splitting, not the full envelope model. No remelting, primary graphite, cementite, Si partition, solid diffusion, dendrite morphology, density differences or physical calibration. Spherical equivalent moments use the current D1 activation form. Synthetic linear liquidus, partition coefficients, latent heats and growth parameters are explicit hypotheses, not fitted iron.
+- Control: sensible heat only.
+References: Foundation14 [source](https://github.com/OpenFOAM/OpenFOAM-14/blob/master/src/fvModels/general/solidificationMelting/solidificationMelting.C); Domeij et al. [DOI](https://doi.org/10.1007/s40962-022-00892-9) (micro-macro architecture, not a reproduction); Fraś et al. [DOI](https://doi.org/10.3390/met5010256) (nucleation/growth context).
+Build: `g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic test_models.cpp -o /tmp/metallurgy-core && /tmp/metallurgy-core`.
+All state variables in mass basis except radial moments (volume-normalized density proxy at fixed density). Thermal invariant H=Cp*T-L_released for constant sensible Cp. Compare under identical heat extraction, not identical total latent energy if M3's primary/eutectic split changes.
