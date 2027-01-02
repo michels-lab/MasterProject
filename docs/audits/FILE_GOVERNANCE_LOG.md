@@ -3553,3 +3553,12 @@ Automatic evidence deltas, pending human triage. No deletion authority.
 - NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `docs/granada/C3D05_T0_README_HISTORICAL_BEFORE_SINGLE_FLOW_20261120.md` (ID 2fa56a22be90f045).
 - NO_LONGER_DETECTED — BROKEN_RELATIVE_LINK at `Simulations/3D/B/B14/README.md` (ID 5744e5cdb1773cc4).
 - NO_LONGER_DETECTED additional items: 12 (full before/after evidence remains in Git history).
+
+## 2027-01-02 06:50 UTC
+
+- All tracked 43574; findings 547; inventory 4f5713180562; evidence 772394963bb6. Full local report in reports/file-governance/. Status REVIEW_REQUIRED.
+- Finding changes: 2 NEW; 2 NO_LONGER_DETECTED (not necessarily resolved). Inventory: 22 new paths, 0 removed paths, 0 reclassified paths.
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 126957a5a884e179).
+- NEW — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID c7b6b1e727d3313e).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_ES.md` (ID 2899ede82878ecdb).
+- NO_LONGER_DETECTED — POTENTIAL_UNLOGGED_CHANGES at `PROJECT_AUDIT_LOG_EN.md` (ID e7c8536eaf96a1bd).

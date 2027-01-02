@@ -1,38 +1,38 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 43552,
-  "classified_files_total": 43547,
-  "docs_content_inspected": 289,
+  "tracked_files_total": 43574,
+  "classified_files_total": 43569,
+  "docs_content_inspected": 290,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
     "agent": 9,
     "analysis_tool": 1,
     "bitacora": 7,
-    "config": 47,
-    "data": 43,
-    "document": 235,
+    "config": 53,
+    "data": 46,
+    "document": 236,
     "index": 48,
     "license": 1,
     "simulation_case_file": 141,
     "simulation_input": 2683,
     "simulation_log": 3264,
     "simulation_output": 36203,
-    "source": 188,
-    "test": 88,
+    "source": 193,
+    "test": 92,
     "text_metadata": 1,
     "unknown": 545,
     "web_ui": 1,
-    "workflow": 42
+    "workflow": 45
   },
   "finding_counts": {
     "POTENTIAL_UNLOGGED_CHANGES": 2,
     "UNKNOWN_PURPOSE": 545
   },
   "finding_total": 547,
-  "inventory_fingerprint": "1c70235aa6f7e11d8a7cd7350b2c3ce96e0db94d6fd17d33136155fd7384be7f",
-  "evidence_fingerprint": "b2a54f120fef9d5ff11cfa052425247c578e573ce7378a8e127bce68ca2342ce",
+  "inventory_fingerprint": "4f5713180562aa4470c8120e99fa0dcf678e2214cb74f9534a4001c06d428189",
+  "evidence_fingerprint": "772394963bb66f2910145f58505a6489a9c61ea9a2e193f072c8fbcf93a9622e",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -273,6 +273,20 @@
       "blob": "ba6c37a5a8483b8512f7fb0615a26a28eba6376a"
     },
     {
+      "path": ".github/workflows/quickcup-hotspot-campaign.yml",
+      "role": "workflow",
+      "purpose": "GitHub Actions automation",
+      "certainty": "rule",
+      "blob": "97152990f8f65f1cc7c07b19dbe98c5ee73e9579"
+    },
+    {
+      "path": ".github/workflows/quickcup-hotspot.yml",
+      "role": "workflow",
+      "purpose": "GitHub Actions automation",
+      "certainty": "rule",
+      "blob": "916add85c49de719e675051939609c54827100cd"
+    },
+    {
       "path": ".github/workflows/quickcup-research-audit.yml",
       "role": "workflow",
       "purpose": "GitHub Actions automation",
@@ -285,6 +299,13 @@
       "purpose": "GitHub Actions automation",
       "certainty": "rule",
       "blob": "5982be8814385d54c6f13cf500426e4acbb5c69d"
+    },
+    {
+      "path": ".github/workflows/thermal-probe-engine.yml",
+      "role": "workflow",
+      "purpose": "GitHub Actions automation",
+      "certainty": "rule",
+      "blob": "d073c4e1608385da55d4dda4f5486832dee98fbc"
     },
     {
       "path": ".github/workflows/transfer-campaign-200s-static.yml",
@@ -303559,7 +303580,7 @@
       "role": "config",
       "purpose": "machine-readable configuration",
       "certainty": "rule",
-      "blob": "898a38f32c71a853d650801ccb0aac7f4d2fef04"
+      "blob": "9cbeee8e8fc8b1a9a301d0f43292bb49c25234c9"
     },
     {
       "path": "docs/C3D_01_ESTADO_REAL_20261110_ES.md",
@@ -303804,7 +303825,7 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "d78fc021751dc781db65804844624e8bbbeb0d36"
+      "blob": "4637d63f018552b47a5568492e59ab5bc85aba4c"
     },
     {
       "path": "docs/DOCUMENT_SYNC_20261110_ES.md",
@@ -303818,7 +303839,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "1b4da0f4dd766ede89ed1d1179ca100ffcc0efa4"
+      "blob": "b1b79ac60a3023c372fc9d72136594b1cfd2e85d"
     },
     {
       "path": "docs/HISTORICAL_INVENTORY_20261127.json",
@@ -303909,7 +303930,14 @@
       "role": "config",
       "purpose": "machine-readable configuration",
       "certainty": "rule",
-      "blob": "f11a702a04e6189dd35a94bea8ab49fb3e24dc9a"
+      "blob": "de7db04cd10c547aa41b41b019d478532e6e41fa"
+    },
+    {
+      "path": "docs/QUICKCUP_HOTSPOT_THERMOCOUPLE_ES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "0840c7d27f57f8cd886ad8fdc2147b0c72d9b51d"
     },
     {
       "path": "docs/REGLA_INSTRUCCIONES_UNIFICADAS_ES.md",
@@ -304008,6 +304036,13 @@
       "purpose": "machine-readable configuration",
       "certainty": "rule",
       "blob": "24dfedaf6e89ab8454bc6614f00be8f05a11744b"
+    },
+    {
+      "path": "docs/examples/thermal_probe_native_example.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "ea33cb60e5e7cbd34c6cc19ab56954aa9e60c043"
     },
     {
       "path": "docs/granada/B11_C11_ENERGY2_DOCUMENTATION_AUDIT_20261021.md",
@@ -304626,6 +304661,62 @@
       "blob": "4f06dd39f6cfd9b67894bf11ba49e05d097dea39"
     },
     {
+      "path": "reports/quickcup-hotspot/axial_AB_ranking.csv",
+      "role": "data",
+      "purpose": "structured/research data (semantics not validated)",
+      "certainty": "rule",
+      "blob": "900733d313459901c10745fe97dc8a9614640fc6"
+    },
+    {
+      "path": "reports/quickcup-hotspot/campaign_B_continuation_300s_summary.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "fea65ba5cafe2d71c6ad22be78e72604d6ecb2ac"
+    },
+    {
+      "path": "reports/quickcup-hotspot/campaign_B_fixed_200s_summary.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "5d908186124eeaa881786763c049d6fb629b4b1f"
+    },
+    {
+      "path": "reports/quickcup-hotspot/late_axial_B_300s.csv",
+      "role": "data",
+      "purpose": "structured/research data (semantics not validated)",
+      "certainty": "rule",
+      "blob": "c194cd69d969e06bccc96879f15fa6604ae2779a"
+    },
+    {
+      "path": "reports/quickcup-hotspot/phase_timing_200s.csv",
+      "role": "data",
+      "purpose": "structured/research data (semantics not validated)",
+      "certainty": "rule",
+      "blob": "347527bb0019cc0db6ba3396245921fc87dd6098"
+    },
+    {
+      "path": "reports/quickcup-hotspot/spatial_A_fixed_200s_summary.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "6785346c9a05e9cac6b8323eda09158d444f6c8e"
+    },
+    {
+      "path": "reports/quickcup-hotspot/spatial_B_continuation_300s_summary.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "8551508ab5ddf854f95d80827ebc634c273fb71d"
+    },
+    {
+      "path": "reports/quickcup-hotspot/spatial_B_fixed_200s_summary.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "c3a0796a6b44f62a41ce7d24006bc11ab4d5100b"
+    },
+    {
       "path": "tools/audit_repository_layout.py",
       "role": "source",
       "purpose": "code/test implementation",
@@ -304694,6 +304785,20 @@
       "purpose": "code/test implementation",
       "certainty": "rule",
       "blob": "8aaaf6521061aa02a46e77af521e1eac704465bf"
+    },
+    {
+      "path": "tools/quickcup_hotspot.py",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "679c05c70a1185e93fb0a1dfa2cbacc81314c179"
+    },
+    {
+      "path": "tools/quickcup_hotspot_campaign.py",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "bb49338a33c5f72cc1dda7a3f480d6c73fddd5d2"
     },
     {
       "path": "tools/recover_lab_mpi_reference.py",
@@ -304822,6 +304927,20 @@
       "blob": "f10a35527ca7736fa551685ff5f4d094ba2dc095"
     },
     {
+      "path": "tools/test_quickcup_hotspot.py",
+      "role": "test",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "8944ac6cd22aff2234c4412a50872d3db4394f20"
+    },
+    {
+      "path": "tools/test_quickcup_hotspot_campaign.py",
+      "role": "test",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "9d42f9f9d55a58d339d675bd8ce9a90265222bfe"
+    },
+    {
       "path": "tools/test_recover_published_200s.py",
       "role": "test",
       "purpose": "code/test implementation",
@@ -304834,6 +304953,20 @@
       "purpose": "code/test implementation",
       "certainty": "rule",
       "blob": "0b2e8337509344e78eb6a0498491162dd4031b20"
+    },
+    {
+      "path": "tools/test_thermal_probe_compare.py",
+      "role": "test",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "e19f6908200d2ba53c56673e7bfeae6e6a1b3b0d"
+    },
+    {
+      "path": "tools/test_thermal_probe_engine.py",
+      "role": "test",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "7e81e1a3055c20fea6d1fcf5d4d41fc68f7ece1c"
     },
     {
       "path": "tools/test_transfer_campaign_200s.py",
@@ -304857,6 +304990,27 @@
       "blob": "c681a109852e8ccc27c1f9fe135b0edfc512c3ba"
     },
     {
+      "path": "tools/thermal_probe_compare.py",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "302cf10f8d8d7d201e74fe50781a59737b7ce5bd"
+    },
+    {
+      "path": "tools/thermal_probe_engine.py",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "70656a29a95c13d3b39b731f768d18f281229098"
+    },
+    {
+      "path": "tools/thermal_probe_native.py",
+      "role": "source",
+      "purpose": "code/test implementation",
+      "certainty": "rule",
+      "blob": "714ecb1c07f1b3a423f4f2f54d1b86d518fcf63e"
+    },
+    {
       "path": "tools/transfer_campaign_200s.py",
       "role": "source",
       "purpose": "code/test implementation",
@@ -304866,20 +305020,20 @@
   ],
   "findings": [
     {
-      "id": "e7c8536eaf96a1bd",
+      "id": "c7b6b1e727d3313e",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "38 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml",
+      "observation": "58 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "2899ede82878ecdb",
+      "id": "126957a5a884e179",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "38 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml",
+      "observation": "58 implementation/config paths changed since this log's last commit; examples: .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml, .github/workflows/granada-energy-phase-evidence.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
