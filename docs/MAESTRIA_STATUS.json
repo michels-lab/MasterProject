@@ -598,5 +598,18 @@
     "milestones_changed": false,
     "physical_validation": false,
     "claude_log_modified": false
+  },
+  "granada_abdf_20270102": {
+    "scope": "A1 B1 D1 F1 and shared infrastructure; no C1 or E1 intervention",
+    "evidence": "reports/granada/ABDF_20270102.json",
+    "scientific_milestones_changed": false,
+    "case_F": {
+      "stage": 3,
+      "done": 2,
+      "total": 7,
+      "percent": 28.571428571428573,
+      "source": "8650e520b9f1ab1a3befcae8280c2b56838aaf5a",
+      "physical_validation": false
+    }
   }
 }

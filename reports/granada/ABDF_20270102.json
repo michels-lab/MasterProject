@@ -1,0 +1,86 @@
+{
+  "date": "2027-01-02",
+  "scope": "A1 B1 D1 F1 and shared infrastructure; no C1 or E1 intervention",
+  "native_production_cfd": false,
+  "physical_validation": false,
+  "scientific_milestones_changed": false,
+  "branches": {
+    "A1": {
+      "head": "7cb388d0968d3b6bb141c1e80269a1f7c0d8acd2",
+      "done": 8,
+      "total": 10,
+      "ci": 53296064760,
+      "scope": "synthetic isolated thermal operator; real coefficients pending"
+    },
+    "B1": {
+      "head": "5b6a259da65f948e04e34462eaf7053a123dbf3e",
+      "done": 2,
+      "total": 7,
+      "ci": 53296119640,
+      "scope": "interval energy ledger, native source chronology pending"
+    },
+    "D1": {
+      "head": "d929e0a6b0caeb6882b9bcf063f8a7e790194e90",
+      "done": 4,
+      "total": 8,
+      "reference_ci": 53296653481,
+      "native_compile_ci": 53297159744,
+      "native_compile_status": "in_progress_at_record",
+      "scope": "M3 native candidate and tabulated reference, fixed-density two-cell exchange"
+    },
+    "F1": {
+      "head": "8650e520b9f1ab1a3befcae8280c2b56838aaf5a",
+      "done": 2,
+      "total": 7,
+      "ci": 53297025940,
+      "scope": "tabulated properties, interval continuity, pressure compatibility and Gmsh overlay, no native CFD"
+    }
+  },
+  "energy": {
+    "source_sha": "92e5a5f7647cbb15a31ec1409ebe17ed777a760f",
+    "ci": 53296250694,
+    "job": 165051642557,
+    "scope": "saved-state diagnostic, not discrete closure",
+    "B14_2D_after_first_pct": [
+      5.677074374689843,
+      5.677200146185386,
+      5.6823423837705995
+    ],
+    "C14_2D_after_first_pct": [
+      -0.01608895911699452,
+      -0.01853776028344456,
+      0.008046995660777791
+    ],
+    "A_B_3D_after_first_pct": {
+      "A-fixed": -0.00030173507402625217,
+      "B-adaptive-capped": -0.045834490777514815,
+      "B-adaptive-uncapped": -0.04797146779904452,
+      "B-fixed": -0.0026589243940243067
+    }
+  },
+  "archived_probes": {
+    "source_sha": "e44ee6a2b09129c648c02f5cb875119aaa3bf5d9",
+    "ci": 53296945310,
+    "job": 165053823853,
+    "scope": "ten compact previews, 40 pinned blobs, 0.1 s saved clock, homologated nominal height 20 mm",
+    "rows": 20010,
+    "comparisons_rmse_K": {
+      "A-fixed/B-fixed": 9.729876569104054,
+      "B-fixed/B-adaptive-capped": 0.7744745530573179,
+      "B-fixed/B-adaptive-uncapped": 0.7744036415203631,
+      "C14-2D-fixed/B14-2D-fixed": 5.726205209386057,
+      "C14-2D-fixed/A-fixed": 76.18247163926009,
+      "C14-2D-fixed/B-fixed": 79.29018541303414,
+      "B14-2D-fixed/B14-2D-adaptive-capped": 0.2322070555919153,
+      "B14-2D-fixed/B14-2D-adaptive-uncapped": 0.23221577609341465
+    },
+    "sensor_tau_s": 0.5,
+    "max_sensor_difference_K": {
+      "A-fixed": 15.241326690353162,
+      "B-fixed": 11.056679199764176,
+      "B14-2D-fixed": 9.392341487486874
+    },
+    "foamlens_import_verified": false,
+    "installed_position_selected": false
+  }
+}

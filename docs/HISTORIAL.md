@@ -321,3 +321,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 > **02-01-2027 — Granada transversal A/B/D/F:** comparador de curvas en coordenadas y ventana comunes, respuesta de sensor de primer orden y exportación XY, contraste de diez diagnósticos energéticos publicados sin llamarlos cierre discreto. CI pendiente; sin CFD ni selección física.
 
 > **02-01-2027 — Granada transversal:** auditoría de previews compactas de diez campañas (40 blobs Git fijados: T, rho, alphaL y flujo neto superior), centro a 20 mm de altura, curvas y derivadas del reloj guardado 0.1 s, comparación 2D/3D y respuesta tau ilustrativa. CI pendiente. Sin flujo local/masa total, sin cierre nativo, sin CFD.
+
+> **02-01-2027 — Granada A/B/D/F:** evidencia consolidada [ABDF](../reports/granada/ABDF_20270102.json), nuevas herramientas funcionales en ramas independientes. 20,010 estados de preview, 40 blobs, diez campañas, comparaciones térmicas y energía guardada. A 8/10, B 2/7, D 4/8, F 2/7; sin CFD de tesis, sin C1/E1. CI nativa D en curso al corte.
