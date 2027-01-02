@@ -1,0 +1,18 @@
+name: General thermal probe engine (NO CFD)
+on:
+  push:
+    branches: [research/hotspot-thermocouple]
+    paths: ['tools/thermal_probe_*.py','tools/test_thermal_probe_*.py','.github/workflows/thermal-probe-engine.yml']
+  pull_request:
+    paths: ['tools/thermal_probe_*.py','tools/test_thermal_probe_*.py','.github/workflows/thermal-probe-engine.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - run: python3 -B -m unittest discover -s tools -p 'test_thermal_probe_*.py' -v
