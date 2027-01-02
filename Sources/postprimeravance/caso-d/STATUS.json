@@ -480,7 +480,7 @@
   "m3_native_candidate_20270102": {
     "scope": "solid module candidate with 15 persistent states, per-phase heat, causal old-time T and once-per-step update; adaptive cache exact equivalence regression",
     "ci": "success",
-    "native_build": false,
+    "native_build": true,
     "native_run": false,
     "physical_validation": false,
     "source_sha": "07a4658b09008efdedd835bd24d398013e1c1aa8",
@@ -496,7 +496,13 @@
         73125
       ]
     },
-    "native_build_ci": "pending exact commit"
+    "native_build_ci": {
+      "source_sha": "d929e0a6b0caeb6882b9bcf063f8a7e790194e90",
+      "run_id": 53297159744,
+      "job_id": 165054497460,
+      "conclusion": "success",
+      "scope": "Foundation14 wmake libso, ldd and M3 symbol, no solver run"
+    }
   },
   "m3_v2_phase_diagram": {
     "scope": "tabulated hypoeutectic liquidus and partition coefficients per nominal Si slice, no extrapolation; two-cell conservative mixing, native M3 fixture static",
