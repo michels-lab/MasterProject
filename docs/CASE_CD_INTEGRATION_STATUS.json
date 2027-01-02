@@ -1,0 +1,64 @@
+{
+  "schema": "masterproject-case-cd-integration-decision-v1",
+  "date": "2027-01-02",
+  "decision": "owner_accepted_separate_development_future_integration",
+  "contract": "docs/CASE_CD_INTEGRATION_CONTRACT_ES.md",
+  "case_C": {
+    "id": "C1",
+    "branch": "postprimeravance/caso-c-contraccion",
+    "source_at_decision": "2d51a480e10ea98637000dc51e9b2839f28a1329",
+    "owns": [
+      "mass",
+      "density",
+      "volume",
+      "pressure",
+      "flow",
+      "feeding"
+    ],
+    "independent": true
+  },
+  "case_D": {
+    "id": "D1",
+    "branch": "postprimeravance/caso-d-recalentamiento",
+    "source_at_decision": "a21b9a669cce3f2351794f69fad71e05d44dd297",
+    "owns": [
+      "metallurgical_kinetics",
+      "carbon",
+      "reaction_rates",
+      "latent_heat"
+    ],
+    "independent": true
+  },
+  "future_case": {
+    "proposed_id": "E1",
+    "status": "reserved_concept_only",
+    "branch_created": false,
+    "worktree_created": false,
+    "run_authorized": false
+  },
+  "interface": {
+    "version": "0.1-proposed",
+    "basis": "mass_fraction_within_metal",
+    "phase_fields": [
+      "fL",
+      "fGammaPrimary",
+      "fGammaEutectic",
+      "fGraphite"
+    ],
+    "single_phase_authority": "D1_in_future_coupled_mode",
+    "latent_heat_count": 1,
+    "volume_source_count": 1,
+    "implemented": false
+  },
+  "gates": [
+    "independent_models",
+    "0D_one_way_phase_volume_exchange",
+    "spatial_one_way_conservative_transport",
+    "approved_E1_bidirectional",
+    "3D_and_independent_experimental_validation"
+  ],
+  "scientific_milestones_changed": false,
+  "physics_modified": false,
+  "native_cfd_executed": false,
+  "physical_validation": false
+}

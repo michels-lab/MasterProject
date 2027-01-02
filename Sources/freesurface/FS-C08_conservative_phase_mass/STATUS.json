@@ -2282,4 +2282,15 @@
     "physical_validation": false,
     "scope": "exact source CI build and native ELF load; no CFD. Owner FS-C07 inputs not available in CI."
   }
+,
+  "cd_integration_decision_20270102": {
+    "decision": "owner_accepted_separate_development_future_integration",
+    "contract": "docs/CASE_CD_INTEGRATION_CONTRACT_ES.md",
+    "registry": "docs/CASE_CD_INTEGRATION_STATUS.json",
+    "canonical_main_commit": "78fe221174395aa227bbb2fb82796d6690905da7",
+    "scope": "C1 independent; future E1 consumes D1 phase inventories; current equilibrium aggregate closure preserved",
+    "physics_modified": false,
+    "scientific_milestones_changed": false,
+    "physical_validation": false
+  }
 }

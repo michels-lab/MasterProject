@@ -1,3 +1,7 @@
+## 02-01-2027 — Decisión del investigador: C1 y D1 independientes, integración futura E1
+
+Aplicar el [contrato C–D/E1](docs/CASE_CD_INTEGRATION_CONTRACT_ES.md) y su [registro](docs/CASE_CD_INTEGRATION_STATUS.json). En modo autónomo C1 conserva su ley de fase como referencia; en futuro modo acoplado recibe estado cinético de D1 sin duplicar transformación ni fuente volumétrica/latente. No crear E1, fusionar ramas, modificar física o ejecutar CFD por esta decisión.
+
 ## Identidad C1 / v1-contraccion-conservativa
 
 Fuentes `Sources/freesurface`, herramientas `Analysis/analysis_tools`, registro [oficial](Sources/postprimeravance/CASE_NAMING.json). Nuevas ejecuciones aisladas en `runs-postprimeravance/C/C1/v1-contraccion-conservativa`; no modificar ni mover worktrees/CFD históricos. La homologación no acredita nueva física.
