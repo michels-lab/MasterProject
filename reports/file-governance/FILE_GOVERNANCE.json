@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 43588,
-  "classified_files_total": 43583,
+  "tracked_files_total": 43595,
+  "classified_files_total": 43590,
   "docs_content_inspected": 291,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
@@ -10,8 +10,8 @@
     "agent": 9,
     "analysis_tool": 1,
     "bitacora": 7,
-    "config": 57,
-    "data": 46,
+    "config": 63,
+    "data": 47,
     "document": 237,
     "index": 48,
     "license": 1,
@@ -31,8 +31,8 @@
     "UNKNOWN_PURPOSE": 547
   },
   "finding_total": 549,
-  "inventory_fingerprint": "273d6a359f5a9d344c1da618459e9bf9de89736eaf169282e39a2a7da6328bc6",
-  "evidence_fingerprint": "9d07de456e283a9dde5fb20a4d46270f8ba06b1e9679693fa2b18300a07c12a2",
+  "inventory_fingerprint": "7ea829140a386a22babd144f87cdeee13642f731278ca44373fe84245d2a81a4",
+  "evidence_fingerprint": "9cf7393a173160d20db452f3ce8789d96533aa977a19170afc3d3c6a4e31024a",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -81,7 +81,7 @@
       "role": "workflow",
       "purpose": "GitHub Actions automation",
       "certainty": "rule",
-      "blob": "6666ff813b42f71988c723447c73b050c9593171"
+      "blob": "fa79b5575aabaeba8c724497f94577ed49f3b2e0"
     },
     {
       "path": ".github/workflows/c14-three-model-comparison.yml",
@@ -304105,7 +304105,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "0ad27ea6857447a51dd1566be56ab23de55d1023"
+      "blob": "fb0941052de166b6c06aa9941132c0224205d1ab"
     },
     {
       "path": "docs/granada/C3D04_A2_FOAMLENS_PILOT_20261127_ES.md",
@@ -304665,28 +304665,77 @@
       "role": "config",
       "purpose": "machine-readable configuration",
       "certainty": "rule",
-      "blob": "50889a767d57bff30569c2911a1d97e759f7f55e"
+      "blob": "3c5e3920c5bed5a3c32de9458c7ad1e20ceaaddb"
     },
     {
       "path": "reports/c14-energy/B-adaptive-capped.json",
       "role": "config",
       "purpose": "machine-readable configuration",
       "certainty": "rule",
-      "blob": "43681d603ce34f893f289ad368fe47b11e6ff1cb"
+      "blob": "323fabe518ea3d5d869102ef2d4718db5a1ef459"
     },
     {
       "path": "reports/c14-energy/B-adaptive-uncapped.json",
       "role": "config",
       "purpose": "machine-readable configuration",
       "certainty": "rule",
-      "blob": "8c74ae14e212ca6c29a3efd7c8f675f65541c689"
+      "blob": "7cd2d06bcf6186c1e506cd97c0dee00bb4dccf4a"
     },
     {
       "path": "reports/c14-energy/B-fixed.json",
       "role": "config",
       "purpose": "machine-readable configuration",
       "certainty": "rule",
-      "blob": "f285075573ef58e5c18f90f08b1137792675173f"
+      "blob": "c7a4ecd13a105c5b329fb74b9a9a845cd06e7bfc"
+    },
+    {
+      "path": "reports/c14-energy/B14-2D-adaptive-capped.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "890557c6deeaae7030a745a9b1385b0703f831b5"
+    },
+    {
+      "path": "reports/c14-energy/B14-2D-adaptive-uncapped.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "c5f3db7dfa6c2df23d41d7b43c8f49659548a1b4"
+    },
+    {
+      "path": "reports/c14-energy/B14-2D-fixed.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "41d8518e40e66bb2ab9b7aa8dfd9dec6ccf9199c"
+    },
+    {
+      "path": "reports/c14-energy/C14-2D-adaptive-MPI.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "3d446e63b7fe49983bd78660653c8671d7bc6c17"
+    },
+    {
+      "path": "reports/c14-energy/C14-2D-adaptive-serial.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "bf8ca3c61e016e326fa672ed1aeeb269df36aa61"
+    },
+    {
+      "path": "reports/c14-energy/C14-2D-fixed.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "ed994e00312ad91f575e4aebd8b197746fa4ca01"
+    },
+    {
+      "path": "reports/c14-energy/campaign_comparison.csv",
+      "role": "data",
+      "purpose": "structured/research data (semantics not validated)",
+      "certainty": "rule",
+      "blob": "2458ceea38d50810fd93702e79db5b8a9c242f37"
     },
     {
       "path": "reports/case-a-t0/CI_GRANADA_20261120.json",
@@ -304777,7 +304826,7 @@
       "role": "source",
       "purpose": "code/test implementation",
       "certainty": "rule",
-      "blob": "25d3da398441cb2bf607b561f08e51b813ebd22f"
+      "blob": "f7f2766e93ec800b3e26f0a28efdabf5137e4266"
     },
     {
       "path": "tools/check_lab_manifest_consistency.py",
@@ -304980,7 +305029,7 @@
       "role": "test",
       "purpose": "code/test implementation",
       "certainty": "rule",
-      "blob": "9dbe59bb83b3c0d043bd3813f2dd93e3805a7981"
+      "blob": "eb354f902f94791158643a57056d6f509831711b"
     },
     {
       "path": "tools/test_compact_campaign_200s.py",
@@ -305118,20 +305167,20 @@
   ],
   "findings": [
     {
-      "id": "837e6b43be90c186",
+      "id": "4a101d9a819340e1",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "69 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
+      "observation": "75 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "71cc31adac667d19",
+      "id": "cec89b7346fccf46",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "69 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
+      "observation": "75 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
