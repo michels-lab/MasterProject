@@ -77,7 +77,16 @@
   },
   "thermophysical_ledger": {
     "scope": "exact piecewise-linear sensible Cp integration, inversion and cellwise interval mass ledger",
+    "ci": "success",
+    "native_flux_available": false,
+    "source_sha": "c26597a471d87a208eb96578451159c2bbedb61b",
+    "run_id": 53295854884,
+    "job_id": 165050393648
+  },
+  "gmsh_overlay": {
+    "scope": "two-file static EOS/buoyancy overlay on existing C14 Gmsh staging; deliberately blocked for sealed cooling until continuity resolved",
     "ci": "pending exact commit",
-    "native_flux_available": false
+    "native_materialized": false,
+    "physical_validation": false
   }
 }

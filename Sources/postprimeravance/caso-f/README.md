@@ -9,3 +9,6 @@ Verificar referencia 0D y después auditar continuidad B14 real mediante campos 
 
 ## Evidencia verificada
 CI [53295145616](https://github.com/michels-lab/MasterProject/actions/runs/53295145616), fuente fe170b4f5e528d8be62758661c88f15bba15da51: 6 pruebas y dos controles PASS. En volumen prescrito de 1 cm3, enfriamiento de 1573.15 a 1373.15 K: 6740 a 6910 kg/m3; entrada neta requerida 0.00017 kg, residuo contable cero. Alternativa a masa fija: volumen cinemático -2.4602%. No es CFD, rechupe ni contracción física validada. Etapa 3/7, 2/7 hitos de referencia.
+
+## Granada F1
+Termofísica tabulada positiva, h sensible como integral exacta de Cp e inversión por intervalo. No representa el h completo del EOS icoTabulated F14, que añade p/rho. El balance por celda requiere flujos másicos integrados sobre cada paso, no snapshots phi. `prepare_gmsh_overlay.py` genera dos diccionarios aislados: EOS rho(T) en rango original y beta explícita cero, conservando rhoRef, Cp, mu, Pr, L y geometría base. No aplica overlay ni ejecuta CFD; el caso rígido impermeable permanece bloqueado para enfriamiento físico compatible. CI de termofísica y continuidad PASS [53295854884](https://github.com/michels-lab/MasterProject/actions/runs/53295854884).
