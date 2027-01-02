@@ -154,8 +154,8 @@ class FSC02Tests(unittest.TestCase):
 
     def test_original_checkouts_and_wrong_run_namespaces_are_rejected(self):
         for output in (
-            REPO / "freesurface" / "FS-C02",
-            Path.home() / "OpenFOAM" / "MasterProject" / "cases_3d" / "C3D_02_metal_sand_clean",
+            REPO / "Sources/freesurface" / "FS-C02",
+            Path.home() / "OpenFOAM" / "MasterProject" / "Sources/cases_3d" / "C3D_02_metal_sand_clean",
             Path.home() / "OpenFOAM" / "FS_C01_RUNS" / "FS-C02_accidental",
         ):
             with self.subTest(path=output), self.assertRaisesRegex(ValueError, "FS-C02"):

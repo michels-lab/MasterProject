@@ -32,7 +32,7 @@ class FSC01IsolatedRunnerTests(unittest.TestCase):
         run, case, status = prepare_run(self.out, run_id="FS-C01_test001")
         self.assertEqual(case.name, CASE_ID)
         self.assertEqual(case.parent, run)
-        self.assertEqual(status["source_case"], "freesurface/FS-C01")
+        self.assertEqual(status["source_case"], "Sources/freesurface/FS-C01")
         self.assertEqual(status["status"], "STAGED_NO_CFD_YET")
         self.assertFalse(status["mass_balance_verified"])
         self.assertFalse(status["shrinkage_modelled"])
@@ -84,7 +84,7 @@ class FSC01IsolatedRunnerTests(unittest.TestCase):
 
     def test_repo_output_root_refused_even_for_fs_c01(self):
         with self.assertRaisesRegex(FSC01Error, "outside the entire"):
-            prepare_run(REPO / "freesurface" / "FS-C01" / "runs")
+            prepare_run(REPO / "Sources/freesurface" / "FS-C01" / "runs")
 
     def test_mesh_quality_gate_rejects_zero_exit_failed_checks(self):
         self.assertTrue(mesh_success("Checking geometry...\nMesh OK.\n"))
