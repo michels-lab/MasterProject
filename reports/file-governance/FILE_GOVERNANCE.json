@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 43601,
-  "classified_files_total": 43596,
-  "docs_content_inspected": 292,
+  "tracked_files_total": 43602,
+  "classified_files_total": 43597,
+  "docs_content_inspected": 293,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
@@ -12,7 +12,7 @@
     "bitacora": 7,
     "config": 64,
     "data": 47,
-    "document": 238,
+    "document": 239,
     "index": 48,
     "license": 1,
     "simulation_case_file": 141,
@@ -31,7 +31,7 @@
     "UNKNOWN_PURPOSE": 547
   },
   "finding_total": 549,
-  "inventory_fingerprint": "1df561688b660f95c9ded56814c3397d5aec894c6dd407b518cb43d059fa3b5a",
+  "inventory_fingerprint": "06ac80faa32cee798c6b2d355484c6e6db44131fbb0596563305f5a6ee57808f",
   "evidence_fingerprint": "1221e4ad6bd0ef8c291735696e7508ea8d6a9252f956bb19637cfdc8a77730ba",
   "files": [
     {
@@ -438,7 +438,7 @@
       "role": "agent",
       "purpose": "assistant role/instructions",
       "certainty": "rule",
-      "blob": "aeb6311e9d09a5f0e020d86a7202df8077a8e8bc"
+      "blob": "f5715a56b872e881ca545f4569874a185a39fe42"
     },
     {
       "path": "Analysis/analysis_results/c11_energy2_test/summary.md",
@@ -303860,7 +303860,7 @@
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "4637d63f018552b47a5568492e59ab5bc85aba4c"
+      "blob": "8504c52d1e195ccfaa46d2a96cdfc8b3578d98f1"
     },
     {
       "path": "docs/DOCUMENT_SYNC_20261110_ES.md",
@@ -303868,6 +303868,13 @@
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
       "blob": "b8c9e4806ed7e2d900ae0faad52b72c408b915b8"
+    },
+    {
+      "path": "docs/FOAMLENS_RECOMENDACIONES_TESIS_ES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "3558a6642570bb0b0cd8791c77cc973c15abdc5e"
     },
     {
       "path": "docs/HISTORIAL.md",
