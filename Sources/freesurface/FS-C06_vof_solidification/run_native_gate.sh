@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # FS-C06: isolated OpenFOAM Foundation 14 native smoke + mesh geometry/topology gate.
 # Does NOT establish physical shrinkage, feeding or experimental validation.
-# Usage: bash freesurface/FS-C06_vof_solidification/run_native_gate.sh /absolute/FS-C05-case
+# Usage: bash Sources/freesurface/FS-C06_vof_solidification/run_native_gate.sh /absolute/FS-C05-case
 set -Eeuo pipefail
 
 die() { printf 'FS-C06 BLOCKED: %s\n' "$*" >&2; exit 2; }
@@ -11,7 +11,7 @@ die() { printf 'FS-C06 BLOCKED: %s\n' "$*" >&2; exit 2; }
 for binary in foamMultiRun foamDictionary checkMesh python3; do
     command -v "$binary" >/dev/null 2>&1 || die "Missing prerequisite: $binary"
 done
-repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd -P)"
 source_case="$(cd "$1" && pwd -P)"
 [[ "$source_case" != "$repo" && "$source_case" != "$repo/"* ]] || die "Use an independent FS-C05 delivered case"
 [[ -f "$source_case/constant/fluid/fvModels" ]] || die "Source missing fluid fvModels"
@@ -21,7 +21,7 @@ source_case="$(cd "$1" && pwd -P)"
 # a NEW delivery and runs actual Foundation14 foamMultiRun (two 1e-7 s steps).
 # Never write into the source or mistake these two steps for solidification.
 set +e
-output="$(cd "$repo" && python3 analysis_tools/stage_fs_c06_vof_solidification.py --source "$source_case" --native 2>&1)"
+output="$(cd "$repo" && python3 Analysis/analysis_tools/stage_fs_c06_vof_solidification.py --source "$source_case" --native 2>&1)"
 rc=$?
 set -e
 printf '%s\n' "$output"
@@ -30,9 +30,9 @@ case_dir="$(printf '%s\n' "$output" | sed -n 's/^ISOLATED CASE: //p' | tail -n 1
 [[ -n "$case_dir" && -d "$case_dir" && "$case_dir" != "$source_case" ]] || die "No isolated delivery"
 [[ -f "$case_dir/FS_C06_REPORT.json" ]] || die "Native report missing"
 [[ -f "$case_dir/log.FS_C06_foamMultiRun" ]] || die "Native solver log missing"
-cmp -s "$repo/freesurface/FS-C06_vof_solidification/native/system/controlDict" "$case_dir/system/controlDict" || die "Native controlDict changed during stage/run"
-cmp -s "$repo/freesurface/FS-C06_vof_solidification/native/system/functions" "$case_dir/system/functions" || die "Foundation14 native system/functions missing or altered"
-cmp -s "$repo/freesurface/FS-C06_vof_solidification/native/constant/fluid/fvModels" "$case_dir/constant/fluid/fvModels" || die "Native fvModels changed during stage/run"
+cmp -s "$repo/Sources/freesurface/FS-C06_vof_solidification/native/system/controlDict" "$case_dir/system/controlDict" || die "Native controlDict changed during stage/run"
+cmp -s "$repo/Sources/freesurface/FS-C06_vof_solidification/native/system/functions" "$case_dir/system/functions" || die "Foundation14 native system/functions missing or altered"
+cmp -s "$repo/Sources/freesurface/FS-C06_vof_solidification/native/constant/fluid/fvModels" "$case_dir/constant/fluid/fvModels" || die "Native fvModels changed during stage/run"
 
 # An ordinary solver PASS without native postProcessing data is NOT acceptance.
 # Foundation 14 reads system/functions independently of controlDict.
