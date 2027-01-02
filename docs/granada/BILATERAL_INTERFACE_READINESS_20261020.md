@@ -1,6 +1,6 @@
 # GRANADA GRANDE — Balance bilateral metal–molde: preparación sin modificar CFD
 
-Fecha: 2026-10-20. Paquete nuevo: analysis_tools/granada_mold_bilateral_readiness.py.
+Fecha: 2026-10-20. Paquete nuevo: Analysis/analysis_tools/granada_mold_bilateral_readiness.py.
 
 ## Problema físico
 
@@ -19,7 +19,7 @@ Los seis casos B14/C14/B15/C15/B16/C16 contienen la potencia metalMoldEnergyPowe
 ## Ejecutar sin tocar la simulación
 
     python3 -m unittest discover -s analysis_tools -p test_granada_mold_bilateral_readiness.py -v
-    python3 analysis_tools/granada_mold_bilateral_readiness.py --root . --out /tmp/quickcup-mold-readiness --strict
+    python3 Analysis/analysis_tools/granada_mold_bilateral_readiness.py --root . --out /tmp/quickcup-mold-readiness --strict
 
 La salida solo va a una carpeta nueva FUERA de casos: bilateral_readiness.json, case_matrix.csv, mold_wall_heat_flux_CANDIDATE.foam, CAPTURE_README.md. La opción --require-bilateral debe indicar fallo con archivos mold ausentes. No se ejecuta blockMesh, foamMultiRun ni foamPostProcess en CI.
 

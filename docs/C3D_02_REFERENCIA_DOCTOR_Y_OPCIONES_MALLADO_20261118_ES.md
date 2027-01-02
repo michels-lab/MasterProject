@@ -2,7 +2,7 @@
 
 ## Qué se inspeccionó
 
-Fuente del **caso original aportado por el doctor**, conservada en `doctor_original/cht/` dentro de `michels-lab/MasterProject`. Se inspeccionaron los archivos `system/blockMeshDict`, `system/createZonesDict`, `system/controlDict`, `Allrun`, `log.blockMesh`, `log.createZones`, `log.splitMeshRegions`, `log.foamMultiRun`, `0/{metal,mold}/T`, `constant/metal/fvModels` y los materiales del metal y del molde. **No se efectuó una ejecución local nueva** durante este análisis.
+Fuente del **caso original aportado por el doctor**, conservada en `Sources/doctor_original/cht/` dentro de `michels-lab/MasterProject`. Se inspeccionaron los archivos `system/blockMeshDict`, `system/createZonesDict`, `system/controlDict`, `Allrun`, `log.blockMesh`, `log.createZones`, `log.splitMeshRegions`, `log.foamMultiRun`, `0/{metal,mold}/T`, `constant/metal/fvModels` y los materiales del metal y del molde. **No se efectuó una ejecución local nueva** durante este análisis.
 
 ## Procedimiento de malla documentado
 
@@ -56,9 +56,9 @@ La opción multibloque **no está implementada ni ejecutada**. Es una alternativ
 
 ## Rutas de evidencia
 
-- [`doctor_original/cht/system/blockMeshDict`](../doctor_original/cht/system/blockMeshDict)
-- [`doctor_original/cht/Allrun`](../doctor_original/cht/Allrun)
-- [`doctor_original/cht/log.blockMesh`](../doctor_original/cht/log.blockMesh)
-- [`doctor_original/cht/log.splitMeshRegions`](../doctor_original/cht/log.splitMeshRegions)
-- [`doctor_original/cht/log.foamMultiRun` (vacío)](../doctor_original/cht/log.foamMultiRun)
+- [`Sources/doctor_original/cht/system/blockMeshDict`](../Sources/doctor_original/cht/system/blockMeshDict)
+- [`Sources/doctor_original/cht/Allrun`](../Sources/doctor_original/cht/Allrun)
+- [`Sources/doctor_original/cht/log.blockMesh`](../Sources/doctor_original/cht/log.blockMesh)
+- [`Sources/doctor_original/cht/log.splitMeshRegions`](../Sources/doctor_original/cht/log.splitMeshRegions)
+- [`Sources/doctor_original/cht/log.foamMultiRun` (vacío)](../Sources/doctor_original/cht/log.foamMultiRun)
 - [Ensayos STL v2 de C3D-02](C3D_02_ABLACION_STL_V2_20261118_ES.md)

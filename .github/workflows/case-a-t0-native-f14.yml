@@ -3,13 +3,13 @@ name: Case A C3D-04 - Foundation14 dictionaries and synthetic two-solid CFD smok
 on:
   push:
     paths:
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/**"
-      - "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/**"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/**"
+      - "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/**"
       - ".github/workflows/case-a-t0-native-f14.yml"
   pull_request:
     paths:
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/**"
-      - "cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/**"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/**"
+      - "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/**"
       - ".github/workflows/case-a-t0-native-f14.yml"
   workflow_dispatch:
 
@@ -39,13 +39,13 @@ jobs:
       - name: Verify native 14 and all C14-derived T0 dictionaries
         run: |
           set -euo pipefail
-          python3 -B cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/scripts/native_f14_dictionary_smoke.py \
+          python3 -B Sources/cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/scripts/native_f14_dictionary_smoke.py \
             --out "$RUNNER_TEMP/case-a-t0-f14-native-dictionaries.json"
 
       - name: Native F14 thermal BC and two-solid region runtime on synthetic 3D cubes ONLY
         run: |
           set -euo pipefail
-          python3 -B cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/scripts/native_f14_coupled_runtime_smoke.py \
+          python3 -B Sources/cases_3d/C3D_04_rounded_multiblock_pilot/t0_conduction/scripts/native_f14_coupled_runtime_smoke.py \
             --out "$RUNNER_TEMP/c3d04-a-f14-synthetic-two-cube"
 
       - name: Preserve native smoke logs and both region T fields, success or failure

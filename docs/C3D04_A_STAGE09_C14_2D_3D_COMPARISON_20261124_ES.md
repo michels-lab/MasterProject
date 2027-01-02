@@ -2,7 +2,7 @@
 24-11-2026. Etapa 09/10, 8/10=80% hitos operativos. El investigador confirmó visualización del caso A y solicitó comparar curvas de enfriamiento y perfiles con C14 2D antes de nuevos CFD.
 
 ## Entrega funcional
-Ejecutor `cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/compare_c14_2d_3d_a.py` (publicado, ejecución WSL no observada). Busca snapshots reales del C14 2D en MasterProject/OpenFOAM, o acepta --case2d explícito. Exige identidad de parámetros físicos originales del C14; registra controlDict. Nunca corre solver. No crea datos ficticios si falta el 2D.
+Ejecutor `Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/compare_c14_2d_3d_a.py` (publicado, ejecución WSL no observada). Busca snapshots reales del C14 2D en MasterProject/OpenFOAM, o acepta --case2d explícito. Exige identidad de parámetros físicos originales del C14; registra controlDict. Nunca corre solver. No crea datos ficticios si falta el 2D.
 
 - Usa centros X/Z de bounding box nativo de metal (referencia 2D x=20,z=5 mm; 3D usa su propio centro), alturas físicas 10/20/30 mm desde base; y=−30/−20/−10 mm en A. No implica idéntica geometría.
 - Cuatro líneas homologadas: tres horizontales y una vertical central, 80 posiciones nominales separadas 0.5 mm en el intervalo 0.25–39.75 mm de coordenada común. Registra coordenadas reales de cada caso y puntos válidos; no extrapola.

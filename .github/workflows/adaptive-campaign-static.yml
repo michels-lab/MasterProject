@@ -16,10 +16,10 @@ on:
       - 'tools/compact_campaign_200s.py'
       - 'tools/test_compact_campaign_200s.py'
       - 'tools/transfer_campaign_200s.py'
-      - 'analysis_tools/topSurfaceFlowPostProcessing'
-      - 'cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system/**'
-      - 'cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/**'
-      - 'cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system/**'
+      - 'Analysis/analysis_tools/topSurfaceFlowPostProcessing'
+      - 'Sources/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system/**'
+      - 'Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/**'
+      - 'Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system/**'
       - '.github/workflows/adaptive-campaign-static.yml'
   pull_request:
     branches: [main]
@@ -37,10 +37,10 @@ on:
       - 'tools/compact_campaign_200s.py'
       - 'tools/test_compact_campaign_200s.py'
       - 'tools/transfer_campaign_200s.py'
-      - 'analysis_tools/topSurfaceFlowPostProcessing'
-      - 'cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system/**'
-      - 'cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/**'
-      - 'cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system/**'
+      - 'Analysis/analysis_tools/topSurfaceFlowPostProcessing'
+      - 'Sources/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system/**'
+      - 'Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/**'
+      - 'Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system/**'
       - '.github/workflows/adaptive-campaign-static.yml'
   workflow_dispatch:
 permissions:
@@ -53,10 +53,10 @@ jobs:
         with:
           sparse-checkout: |
             tools
-            analysis_tools/topSurfaceFlowPostProcessing
-            cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system
-            cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system
-            cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system
+            Analysis/analysis_tools/topSurfaceFlowPostProcessing
+            Sources/cases_controlled_buoyancy/B14_topFixedFlux_explicitRef/system
+            Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system
+            Sources/cases_3d/C3D_04_rounded_multiblock_pilot/C14_3D_A_faithful/system
       - run: python3 -B tools/test_adaptive_campaign_200s.py -v
       - run: python3 -B tools/test_adaptive_mpi_sequence.py -v
       - run: python3 -B tools/test_lab_fixed_integrity.py -v

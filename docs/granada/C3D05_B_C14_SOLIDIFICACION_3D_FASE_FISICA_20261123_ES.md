@@ -11,7 +11,7 @@
 
 ## 2. Qué avanzamos ahora
 
-Se añadió `cases_3d/C3D_05_step_gmsh_conformal/c14_physics/` con:
+Se añadió `Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/` con:
 
 - `stage_c14_3d_case_b.py`: preparador protegido que utiliza `c14_source_fidelity.py` y el ensamblaje original C14 del **Caso A**, preservando **14 diccionarios de fuente**, termofísica de hierro como **fluido** y termofísica del molde como **sólido**, con la misma física y valores que el C14 2D. No pasa furtivamente a dos sólidos, Cp como Cv ni propiedades JMatPro inexistentes.
 - `run_case_b_c14_native.sh`: entrada única a OpenFOAM **Foundation 14**, con modos `--preflight` (solo verificar fuente), `--materialize` (preparar nuevo caso 3D), `--run-full` (preparar y ejecutar **una vez** los **10 s originales**).
@@ -35,7 +35,7 @@ El preparador comprueba procedencia y registros aceptados del STEP/malla del Cas
 ## 3. Orden integral para la laptop WSL (cuando corresponda ejecutar el hito)
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_case_b_c14_native.sh --run-full
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/run_case_b_c14_native.sh --run-full
 ```
 
 **No ejecutada en este turno:** crea la copia de la malla/entradas sólo tras validar todo y, si pasa, lanza el original `foamMultiRun` 10 s / 10,000 pasos. El éxito exige log final `End`, `Time = 10s`, ambos modelos regionales `fluid/solid`, selección de `solidificationMeltingSource`, solución de `h/e/p_rgh` y campos nativos finales `T/U/p_rgh/alpha1`. No se vuelve a correr el T0. Se estima más costosa que la corrida A por su mayor número de celdas; **no se promete tiempo ni estabilidad**. El parámetro `--materialize` sirve para preparar sin solver si se requiere inspección antes de una ejecución prolongada, pero no cierra G5.

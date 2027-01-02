@@ -73,7 +73,7 @@ splitMeshRegions -case "$CASE" -cellZones 'metal' -defaultRegion surrounding -no
 ```bash
 git status --short
 git diff --check
-git add -- cases_3d/C3D_02_metal_sand_clean docs
+git add -- Sources/cases_3d/C3D_02_metal_sand_clean docs
 git diff --cached --stat
 ```
 - No usar `git add .` después de mallar: pueden existir logs/OBJ/`problemFaces` no revisados.

@@ -3,7 +3,7 @@
 > **Actualización integral 10-11-2026 (posterior a la primera tanda):** los manuales ES/EN, portadas e índices, registros cronológicos y guías operativas **se sincronizaron** con la última evidencia local: **1,209,777 celdas recortadas; dos regiones, pero sin interfaz CHT y con fallos de calidad**. La nota de **19 integrados / 6 en PR #33** que sigue abajo corresponde a la PRIMERA tanda documental, no al total de ediciones posteriores. [Registro técnico](C3D_01_ESTADO_REAL_20261110_ES.md).
 
 
-> **Integración Git al 2026-11-10:** 19 documentos de este bloque fueron incorporados a `main` mediante commit `641d3a2d97bc52aac0c4f8f5c8a77670ed4d7c59`. **Seis documentos adicionales están modificados pero pendientes de fusionar** en [PR #33](https://github.com/michels-lab/MasterProject/pull/33) por colisiones con PRs #18, #19 y #28: `README.md`, `docs/DOCUMENTATION_INDEX.md`, `NEXT_RESEARCH_ROADMAP_ES.md`, `PROJECT_AUDIT_LOG_ES.md`, `PROJECT_AUDIT_LOG_EN.md`, `cases_3d/C3D_01_metal_mold/README.md`. **No presentar esas seis ediciones como disponibles en `main` todavía.**
+> **Integración Git al 2026-11-10:** 19 documentos de este bloque fueron incorporados a `main` mediante commit `641d3a2d97bc52aac0c4f8f5c8a77670ed4d7c59`. **Seis documentos adicionales están modificados pero pendientes de fusionar** en [PR #33](https://github.com/michels-lab/MasterProject/pull/33) por colisiones con PRs #18, #19 y #28: `README.md`, `docs/DOCUMENTATION_INDEX.md`, `NEXT_RESEARCH_ROADMAP_ES.md`, `PROJECT_AUDIT_LOG_ES.md`, `PROJECT_AUDIT_LOG_EN.md`, `Sources/cases_3d/C3D_01_metal_mold/README.md`. **No presentar esas seis ediciones como disponibles en `main` todavía.**
 
 
 ## Alcance del bloque
@@ -16,7 +16,7 @@ Objetivo: mantener coherentes los **documentos vivos** de MasterProject con los 
 | Manuales y capacitación | `OPENFOAM_COMMAND_MANUAL.md`, `OPENFOAM_COMMAND_MANUAL_ES.md`, `OPENFOAM_COMMAND_MANUAL_EN.md`, `CASE_GUIDE_ES.md`, `CASE_GUIDE_INTERACTIVE_ES.html` |
 | Protocolo e investigación | `RUN_MASTER_PROTOCOL.md`, `NEXT_RESEARCH_ROADMAP_ES.md`, `JMATPRO_OPENFOAM_TRACEABILITY_ES.md`, `POSTPROCESSING_FIELD_GUIDE_ES.md`, `GITHUB_EXECUTION_POLICY.md` |
 | Bitácoras y matriz | `PROJECT_AUDIT_LOG.md`, `PROJECT_AUDIT_LOG_ES.md`, `PROJECT_AUDIT_LOG_EN.md`, `VALIDATION_MATRIX.md`, `VALIDATION_MATRIX_ES.md`, `VALIDATION_MATRIX_EN.md` |
-| Modelo tridimensional | `cases_3d/README.md`, `cases_3d/case3d-01/README.md`, `cases_3d/C3D_01_metal_mold/README.md`, `docs/granada/PLAN_D_CASE3D_01_MESH_GATE_20261021.md` |
+| Modelo tridimensional | `Sources/cases_3d/README.md`, `Sources/cases_3d/case3d-01/README.md`, `Sources/cases_3d/C3D_01_metal_mold/README.md`, `docs/granada/PLAN_D_CASE3D_01_MESH_GATE_20261021.md` |
 | Evidencia nueva | `docs/C3D_01_ESTADO_REAL_20261110_ES.md` (registro fuente de esta adenda) |
 
 **Limitación de alcance:** no se han reescrito indiscriminadamente cientos de notas históricas por caso, informes originales, registros brutos o resultados numéricos. Tales artefactos se conservan como fotografías fechadas. `RUN_CASE_REGISTRY.csv` sigue con 34 registros de la campaña 2D, en espera de reconciliación sistemática de los cinco casos con evidencia local subida de octubre; cambiar estado a `RUN_VERIFIED` por un `End` o 10 s de sonda no estaría justificado. La prueba 3D **no añade** un CFD B/C verificado. El manifiesto geométrico original `geometry_reference.json` conserva los hashes CAD fuente y no se sobreescribe para aparentar validación de malla.

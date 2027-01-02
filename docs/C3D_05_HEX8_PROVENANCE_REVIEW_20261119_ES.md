@@ -31,7 +31,7 @@ El revisor creó **`HEX8_NATIVE_ACCEPTANCE_REVIEW_20261119.json`** dentro del di
 
 ## Reparación de observabilidad (SIN rebajar ningún requisito)
 
-Se modificó [`scripts/review_accepted_hex_mesh.py`](../cases_3d/C3D_05_step_gmsh_conformal/scripts/review_accepted_hex_mesh.py) para devolver cada predicado como `passed`, `observed`, `expected`; solo si **TODOS** los predicados pasan se aprueba el gate de procedencia:
+Se modificó [`scripts/review_accepted_hex_mesh.py`](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/review_accepted_hex_mesh.py) para devolver cada predicado como `passed`, `observed`, `expected`; solo si **TODOS** los predicados pasan se aprueba el gate de procedencia:
 
 1. `mesh_element_topology == HEX8_QUAD4_ONLY`
 2. `subdivide_to_hex is True`
@@ -43,12 +43,12 @@ Se modificó [`scripts/review_accepted_hex_mesh.py`](../cases_3d/C3D_05_step_gms
 
 Los detalles se incorporan al JSON de revisión y se imprimen explícitamente en la terminal. Se añadió prueba sintética de **7 PASS**, una diferencia de número Gmsh→OpenFOAM, discrepancia SHA y ausencias; ninguna condición puede aprobarse por omisión. No se ha observado aún el contenido real del `STEP_CAD_AUDIT.json` local de WSL; por tanto **no se aplicó corrección de conteo o esquema especulativa**.
 
-Se actualizó el [orquestador de una sola orden `run_hex_readiness_review.sh`](../cases_3d/C3D_05_step_gmsh_conformal/scripts/run_hex_readiness_review.sh) para conservar el JSON de rechazo anterior y crear **`HEX8_NATIVE_ACCEPTANCE_REVIEW_PROVENANCE_DETAIL_20261119.json`** como nuevo archivo (exclusivo, nunca sobrescribir). Si la revisión sigue fallando, preserva los siete valores en JSON y sale con error, correctamente. No cambia ni copia el CAD, ni toca `polyMesh`, ni ejecuta un solver.
+Se actualizó el [orquestador de una sola orden `run_hex_readiness_review.sh`](../Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_hex_readiness_review.sh) para conservar el JSON de rechazo anterior y crear **`HEX8_NATIVE_ACCEPTANCE_REVIEW_PROVENANCE_DETAIL_20261119.json`** como nuevo archivo (exclusivo, nunca sobrescribir). Si la revisión sigue fallando, preserva los siete valores en JSON y sale con error, correctamente. No cambia ni copia el CAD, ni toca `polyMesh`, ni ejecuta un solver.
 
 ### Única instrucción para ejecutar en WSL
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash cases_3d/C3D_05_step_gmsh_conformal/scripts/run_hex_readiness_review.sh
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && bash Sources/cases_3d/C3D_05_step_gmsh_conformal/scripts/run_hex_readiness_review.sh
 ```
 
 **Siguiente decisión:** revisar los siete valores. Si la discrepancia es en `post_subdivision_hex_count`, verificar el registro MSH2 y conversión `gmshToFoam` frente a celdas de OpenFOAM, sin descartar automáticamente elementos ni ajustar el criterio. Si es metadata (tipo, algoritmo, paso de malla o hashes), contrastar con `STEP_CAD_AUDIT.json` y SHA de los archivos originales antes de corregir. **Ningún CFD hasta aprobar las puertas de procedencia, propiedades/BCs térmicas y riesgo de no ortogonalidad**.

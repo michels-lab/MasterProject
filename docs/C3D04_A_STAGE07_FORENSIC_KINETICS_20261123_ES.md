@@ -13,7 +13,7 @@ La verificación sólo certificó **existencia de directorios**; no se ha visto 
 
 ## Nuevo hito de análisis sin escritura en CFD ni recuperación especulativa
 
-`cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/recover_existing_c14_3d_stage07.py`
+`Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/recover_existing_c14_3d_stage07.py`
 
 Lee y comprueba **antes de publicar**:
 1. `system/controlDict` del CFD real coincide byte por byte con C14 original.

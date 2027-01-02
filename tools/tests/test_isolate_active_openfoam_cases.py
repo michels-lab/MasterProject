@@ -21,7 +21,7 @@ def run(*args: str) -> str:
     return result.stdout.strip()
 
 
-def fixture(have_contraction:bool=True):
+def fixture(have_contraction:bool=True, legacy_layout:bool=False):
     temp=tempfile.TemporaryDirectory()
     workspace=Path(temp.name)/"OpenFOAM"
     workspace.mkdir()
@@ -38,10 +38,11 @@ def fixture(have_contraction:bool=True):
     run("-C",repo,"push","-u","origin","main")
     run("-C",repo,"checkout","-b","research/fs-c02-metal-air-vof-20261117")
     (repo/"CONTRACTION.txt").write_text("live contraction source\n")
-    fs_source=repo/"freesurface/FS-C06_vof_solidification/README.md"
+    fs_path=("freesurface" if legacy_layout else "Sources/freesurface")+"/FS-C06_vof_solidification/README.md"
+    fs_source=repo/fs_path
     fs_source.parent.mkdir(parents=True)
     fs_source.write_text("committed FS-C06 native contraction source\n")
-    run("-C",repo,"add","CONTRACTION.txt","freesurface/FS-C06_vof_solidification/README.md")
+    run("-C",repo,"add","CONTRACTION.txt",fs_path)
     run("-C",repo,"commit","-m","contraction")
     run("-C",repo,"push","-u","origin","research/fs-c02-metal-air-vof-20261117")
     run("-C",repo,"checkout","main")
@@ -126,6 +127,18 @@ class ConcurrentOpenfoamIsolationTests(unittest.TestCase):
                              "locally modified, DO NOT TOUCH\n")
             self.assertEqual(iso.apply(repo,iso.plan(repo))["operation"],
                              "APPLIED_AND_VERIFIED")
+        finally:
+            tmp.cleanup()
+
+    def test_historical_contraction_layout_is_preserved(self):
+        tmp,repo,wsl=fixture(legacy_layout=True)
+        try:
+            fs=wsl/"FS_C02_WORKTREE"
+            run("-C",fs,"switch","--detach","HEAD")
+            before=run("-C",fs,"rev-parse","HEAD")
+            planned=iso.plan(repo)
+            self.assertEqual(planned["worktrees"][2]["head"],before)
+            self.assertTrue(planned["worktrees"][2]["detached"])
         finally:
             tmp.cleanup()
 

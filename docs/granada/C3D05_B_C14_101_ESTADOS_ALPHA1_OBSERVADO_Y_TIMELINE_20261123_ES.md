@@ -42,8 +42,8 @@ La CFD real es la del **Caso B** basada en CAD STEP→Gmsh→HEX8 aceptada: 270,
 
 **Publicado en el repositorio, pendiente de ejecución sobre WSL real:**
 
-- `cases_3d/C3D_05_step_gmsh_conformal/c14_physics/summarize_existing_case_b_c14_phase_timeline.py`
-- `cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_phase_timeline.py` (**9 pruebas de origen/contrato/negativos**, además de los 9 tests del analizador original).
+- `Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/summarize_existing_case_b_c14_phase_timeline.py`
+- `Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/tests/test_existing_case_b_c14_phase_timeline.py` (**9 pruebas de origen/contrato/negativos**, además de los 9 tests del analizador original).
 
 La nueva cronología **no abre el CFD**, sino únicamente la carpeta de análisis que ya fue certificada por el investigador. Requiere **SHA-256 de CSV y JSON coincidentes con el manifiesto nativo**, `native_CFD_solved_full_10s=true`, material fuente original C14 `metal 92200/mold 178588`, 101 estados y consistencia del primer cruce de `alpha1` con el informe previo. Rechaza datos modificados, fuente errónea, intervalos incompletos y sobrescritura de informes anteriores.
 
@@ -56,7 +56,7 @@ Genera en una carpeta **nueva e independiente** `~/OpenFOAM/C3D05_B_C14_PHASE_TI
 Para ejecutarlo **sin CFD ni ninguna escritura sobre la corrida o el primer análisis**:
 
 ```bash
-cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B cases_3d/C3D_05_step_gmsh_conformal/c14_physics/summarize_existing_case_b_c14_phase_timeline.py
+cd ~/OpenFOAM/MasterProject && git pull --ff-only && python3 -B Sources/cases_3d/C3D_05_step_gmsh_conformal/c14_physics/summarize_existing_case_b_c14_phase_timeline.py
 ```
 
 Esta orden **no ha sido ejecutada aún en la WSL** y ningún resultado de su cronología puede presentarse como observado hasta recibir evidencia nativa.

@@ -5,7 +5,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "cases_controlled_buoyancy"
+BASE = ROOT / "Sources/cases_controlled_buoyancy"
 REPORT = ROOT / "docs/granada/B11_C11_ENERGY2_DOCUMENTATION_AUDIT_20261021.md"
 
 

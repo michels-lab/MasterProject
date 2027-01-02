@@ -20,7 +20,7 @@
 ```bash
 cd ~/OpenFOAM/MasterProject
 git pull --ff-only
-cd cases_3d/C3D_02_metal_sand_clean
+cd Sources/cases_3d/C3D_02_metal_sand_clean
 bash scripts/run_mesh_only.sh
 ```
 
@@ -50,4 +50,4 @@ sed -n '1,120p' "$CASE/constant/polyMesh/boundary"
 
 Esta configuración se basa en la sintaxis **Foundation 14** para `insidePoints`, que es explícitamente soportada por `snappyHexMeshConfig`. No extrapolar a ella `locationsInMesh` de la distribución OpenCFD. Referencia: https://cpp.openfoam.org/v14/snappyHexMeshConfig_8C.html y https://openfoam.org/release/14/. La configuración exacta en `system/snappyHexMeshDict` es un primer diseño de ingeniería y **solo se certificará al correrla en OpenFOAM de la laptop**.
 
-Historial previo: [C3D-01](C3D_REINICIO_20261112_ES.md) · [Manual de fallos y comandos](OPENFOAM14_LECCIONES_C3D_20261112_ES.md) · [Caso fuente](../cases_3d/C3D_02_metal_sand_clean/README.md).
+Historial previo: [C3D-01](C3D_REINICIO_20261112_ES.md) · [Manual de fallos y comandos](OPENFOAM14_LECCIONES_C3D_20261112_ES.md) · [Caso fuente](../Sources/cases_3d/C3D_02_metal_sand_clean/README.md).

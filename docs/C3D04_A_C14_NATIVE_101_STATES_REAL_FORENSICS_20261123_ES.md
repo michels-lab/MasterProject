@@ -24,13 +24,13 @@ El investigador ejecutó en el **worktree A exclusivo** `recover_existing_c14_3d
 
 El wrapper original `run_c14_3d_complete_postprocess.py` registró cuatro subprocesos (`c14_functions`, `momentum`, `top_surface`, `foamLog`), errores de funciones originales, métricas de perfiles 80 puntos, lista de campos derivados faltantes e intento de energía nominal. El resumen anterior solo indicó `native_commands_verified=false`; no se suministraron sus códigos ni logs. Por ello **no es lícito atribuir el error nativo concreto a una causa particular todavía**.
 
-El C14 original en `cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics` **documenta expresamente** que los functionObjects `temperatureTimeDerivative` y `liquidFractionTimeDerivative` de tipo `ddt` requieren ejecución del solver y **no admiten reconstrucción retrospectiva con `foamPostProcess`**. Esto explica una incompatibilidad de diseño entre la ambición de paridad completa 2D y los 101 snapshots 3D, pero **no prueba que esos objetos hayan sido el error específico de esta ejecución**. No inventar 10 001 sondas de pasos de 0.001 s, no falsificar recalescencia ni modificar la física original.
+El C14 original en `Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/system/researchDiagnostics` **documenta expresamente** que los functionObjects `temperatureTimeDerivative` y `liquidFractionTimeDerivative` de tipo `ddt` requieren ejecución del solver y **no admiten reconstrucción retrospectiva con `foamPostProcess`**. Esto explica una incompatibilidad de diseño entre la ambición de paridad completa 2D y los 101 snapshots 3D, pero **no prueba que esos objetos hayan sido el error específico de esta ejecución**. No inventar 10 001 sondas de pasos de 0.001 s, no falsificar recalescencia ni modificar la física original.
 
 El C14 además calcula `metalSensibleEnthalpy`, `metalLatentHeatPower`, `metalTopEnergyPower`, `metalMoldEnergyPower` y `metalBoundaryEnergyPower`. Para analizar conservación deben estar las **tablas nativas reales**, con su muestra temporal y orientación verificadas. Incluso un residual nominal del metal no demuestra el balance global metal+arena.
 
 ## Entrega: auditoría integrada, rigurosa, sin repetir solver
 
-`cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_existing_native_c14_stage07.py`
+`Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/audit_existing_native_c14_stage07.py`
 
 En **una sola ejecución** y con orígenes autenticados por SHA, inspecciona:
 1. **Identidad absoluta** de `system/controlDict` C14 (original/CFD/copia) y SHA exacto de `log.foamMultiRun`; el reporte previo de 101 estados y el reporte nativo deben referir a las **mismas** carpetas y al mismo log.

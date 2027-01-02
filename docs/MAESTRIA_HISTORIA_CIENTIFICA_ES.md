@@ -16,7 +16,7 @@
 
 21-09, AUD-024–032: A/B/C históricos mostraban caída artificial inicial 1500→1473 K cerca de .009 s. Inicializar alpha1=1 eliminó corrección latente artificial de ~7.7 K; no equiparar refusión con recalescencia. Caso D corregido: cruce liquidus ~3.2506 s, alpha=.99 ~3.5624 s, cruce solidus ~104.9 s, alpha=.5 ~207.56 s, alpha=.01 ~227.59 s, alpha=0 y T~1329.77 K a 300 s (historia recuperada, no nueva validación). Rebote ~1455→1461.18 K entre 4.9–11.6 s acompañado por alpha .9283→.9527. Se distinguió PIMPLE global de correctores regionales.
 
-22–24-09: B3/C3 (10 s, dt .001, outer2), B4/C4 (energía2), B5/C5 (outer3). Auditoría SHA reveló diferencia térmica adicional en familia B y riesgo de comparaciones no controladas. Se creó serie controlada con condiciones térmicas homologadas. Probes (20,20,5) mm y perfiles lineales a y=10/20/30 mm y x=20 mm. Regla: mantener originales, logs, identidad de commit y comparación de control. Véase AUD-033 en adelante y [VERSION_LOG](../cases_controlled_buoyancy/VERSION_LOG.md).
+22–24-09: B3/C3 (10 s, dt .001, outer2), B4/C4 (energía2), B5/C5 (outer3). Auditoría SHA reveló diferencia térmica adicional en familia B y riesgo de comparaciones no controladas. Se creó serie controlada con condiciones térmicas homologadas. Probes (20,20,5) mm y perfiles lineales a y=10/20/30 mm y x=20 mm. Regla: mantener originales, logs, identidad de commit y comparación de control. Véase AUD-033 en adelante y [VERSION_LOG](../Sources/cases_controlled_buoyancy/VERSION_LOG.md).
 
 ## 3. Septiembre–octubre: genealogía de experimentos controlados
 
@@ -39,9 +39,9 @@
 
 Transiciones B5/C5_airGapOF14 y B9/C9_airGapOF14, V12/V13 provisionales y energy2 aislados se conservan; no cuentan doble. V3–V9 antiguos conservan sintaxis de gap OF13; V10+ emplea wallLayersHeatTransferCoefficient. B9 también extendió tabla rho(T) hasta 2273.15 K y añadió referencia de presión; no es experimento de un solo cambio.
 
-[Auditoría histórica 26/26](../analysis_results/full_campaign_audit/summary.md), con 0 productos de perfiles faltantes; criterio runner COMPLETED y sonda >=9.999 s sin fatal detectado, no exige End en todos los logs. [Registro](../RUN_CASE_REGISTRY.csv): V14 B/C y C11_energy2 adicionales, fuera de los 26; B11_energy2 preparado. No confundir conteo de corridas históricas con validación.
+[Auditoría histórica 26/26](../Analysis/analysis_results/full_campaign_audit/summary.md), con 0 productos de perfiles faltantes; criterio runner COMPLETED y sonda >=9.999 s sin fatal detectado, no exige End en todos los logs. [Registro](../RUN_CASE_REGISTRY.csv): V14 B/C y C11_energy2 adicionales, fuera de los 26; B11_energy2 preparado. No confundir conteo de corridas históricas con validación.
 
-03-10, [V14](../analysis_results/v14_bc_comparison/summary.md): B/C a 10 s, máximos Co .0673434/.0650864, continuidad -0.031019/4.44346e-13, sum(abs(phi)) máximo 8.47033e-22/0 kg/s y Uy de tapa 0 en muestras. T central 1470.07/1464.19 K, alphaL media volumétrica .9606902/.9620593, potencia total frontera 316.1799/313.9750 W. B14 conserva sensibilidad rho(T) y requiere mecanismo de cambio volumétrico; C14 referencia rígida impermeable. No atribuir continuidad B a fuga superior. V15/V16 no promovidos por análisis de configuración/logs ajenos.
+03-10, [V14](../Analysis/analysis_results/v14_bc_comparison/summary.md): B/C a 10 s, máximos Co .0673434/.0650864, continuidad -0.031019/4.44346e-13, sum(abs(phi)) máximo 8.47033e-22/0 kg/s y Uy de tapa 0 en muestras. T central 1470.07/1464.19 K, alphaL media volumétrica .9606902/.9620593, potencia total frontera 316.1799/313.9750 W. B14 conserva sensibilidad rho(T) y requiere mecanismo de cambio volumétrico; C14 referencia rígida impermeable. No atribuir continuidad B a fuga superior. V15/V16 no promovidos por análisis de configuración/logs ajenos.
 
 20–21-10: se documentaron diagnósticos de frontera/energía, interfaz bilateral, viabilidad free-surface Foundation14, banco agua-aire y plan geométrico 3D; [índice documental](DOCUMENTATION_INDEX.md), [gobernanza](granada/GRANADA_GRANDE_GOVERNANCE_20261020.md). Se conservaron decisiones, informes y ramas anteriores.
 
@@ -76,7 +76,7 @@ Véase [cronología y tabla detallada](granada/MAESTRIA_ESTADO_INTEGRADO_2026112
 - [JMatPro](../JMATPRO_OPENFOAM_TRACEABILITY_ES.md): J0 abierto, curvas auténticas/QuickCup no verificadas. La copia de C14 o de B14 no cierra trazabilidad. No confundir h de interfaz con coeficiente externo.
 - Prioridad de análisis FoamLens, ParaView complementario; distinguir productos nativos, canónicos y reconstruidos. Conservar evidencia física, unidades, hashes y criterio de aceptación.
 
-- [Historias exclusivas de las ramas](history/): seis partes y delta. 95 ramas iniciales + 2 nuevas, 3815 commits únicos; todos los padres resueltos respecto al conjunto indexado. [Manifiestos](MAESTRIA_RESULT_MANIFEST_INDEX_20261127.json).
+- [Historias exclusivas de las ramas](history): seis partes y delta. 95 ramas iniciales + 2 nuevas, 3815 commits únicos; todos los padres resueltos respecto al conjunto indexado. [Manifiestos](MAESTRIA_RESULT_MANIFEST_INDEX_20261127.json).
 
 ## 9. Pendientes científicos
 

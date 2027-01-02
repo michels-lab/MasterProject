@@ -3,11 +3,11 @@ name: Case A C3D-04 - original C14 fluid + mold + phase-change native F14
 on:
   push:
     paths:
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/**"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/**"
       - ".github/workflows/c3d04-a-c14-native-fluid-solid.yml"
   pull_request:
     paths:
-      - "cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/**"
+      - "Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/**"
       - ".github/workflows/c3d04-a-c14-native-fluid-solid.yml"
   workflow_dispatch:
 
@@ -29,13 +29,13 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover \
-            -s cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests \
+            -s Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/tests \
             -p 'test_stage_c14_fluid_solid.py' -v
       - name: Fail fast on Python syntax before installing native Foundation14
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          root = Path("cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics")
+          root = Path("Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics")
           for path in sorted(root.glob("*.py")):
               compile(path.read_bytes(), str(path), "exec")
               print("SOURCE_SYNTAX_PASS", path)
@@ -47,26 +47,26 @@ jobs:
       - name: Execute two steps of ORIGINAL C14 metal=fluid + mold=solid on disposable 3D mesh
         run: |
           set -euo pipefail
-          python3 -B cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/native_c14_fluid_solid_smoke.py \
+          python3 -B Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/native_c14_fluid_solid_smoke.py \
             --out "$RUNNER_TEMP/C3D04_A_C14_ORIGINAL_FLUID_SOLID_SYNTHETIC"
       - name: Real F14 offline rho*h regression with -solver fluid on finished synthetic C14 two-step data
         run: |
           set -euo pipefail
           PYTHONDONTWRITEBYTECODE=1 python3 -B \
-            cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/native_c14_solver_backed_offline_smoke.py \
+            Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/native_c14_solver_backed_offline_smoke.py \
             --case "$RUNNER_TEMP/C3D04_A_C14_ORIGINAL_FLUID_SOLID_SYNTHETIC/actual_C14_fluid_solid_2step"
       - name: Real Foundation14 synthetic missing-metal-cellZone negative then repaired copy positive
         run: |
           set -euo pipefail
           PYTHONDONTWRITEBYTECODE=1 python3 -B \
-            cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/native_c14_missing_metal_cellzone_smoke.py \
+            Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/native_c14_missing_metal_cellzone_smoke.py \
             --case "$RUNNER_TEMP/C3D04_A_C14_ORIGINAL_FLUID_SOLID_SYNTHETIC/actual_C14_fluid_solid_2step" \
             --out "$RUNNER_TEMP/C3D04_A_C14_ORIGINAL_FLUID_SOLID_SYNTHETIC/zone_repair_native_smoke_01"
       - name: Foundation14 actual C14 rho*h three standalone saved times versus sequential mesh registry
         run: |
           set -euo pipefail
           PYTHONDONTWRITEBYTECODE=1 python3 -B \
-            cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/probe_c14_native_f14_single_vs_multi_time.py \
+            Sources/cases_3d/C3D_04_rounded_multiblock_pilot/c14_physics/probe_c14_native_f14_single_vs_multi_time.py \
             --case "$RUNNER_TEMP/C3D04_A_C14_ORIGINAL_FLUID_SOLID_SYNTHETIC/actual_C14_fluid_solid_2step" \
             --out "$RUNNER_TEMP/C3D04_A_C14_ORIGINAL_FLUID_SOLID_SYNTHETIC/multi_time_registry_native_01" \
             --times 0 0.001 0.002 --metal-cells 27

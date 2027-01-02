@@ -39,7 +39,7 @@ Por tanto, adoptar una formulación de volumen fijo con `rhoConst` en C11 no eli
 ## 2. Qué usa realmente C11 hoy
 
 Archivo:
-`cases_controlled_buoyancy/C11_topFixedFlux_airGapOF14/constant/metal/materials/castIron`
+`Sources/cases_controlled_buoyancy/C11_topFixedFlux_airGapOF14/constant/metal/materials/castIron`
 
 ### Termodinámica y transporte
 

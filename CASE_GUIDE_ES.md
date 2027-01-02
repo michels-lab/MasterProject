@@ -4,14 +4,14 @@
 
 > **ACTUALIZACIÓN CANÓNICA C3D-02 / 18-11-2026 — guía vigente C3D-02:** solo metal v2 dejó 1 celda metal y 274,788 mold; solo arena v2 dejó 85,350 metal y **0 mold**, sin interfaz. Los STL v2 están versionados, pero **no son una malla CFD validada**. El caso de referencia del doctor empleó seis bloques hexaédricos `blockMesh` cuasi-2D con `cellZones` del propio `blockMesh`; separación 6,400 metal + 5,480 molde + 240 caras de interfaz. Esta técnica inspira una **opción 3D conformante todavía NO construida**; no sustituir el CAD ni la física C14 por las dimensiones/constantes del ejemplo. [Informe de ensayos](docs/C3D_02_ABLACION_STL_V2_20261118_ES.md) · [diseño de referencia](docs/C3D_02_REFERENCIA_DOCTOR_Y_OPCIONES_MALLADO_20261118_ES.md). Los capítulos anteriores se conservan como guía histórica de 2D o de ensayos de malla.
 
-> **Prioridad 3D, 2026-11-12:** [C3D_02_metal_sand_clean](cases_3d/C3D_02_metal_sand_clean/README.md) es el nuevo caso fuente de dos materiales. La física inicial se hereda literalmente de C14 (`metal/materials/castIron`, `mold/materials/silica`, `metal/fvModels`, `g`, `pRef`), pero el mallado 3D y las condiciones de frontera **no** están validados. Estado local posterior al registro de 10-11: `-cellZones 'metal'` generó 5,334 caras `metal_to_surrounding`, **no** una interfaz final `metal_to_mold`. Véase [revisión 12-11](docs/C3D_REINICIO_20261112_ES.md).
+> **Prioridad 3D, 2026-11-12:** [C3D_02_metal_sand_clean](Sources/cases_3d/C3D_02_metal_sand_clean/README.md) es el nuevo caso fuente de dos materiales. La física inicial se hereda literalmente de C14 (`metal/materials/castIron`, `mold/materials/silica`, `metal/fvModels`, `g`, `pRef`), pero el mallado 3D y las condiciones de frontera **no** están validados. Estado local posterior al registro de 10-11: `-cellZones 'metal'` generó 5,334 caras `metal_to_surrounding`, **no** una interfaz final `metal_to_mold`. Véase [revisión 12-11](docs/C3D_REINICIO_20261112_ES.md).
 
 # Guía maestra del caso Quick-Cup en OpenFOAM 14 — MasterProject
 
 > **Estado C3D-01 actualizado al 10-11-2026:** la malla recortada metal+arena produjo **1,209,777 celdas y 151.230 cm³** (15 cóncavas, 8 face-tets deficientes, 17 determinantes pequeños; **3 fallos checkMesh**). `splitMeshRegions -disconnected` separó `region1` (**825,994 celdas, 103.256 cm³, 3 fallos**) y `region2` (**383,783 celdas, 47.9735 cm³, 2 fallos**) pero reportó **`No interfaces to add`**. No existe una interfaz CHT verificada, malla aceptada, solver CFD 3D ni validación experimental. `-cellZones 'metal'` **no se ha ejecutado**. [Bitácora](docs/C3D_01_ESTADO_REAL_20261110_ES.md). Los ejemplos históricos V11/B/C y la referencia C14 siguen distinguidos del modelo 3D.
 
 
-> **Protocolo de actualización entre corridas (2026-10-08):** consultar [RUN_MASTER_PROTOCOL.md](./RUN_MASTER_PROTOCOL.md) y [RUN_CASE_REGISTRY.csv](./RUN_CASE_REGISTRY.csv) antes de ejecutar, analizar o sincronizar una variante. La referencia numérica histórica de esta guía es V11; **la baseline actual para preparar G1 es C14** y la puerta J0 permanece abierta.
+> **Protocolo de actualización entre corridas (2026-10-08):** consultar [RUN_MASTER_PROTOCOL.md](RUN_MASTER_PROTOCOL.md) y [RUN_CASE_REGISTRY.csv](RUN_CASE_REGISTRY.csv) antes de ejecutar, analizar o sincronizar una variante. La referencia numérica histórica de esta guía es V11; **la baseline actual para preparar G1 es C14** y la puerta J0 permanece abierta.
 
 > **Diagnósticos vigentes:** [Guía de postprocesamiento Foundation v14](POSTPROCESSING_FIELD_GUIDE_ES.md) explica el C14 actual (probes, perfiles, flujo por cara, balances, derivadas y fuerzas). Los ejemplos V11 de esta guía son referencias históricas; no representan automáticamente toda la instrumentación V14.
 
@@ -707,11 +707,11 @@ Reglas:
 
 La herramienta reproducible para esta etapa es:
 
-`analysis_tools/jmatpro_property_bridge.py`
+`Analysis/analysis_tools/jmatpro_property_bridge.py`
 
 y el esquema de datos está en:
 
-`thermodynamics/jmatpro/JMATPRO_EXPORT_TEMPLATE.csv`.
+`Sources/thermodynamics/jmatpro/JMATPRO_EXPORT_TEMPLATE.csv`.
 
 ---
 
@@ -1900,8 +1900,8 @@ Ese patrón sirve para condiciones de frontera, propiedades, solvers, esquemas, 
 ## Fuentes técnicas principales
 
 Configuración real:
-- `cases_controlled_buoyancy/B11_topFixedFlux_airGapOF14/`
-- `cases_controlled_buoyancy/C11_topFixedFlux_airGapOF14/`
+- `Sources/cases_controlled_buoyancy/B11_topFixedFlux_airGapOF14/`
+- `Sources/cases_controlled_buoyancy/C11_topFixedFlux_airGapOF14/`
 - V12/V13 correspondientes.
 
 OpenFOAM Foundation v14:
@@ -1930,7 +1930,7 @@ Cuando Michel diga **“MAZAPÁN”** o **“haz MAZAPÁN”**, se debe ejecutar
    - registrar el código de retorno cuando exista un runner.
 
 2. **Sincronizar las carpetas completas de los casos**
-   - añadir cada carpeta completa con `git add cases_controlled_buoyancy/<CASO>`;
+   - añadir cada carpeta completa con `git add Sources/cases_controlled_buoyancy/<CASO>`;
    - dejar que `.gitignore` filtre automáticamente tiempos calculados, mallas generadas, archivos ParaView, imágenes, ZIP y demás outputs no versionables;
    - no enumerar manualmente `logs/`, `postProcessing/`, etc.;
    - no usar `git add -f` salvo una excepción explícita.
@@ -1970,7 +1970,7 @@ Cuando Michel diga **“MAZAPÁN”** o **“haz MAZAPÁN”**, se debe ejecutar
    - una corrida que da PASS **no** se declara físicamente válida solo por haber terminado.
 
 8. **Crear o actualizar el registro de análisis**
-   - guardar resumen reproducible en `analysis_results/` cuando el análisis lo amerite;
+   - guardar resumen reproducible en `Analysis/analysis_results/` cuando el análisis lo amerite;
    - guardar métricas/tablas derivadas que permitan reconstruir la conclusión.
 
 9. **Actualizar la bitácora global**
@@ -2005,7 +2005,7 @@ Cuando Michel diga **“MAZAPÁN”** o **“haz MAZAPÁN”**, se debe ejecutar
 15. **Cerrar con verificación de consistencia documental**
     - ninguna guía debe llamar “pendiente” a una corrida ya analizada;
     - ninguna nota debe llamar “baseline” a una variante descartada;
-    - los números de las notas deben coincidir con `analysis_results/`;
+    - los números de las notas deben coincidir con `Analysis/analysis_results/`;
     - Git debe quedar sin outputs generados accidentalmente trackeados.
 
 ### Flujo Git de MAZAPÁN
@@ -2014,8 +2014,8 @@ Cuando Michel diga **“MAZAPÁN”** o **“haz MAZAPÁN”**, se debe ejecutar
 cd ~/OpenFOAM/MasterProject
 
 git add \
-cases_controlled_buoyancy/<CASO_1> \
-cases_controlled_buoyancy/<CASO_2>
+Sources/cases_controlled_buoyancy/<CASO_1> \
+Sources/cases_controlled_buoyancy/<CASO_2>
 
 git commit -m "results: add simulation outputs"
 git pull --rebase origin main

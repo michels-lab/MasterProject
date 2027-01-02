@@ -8,7 +8,7 @@ El [bloque anterior](C3D05_F14_POSTPROCESS_SMOKE_Y_EVIDENCIA_UNICA_20261120_ES.m
 
 ## Nueva verificación nativa de mayor nivel
 
-Se agregó [`smoke_native_foundation14_solver.py`](../../cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/smoke_native_foundation14_solver.py) y su [workflow de CI](../../.github/workflows/c3d05-foundation14-two-solid-solver-smoke.yml):
+Se agregó [`smoke_native_foundation14_solver.py`](../../Sources/cases_3d/C3D_05_step_gmsh_conformal/t0_conduction/tests/smoke_native_foundation14_solver.py) y su [workflow de CI](../../.github/workflows/c3d05-foundation14-two-solid-solver-smoke.yml):
 
 - **OpenFOAM Foundation14 auténtico**, Ubuntu 24.04; no mock del solver.
 - Dos regiones **sólidas separadas** `metal` y `mold`, una celda HEX8 de lado **0.01 m** cada una, geometría contigua a través de una pared común, con `blockMesh -region`. Los dos parches de interfaz son `mappedWall` recíprocos `metal_to_mold` ↔ `mold_to_metal`, declarados mediante `neighbourRegion` y `neighbourPatch`.
