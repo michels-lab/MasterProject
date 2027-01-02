@@ -14,9 +14,9 @@ import math
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = (
-    ROOT / "freesurface/FS-C07_thermal_transition/evidence"
+    ROOT / "Sources/freesurface/FS-C07_thermal_transition/evidence"
     / "FS_C07_PHASE_ALLOCATION_20_NATIVE_STATES_20261123.json"
 )
 MARKER = "FS_C08_NATIVE_VOLUME_AUDIT "
