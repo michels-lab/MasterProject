@@ -98,4 +98,7 @@ class ProbeEngineTests(unittest.TestCase):
             self.assertIn("1,1480", (out/"hotspot_trajectory.csv").read_text())
             self.assertEqual(ElementTree.parse(out/"hotspot_trajectory.vtp").getroot().tag,"VTKFile")
             self.assertTrue((out/"hot_000002.vtp").exists())
+            frames=ElementTree.parse(out/"hot_region.pvd").findall("./Collection/DataSet")
+            self.assertEqual([float(f.attrib["timestep"]) for f in frames],[0,1,2])
+            self.assertTrue(all((out/f.attrib["file"]).exists() for f in frames))
 if __name__=="__main__":unittest.main()

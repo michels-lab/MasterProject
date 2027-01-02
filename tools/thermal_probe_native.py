@@ -12,7 +12,7 @@ from decimal import Decimal
 from itertools import product
 from collections import defaultdict
 
-from thermal_probe_engine import Candidate, Study, require, finite, write_points, export_candidates
+from thermal_probe_engine import Candidate, Study, require, finite, write_points, export_candidates, write_pvd
 from quickcup_hotspot import native_field, digest, NUM
 from quickcup_hotspot_campaign import checked_alpha, roundoff_stats, selected_curve_ids, derived_candidate_rows, csvwrite
 
@@ -176,7 +176,7 @@ def native_run(case,out,cfg):
     else:candidates=generate_candidates(cfg)
     study=Study(candidates,windows,**cfg.get("criteria",{}))
     out.mkdir(parents=True,exist_ok=False)
-    trajectory=[];static_map=None;last_liquid=None
+    trajectory=[];static_map=None;last_liquid=None;vtk_states=[]
     with (out/"probe_curves.csv").open("x",newline="",encoding="utf-8") as f:
         w=csv.writer(f);w.writerow(["time_s","candidate","requested_x_m","requested_y_m","requested_z_m",
             "cell_id","cell_x_m","cell_y_m","cell_z_m","distance_m","T_K","alphaL","metal_occupancy"])
@@ -214,8 +214,10 @@ def native_run(case,out,cfg):
                     values.append((T[i],alpha[i]));w.writerow([t,cand.name,*cand.xyz,i,*coords[i],d,T[i],alpha[i],occupancy[i]])
             study.observe(t,mx,ma,values)
             if stride and (k%stride==0 or k==len(states)-1):
-                write_points(out/f"hot_{k:06d}.vtp",[coords[i] for i in hot],
+                name=f"hot_{k:06d}.vtp";vtk_states.append((t,name))
+                write_points(out/name,[coords[i] for i in hot],
                     {"T_K":[T[i] for i in hot],"alphaL":[alpha[i] for i in hot],"metal_occupancy":[occupancy[i] for i in hot]})
+    if vtk_states:write_pvd(out/"hot_region.pvd",vtk_states)
     result=study.finish();result.update(scope="VOLUMETRIC_NATIVE_CELL_CENTRES",mesh_mode=mode,domain_convention=cfg["domain_convention"],
         minimum_metal_occupancy=cutoff,max_mapping_distance_m=radius,hot_band_K=band,alpha_roundoff_corrections=stats,
         phase_convention=convention,phase_basis=basis,candidate_count=len(candidates),

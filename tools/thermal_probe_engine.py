@@ -168,3 +168,14 @@ def export_candidates(out,report):
             {key:[r[key] for r in rr] for key in ("rms_K","worst_K","last_liquid_lag_s","positive_rise_candidates")})
     with (out/"candidate_metrics.csv").open("x",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+
+
+def write_pvd(path,states):
+    """ParaView time collection; paths are relative to the collection."""
+    states=list(states)
+    require(states and all(finite(t) and Path(name).name==name and name.endswith(".vtp") for t,name in states)
+         and all(a[0]<b[0] for a,b in zip(states,states[1:])),"invalid VTK time collection")
+    root=Element("VTKFile",type="Collection",version="0.1",byte_order="LittleEndian")
+    collection=SubElement(root,"Collection")
+    for t,name in states:SubElement(collection,"DataSet",timestep=str(t),group="",part="0",file=name)
+    with Path(path).open("xb") as f:ElementTree(root).write(f,encoding="utf-8",xml_declaration=True)

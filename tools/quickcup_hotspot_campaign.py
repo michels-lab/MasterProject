@@ -12,7 +12,7 @@ import tarfile
 import tempfile
 
 from quickcup_hotspot import HEIGHTS, need, interp, ranking, digest
-from thermal_probe_engine import Candidate, Study, export_candidates, write_points
+from thermal_probe_engine import Candidate, Study, export_candidates, write_points, write_pvd
 
 AXIS={"x":0,"y":1,"z":2}
 THRESHOLDS=(.01,.001)
@@ -339,14 +339,26 @@ def export_sampled_curves(out,study,results,times,requested=()):
     csvwrite(out/"candidate_thermal_curves.csv",rows)
     return ids
 
-def export_sampled_study(out,study,curves,results,times,phase_regions,config=None):
+def export_sampled_study(out,study,curves,results,times,phase_regions,lines,config=None):
     p=out/"spatial_candidates";p.mkdir()
     export_candidates(p,study)
     (p/"summary.json").write_text(json.dumps(study,indent=2,allow_nan=False)+"\n")
     write_points(p/"sampled_hot_trajectory.vtp",
         [(r["hot_sample_centroid_x_m"],r["hot_sample_centroid_y_m"],r["hot_sample_centroid_z_m"]) for r in curves],
         {"time_s":[r["time_s"] for r in curves],"Tmax_sampled_K":[r["Tmax_sampled_K"] for r in curves]})
-    ids=export_sampled_curves(p,study,results,times,(config or {}).get("curve_candidates",[]))
+    config=config or {}
+    stride=config.get("hot_vtk_stride",10)
+    need(type(stride) is int and stride>=0,"invalid sampled hot VTK stride")
+    frames=[]
+    if stride:
+        for i,(t,row) in enumerate(zip(times,curves)):
+            if i%stride and i!=len(times)-1:continue
+            mx=row["Tmax_sampled_K"]
+            pts=[(xyz,T,a) for g,n in lines for xyz,T,a in results[(t,g,n)] if mx-T<=.5]
+            name=f"sampled_hot_{i:06d}.vtp";frames.append((float(t),name))
+            write_points(p/name,[x[0] for x in pts],{"T_K":[x[1] for x in pts],"alphaL":[x[2] for x in pts]})
+        write_pvd(p/"sampled_hot_region.pvd",frames)
+    ids=export_sampled_curves(p,study,results,times,config.get("curve_candidates",[]))
     for row in phase_regions:
         pts=row["distinct_sample_xyz_m"]
         if pts:write_points(p/f"last_liquid_alpha_{row['threshold']}.vtp",pts,{"time_s":[row["last_sample_above_s"]]*len(pts)})
@@ -383,7 +395,7 @@ def main():
     config=json.loads(a.probe_config.read_text()) if a.probe_config else None
     study=sampled_probe_study(results,lines,times,curves,summary["phase"],config)
     out.mkdir(parents=True,exist_ok=False)
-    summary["spatial_probe_study"],summary["exported_candidate_curve_ids"]=export_sampled_study(out,study,curves,results,times,summary["sampled_last_liquid"],config)
+    summary["spatial_probe_study"],summary["exported_candidate_curve_ids"]=export_sampled_study(out,study,curves,results,times,summary["sampled_last_liquid"],lines,config)
     csvwrite(out/"trajectory_and_cooling.csv",curves);csvwrite(out/"native_probe_cooling.csv",probe)
     (out/"summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n")
     print(json.dumps({k:v for k,v in summary.items() if k not in ("source_manifest","input_sha256")},indent=2,allow_nan=False))
