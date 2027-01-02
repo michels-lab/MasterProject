@@ -309,3 +309,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 - Scientific validation: not performed.
 
 > **02-01-2027 — B1 Granada:** lector de términos energéticos integrados por intervalo, metal/molde, presión, energía cinética y latente explícitos; detección de cancelación local/global y cobertura temporal. No reemplaza términos nativos ausentes con muestras; CI pendiente, 2/7 hitos.
+
+> **02-01-2027 — Granada CI:** B1 ledger energético por intervalo PASS; 2/7 hitos; términos discretos reales pendientes. [CI](https://github.com/michels-lab/MasterProject/actions/runs/53296119640).

@@ -1004,8 +1004,12 @@
   },
   "interval_energy_granada_20270102": {
     "scope": "explicit step-integrated metal/mold sensible, kinetic, pressure, latent, boundary and paired interface ledger; tests for cancellation and missing terms",
-    "ci": "pending exact commit",
+    "ci": "success",
     "native_terms_available": false,
-    "discrete_energy_conservation_verified": false
+    "discrete_energy_conservation_verified": false,
+    "source_sha": "6349e36e30968b522a85ce867a835cda5c12f7db",
+    "run_id": 53296119640,
+    "job_id": 165051221426,
+    "synthetic_regional_cancellation_detected": true
   }
 }
