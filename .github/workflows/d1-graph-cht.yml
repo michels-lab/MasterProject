@@ -1,0 +1,19 @@
+name: D1 M3 conservative transport and thermal coupling convergence
+on:
+  push:
+    branches: [postprimeravance/caso-d-recalentamiento]
+    paths: ['Sources/postprimeravance/caso-d/metallurgy/test_graph_cht.cpp','.github/workflows/d1-graph-cht.yml']
+  workflow_dispatch:
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic Sources/postprimeravance/caso-d/metallurgy/test_graph_cht.cpp -o /tmp/m3-cht
+          /tmp/m3-cht | tee /tmp/m3-cht.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m3-graph-cht
+          path: /tmp/m3-cht.log
