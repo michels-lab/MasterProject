@@ -1918,5 +1918,18 @@
     "milestones_changed": false,
     "physical_validation": false,
     "claude_log_modified": false
+  },
+  "hotspot_campaign_20270102": {
+    "scope": "existing evidence, no milestone changes",
+    "source_fixed_200s": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
+    "central_probe_first_zero_s": 120,
+    "volume_mean_first_zero_s": 132,
+    "full_spatial_analysis": "pending rerun after strict consumed-field diagnostics",
+    "diagnostic_commit": "1660f63cb89af26b81a2a5e3bca0d7049a11f9a4",
+    "diagnostic_run": 53259108446,
+    "report": "docs/QUICKCUP_HOTSPOT_THERMOCOUPLE_ES.md",
+    "solver_executed": false,
+    "physical_validation": false,
+    "milestones_changed": false
   }
 }

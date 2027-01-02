@@ -9,6 +9,8 @@ Este archivo conserva el contenido del README anterior a la reorganización. Se 
 
 ---
 
+> **02-01-2027 — Granada: reorganización integrada y análisis de termopar:** PR #83 integrado (`f4d6d5ed`), 33/33 workflows del candidato aprobados; B1 homologada (`dc8e99f2`, 9/9 workflows aprobados). [Análisis térmico](QUICKCUP_HOTSPOT_THERMOCOUPLE_ES.md): B fijo 0–200 s y continuación adaptativa 200–300 s, 3002 estados y 17 líneas por estado; CI 53258590265 verificó ambas ramas de evidencia. Último líquido muestreado B fijo a 129.3 s, 26.25–27.75 mm para alpha>0.001. A completo pendiente de diagnóstico de lectura; A 8/10, B 2/7 sin cambio de hitos. No nueva CFD, no validación física ni autorización de cambio de termopar.
+
 > **31-12-2026 — Granada de reorganización (candidata, sin integración):** base `99412528`, migración `5d2dd453`; reparación de rutas A/WSL/worktrees `e3367f97` (6/7 workflows aprobados; Uva pendiente), reparación de importaciones B y enlaces `8df1b922` (CI pendiente en este corte). Los cinco archivos protegidos revisados solo cambian rutas/enlaces. Se añade auditoría de conservación Git y regresiones de enlaces sin CFD. A 8/10=80%, B 2/7=29%, C/D sin nuevos hitos. No actualizar main ni worktrees hasta verificar gates y dependencias.
 
 > **10-12-2026 — Revisión científica A/B:** [handoff y diagnóstico priorizado](granada/HANDOFF_REVISION_AB_20261210_ES.md). A 9/10, 8/10=80%; B 3/7, 2/7=29% hitos técnicos. Sensibilidad adaptativa A y balance parcial B; reutilizar cuadratura B existente, sin CFD ni cambio de modelo/hitos.
