@@ -1918,5 +1918,91 @@
     "milestones_changed": false,
     "physical_validation": false,
     "claude_log_modified": false
+  },
+  "case_a_rank_diagnostic_20261208": {
+    "scope": "code and documented observation comparison verified; native log reanalysis pending",
+    "prior_regression_sha": "e0d1409aef1e658a3dfa347d53d7cec2ad883dba",
+    "report": "docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md",
+    "scientific_gates_changed": false,
+    "new_cfd": false,
+    "rank_parser_tested_commit": "b3677e3cb8f4e2eca83799b66b3bcd94009ee15c",
+    "rank_parser_ci_run": 48195016938,
+    "rank_parser_ci": "success",
+    "observed_comparison_source": "tools/case_a_observed_comparison.py",
+    "observed_comparison_ci": "success",
+    "verification": {
+      "source_sha": "41a01d4317cbf09c79bdd1c9bcea229f8823d27c",
+      "rank_and_comparison_sha": "c97644b98f4d83571f2dc106069f373924922708",
+      "rank_and_comparison_run": 48195318130,
+      "rank_and_comparison_ci": "success",
+      "historical_failure_run": 48195016854,
+      "repair_run": 48195500344,
+      "repair_ci": "success",
+      "source_runs": [
+        {
+          "name": "C3D04 A Original C14 3D Postprocessing Volume Parity",
+          "id": 48195501610,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "C3D04-A C14 real 10s WSL evidence + read-only postprocessing gates",
+          "id": 48195500344,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Case A C3D-04 integrated stage contract (static only)",
+          "id": 48195500117,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Case A C3D-04 - exact C14 fluid-solid scientific source fidelity (NO CFD)",
+          "id": 48195500037,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Case A C3D-04 - original C14 fluid + mold + phase-change native F14",
+          "id": 48195499988,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "synthetic_foundation14_job": 147934081926,
+      "synthetic_foundation14_ci": "success",
+      "new_thesis_cfd": false,
+      "physical_validation": false,
+      "native_failed_log_reanalysis": false,
+      "verified_milestones": 8,
+      "total_milestones": 10,
+      "master_sync_first_commit": "948ad9be9f1c19bf840af6bcc1a0e141eb9f2ece"
+    }
+  },
+  "fixed_200s_preview_20261208": {
+    "source_commit": "8685f6597eefeba9a4ba8b87ee4f29e286801ce6",
+    "published_preview_commit": "ba0d4d29a434fa0576372bbdd14385b1663498d7",
+    "ci_run": 48197567369,
+    "ci_job": 147941233225,
+    "ci": "success",
+    "targeted_tests": 24,
+    "artifact": 16234517435,
+    "report": "docs/granada/C3D04_A_FIXED_200S_PREVIEW_20261208_ES.md",
+    "derived_results": "Analysis/analysis_results/case_a_fixed_200s_20261208",
+    "series_200s": 17,
+    "rows_200s": 34017,
+    "rows_10s_read": 51217,
+    "common_rows": 1717,
+    "different_rows": 0,
+    "compared_values": 3737,
+    "partial_J": -166.04997770000773,
+    "excluding_initial_interval_J": -0.4452776999823982,
+    "foamlog_pairs": 99,
+    "archive_report_sha256_matches": true,
+    "archive_parts_verified": false,
+    "new_CFD": false,
+    "physical_validation": false,
+    "scope": "published read-only preview analysis and overlap; 8/10 technical gates unchanged"
   }
 }

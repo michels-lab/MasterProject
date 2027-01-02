@@ -1,5 +1,7 @@
 # MasterProject
 
+> Rama A1 / v1-blockmesh-conjugado: [identidad](Sources/postprimeravance/NOMENCLATURA_CASOS_ES.md) · [diagnóstico MPI](docs/granada/C3D04_A_MPI_RANK_EVIDENCE_20261208_ES.md) · [evidencia 200 s](docs/granada/C3D04_A_FIXED_200S_PREVIEW_20261208_ES.md).
+
 **Investigación y desarrollo de modelos OpenFOAM para los estudios térmicos y de solidificación de la tesis.** El repositorio conserva código, casos, evidencia y trazabilidad; los resultados numéricos no equivalen por sí solos a validación física o experimental.
 
 ## Estado de las líneas A/B/C/D
