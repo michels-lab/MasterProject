@@ -20,13 +20,15 @@
       "scope": "interval energy ledger, native source chronology pending"
     },
     "D1": {
-      "head": "d929e0a6b0caeb6882b9bcf063f8a7e790194e90",
+      "head": "4691d03388d496f8748ffd447ccdbb4062be9fe6",
       "done": 4,
       "total": 8,
       "reference_ci": 53296653481,
       "native_compile_ci": 53297159744,
-      "native_compile_status": "in_progress_at_record",
-      "scope": "M3 native candidate and tabulated reference, fixed-density two-cell exchange"
+      "native_compile_status": "success",
+      "scope": "M3 native candidate and tabulated reference, fixed-density two-cell exchange",
+      "native_compile_job": 165054497460,
+      "native_compile_source_sha": "d929e0a6b0caeb6882b9bcf063f8a7e790194e90"
     },
     "F1": {
       "head": "8650e520b9f1ab1a3befcae8280c2b56838aaf5a",
