@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "audit_kind": "deterministic_full_tracked_tree",
-  "tracked_files_total": 43595,
-  "classified_files_total": 43590,
-  "docs_content_inspected": 291,
+  "tracked_files_total": 43597,
+  "classified_files_total": 43592,
+  "docs_content_inspected": 292,
   "large_docs_skipped": 1,
   "excluded_reports": 5,
   "roles": {
     "agent": 9,
     "analysis_tool": 1,
     "bitacora": 7,
-    "config": 63,
+    "config": 64,
     "data": 47,
-    "document": 237,
+    "document": 238,
     "index": 48,
     "license": 1,
     "simulation_case_file": 141,
@@ -31,8 +31,8 @@
     "UNKNOWN_PURPOSE": 547
   },
   "finding_total": 549,
-  "inventory_fingerprint": "7ea829140a386a22babd144f87cdeee13642f731278ca44373fe84245d2a81a4",
-  "evidence_fingerprint": "9cf7393a173160d20db452f3ce8789d96533aa977a19170afc3d3c6a4e31024a",
+  "inventory_fingerprint": "84967fecb56e45873b7eee46192f87c645d534c6724982efb47a66ce12886eba",
+  "evidence_fingerprint": "6b586c99392ab77a263b9adda0a736afb297d14cc7fd19d6951ccc508033874e",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -431,7 +431,7 @@
       "role": "agent",
       "purpose": "assistant role/instructions",
       "certainty": "rule",
-      "blob": "63db44d93c31bced74ac96d9a43492d650ac593f"
+      "blob": "162f0e76a9548b0dad4747519f1e9577c17d70da"
     },
     {
       "path": "Analysis/analysis_results/c11_energy2_test/summary.md",
@@ -303821,6 +303821,20 @@
       "blob": "84a8ea3d27cc6bbfbdce59a1e542887d3d9c9d99"
     },
     {
+      "path": "docs/CASE_CD_INTEGRATION_CONTRACT_ES.md",
+      "role": "document",
+      "purpose": "manual/decision/report/historical note",
+      "certainty": "inferred",
+      "blob": "1dcbe6eb3b3f89a9b53254464cb1c792d01ca124"
+    },
+    {
+      "path": "docs/CASE_CD_INTEGRATION_STATUS.json",
+      "role": "config",
+      "purpose": "machine-readable configuration",
+      "certainty": "rule",
+      "blob": "d8ddc0206a6fad25c59bcffe0cdc71631a28769b"
+    },
+    {
       "path": "docs/COOLING_CURVE_ANALYSIS_PROTOCOL_ES.md",
       "role": "document",
       "purpose": "manual/decision/report/historical note",
@@ -303853,7 +303867,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "b1b79ac60a3023c372fc9d72136594b1cfd2e85d"
+      "blob": "5949135e262bd52892eab2a00ccec47ce19c718f"
     },
     {
       "path": "docs/HISTORICAL_INVENTORY_20261127.json",
@@ -305167,20 +305181,20 @@
   ],
   "findings": [
     {
-      "id": "4a101d9a819340e1",
+      "id": "95fb1e4667196f6b",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "75 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
+      "observation": "76 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "cec89b7346fccf46",
+      "id": "6ba8a0d13e7abf77",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "75 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
+      "observation": "76 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
