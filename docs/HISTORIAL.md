@@ -317,3 +317,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 
 
 > **02-01-2027 — F1 densidad variable:** investigador aprueba rama independiente; referencia B14 2D, tabla histórica y límites de procedencia, diagnóstico conservativo 0D candidato. Sin nuevo CFD, propiedades medidas ni modificación de A/B/C/D. Etapa 2/7, 1/7 hitos operativos de referencia; CI pendiente.
+
+> **02-01-2027 — F1 CI aprobada:** 6 pruebas y dos variantes prescritas, residuo contable cero; 2/7 hitos operativos. [CI](https://github.com/michels-lab/MasterProject/actions/runs/53295145616). No CFD ni validación física.

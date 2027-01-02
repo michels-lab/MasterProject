@@ -2,10 +2,10 @@
   "schema": "f1-status-v1",
   "date": "2027-01-02",
   "case": "F1",
-  "stage": 2,
-  "completed": 1,
+  "stage": 3,
+  "completed": 2,
   "total": 7,
-  "percent": 14.2857142857,
+  "percent": 28.571428571428573,
   "metric": "proposed operational milestones, not thesis or validation",
   "gates": [
     [
@@ -16,7 +16,7 @@
     [
       "F2",
       "property and mass compatibility reference",
-      "candidate_ci_pending"
+      "verified_ci_reference_6_tests"
     ],
     [
       "F3",
@@ -60,5 +60,19 @@
       "mode": "adaptive uncapped"
     }
   ],
-  "next": "verify CI, then audit actual native continuity and stage controlled 3D Gmsh pilot, not shrinkage"
+  "next": "audit actual native continuity and stage isolated native EOS comparison; no new CFD without explicit authorization",
+  "reference_ci": {
+    "source_sha": "fe170b4f5e528d8be62758661c88f15bba15da51",
+    "run_id": 53295145616,
+    "job_id": 165048148133,
+    "conclusion": "success",
+    "tests": 6,
+    "variants": 2,
+    "scope": "prescribed cooling and mass compatibility only; no CFD",
+    "variable_density_initial_kg_m3": 6740,
+    "variable_density_final_kg_m3": 6910,
+    "required_net_inflow_kg": 0.00017,
+    "fixed_mass_volume_change_fraction": -0.02460202604920403,
+    "net_mass_ledger_residual_kg": 0
+  }
 }
