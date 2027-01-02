@@ -136,8 +136,8 @@ def main():
         raise SystemExit('Wrong origin')
     registered = [Path(line[9:]).resolve() for line in git(repo, 'worktree', 'list', '--porcelain').splitlines() if line.startswith('worktree ')]
     for name in ('caso-a-blockmesh','caso-b-gmsh','caso-c-contraccion','caso-d-recalentamiento'):
-        p = base/'Sources/postprimeravance'/name
-        if p not in registered or git(p, 'branch', '--show-current') != 'Sources/postprimeravance/'+name:
+        p = base/'postprimeravance'/name
+        if p not in registered or git(p, 'branch', '--show-current') != 'postprimeravance/'+name:
             raise SystemExit('Missing official worktree: '+name)
     if args.apply:
         procs = subprocess.check_output(['ps','-eo','comm='], text=True)

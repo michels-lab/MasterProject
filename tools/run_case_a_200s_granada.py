@@ -105,7 +105,7 @@ def series(case,name,filename,width):
 def analyze(case,r):
     need(r["status"]=="SOLVER_COMPLETE_ADAPTIVE_AUDITED" and r["runtime_audit"]["native_runtime_coverage_complete"],"complete audited 200s CFD required")
     loghash=transfer.sha(case/"log.foamMultiRun")
-    dest=case/"Analysis/analysis_results"/"granada_A_200s"
+    dest=case/"analysis_results"/"granada_A_200s"
     if dest.exists():
         saved=read(dest/"REPORT.json")
         need(saved["solver_log_sha256"]==loghash and all(transfer.sha(dest/k)==v for k,v in saved["derived_sha256"].items()) and all(transfer.sha(case/k)==v for k,v in saved["source_sha256"].items()),"existing analysis differs")

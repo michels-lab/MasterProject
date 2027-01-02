@@ -11,8 +11,8 @@ if [[ $# -ne 2 ]]; then
 fi
 
 THIS_DIR="$(cd "$(dirname "$0")" && pwd)"
-REPO="$(cd "$THIS_DIR/../../.." && pwd)"
-SOURCE="$REPO/cases_3d/C3D_01_metal_mold"
+REPO="$(cd "$THIS_DIR/../../../.." && pwd)"
+SOURCE="$REPO/Sources/cases_3d/C3D_01_metal_mold"
 TARGET="$(realpath -m -- "$1")"
 STLS="$(realpath -e -- "$2")"
 ROOT="$(realpath -e -- "$REPO")"

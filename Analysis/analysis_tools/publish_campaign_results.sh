@@ -21,6 +21,13 @@ set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 
+# Refuse a partial or wrong-layout checkout before switching branches.
+test -d Sources/cases_controlled_buoyancy || { echo "Missing controlled case root" >&2; exit 2; }
+if ! git diff --cached --quiet; then
+    echo "Existing staged changes preserved; publish from a clean index." >&2
+    exit 2
+fi
+
 ORIGINAL_BRANCH="$(git branch --show-current)"
 if [ -z "$ORIGINAL_BRANCH" ]; then
     echo "ERROR: repository is in detached HEAD state."
@@ -56,16 +63,16 @@ trap cleanup_on_error EXIT
 # the working tree are intentionally left untouched.
 while IFS= read -r -d '' p; do
     git add -A -- "$p"
-done < <(find cases_controlled_buoyancy -mindepth 2 -maxdepth 2 -type f \
+done < <(find Sources/cases_controlled_buoyancy -mindepth 2 -maxdepth 2 -type f \
     \( -name 'log.foamMultiRun' -o -name 'log.topSurfaceFlowPostProcess' \) -print0)
 
 while IFS= read -r -d '' p; do
     git add -A -- "$p"
-done < <(find cases_controlled_buoyancy -mindepth 2 -maxdepth 2 -type d \
+done < <(find Sources/cases_controlled_buoyancy -mindepth 2 -maxdepth 2 -type d \
     \( -name logs -o -name postProcessing \) -print0)
 
-if [ -d analysis_results ]; then
-    git add -A -- analysis_results
+if [ -d Analysis/analysis_results ]; then
+    git add -A -- Analysis/analysis_results
 fi
 
 if git diff --cached --quiet; then

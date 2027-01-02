@@ -13,10 +13,10 @@ set -u -o pipefail
 #   pass one or more case directories explicitly to process only those cases.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-CASES_ROOT="$REPO_ROOT/cases_controlled_buoyancy"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+CASES_ROOT="$REPO_ROOT/Sources/cases_controlled_buoyancy"
 DICT="$SCRIPT_DIR/topSurfaceFlowPostProcessing"
-STATUS_DIR="$REPO_ROOT/analysis_results/top_surface_flow_batch"
+STATUS_DIR="$REPO_ROOT/Analysis/analysis_results/top_surface_flow_batch"
 STATUS_FILE="$STATUS_DIR/status.tsv"
 
 if ! command -v foamPostProcess >/dev/null 2>&1; then

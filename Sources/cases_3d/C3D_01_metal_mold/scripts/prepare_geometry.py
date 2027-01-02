@@ -38,7 +38,7 @@ def main() -> int:
     parser.add_argument("--metal", type=Path, required=True, help="metal.STL (mm; aligned export)")
     args = parser.parse_args()
     case = Path(__file__).resolve().parents[1]
-    root = case.parents[1]
+    root = case.parents[2]
     meta = json.loads((case/"geometry_reference.json").read_text(encoding="utf-8"))
     dst = case/"constant"/"geometry"
     targets = {"mold":dst/"mold.stl", "metal":dst/"metal.stl"}
