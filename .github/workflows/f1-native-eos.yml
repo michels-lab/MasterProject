@@ -1,0 +1,26 @@
+name: F1 Foundation14 native EOS reference
+on:
+  push:
+    branches: [postprimeravance/caso-f-densidad-variable]
+    paths: ['Sources/postprimeravance/caso-f/nativeEOS/**','.github/workflows/f1-native-eos.yml']
+  workflow_dispatch:
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gerlero/setup-openfoam@v1
+        with:
+          openfoam-version: 14
+      - run: |
+          set -euo pipefail
+          test "$WM_PROJECT_VERSION" = 14
+          mkdir -p "$RUNNER_TEMP/f1-bin"
+          export FOAM_USER_APPBIN="$RUNNER_TEMP/f1-bin"
+          (cd Sources/postprimeravance/caso-f/nativeEOS && wmake)
+          "$FOAM_USER_APPBIN/f1EOSCheck" | tee "$RUNNER_TEMP/f1-eos.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f1-native-eos
+          path: ${{ runner.temp }}/f1-eos.log
