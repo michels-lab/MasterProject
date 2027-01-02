@@ -2,7 +2,7 @@ name: QuickCup extended hotspot, cooling and phase (NO CFD)
 on:
   push:
     branches: [research/hotspot-thermocouple]
-    paths: ['tools/quickcup_hotspot_campaign.py','tools/test_quickcup_hotspot_campaign.py','tools/thermal_probe_engine.py','.github/workflows/quickcup-hotspot-campaign.yml']
+    paths: ['tools/quickcup_hotspot_campaign.py','tools/test_quickcup_hotspot_campaign.py','tools/thermal_probe_engine.py','tools/thermal_probe_compare.py','tools/test_thermal_probe_compare.py','.github/workflows/quickcup-hotspot-campaign.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -77,4 +77,29 @@ jobs:
         with:
           name: hotspot-B-200-to-300s
           path: ${{ runner.temp }}/hotspot
+          if-no-files-found: error
+
+  compare-fixed:
+    needs: fixed-200s
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - run: python3 -B -m unittest discover -s tools -p 'test_thermal_probe_compare.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: hotspot-fixed-200s-A
+          path: fixed-A
+      - uses: actions/download-artifact@v4
+        with:
+          name: hotspot-fixed-200s-B
+          path: fixed-B
+      - run: |
+          python3 tools/thermal_probe_compare.py --run A=fixed-A/spatial_candidates/summary.json --run B=fixed-B/spatial_candidates/summary.json --window full --frame-id QuickCup-C14-common-archived-line-frame --out "$RUNNER_TEMP/hotspot-AB-comparison"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hotspot-AB-fixed-spatial-comparison
+          path: ${{ runner.temp }}/hotspot-AB-comparison
           if-no-files-found: error
