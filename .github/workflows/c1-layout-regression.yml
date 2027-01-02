@@ -33,3 +33,10 @@ jobs:
           name: c1-feeding-network
           path: ${{ runner.temp }}/c1-feeding-network
           if-no-files-found: error
+      - name: Solve variable-density mass feeding using sourced B14 specific volume
+        run: python3 Analysis/analysis_tools/fs_c08_feeding_inventory.py --material Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/materials/B14_reference/fsC08Material --out "$RUNNER_TEMP/c1-feeding-inventory"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c1-feeding-inventory
+          path: ${{ runner.temp }}/c1-feeding-inventory
+          if-no-files-found: error

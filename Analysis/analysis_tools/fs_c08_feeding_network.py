@@ -145,6 +145,7 @@ def solve(demand,edges,reservoirs,p_floor,dt,*,abs_tol=1e-15,rel_tol=1e-9):
     return dict(scope="PRESSURE_LIMITED_DARCY_FEEDING_REFERENCE_NOT_POROSITY",
         pressure_floor_Pa=p_floor,dt_s=dt,rows=rows,components=component_rows,
         face_fluxes=[dict(owner=i,neighbour=j,volume_flux_out_owner_m3_s=c*(x[i]-x[j])) for i,j,c in edges],
+        reservoir_fluxes=[dict(cell=i,volume_flux_into_cell_m3_s=c*(p-p_floor-x[i])) for i,c,p in reservoirs],
         total_demand_m3_s=total_demand,reservoir_in_m3_s=reservoir_in,unmet_m3_s=unmet,
         unmet_volume_m3=unmet*dt,global_balance_m3_s=balance,max_complementarity_residual_m3_s=max_kkt,
         void_created=False,physical_validation=False,solver_executed=False)
