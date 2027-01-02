@@ -8,6 +8,8 @@ import json
 import math
 from pathlib import Path
 import re
+from decimal import Decimal
+from itertools import product
 from collections import defaultdict
 
 from thermal_probe_engine import Candidate, Study, require, finite, write_points, export_candidates
@@ -59,8 +61,76 @@ def weighted(ids,coords,weights):
     v=math.fsum(weights[i] for i in ids)
     return tuple(math.fsum(coords[i][k]*weights[i] for i in ids)/v for k in range(3))
 
+
+def discover_states(case,region,cfg,mode):
+    """Explicit schedule against actual numeric directories; never invent saved fields."""
+    spec=cfg["discover_states"]
+    start,end,step=map(lambda k:Decimal(str(spec[k])),("start_s","end_s","step_s"))
+    require(all(x.is_finite() for x in (start,end,step)) and 0<=start<end and step>0 and (end-start)%step==0,
+        "invalid requested schedule")
+    require((end-start)/step<=100000,"too many states")
+    labels={}
+    for p in case.iterdir():
+        if p.is_dir() and re.fullmatch(NUM,p.name):
+            t=Decimal(p.name)
+            if start<=t<=end:
+                require(t not in labels,"ambiguous numeric state labels")
+                labels[t]=p.name
+    times=[start+i*step for i in range(int((end-start)/step)+1)]
+    require(all(t in labels for t in times),"requested state directory missing")
+    def count(label):
+        p=region_path(case,label,region)/"C"
+        raw=p.read_text(encoding="utf-8")
+        m=re.search(r"\binternalField\s+nonuniform\s+List<vector>\s*(\d+)\s*\(",raw)
+        require(m and int(m.group(1))>0,"nonuniform native C required to discover cell count")
+        return int(m.group(1))
+    n=count(cfg["geometry_label"]) if mode=="static" else None
+    return [dict(time_s=float(t),label=labels[t],cells=n if n is not None else count(labels[t])) for t in times]
+
+def generate_candidates(cfg,coords=None,active=None):
+    """Fixed positions chosen from a caller-specified grid or initial occupied support."""
+    limit=cfg.get("max_candidates",2500)
+    require(type(limit) is int and 1<=limit<=10000,"invalid candidate limit")
+    require(sum(k in cfg for k in ("candidates","candidate_grid","candidate_support"))==1,"choose exactly one candidate source")
+    if "candidates" in cfg:
+        r=[Candidate(x["id"],tuple(x["xyz_m"])) for x in cfg["candidates"]]
+    elif "candidate_grid" in cfg:
+        d=cfg["candidate_grid"];a,b,h=(d[k] for k in ("min_xyz_m","max_xyz_m","step_xyz_m"))
+        require(all(len(v)==3 and all(finite(x) for x in v) for v in (a,b,h)) and
+            all(lo<=hi and step>0 for lo,hi,step in zip(a,b,h)),"invalid candidate grid")
+        counts=[int(math.floor((hi-lo)/step+1e-9))+1 for lo,hi,step in zip(a,b,h)]
+        require(math.prod(counts)<=limit,"grid exceeds candidate limit; increase spacing")
+        r=[Candidate(f"grid-{i:06d}",tuple(a[k]+idx[k]*h[k] for k in range(3)),"explicit Cartesian grid")
+           for i,idx in enumerate(product(*[range(n) for n in counts]))]
+    else:
+        d=cfg["candidate_support"];h=d["spacing_m"]
+        require(d["source"]=="initial_metal_cell_centres" and finite(h) and h>0 and coords and active,"invalid initial support request")
+        best={}
+        for i in active:
+            p=coords[i];key=tuple(math.floor(x/h) for x in p)
+            centre=tuple((x+.5)*h for x in key);dist=math.dist(p,centre)
+            if key not in best or (dist,i)<best[key]:best[key]=(dist,i)
+        require(len(best)<=limit,"initial support exceeds candidate limit; increase spacing")
+        r=[Candidate(f"initial-cell-{i}",coords[i],"initial occupied cell centre")
+           for _,i in sorted(best.values(),key=lambda v:v[1])]
+    require(0<len(r)<=limit,"candidate limit exceeded")
+    return r
+
+def relative_liquid(raw,occupancy,active,convention,stats,t):
+    """Convert explicitly declared cell-volume fractions to fraction within metal."""
+    if convention=="liquid_fraction_in_metal":
+        return raw
+    result=[0.]*len(raw)
+    for i in active:
+        ratio=checked_alpha(raw[i]/occupancy[i],stats,f"phase/metal ratio t={t}, cell={i}")
+        result[i]=1-ratio if convention=="solid_volume_fraction_of_cell" else ratio
+    return result
+
 def native_run(case,out,cfg):
-    require(cfg["phase_convention"]=="liquid_fraction_in_metal","explicit liquid phase convention required")
+    convention=cfg["phase_convention"]
+    require(convention in ("liquid_fraction_in_metal","solid_volume_fraction_of_cell","liquid_volume_fraction_of_cell"),"explicit supported phase convention required")
+    basis=cfg.get("phase_basis","volume")
+    require(basis in ("volume","mass") and (convention=="liquid_fraction_in_metal" or basis=="volume"),"invalid phase basis")
     mode=cfg["mesh_mode"];require(mode in ("static","per_state"),"unsupported mesh mode")
     region=cfg["region"]
     if region:field_name(region)
@@ -71,16 +141,17 @@ def native_run(case,out,cfg):
     require(finite(cutoff) and 0<cutoff<=1,"invalid metal occupancy cutoff")
     require(cfg.get("domain_convention") in ("metal_only","mixed_cells"),"explicit domain convention required")
     require((cfg["domain_convention"]=="mixed_cells")==bool(occ),"mixed domain requires explicit occupancy field")
+    require(convention=="liquid_fraction_in_metal" or bool(occ),"cell-volume phase convention requires metal occupancy")
     radius=cfg["max_mapping_distance_m"];require(finite(radius) and radius>0,"invalid mapping distance")
     band=cfg.get("hot_band_K",.5);require(finite(band) and band>=0,"invalid hot band")
     stride=cfg.get("vtk_stride",0);require(type(stride) is int and stride>=0,"invalid VTK stride")
-    candidates=[Candidate(r["id"],tuple(r["xyz_m"])) for r in cfg["candidates"]]
-    states=cfg["states"]
+    require(("states" in cfg)!=("discover_states" in cfg),"provide states or discover_states, not both")
+    states=cfg["states"] if "states" in cfg else discover_states(case,region,cfg,mode)
     require(len(states)>=2 and all(finite(s["time_s"]) and s["time_s"]>=0 and
         type(s["cells"]) is int and s["cells"]>0 and float(s["label"])==s["time_s"] for s in states),"invalid states")
     require(all(a["time_s"]<b["time_s"] for a,b in zip(states,states[1:])),"nonmonotonic states")
     windows=cfg.get("windows",{"full":[states[0]["time_s"],states[-1]["time_s"]]})
-    study=Study(candidates,windows,**cfg.get("criteria",{}));hashes={};stats=roundoff_stats()
+    hashes={};stats=roundoff_stats()
     if mode=="static":
         require(all(s["cells"]==states[0]["cells"] for s in states),"static cell count changes")
         mesh=case/"constant"/region/"polyMesh" if region else case/"constant/polyMesh"
@@ -90,6 +161,18 @@ def native_run(case,out,cfg):
             if p.is_dir() and re.fullmatch(NUM,p.name):
                 require(not (p/region/"polyMesh").exists() and not (p/"polyMesh").exists(),"time-dependent mesh in static mode")
         coords,vol=geometry(case,cfg["geometry_label"],region,states[0]["cells"],hashes)
+    if "candidate_support" in cfg:
+        if mode=="per_state":
+            coords,vol=geometry(case,states[0]["label"],region,states[0]["cells"],hashes)
+        if occ:
+            p=region_path(case,states[0]["label"],region)
+            initial_occ=scalar(p/occ,states[0]["cells"],D0,case,hashes)
+            # Validate without double-counting roundoff; the main loop records it.
+            active=[i for i,v in enumerate(initial_occ) if checked_alpha(v)>=cutoff]
+        else:active=list(range(states[0]["cells"]))
+        candidates=generate_candidates(cfg,coords,active)
+    else:candidates=generate_candidates(cfg)
+    study=Study(candidates,windows,**cfg.get("criteria",{}))
     out.mkdir(parents=True,exist_ok=False)
     trajectory=[];static_map=None;last_liquid=None
     with (out/"probe_curves.csv").open("x",newline="",encoding="utf-8") as f:
@@ -99,10 +182,11 @@ def native_run(case,out,cfg):
             n=s["cells"];t=s["time_s"];p=region_path(case,s["label"],region)
             if mode=="per_state":coords,vol=geometry(case,s["label"],region,n,hashes)
             T=scalar(p/Tname,n,DT,case,hashes)
-            alpha=[checked_alpha(v,stats,f"liquid t={t}") for v in scalar(p/aname,n,D0,case,hashes)]
+            raw_phase=[checked_alpha(v,stats,f"phase field t={t}") for v in scalar(p/aname,n,D0,case,hashes)]
             occupancy=([checked_alpha(v,stats,f"occupancy t={t}") for v in scalar(p/occ,n,D0,case,hashes)] if occ else [1.]*n)
             active=[i for i in range(n) if occupancy[i]>=cutoff]
             require(active and all(T[i]>0 for i in active),"empty/invalid metal support")
+            alpha=relative_liquid(raw_phase,occupancy,active,convention,stats,t)
             weights=[v*a for v,a in zip(vol,occupancy)]
             total=math.fsum(weights[i] for i in active)
             mx=max(T[i] for i in active);ma=max(alpha[i] for i in active)
@@ -132,6 +216,8 @@ def native_run(case,out,cfg):
                     {"T_K":[T[i] for i in hot],"alphaL":[alpha[i] for i in hot],"metal_occupancy":[occupancy[i] for i in hot]})
     result=study.finish();result.update(scope="VOLUMETRIC_NATIVE_CELL_CENTRES",mesh_mode=mode,domain_convention=cfg["domain_convention"],
         minimum_metal_occupancy=cutoff,max_mapping_distance_m=radius,hot_band_K=band,alpha_roundoff_corrections=stats,
+        phase_convention=convention,phase_basis=basis,candidate_count=len(candidates),
+        phase_average_interpretation="volume-weighted fraction on retained metal support; mass-basis fraction is not a liquid-volume integral",
         input_sha256=hashes,solver_executed=False,
         limitations=["Fixed Cartesian coordinates mapped to nearest eligible cell centre within explicit radius; not cell containment or interpolation.",
           "Per-state geometry requires C/V generated from the same mesh and ordering as T and alpha; provenance must be verified by operator.",

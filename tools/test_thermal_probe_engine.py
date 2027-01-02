@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree
 from thermal_probe_engine import Candidate,Study,write_points
-from thermal_probe_native import RadiusMap,native_run
+from thermal_probe_native import RadiusMap,native_run,generate_candidates,relative_liquid,discover_states
 
 def field(p,kind,dim,values):
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -34,6 +34,27 @@ class ProbeEngineTests(unittest.TestCase):
         m=RadiusMap([(0,0,0),(.1,0,0)],.02,[0,1])
         self.assertEqual(m.find((.01,0,0))[0],0)
         self.assertEqual(m.find((.05,0,0)),(None,None))
+    def test_explicit_grid_and_initial_support(self):
+        cfg={"candidate_grid":{"min_xyz_m":[0,0,0],"max_xyz_m":[.02,0,0],"step_xyz_m":[.01,.01,.01]}}
+        self.assertEqual([x.xyz for x in generate_candidates(cfg)],[(0,0,0),(.01,0,0),(.02,0,0)])
+        with self.assertRaises(ValueError):generate_candidates({**cfg,"max_candidates":2})
+        a=generate_candidates({"candidate_support":{"source":"initial_metal_cell_centres","spacing_m":.01}},[(.001,0,0),(.002,0,0),(.015,0,0)],[0,1,2])
+        self.assertEqual(len(a),2)
+    def test_cell_solid_fraction_is_not_liquid_fraction(self):
+        from quickcup_hotspot_campaign import roundoff_stats
+        stats=roundoff_stats()
+        r=relative_liquid([.2,.9],[.8,.01],[0],"solid_volume_fraction_of_cell",stats,0)
+        self.assertAlmostEqual(r[0],.75);self.assertEqual(r[1],0)
+        with self.assertRaises(ValueError):relative_liquid([.9],[.8],[0],"solid_volume_fraction_of_cell",stats,0)
+    def test_discover_exact_saved_states(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            case=Path(tmp)
+            for t in ("0",".1",".2"):
+                field(case/t/"metal/C","vector","0 1 0 0 0 0 0",[(0,0,0)])
+            cfg={"discover_states":{"start_s":0,"end_s":.2,"step_s":.1}}
+            r=discover_states(case,"metal",cfg,"per_state")
+            self.assertEqual([x["label"] for x in r],["0",".1",".2"])
+            with self.assertRaises(ValueError):discover_states(case,"metal",{"discover_states":{"start_s":0,"end_s":.3,"step_s":.1}},"per_state")
     def test_dynamic_occupancy_and_exports(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);case=root/"case";out=root/"out"
