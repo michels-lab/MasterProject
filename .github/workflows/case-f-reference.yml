@@ -14,6 +14,7 @@ jobs:
       - name: Validate provenance and limiting balances
         run: |
           python3 Sources/postprimeravance/caso-f/test_reference.py
+          python3 Sources/postprimeravance/caso-f/test_thermophysical.py
           python3 Sources/postprimeravance/caso-f/campaign.py --out /tmp/f1-reference
       - uses: actions/upload-artifact@v4
         with:

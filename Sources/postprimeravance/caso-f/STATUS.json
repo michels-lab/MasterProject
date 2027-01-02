@@ -74,5 +74,10 @@
     "required_net_inflow_kg": 0.00017,
     "fixed_mass_volume_change_fraction": -0.02460202604920403,
     "net_mass_ledger_residual_kg": 0
+  },
+  "thermophysical_ledger": {
+    "scope": "exact piecewise-linear sensible Cp integration, inversion and cellwise interval mass ledger",
+    "ci": "pending exact commit",
+    "native_flux_available": false
   }
 }
