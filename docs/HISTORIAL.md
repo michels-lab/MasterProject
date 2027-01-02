@@ -335,3 +335,6 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 
 
 > **02-01-2027 — D1 fixture nativo CHT fluido multicelda:** 4+4 celdas, velocidad inicial no nula, ambas fases activas, contacto térmico, auditoría de flujo por paso y ganancia sensible del molde, inventario total de extremo, reinicio comparado T/p/U y diez campos. Solo preparación y regresiones estáticas; no CFD, flujo térmico directo ni cierre D5. CI pendiente; 4/8=50%.
+
+
+> **02-01-2027 — Decisión C1/D1 → E1 (D1):** desarrollo independiente aprobado por el investigador. D1 conserva modelos de comparación y se prepara para entregar inventarios de fase/carbono y calor latente a C1 en futura integración independiente E1. [Contrato](CASE_CD_INTEGRATION_CONTRACT_ES.md) y [registro](CASE_CD_INTEGRATION_STATUS.json). Sin cambio de código físico, ejecución, hitos ni validación.

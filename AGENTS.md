@@ -1,3 +1,7 @@
+## 02-01-2027 — Decisión del investigador: C1 y D1 independientes, integración futura E1
+
+Aplicar el [contrato C–D/E1](docs/CASE_CD_INTEGRATION_CONTRACT_ES.md) y su [registro](docs/CASE_CD_INTEGRATION_STATUS.json). D1 desarrolla cinética, inventarios másicos por fase, carbono, tasas de reacción separadas de transporte y calor latente; C1 es responsable de masa, volumen y presión. En el futuro modo acoplado no duplicar transformaciones ni fuentes de energía o volumen. E1 sigue reservado conceptualmente. No fusionar, modificar física, ejecutar CFD ni cerrar hitos por esta decisión.
+
 ## Identidad D1 / v1-recalescencia-cinetica
 
 [Registro oficial](Sources/postprimeravance/CASE_NAMING.json). Fuentes en `Sources/postprimeravance/caso-d`, ejecuciones aisladas en `runs-postprimeravance/D/D1/v1-recalescencia-cinetica`. La integración conserva la física y no autoriza ejecución nativa ni modifica los hitos.

@@ -465,4 +465,15 @@
     "physical_validation": false,
     "milestones_changed": false
   }
+,
+  "cd_integration_decision_20270102": {
+    "decision": "owner_accepted_separate_development_future_integration",
+    "contract": "docs/CASE_CD_INTEGRATION_CONTRACT_ES.md",
+    "registry": "docs/CASE_CD_INTEGRATION_STATUS.json",
+    "canonical_main_commit": "78fe221174395aa227bbb2fb82796d6690905da7",
+    "scope": "D1 independent; future E1 uses one kinetic authority and C1 volume response; models M0-M3 remain comparative",
+    "physics_modified": false,
+    "scientific_milestones_changed": false,
+    "physical_validation": false
+  }
 }
