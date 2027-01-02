@@ -29,11 +29,11 @@ from stage_fs_c06_vof_solidification import (
     read_native_metal_temperature, read_native_solid_fraction,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
-CONTROL = ROOT / "freesurface/FS-C07_thermal_transition/native/system/controlDict"
-FS_C06_FUNCTIONS = ROOT / "freesurface/FS-C06_vof_solidification/native/system/functions"
-FUNCTIONS = ROOT / "freesurface/FS-C07_thermal_transition/native/system/functions"
-FVMODELS = ROOT / "freesurface/FS-C06_vof_solidification/native/constant/fluid/fvModels"
+ROOT = Path(__file__).resolve().parents[2]
+CONTROL = ROOT / "Sources/freesurface/FS-C07_thermal_transition/native/system/controlDict"
+FS_C06_FUNCTIONS = ROOT / "Sources/freesurface/FS-C06_vof_solidification/native/system/functions"
+FUNCTIONS = ROOT / "Sources/freesurface/FS-C07_thermal_transition/native/system/functions"
+FVMODELS = ROOT / "Sources/freesurface/FS-C06_vof_solidification/native/constant/fluid/fvModels"
 MONITORS = (
     "FS_C06_metalVoFVolume", "FS_C06_solidMetalVolume",
     "FS_C06_mixtureMass", "FS_C06_atmosphereMassFlux",

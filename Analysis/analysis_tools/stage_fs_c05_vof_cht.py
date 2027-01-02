@@ -261,18 +261,18 @@ def stage(source:Path,acceptance:Path,tutorial:Path,out:Path)->dict:
     write("constant/fluid/physicalProperties.metal",
           THERMO_METAL.replace('location "constant";',
                                'location "constant/fluid";'))
-    original_air=Path(__file__).resolve().parents[1]/"freesurface/FS-C01/constant/physicalProperties.air"
+    original_air=Path(__file__).resolve().parents[2]/"Sources/freesurface/FS-C01/constant/physicalProperties.air"
     require(original_air.is_file(),"FS-C01 original perfectGas air thermo missing")
     write("constant/fluid/physicalProperties.air",
           original_air.read_text().replace(
               'location    "constant";','location    "constant/fluid";'))
     write("constant/fluid/momentumTransport",
-          (Path(__file__).resolve().parents[1]/
-           "freesurface/FS-C01/constant/momentumTransport").read_text()
+          (Path(__file__).resolve().parents[2]/
+           "Sources/freesurface/FS-C01/constant/momentumTransport").read_text()
           .replace('location    "constant";','location    "constant/fluid";'))
     write("constant/fluid/fvModels",
-          (Path(__file__).resolve().parents[1]/
-           "freesurface/FS-C01/constant/fvModels").read_text()
+          (Path(__file__).resolve().parents[2]/
+           "Sources/freesurface/FS-C01/constant/fvModels").read_text()
           .replace('location    "constant";','location    "constant/fluid";'))
     write("constant/fluid/g",
           'FoamFile { version 2.0; format ascii; class uniformDimensionedVectorField;'

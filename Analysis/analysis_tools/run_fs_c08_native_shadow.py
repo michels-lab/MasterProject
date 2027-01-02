@@ -23,8 +23,8 @@ import uuid
 from run_fs_c08_native_bridge import case_inputs, execute_checked
 from verify_fs_c08_native_shadow import verify_shadow_stdout
 
-ROOT = Path(__file__).resolve().parents[1]
-NATIVE = ROOT / "freesurface/FS-C08_conservative_phase_mass/native_openfoam/shadow_step"
+ROOT = Path(__file__).resolve().parents[2]
+NATIVE = ROOT / "Sources/freesurface/FS-C08_conservative_phase_mass/native_openfoam/shadow_step"
 FIXTURE = NATIVE / "SYNTHETIC_ONLY_NOT_JMATPRO.dict"
 EXPECTED_STATUS = "FS_C08_NATIVE_GAMMA_FV_SHADOW_PASS__SYNTHETIC_NO_CFD"
 

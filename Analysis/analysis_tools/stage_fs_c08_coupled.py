@@ -20,9 +20,9 @@ import secrets
 import shutil
 import sys
 
-ROOT=Path(__file__).resolve().parents[1]
-MODEL=ROOT/"freesurface/FS-C06_vof_solidification/native/constant/fluid/fvModels"
-BASE_MODULE=ROOT/"freesurface/FS-C08_conservative_phase_mass/coupled_solver/native"
+ROOT=Path(__file__).resolve().parents[2]
+MODEL=ROOT/"Sources/freesurface/FS-C06_vof_solidification/native/constant/fluid/fvModels"
+BASE_MODULE=ROOT/"Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/native"
 REQUIRED_MATERIAL=(
     "materialId", "propertySource","Tmin_K","Tmax_K",
     "phaseChangeClosure","mushyDarcyCu","mushyDarcyQ","rhoLiquidT",

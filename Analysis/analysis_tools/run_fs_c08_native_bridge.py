@@ -22,8 +22,8 @@ import uuid
 
 from verify_fs_c08_openfoam_inventory import verify_native_log
 
-ROOT = Path(__file__).resolve().parents[1]
-NATIVE = ROOT / "freesurface/FS-C08_conservative_phase_mass/native_openfoam"
+ROOT = Path(__file__).resolve().parents[2]
+NATIVE = ROOT / "Sources/freesurface/FS-C08_conservative_phase_mass/native_openfoam"
 SNAPSHOTS = ("0.2", "0.4", "1")
 FIELDS = ("alpha.metal", "alpha.metal.solid")
 SCIENTIFIC_TIMES = (0.2, 0.4, 1.0)

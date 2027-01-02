@@ -30,10 +30,10 @@ from stage_fs_c05_vof_cht import ensure_compressible_kepsilon_divergence
 from stage_fs_c04_initial_alpha import digest
 
 PREFIX = "FS_C06_VOF_SOLID_SMOKE_"
-C14_FVMODELS = Path("cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/metal/fvModels")
-NATIVE_FVMODELS = Path("freesurface/FS-C06_vof_solidification/native/constant/fluid/fvModels")
-NATIVE_CONTROL = Path("freesurface/FS-C06_vof_solidification/native/system/controlDict")
-NATIVE_FUNCTIONS = Path("freesurface/FS-C06_vof_solidification/native/system/functions")
+C14_FVMODELS = Path("Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef/constant/metal/fvModels")
+NATIVE_FVMODELS = Path("Sources/freesurface/FS-C06_vof_solidification/native/constant/fluid/fvModels")
+NATIVE_CONTROL = Path("Sources/freesurface/FS-C06_vof_solidification/native/system/controlDict")
+NATIVE_FUNCTIONS = Path("Sources/freesurface/FS-C06_vof_solidification/native/system/functions")
 MODEL_FIELD = "alpha.metal.solid"
 TIMES = ("1e-07", "2e-07")
 
@@ -486,7 +486,7 @@ def main(argv=None) -> int:
     parser.add_argument("--native", action="store_true",
                         help="two-step actual Foundation14 solver on NEW copy only")
     a = parser.parse_args(argv)
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     out = a.out or (Path.home() / "OpenFOAM" / "FS_C06_RUNS" /
                     (PREFIX + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
                      + "_" + uuid.uuid4().hex[:8]))
