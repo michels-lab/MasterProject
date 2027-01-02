@@ -31,8 +31,8 @@
     "UNKNOWN_PURPOSE": 547
   },
   "finding_total": 549,
-  "inventory_fingerprint": "84967fecb56e45873b7eee46192f87c645d534c6724982efb47a66ce12886eba",
-  "evidence_fingerprint": "6b586c99392ab77a263b9adda0a736afb297d14cc7fd19d6951ccc508033874e",
+  "inventory_fingerprint": "d2ba30e26ac6e34ea6753fba920a6507da215fd48b4eb459828c2cdddb659556",
+  "evidence_fingerprint": "3f902aa2d13e172498814f61f4c0d33e8e90296401092c408085247826fa5f29",
   "files": [
     {
       "path": ".github/agents/openfoam-solidification.agent.md",
@@ -431,7 +431,7 @@
       "role": "agent",
       "purpose": "assistant role/instructions",
       "certainty": "rule",
-      "blob": "162f0e76a9548b0dad4747519f1e9577c17d70da"
+      "blob": "aeb6311e9d09a5f0e020d86a7202df8077a8e8bc"
     },
     {
       "path": "Analysis/analysis_results/c11_energy2_test/summary.md",
@@ -303349,21 +303349,21 @@
       "role": "config",
       "purpose": "machine-readable configuration",
       "certainty": "rule",
-      "blob": "9cb53d5e53ca5c6b6543abbd0c3ed236caefe7c0"
+      "blob": "8b550098051dc79c10db015e87052701063d9f03"
     },
     {
       "path": "Sources/postprimeravance/NOMENCLATURA_CASOS_ES.md",
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "9be329acaf7b78890da12283bfb83a7f9a2a62b6"
+      "blob": "b7c7edce2d020ee2493379e9b5ebb52ce90d8436"
     },
     {
       "path": "Sources/postprimeravance/README.md",
       "role": "index",
       "purpose": "navigation/onboarding",
       "certainty": "rule",
-      "blob": "5a84e3ff5032768c8aab2d83a303b5725825c4c1"
+      "blob": "f056097271baaf11193ab6c966795091f63a55c0"
     },
     {
       "path": "Sources/postprimeravance/REANUDACION_CIENTIFICA_LAB_20261208_ES.md",
@@ -303867,7 +303867,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "5949135e262bd52892eab2a00ccec47ce19c718f"
+      "blob": "7f7d4f2b98cfbb86d3ce9b256ce5f4f90598f711"
     },
     {
       "path": "docs/HISTORICAL_INVENTORY_20261127.json",
@@ -305181,20 +305181,20 @@
   ],
   "findings": [
     {
-      "id": "95fb1e4667196f6b",
+      "id": "066db73c5d7d573d",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_EN.md",
-      "observation": "76 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
+      "observation": "77 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
     {
-      "id": "6ba8a0d13e7abf77",
+      "id": "65292c95691a0bf3",
       "code": "POTENTIAL_UNLOGGED_CHANGES",
       "severity": "review",
       "path": "PROJECT_AUDIT_LOG_ES.md",
-      "observation": "76 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
+      "observation": "77 implementation/config paths changed since this log's last commit; examples: .github/workflows/c14-saved-energy-budget.yml, .github/workflows/c3d05-b-c14-native-fluid-solid-q.yml, .github/workflows/c3d05-b-published-profile-analysis.yml, .github/workflows/fs-c01-case-integrity.yml, .github/workflows/granada-bfs01-vof.yml, .github/workflows/granada-boundary-spatial.yml",
       "recommendation": "Inspect diffs and reconcile only meaningful decisions/results in the canonical log",
       "state": "REVIEW_REQUIRED"
     },
