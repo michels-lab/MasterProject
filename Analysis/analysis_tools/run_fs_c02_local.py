@@ -20,9 +20,9 @@ import uuid
 
 from run_fs_c01_local import validate_source, mesh_success, solver_success
 
-REPO = Path(__file__).resolve().parents[1]
-SOURCE = REPO / "freesurface" / "FS-C01"
-B14_MATERIAL = (REPO / "cases_controlled_buoyancy" /
+REPO = Path(__file__).resolve().parents[2]
+SOURCE = REPO / "Sources/freesurface" / "FS-C01"
+B14_MATERIAL = (REPO / "Sources/cases_controlled_buoyancy" /
                 "B14_topFixedFlux_explicitRef" / "constant" /
                 "metal" / "materials" / "castIron")
 CASE_ID = "FS-C02"

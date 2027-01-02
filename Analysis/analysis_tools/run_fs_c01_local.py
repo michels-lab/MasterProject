@@ -18,13 +18,13 @@ import subprocess
 import sys
 import uuid
 
-REPO = Path(__file__).resolve().parents[1]
-SOURCE_CASE = REPO / "freesurface" / "FS-C01"
+REPO = Path(__file__).resolve().parents[2]
+SOURCE_CASE = REPO / "Sources/freesurface" / "FS-C01"
 CASE_ID = "FS-C01"
 EXPECTED_SCHEMA = "quickcup-bfs01-hydro-analogue-v1"
 EXPECTED_FLUID = "WATER_AIR_ANALOGUE_NOT_MOLTEN_IRON"
 INPUT_DIRS = ("0", "constant", "system")
-VOLUME_AUDITOR = REPO / "analysis_tools" / "granada_bfs01_vof_benchmark.py"
+VOLUME_AUDITOR = REPO / "Analysis/analysis_tools" / "granada_bfs01_vof_benchmark.py"
 
 
 class FSC01Error(ValueError):
@@ -138,7 +138,7 @@ def prepare_run(output_root: Path, source: Path = SOURCE_CASE, run_id: str | Non
         "scientific_stage": "B-FS-01",
         "fluid_identity": EXPECTED_FLUID,
         "source_repository": "michels-lab/MasterProject",
-        "source_case": "freesurface/FS-C01",
+        "source_case": "Sources/freesurface/FS-C01",
         "source_git_sha": git_rev.stdout.strip() if git_rev.returncode == 0 else None,
         "source_manifest_sha256": sha256(source / "BFS01_MANIFEST.json"),
         "run_directory": str(run_dir),

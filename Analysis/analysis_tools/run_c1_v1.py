@@ -19,12 +19,12 @@ from compare_fs_c08_momentum import compare_batch
 from fs_c08_interface_budget import audit as audit_interfaces
 from fs_c08_momentum_diagnostics import parse as parse_momentum
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 HOME=Path.home()/"OpenFOAM"
 VERSION=HOME/"runs-postprimeravance/C/C1/v1-contraccion-conservativa"
 SOURCE_NAME="FS_C07_THERMAL_20261123T183217Z_72da1bf4"
 SOURCE=HOME/"FS_C07_RUNS"/SOURCE_NAME
-MATERIAL=ROOT/"freesurface/FS-C08_conservative_phase_mass/coupled_solver/materials/B14_reference/fsC08Material"
+MATERIAL=ROOT/"Sources/freesurface/FS-C08_conservative_phase_mass/coupled_solver/materials/B14_reference/fsC08Material"
 K=109.7e9/(1+9e-5*1.9*1811)
 REFERENCE=("closure_temporal_reference",5e-7,10)
 REFINEMENT=(("closure_temporal_double_dt",1e-6,5),
