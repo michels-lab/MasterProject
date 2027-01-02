@@ -23,6 +23,15 @@ class FixtureTests(unittest.TestCase):
                 if mode=='reaction':self.assertEqual(scalar_values(p/'0/T'),[1480.]*4)
                 if mode=='bad-scheme':self.assertIn('div(phi,h) Gauss linear',(p/'system/fvSchemes').read_text())
                 if mode=='missing-phase':self.assertFalse((p/'0/recalescence:fGamma').exists())
+    def test_coupled_fixture(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'coupled';prepare(p,'coupled')
+            self.assertEqual(scalar_values(p/'0/T'),[1388.]*4)
+            for phase in ('Gamma','Eutectic'):
+                f=scalar_values(p/('0/recalescence:f'+phase))
+                self.assertGreater(min(f),0.)
+                self.assertGreater(max(f),min(f))
+            self.assertIn('(0.01 -0.01 0)',(p/'0/U').read_text())
     def test_malformed_field(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'bad';p.write_text('internalField nonuniform List<scalar> 4 (1 2 3);')

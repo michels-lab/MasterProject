@@ -128,9 +128,9 @@ def main():
             sys.path.insert(0,str(src))
         if a.mode in ('fluid-smoke','all-synthetic'):
             from fluid_native_fixture import prepare,audit,control,END,DT,RHO,N
-            from flux_evidence import audit as audit_flux
+            from flux_evidence import audit as audit_flux, require_coupled
             results={}
-            for mode in ('mix','reaction','bad-scheme','missing-phase'):
+            for mode in ('mix','reaction','coupled','bad-scheme','missing-phase'):
                 case=runs/mode;prepare(case,mode)
                 command(['blockMesh','-case',str(case)],case,env,case/'log.blockMesh')
                 command(['checkMesh','-case',str(case),'-allTopology','-allGeometry'],case,env,case/'log.checkMesh')
@@ -139,27 +139,33 @@ def main():
                 expect='D5 requires Euler and Gauss upwind' if mode=='bad-scheme' else 'fGamma' if mode=='missing-phase' else None
                 command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun',expect)
                 results[mode]={'expected_rejection':True} if expect else {**audit(case,mode),**audit_flux(case,DT,END,[RHO*.01**3/N]*N)}
-            # Same fixture, split at 0.1 s. Compare all written native T and phase
-            # values with uninterrupted output; no destructive restart.
-            case=runs/'reaction-restart';prepare(case,'reaction',.1)
-            command(['blockMesh','-case',str(case)],case,env,case/'log.blockMesh')
-            command(['checkMesh','-case',str(case),'-allTopology','-allGeometry'],case,env,case/'log.checkMesh')
-            if 'Mesh OK' not in (case/'log.checkMesh').read_text():raise RuntimeError('restart mesh gate failed')
-            manifest['input_snapshots_sha256']['reaction-restart/initial']=input_hashes(case,('0','constant','system'))
-            command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun.first')
-            (case/'system/controlDict').write_text(control(END,True))
-            manifest['input_snapshots_sha256']['reaction-restart/restart']=input_hashes(case,('0.1','constant','system'))
-            command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun.restart')
-            from fluid_native_fixture import scalar_values
-            ref=runs/'reaction'
-            for d in case.iterdir():
-                if not d.is_dir():continue
-                try:t=float(d.name)
-                except ValueError:continue
-                for field in ('T','recalescence:fGamma','recalescence:fEutectic'):
-                    if max(abs(x-y) for x,y in zip(scalar_values(d/field),scalar_values(ref/d.name/field)))>1e-7:
-                        raise RuntimeError('restart differs from uninterrupted reaction')
-            results['reaction-restart']={**audit(case,'reaction'),**audit_flux(case,DT,END,[RHO*.01**3/N]*N)}
+                if mode=='coupled':require_coupled(results[mode])
+            # Restart both stationary and actively advecting reaction cases.
+            # Compare all ten persistent moments/fractions, not just T/f.
+            from fluid_native_fixture import scalar_values,FIELDS
+            import math
+            for mode in ('reaction','coupled'):
+                label=mode+'-restart';case=runs/label;prepare(case,mode,.1)
+                command(['blockMesh','-case',str(case)],case,env,case/'log.blockMesh')
+                command(['checkMesh','-case',str(case),'-allTopology','-allGeometry'],case,env,case/'log.checkMesh')
+                if 'Mesh OK' not in (case/'log.checkMesh').read_text():raise RuntimeError('restart mesh gate failed')
+                manifest['input_snapshots_sha256'][label+'/initial']=input_hashes(case,('0','constant','system'))
+                command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun.first')
+                (case/'system/controlDict').write_text(control(END,True))
+                manifest['input_snapshots_sha256'][label+'/restart']=input_hashes(case,('0.1','constant','system'))
+                command(['foamRun','-solver','fluid','-case',str(case)],case,env,case/'log.foamRun.restart')
+                ref=runs/mode
+                for d in case.iterdir():
+                    if not d.is_dir():continue
+                    try:t=float(d.name)
+                    except ValueError:continue
+                    for field in ('T',*('recalescence:'+f for f in FIELDS)):
+                        atol=1e-7 if field=='T' else 1e-12
+                        if any(not math.isclose(x,y,rel_tol=1e-9,abs_tol=atol)
+                               for x,y in zip(scalar_values(d/field),scalar_values(ref/d.name/field))):
+                            raise RuntimeError(f'{label} differs from uninterrupted {field} at {t}')
+                results[label]={**audit(case,mode),**audit_flux(case,DT,END,[RHO*.01**3/N]*N)}
+                if mode=='coupled':require_coupled(results[label])
             manifest['fluid_results']=results
         if a.mode in ('fluid-cht','all-synthetic'):
             from fluid_cht_fixture import prepare as prepare_cht,audit as audit_cht,restart_control

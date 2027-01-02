@@ -361,5 +361,13 @@
     "ci": "pending exact commit",
     "physical_validation": false,
     "milestones_changed": false
+  },
+  "native_active_fixture_20270102": {
+    "scope": "native WSL fixture candidate; two-phase reaction and actual energy-assembly flux in same step; all ten persistent fields restart comparison; static and analytic negative tests",
+    "native_build": false,
+    "native_run": false,
+    "ci": "pending exact commit",
+    "source_base": "4fcfea740cd61f24edd4cf93d7f8f057daf1ca70",
+    "milestones_changed": false
   }
 }

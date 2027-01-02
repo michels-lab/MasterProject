@@ -44,15 +44,19 @@ def field(name,dim,values,bc='zeroGradient',vector=False):
                       'volVectorField' if vector else 'volScalarField')
 
 def prepare(case,mode,end=END,cu=100.):
-    if mode not in ('mix','reaction','bad-scheme','missing-phase'):raise ValueError('unknown synthetic scenario')
+    if mode not in ('mix','reaction','coupled','bad-scheme','missing-phase'):raise ValueError('unknown synthetic scenario')
     case.mkdir()
     mix=mode!='reaction'
-    T=1510. if mix else 1480.
+    T=1388. if mode=='coupled' else 1510. if mix else 1480.
     u=.01
     # x-fastest blockMesh order. Four-cell closed circulation; fixture checks
     # actual written phi, not just these intended initial values.
     U=[(u,-u,0),(u,u,0),(-u,-u,0),(-u,u,0)] if mix else [(0,0,0)]*N
     raw=[cohort(1e9,.001)+(0.,)*4]+[(0.,)*8]*3 if mix else [(0.,)*8]*N
+    if mode=='coupled':
+        # Both populations active and spatially heterogeneous, with the same
+        # circulating velocity as the mixing fixture. Synthetic only.
+        raw=[cohort(1e8*(i+1),.0001)+cohort(1e8*(N-i),.0001) for i in range(N)]
     state=[from_moments(m,T) for m in raw]
     data={
         'system/controlDict':control(end),
@@ -173,5 +177,8 @@ def audit(case,mode):
             max_energy=max(max_energy,abs(E))
     if mode=='mix' and (heat>1e-9 or flux<1e-9 or change<1e-6):raise AssertionError('not a genuine no-reaction mixing test')
     if mode=='reaction' and (heat<=0 or flux>1e-10 or max_energy>1e-3):raise AssertionError('reaction/energy gate failed')
+    if mode=='coupled' and (heat<=0 or flux<1e-9 or change<1e-6):raise AssertionError('coupled reaction/flow gate failed')
+    # The coupled case has pressure/kinetic work; the zero-flow thermal-only
+    # residual is not an energy certificate for it. See the cellwise flux audit.
     return {'max_latent_rate_J_kg_s':heat,'max_mass_flux_kg_s':flux,'max_phase_change':change,
-            'max_unweighted_specific_energy_sum_residual_J_kg':max_energy,'samples':expected+1}
+            'max_unweighted_specific_energy_sum_residual_J_kg':max_energy if mode=='reaction' else None,'samples':expected+1}

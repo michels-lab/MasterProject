@@ -22,3 +22,7 @@ caseDFluidRecalescence.C is an uncompiled candidate against actual F14 fluid/the
 ## Active reaction/advection benchmark
 
 `test_d5_active_coupling.cpp` advances both kinetic inventories and sensible-minus-latent enthalpy on a closed periodic graph with external extraction. The moving material reference uses the stationary D1 kernel at two finer time steps and integer-cell characteristic shifts, independently of the graph transport. It records phase and T errors, reaction/enthalpy inventory residuals, fixed-position temperature, backward first/second derivatives (0.5 s sampling), and a cooling-only control. Windows are synthetic, not assignments of TAS or experimental phase events. No production solver changes or native execution. Exact CI is required before acceptance.
+
+## Native coupled fixture candidate
+
+`coupled` deliberately starts both populations below equilibrium with heterogeneous moments and nonzero circulation. The native audit must prove both reactions and actual energy-assembly mass flux occurred concurrently, not merely in separate runs or at different times. `coupled-restart` compares T and all ten persistent scalar fields with uninterrupted output. The existing zero-flow thermal energy gate is not reused to claim full energy closure in flowing metal (pressure and kinetic work remain to audit). WSL execution only, exact CI pending.

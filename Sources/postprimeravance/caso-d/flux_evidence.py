@@ -33,7 +33,7 @@ def check_step(old,new,T,source,mass,faces,dt):
     n=len(mass)
     if not n or any(len(x)!=n for x in (old,new,T,source)) or not math.isfinite(dt) or dt<=0:raise ValueError('invalid clock/shape')
     if any(not math.isfinite(x) or x<=0 for x in mass):raise ValueError('invalid mass')
-    staged=[];err_source=0.
+    staged=[];err_source=0.;reaction_mass=[0.,0.]
     for i in range(n):
         if len(old[i])!=10 or len(new[i])!=10:raise ValueError('invalid state shape')
         if any(not math.isfinite(x) or x<0 for x in old[i]+new[i]):raise ValueError('bad state')
@@ -43,6 +43,7 @@ def check_step(old,new,T,source,mass,faces,dt):
         if not math.isfinite(source[i]) or source[i]<0 or abs(source[i]-expected)>1e-5+1e-7*abs(expected):raise AssertionError('latent source mismatch')
         err_source=max(err_source,abs(source[i]-expected))
         staged.append(list(next.moments)+list(next.fractions))
+        for j in range(2):reaction_mass[j]+=mass[i]*(next.fractions[j]-old[i][8+j])
     for v in new:
         if any(x>p.capacity+1e-10 for p,x in zip(PHASES,v[8:])):raise AssertionError('phase capacity')
     balance=[0.]*n;out=[0.]*n
@@ -67,7 +68,11 @@ def check_step(old,new,T,source,mass,faces,dt):
             # a representable absolute floor, not a macroscopic fraction allowance.
             if residual>1e-7*scale+1e-300:raise AssertionError(f'cell transport residual cell={i} component={j}: {residual} scale={scale}')
             worst=max(worst,residual/max(scale,1e-300))
-    return {'scaled_cell_residual':worst,'latent_rate_error_J_kg_s':err_source,'continuity_per_step':continuity,'outflow_CFL':cfl}
+    max_flux=max((abs(q) for _,_,q in faces),default=0.)
+    return {'scaled_cell_residual':worst,'latent_rate_error_J_kg_s':err_source,'continuity_per_step':continuity,'outflow_CFL':cfl,
+            'gamma_reacted_kg':reaction_mass[0],'eutectic_reacted_kg':reaction_mass[1],
+            'concurrent_reaction_flux_kg_s':max_flux if sum(reaction_mass)>0 else 0.,
+            'concurrent_two_phase_flux_kg_s':max_flux if min(reaction_mass)>0 else 0.}
 
 FIELDS=[f'{p}M{j}' for p in ('gamma','eutectic') for j in range(4)]+['fGamma','fEutectic']
 def audit(case,dt,end,mass):
@@ -84,7 +89,7 @@ def audit(case,dt,end,mass):
         times[i]=p
     if sorted(times)!=list(range(round(end/dt)+1)):raise ValueError('incomplete native time coverage')
     def state(p):return [list(v) for v in zip(*(scalar(p/('recalescence:'+f),n) for f in FIELDS))]
-    metrics={};phi_gap=0.;drag_max=0.
+    metrics={};phi_gap=0.;drag_max=0.;reaction_total=[0.,0.];concurrent_steps=0;both_steps=0
     for i in range(1,len(times)):
         p=times[i];prev=times[i-1]
         phi=scalar(p/'recalescence:energyPhi',nf)
@@ -96,4 +101,16 @@ def audit(case,dt,end,mass):
         result=check_step(state(prev),state(p),scalar(prev/'T',n),
                           scalar(p/'recalescence:latentRate',n),mass,list(zip(o[:nf],k,phi)),dt)
         for key,value in result.items():metrics[key]=max(metrics.get(key,0.),value)
-    return {**metrics,'max_energy_vs_final_phi_gap_kg_s':phi_gap,'max_drag_rate_used_s_inverse':drag_max,'audited_steps':len(times)-1}
+        reaction_total[0]+=result['gamma_reacted_kg'];reaction_total[1]+=result['eutectic_reacted_kg']
+        concurrent_steps+=result['concurrent_reaction_flux_kg_s']>1e-9
+        both_steps+=result['concurrent_two_phase_flux_kg_s']>1e-9
+    return {**metrics,'max_energy_vs_final_phi_gap_kg_s':phi_gap,'max_drag_rate_used_s_inverse':drag_max,'audited_steps':len(times)-1,'total_gamma_reacted_kg':reaction_total[0],
+            'total_eutectic_reacted_kg':reaction_total[1],'concurrent_steps':concurrent_steps,
+            'concurrent_two_phase_steps':both_steps}
+
+
+def require_coupled(metrics):
+    """Reject separately occurring flow/reaction, even if both maxima are positive."""
+    if (metrics['concurrent_two_phase_steps']<1 or metrics['total_gamma_reacted_kg']<=0
+            or metrics['total_eutectic_reacted_kg']<=0):
+        raise AssertionError('no simultaneous two-phase reaction and audited energy-assembly flux')

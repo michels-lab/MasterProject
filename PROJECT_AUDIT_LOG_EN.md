@@ -1,3 +1,5 @@
+> **2027-01-02 — D1/v1 coupled native fixture Granada:** new coupled/restart scenario; require both reactions and actual energy-assembly flux simultaneously, compare ten persistent fields, negative tests for split events and unchanged mixed state. No WSL run or full fluid energy certificate. CI pending; D5, 4/8=50%.
+
 > **2027-01-02 — D1/v1 active coupling Granada:** synthetic C++14 reaction/advection benchmark, D1 characteristic reference, four refinements, latent/enthalpy inventories, cooling-only control, two fixed probes with derivatives. Exact-head CI pending; no native execution, calibration or milestone change (D5, 4/8=50%).
 
 ## Entradas históricas de D1 (rama anterior a migración)

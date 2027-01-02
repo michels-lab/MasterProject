@@ -314,3 +314,6 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 
 
 > **02-01-2027 — D1/v1 Granada acoplamiento activo:** banco sintético C++14 de transporte y reacción simultáneos, referencia por trayectorias D1, cuatro refinamientos, balance de inventario latente y entalpía, control térmico y dos sondas fijas con derivadas. CI exacta pendiente; no ejecución nativa, calibración ni cambio de hitos (D5, 4/8=50%).
+
+
+> **02-01-2027 — D1/v1 Granada fixture nativo acoplado:** nuevo escenario `coupled` y su reinicio; prueba simultánea de ambas fases con phi de ensamblaje energético, diez campos persistentes, contraprueba de mezcla/reacción y rechazo de máximos no concurrentes. No ejecución WSL ni certificado de energía fluida total. CI pendiente; D5, 4/8=50%.
