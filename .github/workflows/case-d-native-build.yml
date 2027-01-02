@@ -1,0 +1,47 @@
+name: D1 Foundation14 native library compilation (NO CFD)
+on:
+  push:
+    branches: [postprimeravance/caso-d-recalentamiento]
+    paths:
+      - 'Sources/postprimeravance/caso-d/*.C'
+      - 'Sources/postprimeravance/caso-d/*.H'
+      - 'Sources/postprimeravance/caso-d/Make/**'
+      - 'Sources/postprimeravance/caso-d/metallurgy/*.H'
+      - '.github/workflows/case-d-native-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gerlero/setup-openfoam@v1
+        with:
+          openfoam-version: 14
+      - name: Build independent native library in fresh directory
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test "${WM_PROJECT_VERSION:-}" = 14
+          BUILD="$RUNNER_TEMP/d1-native-build"
+          mkdir -p "$BUILD/lib"
+          cp -a Sources/postprimeravance/caso-d "$BUILD/src"
+          export FOAM_USER_LIBBIN="$BUILD/lib"
+          (cd "$BUILD/src" && wmake libso) 2>&1 | tee "$BUILD/wmake.log"
+          test -s "$BUILD/lib/libcaseDRecalescence.so"
+          ldd "$BUILD/lib/libcaseDRecalescence.so" | tee "$BUILD/ldd.log"
+          if grep -q 'not found' "$BUILD/ldd.log"; then exit 1; fi
+          nm -D -C "$BUILD/lib/libcaseDRecalescence.so" > "$BUILD/symbols.log"
+          grep -q 'caseDMicroMacroRecalescence' "$BUILD/symbols.log"
+          sha256sum "$BUILD/lib/libcaseDRecalescence.so" | tee "$BUILD/library.sha256"
+          echo D1_FOUNDATION14_NATIVE_LIBRARY_BUILD_PASS__NO_CFD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d1-native-build-evidence
+          path: |
+            ${{ runner.temp }}/d1-native-build/*.log
+            ${{ runner.temp }}/d1-native-build/library.sha256
+          if-no-files-found: warn

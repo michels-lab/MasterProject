@@ -495,11 +495,12 @@
         87150,
         73125
       ]
-    }
+    },
+    "native_build_ci": "pending exact commit"
   },
   "m3_v2_phase_diagram": {
     "scope": "tabulated hypoeutectic liquidus and partition coefficients per nominal Si slice, no extrapolation; two-cell conservative mixing, native M3 fixture static",
-    "ci": "pending exact commit",
+    "ci": "success",
     "native_run": false,
     "physical_validation": false,
     "previous_failed_ci": {
@@ -507,6 +508,13 @@
       "run_id": 53296488874,
       "cause": "roundoff above eutectic carbon triggered newly introduced strict liquidus lower bound"
     },
-    "correction": "clamp linear liquidus at eutectic endpoint only; existing composition validation remains mandatory"
+    "correction": "clamp linear liquidus at eutectic endpoint only; existing composition validation remains mandatory",
+    "source_sha": "db9b234918333fe6874e26840a55a1883f456b68",
+    "run_id": 53296653481,
+    "job_id": 165052897848,
+    "linear_parity": true,
+    "curved_max_temperature_difference_K": 6.34036,
+    "conservative_exchange": true,
+    "fixture_prepared_static": true
   }
 }

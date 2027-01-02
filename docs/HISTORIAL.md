@@ -344,3 +344,5 @@ All scientific evidence, original manuals and OpenFOAM runs remain owned by this
 > **02-01-2027 — D1 M3 segunda generación:** diagrama hipoeutéctico tabulado por corte nominal Si, coeficientes de partición dependientes de C líquido, no extrapolación, intercambio conservativo de dos celdas y fixture sólido de 15 estados. CI anterior PASS: M3 87150→73125 evaluaciones, identidad exacta. Nuevo banco sintético pendiente; sin JMatPro, Si transportado ni CFD. 4/8 hitos.
 
 > **02-01-2027 — D1 regresión:** CI 53296488874 rechazó redondeo en extremo eutéctico introducido por refactor; se limita el término lineal en el extremo manteniendo validación de composición y se prueba rechazo de violación real. CI nueva pendiente; no CFD.
+
+> **02-01-2027 — D1 Granada:** CI 53296653481 PASS: M3 V2 paridad lineal, perturbación curva 6.34036 K, intercambio conservativo y fixture estático. Nueva CI de wmake/linkage Foundation14 de la biblioteca completa, sin CFD. D5 continúa abierto, 4/8 hitos.
