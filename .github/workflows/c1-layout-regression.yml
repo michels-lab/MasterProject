@@ -19,3 +19,10 @@ jobs:
           python3 -B -m unittest discover -s Analysis/analysis_tools -p 'test_run_c1_v1.py' -v
           test ! -d Sources/freesurface/FS-C01/postProcessing
           test ! -d Sources/freesurface/FS-C01/constant/polyMesh
+      - name: Independent pressure-driven feeding and startup reference (no OpenFOAM CFD)
+        run: python3 Analysis/analysis_tools/fs_c08_pressure_reference.py --out "$RUNNER_TEMP/c1-pressure-reference"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c1-pressure-reference
+          path: ${{ runner.temp }}/c1-pressure-reference
+          if-no-files-found: error
