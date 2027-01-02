@@ -31,7 +31,7 @@
     "UNKNOWN_PURPOSE": 547
   },
   "finding_total": 549,
-  "inventory_fingerprint": "d18710ec3286d689db3851d59143b7ee7265ba1d823434fda481e2093bea792b",
+  "inventory_fingerprint": "419bf3f1b15cb770e7c70ef9acea798eae63edf08488e94d08cec35cff63fe78",
   "evidence_fingerprint": "02943824661b3547cf65fcb875a992cc2fd45862104caa2598e6b091f6608f4c",
   "files": [
     {
@@ -303881,7 +303881,7 @@
       "role": "document",
       "purpose": "manual/decision/report/historical note",
       "certainty": "inferred",
-      "blob": "3558a6642570bb0b0cd8791c77cc973c15abdc5e"
+      "blob": "3c1945ea13e826568f29a13eb05b6c3f54f03610"
     },
     {
       "path": "docs/HISTORIAL.md",
