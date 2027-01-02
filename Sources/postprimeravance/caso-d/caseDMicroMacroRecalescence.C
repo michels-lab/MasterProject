@@ -9,13 +9,16 @@
 #include "addToRunTimeSelectionTable.H"
 #include "Pstream.H"
 #include "PtrList.H"
-#include "metallurgy/microMacro.H"
+#include "metallurgy/phaseDiagram.H"
+#include "FixedList.H"
+#include <memory>
 #include <vector>
 namespace Foam { namespace fv {
 class caseDMicroMacroRecalescence : public fvModel
 {
     metallurgy::Material p_;
-    scalar rhoRef_,dtLimit_;
+    scalar rhoRef_,dtLimit_,nominalSi_;
+    std::unique_ptr<metallurgy::PhaseDiagram> diagram_;
     mutable PtrList<volScalarField> fields_;
     mutable volScalarField latent_,gammaHeat_,eutecticHeat_,alpha_;
     mutable label last_;
@@ -50,7 +53,7 @@ class caseDMicroMacroRecalescence : public fvModel
         const auto& T=thermo().T().oldTime();
         std::vector<metallurgy::Reaction> next(mesh().nCells());
         forAll(alpha_,i){
-            try{next[i]=metallurgy::react(p_,state(i),T[i],dt);}
+            try{next[i]=diagram_?metallurgy::reactV2(p_,*diagram_,nominalSi_,state(i),T[i],dt):metallurgy::react(p_,state(i),T[i],dt);}
             catch(const std::exception& e){FatalErrorInFunction<<"M3 cell "<<i<<": "<<e.what()<<exit(FatalError);}
         }
         forAll(alpha_,i){
@@ -66,7 +69,7 @@ public:
     caseDMicroMacroRecalescence(const word& name,const word& modelType,const fvMesh& mesh,const dictionary& dict)
     :fvModel(name,modelType,mesh,dict),
      p_(material(coeffs(dict))),rhoRef_(coeffs(dict).lookup<scalar>("rhoRef")),dtLimit_(coeffs(dict).lookup<scalar>("dtLimit")),
-     fields_(15),
+     nominalSi_(0),diagram_(nullptr),fields_(15),
      latent_(IOobject(name+":latentRate",mesh.time().name(),mesh,IOobject::NO_READ,IOobject::AUTO_WRITE),mesh,dimensionedScalar(dimEnergy/dimMass/dimTime,0),zeroGradientFvPatchScalarField::typeName),
      gammaHeat_(IOobject(name+":gammaLatentRate",mesh.time().name(),mesh,IOobject::NO_READ,IOobject::AUTO_WRITE),mesh,dimensionedScalar(dimEnergy/dimMass/dimTime,0),zeroGradientFvPatchScalarField::typeName),
      eutecticHeat_(IOobject(name+":eutecticLatentRate",mesh.time().name(),mesh,IOobject::NO_READ,IOobject::AUTO_WRITE),mesh,dimensionedScalar(dimEnergy/dimMass/dimTime,0),zeroGradientFvPatchScalarField::typeName),
@@ -80,6 +83,18 @@ public:
             fields_.set(j,new volScalarField(IOobject(name+":"+labels[j],mesh.time().name(),mesh,IOobject::MUST_READ,IOobject::AUTO_WRITE),mesh));
             const dimensionSet dims(0,j<7?0:(j-7)%4-3,0,0,0,0,0);
             if(fields_[j].dimensions()!=dims)FatalErrorInFunction<<"M3 field dimensions "<<labels[j]<<exit(FatalError);
+        }
+        if(coeffs(dict).found("phaseDiagram")){
+            const auto& d=coeffs(dict).subDict("phaseDiagram");
+            nominalSi_=d.lookup<scalar>("nominalSi");
+            const List<FixedList<scalar,4>> input(d.lookup("rows"));
+            std::vector<metallurgy::EquilibriumRow> rows;
+            for(const auto& r:input)rows.push_back({r[0],r[1],r[2],r[3]});
+            try{
+                diagram_.reset(new metallurgy::PhaseDiagram(nominalSi_,p_.eutecticK,rows,d.lookup<word>("provenance").c_str()));
+                metallurgy::require(diagram_->eutecticCarbon()==p_.carbonEutectic,"diagram endpoint mismatch");
+                diagram_->at(p_.carbon0,nominalSi_);
+            }catch(const std::exception& e){FatalErrorInFunction<<e.what()<<exit(FatalError);}
         }
         thermo().T().oldTime();
         try{metallurgy::validate(p_);forAll(alpha_,i){auto s=state(i);metallurgy::check(p_,s);alpha_[i]=s.liquid;}}

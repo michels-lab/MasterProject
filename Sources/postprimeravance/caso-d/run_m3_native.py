@@ -27,18 +27,31 @@ def main():
     assert os.environ.get('WM_PROJECT_VERSION')=='14'
     a.out.mkdir()
     results={}
-    for name in ('active','control','restart'):
+    for name in ('active','control','restart','tabulated','tabulated_restart'):
         case=a.out/name
         if name=='control':prepare(case,False,END)
-        else:prepare_m3(case,50 if name=='restart' else END);check_initial(case)
+        else:prepare_m3(case,50 if 'restart' in name else END);check_initial(case)
+        if name.startswith('tabulated'):
+            f=case/'constant/fvModels'
+            s=f.read_text()
+            s=s.replace(' eutecticBand .0005;', ''' eutecticBand .0005;
+ phaseDiagram {
+ nominalSi .02;
+ provenance synthetic_curved;
+ rows ((.035 1500 .4 .55) (.039 1465 .45 .5) (.043 1400 .5 .45));
+ }''')
+            f.write_text(s)
         native(case,['blockMesh']);native(case,['foamRun','-solver','solid'])
-        if name=='restart':
+        if 'restart' in name:
             (case/'system/controlDict').write_text(control(END,True))
             native(case,['foamRun','-solver','solid'])
         rows=audit(case,name!='control')
         if name=='active':reference=rows
+        if name=='tabulated':
+            reference_table=rows
+            assert max(abs(x[1]-y[1]) for x,y in zip(reference,rows))>.01
         if name=='restart':
-            for x,y in zip(reference,rows):
+            for x,y in zip(reference_table if name.startswith('tabulated') else reference,rows):
                 assert all(math.isclose(u,v,rel_tol=1e-7,abs_tol=1e-7) for u,v in zip(x,y)),(x,y)
         with (a.out/(name+'.csv')).open('x') as f:
             w=csv.writer(f);w.writerow(['time_s','T_K',*NAMES,'phase_residual','carbon_residual','energy_residual_Jkg']);w.writerows(rows)
