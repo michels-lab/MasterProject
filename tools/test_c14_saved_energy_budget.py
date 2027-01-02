@@ -21,6 +21,16 @@ class EnergyTests(unittest.TestCase):
             self.assertEqual(r["max_instantaneous_boundary_partition_error_W"],0)
             self.assertEqual(r["first_saved_zero_after_last_positive_s"],2)
             self.assertFalse(r["discrete_energy_conservation_verified"])
+    def test_geometry_normalization_and_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.fixture(root)
+            for key in ("H","L","a"):
+                g,n,_=FIELDS[key];p=root/g/"0"/n;p.write_text("# Volume : 2\n"+p.read_text())
+            _,r=audit(root)
+            self.assertEqual(r["metal_native_volume_m3"],2)
+            self.assertEqual(r["final_per_native_metal_volume_J_m3"]["Q_out_J"],3.75)
+            p=root/"metalLatentHeatPower/0/volFieldValue.dat";p.write_text(p.read_text().replace("Volume : 2","Volume : 3"))
+            with self.assertRaisesRegex(ValueError,"volume metadata disagree"):audit(root)
     def test_nonmatching_clock_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);self.fixture(root);p=root/"metalLatentHeatPower/0/volFieldValue.dat"
