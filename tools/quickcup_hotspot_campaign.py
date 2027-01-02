@@ -15,6 +15,20 @@ from quickcup_hotspot import HEIGHTS, need, interp, ranking, digest
 
 AXIS={"x":0,"y":1,"z":2}
 THRESHOLDS=(.01,.001)
+ALPHA_ROUNDOFF=1e-12
+
+def checked_alpha(value,stats=None,context=""):
+    need(math.isfinite(value) and -ALPHA_ROUNDOFF<=value<=1+ALPHA_ROUNDOFF,
+         f"invalid phase: {context}, alpha={value}")
+    if value<0 or value>1:
+        if stats is not None:
+            stats["count"]+=1
+            stats["max_abs_correction"]=max(stats["max_abs_correction"],abs(value-min(1,max(0,value))))
+        return min(1,max(0,value))
+    return value
+
+def roundoff_stats():
+    return {"tolerance":ALPHA_ROUNDOFF,"count":0,"max_abs_correction":0.0}
 
 def clock(start,end,step):
     a,b,c=map(Decimal,(start,end,step))
@@ -38,7 +52,7 @@ def read_lines(report):
     need(len(out)==17 and ("verticalProfiles","line_x20mm") in out,"expected 17 source lines")
     return out
 
-def xy(text,d):
+def xy(text,d,stats=None):
     lines=text.splitlines()
     header=next((l.strip()[1:].split() for l in lines if l.lstrip().startswith("#")),[])
     need(header and header[0]==d["axis"] and header.count("T")==1,"profile axis/T header mismatch")
@@ -59,11 +73,11 @@ def xy(text,d):
         nominal=start[k]+(end[k]-start[k])*i/(int(d["points"])-1)
         need(abs(q-nominal)<=2e-7,f"coordinate mismatch: q={q}, nominal={nominal}, index={i}, geometry={d}")
         need(math.isfinite(row[ti]) and row[ti]>0,f"invalid temperature: q={q}, T={row[ti]}")
-        need(math.isfinite(row[ai]) and 0<=row[ai]<=1,f"invalid phase: q={q}, alpha={row[ai]}")
+        alpha=checked_alpha(row[ai],stats,f"q={q}")
         # Only coordinate, temperature and phase participate in this analysis.
         # Other diagnostic columns are not consumed (e.g. undefined derivatives at t=0).
         xyz=tuple(start[j]+r*(end[j]-start[j]) for j in range(3))
-        vals.append((xyz,row[ti],row[ai]))
+        vals.append((xyz,row[ti],alpha))
     need(all(b==a+1 for a,b in zip(indices,indices[1:])),"interior sample gaps; refusing interpolation across holes")
     if d["axis"]=="y":need(len(rows)==int(d["points"]),"vertical profile coverage incomplete")
     return vals
@@ -82,7 +96,7 @@ def assemble(root,tmp,manifest):
                     f.write(data);sha.update(data);count+=len(data)
     need(count==manifest["archive_bytes"] and sha.hexdigest()==manifest["archive_sha256"],"archive hash/size mismatch")
 
-def collect_archive(root,lines,times,case_name):
+def collect_archive(root,lines,times,case_name,stats=None):
     """Read selected native profiles only; never extract arbitrary tar members."""
     wanted=set(times); results={}; aux={}; hashes={}
     manifest=json.loads((root/"MANIFEST.json").read_text())
@@ -110,19 +124,19 @@ def collect_archive(root,lines,times,case_name):
                 data=tar.extractfile(m).read()
                 hashes[m.name]=hashlib.sha256(data).hexdigest()
                 if isprofile:
-                    try: results[key]=xy(data.decode(),lines[key[1:]])
+                    try: results[key]=xy(data.decode(),lines[key[1:]],stats)
                     except ValueError as exc: raise ValueError(f'{m.name}: {exc}') from exc
                 else:aux[key]=read_series(data.decode())
     return results,aux,hashes,manifest
 
-def collect_tree(case,lines,times,start_label):
+def collect_tree(case,lines,times,start_label,stats=None):
     results={};aux={};hashes={}
     pp=case/"postProcessing/metal"
     for t in times:
         label=format(t.normalize(),"f")
         for (group,name),d in lines.items():
             p=pp/group/label/(name+".xy")
-            try: results[(t,group,name)]=xy(p.read_text(),d)
+            try: results[(t,group,name)]=xy(p.read_text(),d,stats)
             except ValueError as exc: raise ValueError(f"{p}: {exc}") from exc
             hashes[str(p.relative_to(case))]=digest(p)
     for g,name in (("temperatureProbe","T"),("temperatureProbe","phaseChangeSource:alpha1"),
@@ -166,18 +180,18 @@ def csvwrite(p,rows):
     with p.open("x",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 
-def analyze(results,aux,lines,times,heights):
+def analyze(results,aux,lines,times,heights,stats=None):
     need(len(results)==len(lines)*len(times),"incomplete exact spatial coverage")
     floats=list(map(float,times))
     mean=aux["metalMeanLiquidFraction/0/volFieldValue.dat"]
     mean_lookup=dict(mean)
-    need(all(t in mean_lookup and 0<=mean_lookup[t]<=1 for t in floats),"mean alpha clock/values mismatch")
-    means=[mean_lookup[t] for t in floats]
+    need(all(t in mean_lookup for t in floats),"mean alpha clock mismatch")
+    means=[checked_alpha(mean_lookup[t],stats,f"mean t={t}") for t in floats]
     probe=aux["temperatureProbe/0/T"];probe_alpha=aux["temperatureProbe/0/phaseChangeSource:alpha1"]
     need([t for t,_ in probe]==[t for t,_ in probe_alpha] and
          math.isclose(probe[0][0],floats[0],abs_tol=1e-8) and
          math.isclose(probe[-1][0],floats[-1],abs_tol=1e-8),"probe source clock mismatch")
-    need(all(v>0 for _,v in probe) and all(0<=v<=1 for _,v in probe_alpha),"invalid probe T/alpha")
+    need(all(v>0 for _,v in probe),"invalid probe T")
     last={q:None for q in THRESHOLDS}; last_pts={q:[] for q in THRESHOLDS}
     curves=[]; errors={str(h):[] for h in heights}
     for t,ft,avg in zip(times,floats,means):
@@ -216,7 +230,7 @@ def analyze(results,aux,lines,times,heights):
         for i,row in enumerate(curves):
             row[f"dTdt_h{h}_K_s"]=a[i];row[f"d2Tdt2_h{h}_K_s2_raw"]=b[i]
             row[f"slope_0p4s_h{h}_K_s"]=w1[i];row[f"slope_1s_h{h}_K_s"]=w2[i]
-    pt,pv=map(list,zip(*probe));pa=[v for _,v in probe_alpha]
+    pt,pv=map(list,zip(*probe));pa=[checked_alpha(v,stats,f"probe t={t}") for t,v in probe_alpha]
     a,b=diff(pt,pv);w1=slope_window(pt,pv,.2);w2=slope_window(pt,pv,.5)
     probe_rows=[dict(time_s=t,T_K=v,alphaL=al,dTdt_K_s=der,d2Tdt2_K_s2_raw=curv,
                      slope_0p4s_K_s=q,slope_1s_K_s=r) for t,v,al,der,curv,q,r in zip(pt,pv,pa,a,b,w1,w2)]
@@ -252,12 +266,13 @@ def main():
     root=(a.archive_root or a.case).resolve();out=a.out.resolve()
     need(not out.exists() and not out.is_relative_to(root) and not root.is_relative_to(out),"fresh independent output required")
     report=json.loads(a.report.read_text());lines=read_lines(report);times=clock(a.start,a.end,a.step)
+    stats=roundoff_stats()
     if a.archive_root:
-        results,aux,hashes,manifest=collect_archive(root,lines,times,a.case_name)
+        results,aux,hashes,manifest=collect_archive(root,lines,times,a.case_name,stats)
     else:
-        results,aux,hashes,manifest=collect_tree(root,lines,times,format(times[0].normalize(),"f"))
-    curves,probe,summary=analyze(results,aux,lines,times,HEIGHTS)
-    summary.update(source_sha=a.source_sha,source_manifest=manifest,profile_metadata_sha256=digest(a.report),
+        results,aux,hashes,manifest=collect_tree(root,lines,times,format(times[0].normalize(),"f"),stats)
+    curves,probe,summary=analyze(results,aux,lines,times,HEIGHTS,stats)
+    summary.update(alpha_roundoff_corrections=stats,source_sha=a.source_sha,source_manifest=manifest,profile_metadata_sha256=digest(a.report),
                    input_sha256=hashes,time_start_s=float(times[0]),time_end_s=float(times[-1]))
     out.mkdir(parents=True,exist_ok=False)
     csvwrite(out/"trajectory_and_cooling.csv",curves);csvwrite(out/"native_probe_cooling.csv",probe)

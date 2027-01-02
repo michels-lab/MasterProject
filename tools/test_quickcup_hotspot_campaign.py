@@ -1,5 +1,5 @@
 import unittest
-from quickcup_hotspot_campaign import xy, diff, slope_window, clock, read_series
+from quickcup_hotspot_campaign import xy, diff, slope_window, clock, read_series, checked_alpha, roundoff_stats
 
 class CampaignTests(unittest.TestCase):
     def test_diagonal_mapping_and_phase(self):
@@ -18,6 +18,14 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual(xy(raw,d)[1],((1,0,0),900,.5))
         with self.assertRaisesRegex(ValueError,"invalid phase"):xy(raw.replace("900 .5","900 1.1"),d)
         with self.assertRaisesRegex(ValueError,"invalid temperature"):xy(raw.replace("900 .5","nan .5"),d)
+    def test_roundoff_is_bounded_and_counted(self):
+        stats=roundoff_stats()
+        self.assertEqual(checked_alpha(-3.36049e-16,stats),0)
+        self.assertEqual(checked_alpha(1+2e-13,stats),1)
+        self.assertEqual(stats["count"],2)
+        self.assertGreater(stats["max_abs_correction"],0)
+        with self.assertRaises(ValueError):checked_alpha(-1e-8,stats)
+        with self.assertRaises(ValueError):checked_alpha(float("nan"),stats)
     def test_physical_clock_quadratic(self):
         t=[0,.1,.4,.7,1.2];v=[x*x+2*x+3 for x in t]
         a,b=diff(t,v)
