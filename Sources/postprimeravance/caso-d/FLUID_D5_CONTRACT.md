@@ -26,3 +26,7 @@ caseDFluidRecalescence.C is an uncompiled candidate against actual F14 fluid/the
 ## Native coupled fixture candidate
 
 `coupled` deliberately starts both populations below equilibrium with heterogeneous moments and nonzero circulation. The native audit must prove both reactions and actual energy-assembly mass flux occurred concurrently, not merely in separate runs or at different times. `coupled-restart` compares T and all ten persistent scalar fields with uninterrupted output. The existing zero-flow thermal energy gate is not reused to claim full energy closure in flowing metal (pressure and kinetic work remain to audit). WSL execution only, exact CI pending.
+
+## Closed flowing-metal/mold synthetic reference
+
+The ring fixture uses prescribed balanced mass flux and explicit conservative thermal exchange with a stationary mold. It is not a momentum solver. `d5_cht_flow_reference.cpp` saves phase-specific reaction energy before advection, sensible advection, conduction and contact energy on a fixed 0.5 s interval; `d1_spatial_events.py` independently checks the saved interval ledger and exports fixed-cell curves, time trajectories with tied maxima, phase crossing brackets, events and probe ranks. All quantities are synthetic; no physical thermocouple choice, native CFD or FoamLens import claim. The thermal inventory excludes mechanical work because flow is prescribed; native full energy audit remains open.

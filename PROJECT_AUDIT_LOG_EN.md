@@ -1,3 +1,5 @@
+> **2027-01-02 — D1 CHT and spatial Granada:** prescribed-flow ring with stationary mold, seven variants, cellwise and phase energy budgets, tied maximum trajectories, positive events with energy attribution, last-liquid brackets and fixed probes. CSV, VTK and XY; FoamLens import unverified. CI pending, no native CFD; D5 4/8=50%.
+
 > **2027-01-02 — D1/v1 coupled native fixture Granada:** new coupled/restart scenario; require both reactions and actual energy-assembly flux simultaneously, compare ten persistent fields, negative tests for split events and unchanged mixed state. No WSL run or full fluid energy certificate. CI pending; D5, 4/8=50%.
 
 > **2027-01-02 — D1/v1 active coupling Granada:** synthetic C++14 reaction/advection benchmark, D1 characteristic reference, four refinements, latent/enthalpy inventories, cooling-only control, two fixed probes with derivatives. Exact-head CI pending; no native execution, calibration or milestone change (D5, 4/8=50%).

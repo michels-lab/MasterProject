@@ -358,16 +358,35 @@
     "scope": "synthetic coupled D5 C++14 periodic graph, stationary D1 characteristic reference, fixed probes and derivatives; not native CFD",
     "source_base": "96c0fb14711857c48c5bc0301756155a3cc6515b",
     "source": "Sources/postprimeravance/caso-d/test_d5_active_coupling.cpp",
-    "ci": "pending exact commit",
+    "ci": "success",
     "physical_validation": false,
-    "milestones_changed": false
+    "milestones_changed": false,
+    "source_sha": "4fcfea740cd61f24edd4cf93d7f8f057daf1ca70",
+    "run_id": 53289035654,
+    "T_rmse_K": [
+      0.707119480867289,
+      0.516425085916991,
+      0.326374304177757,
+      0.18570773710247
+    ],
+    "max_H_residual_J": 2.28861608775333e-7
   },
   "native_active_fixture_20270102": {
     "scope": "native WSL fixture candidate; two-phase reaction and actual energy-assembly flux in same step; all ten persistent fields restart comparison; static and analytic negative tests",
     "native_build": false,
     "native_run": false,
-    "ci": "pending exact commit",
+    "ci": "success",
     "source_base": "4fcfea740cd61f24edd4cf93d7f8f057daf1ca70",
+    "milestones_changed": false,
+    "source_sha": "4e41da6df6ab71de9f04ddafd02b942ba2fedb70",
+    "run_id": 53289483783
+  },
+  "cht_flow_spatial_20270102": {
+    "scope": "synthetic ring with prescribed circulation, closed CHT and per-cell thermal ledger; fixed probes and spatial event analysis",
+    "source_base": "4e41da6df6ab71de9f04ddafd02b942ba2fedb70",
+    "ci": "pending exact commit",
+    "native_cfd": false,
+    "physical_validation": false,
     "milestones_changed": false
   }
 }
