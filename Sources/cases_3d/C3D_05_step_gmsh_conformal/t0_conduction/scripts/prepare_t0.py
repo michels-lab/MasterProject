@@ -110,7 +110,7 @@ def fmt(value: int | float) -> str:
 def verify_c14_fvsolution_source() -> None:
     """Require exact committed C14 originals; do not silently drift in solver settings."""
     import hashlib
-    root = HERE.parents[2]
+    root = HERE.parents[3]
     index = json.loads((HERE / "C14_FVSOLUTION_PROVENANCE.json").read_text(encoding="utf-8"))
     if index.get("schema") != "C3D05_T0_FVSOLUTION_FROM_C14_V1":
         raise ValueError("Unrecognized C14 fvSolution origin")

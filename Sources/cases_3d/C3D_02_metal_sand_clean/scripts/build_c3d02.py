@@ -19,7 +19,7 @@ from pathlib import Path
 from mesh_error_zones import run_error_localization
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = ROOT.parents[1]
+REPO = ROOT.parents[2]
 C14 = REPO / "Sources/cases_controlled_buoyancy/C14_topFixedFlux_explicitRef"
 CAD = {"metal": 0.0000479874896432, "mold": 0.00010284309608}
 METAL_POINT = "(0.0259 -0.0200 0.0259)"

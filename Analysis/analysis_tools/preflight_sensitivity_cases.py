@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CASES = "cases_controlled_buoyancy"
+CASES = "Sources/cases_controlled_buoyancy"
 INPUT_DIRS = ("0", "constant", "system")
 RUN_SCRIPTS = ("Allrun", "Allclean")
 
