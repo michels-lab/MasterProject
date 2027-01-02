@@ -1,0 +1,16 @@
+name: FoamLens existing parser compatibility with thesis exports
+on:
+  push:
+    branches: [main]
+    paths: ['tools/test_foamlens_export_paths.cjs','tools/generate_foamlens_fixture.py','.github/workflows/foamlens-export-compat.yml']
+  workflow_dispatch:
+jobs:
+  existing-parser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/michels-lab/FoamLens/bd3c1325f7bf88b5d09c201a93bcee831d57c9cf/desktop/src/FoamLensDesktop/frontend/index.html -o /tmp/foamlens-index.html
+          python3 tools/generate_foamlens_fixture.py /tmp/foamlens-fixture
+          node tools/test_foamlens_export_paths.cjs /tmp/foamlens-index.html /tmp/foamlens-fixture
